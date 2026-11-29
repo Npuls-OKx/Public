@@ -4,9 +4,9 @@ Het planningssysteem maakt van een gepubliceerde onderwijsspecificatie planbaar 
 
 ## Koppelvlak
 
-![Planning en roostering op de hoofdplaat v1.7](../src/koppelvlak_p_en_r_view_ihp_v1_7.png)
+![Planning en roostering op de hoofdplaat v1.7.2](../src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
 
-De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](../uitgangspunten.md#u2-koppeling-versus-koppelvlak)).
+De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7.2 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](../uitgangspunten.md#u2-koppeling-versus-koppelvlak)).
 
 ![Koppelvlakdiensten en endpoints van het koppelvlak](../src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
 

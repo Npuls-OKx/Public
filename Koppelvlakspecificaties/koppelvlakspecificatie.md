@@ -33,9 +33,9 @@ Een koppeling is één of meer endpoint-interacties met één doel; een koppelvl
 
 Elke interactie van een koppelvlak is te herleiden tot een informatiestroom op de informatiestromen-hoofdplaat:
 
-![Informatiestromen-hoofdplaat v1.7](src/informatiestromen_hoofdplaat_v1_7.png)
+![Informatiestromen-hoofdplaat v1.7.2](src/informatiestromen_hoofdplaat_v1_7_2.png)
 
-Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvlak: een scenario maakt zichtbaar welke informatie moet bewegen, de hoofdplaat toont die beweging als stroom (versie 1.7 is leidend; de legenda draagt nog "concept", dus richtinggevend), de koppelingen standaardiseren die stroom, elk voor één doel, en het koppelvlak bundelt wat één component daarvan serveert. Per component staat die bundel als view op de hoofdplaat in het bijbehorende hoofdstuk.
+Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvlak: een scenario maakt zichtbaar welke informatie moet bewegen, de hoofdplaat toont die beweging als stroom (versie 1.7.2 is leidend; de legenda draagt nog "concept", dus richtinggevend), de koppelingen standaardiseren die stroom, elk voor één doel, en het koppelvlak bundelt wat één component daarvan serveert. Per component staat die bundel als view op de hoofdplaat in het bijbehorende hoofdstuk.
 
 ### 1.3 Afkortingen
 
@@ -609,9 +609,9 @@ Het koppelvlak van een component is de optelsom van alle koppelingen die het rak
 
 ### 3.1 Ecosysteem
 
-![Informatiestromen-hoofdplaat v1.7](src/informatiestromen_hoofdplaat_v1_7.png)
+![Informatiestromen-hoofdplaat v1.7.2](src/informatiestromen_hoofdplaat_v1_7_2.png)
 
-De hoofdplaat toont het volledige ecosysteem: alle informatiestromen tussen de applicatiecomponenten in de keten. Versie 1.7 is leidend; de legenda draagt nog de aanduiding "concept", dus de plaat is richtinggevend.
+De hoofdplaat toont het volledige ecosysteem: alle informatiestromen tussen de applicatiecomponenten in de keten. Versie 1.7.2 is leidend; de legenda draagt nog de aanduiding "concept", dus de plaat is richtinggevend.
 
 
 
@@ -623,9 +623,9 @@ De onderwijscatalogus is het distributiepunt voor onderwijsspecificaties: zij ne
 
 #### 3.2.1 Koppelvlak
 
-![Koppelvlak van de onderwijscatalogus op de hoofdplaat v1.7](src/koppelvlak_oc_view_ihp_v1_7.png)
+![Koppelvlak van de onderwijscatalogus op de hoofdplaat v1.7.2](src/koppelvlak_oc_view_ihp_v1_7_2.png)
 
-De view toont het koppelvlak van de onderwijscatalogus: de optelsom van haar koppelingen op de informatiestromen-hoofdplaat v1.7.
+De view toont het koppelvlak van de onderwijscatalogus: de optelsom van haar koppelingen op de informatiestromen-hoofdplaat v1.7.2.
 
 ![Koppelvlakdiensten en endpoints van het koppelvlak](src/diagrammen/referentie/koppelvlak-van-de-onderwijscatalogus.png)
 
@@ -674,9 +674,9 @@ Het planningssysteem maakt van een gepubliceerde onderwijsspecificatie planbaar 
 
 #### 3.3.1 Koppelvlak
 
-![Planning en roostering op de hoofdplaat v1.7](src/koppelvlak_p_en_r_view_ihp_v1_7.png)
+![Planning en roostering op de hoofdplaat v1.7.2](src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
 
-De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#82-u2-koppeling-versus-koppelvlak)).
+De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7.2 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#82-u2-koppeling-versus-koppelvlak)).
 
 ![Koppelvlakdiensten en endpoints van het koppelvlak](src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
 
@@ -719,9 +719,9 @@ Het studentinformatiesysteem is hier de combinatie van het **kernregistratiesyst
 
 #### 3.4.1 Koppelvlak
 
-![Koppelvlak van het studentinformatiesysteem op de hoofdplaat v1.7](src/koppelvlak_sis_krs_svs_view_ihp_v1_7.png)
+![Koppelvlak van het studentinformatiesysteem op de hoofdplaat v1.7.2](src/koppelvlak_sis_krs_svs_view_ihp_v1_7_2.png)
 
-De view toont het koppelvlak van het studentinformatiesysteem op de informatiestromen-hoofdplaat v1.7. Kernregistratie (KRS) en studievoortgang (SVS) maken er deel van uit.
+De view toont het koppelvlak van het studentinformatiesysteem op de informatiestromen-hoofdplaat v1.7.2. Het kernregistratiesysteem (KRS) en het studentvolgsysteem (SVS) maken er deel van uit. Het studentvolgsysteem meldt afgeronde onderdelen aan het [studentkeuzesysteem](#371-koppelvlak).
 
 ![Koppelvlakdiensten en endpoints van het koppelvlak](src/diagrammen/referentie/koppelvlak-van-het-studentinformatiesysteem.png)
 
@@ -763,9 +763,9 @@ Het leermanagementsysteem is de online leeromgeving waarin de student het onderw
 
 #### 3.5.1 Koppelvlak
 
-![Koppelvlak van het leermanagementsysteem op de hoofdplaat v1.7](src/koppelvlak_lms_view_ihp_v1_7.png)
+![Koppelvlak van het leermanagementsysteem op de hoofdplaat v1.7.2](src/koppelvlak_lms_view_ihp_v1_7_2.png)
 
-De view toont het koppelvlak van het leermanagementsysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.
+De view toont het koppelvlak van het leermanagementsysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.2.
 
 ![Koppelvlakdiensten en endpoints van het koppelvlak](src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
 
@@ -803,9 +803,9 @@ Het roostersysteem plaatst het geplande onderwijs in tijd en ruimte: het maakt v
 
 #### 3.6.1 Koppelvlak
 
-![Planning en roostering op de hoofdplaat v1.7](src/koppelvlak_p_en_r_view_ihp_v1_7.png)
+![Planning en roostering op de hoofdplaat v1.7.2](src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
 
-De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#82-u2-koppeling-versus-koppelvlak)).
+De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7.2 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#82-u2-koppeling-versus-koppelvlak)).
 
 #### 3.6.2 Koppelvlakdiensten
 
@@ -834,9 +834,11 @@ Het studentkeuzesysteem is de component waar de student zijn keuzes maakt. Het i
 
 #### 3.7.1 Koppelvlak
 
-![Koppelvlak van het studentkeuzesysteem op de hoofdplaat v1.7](src/koppelvlak_sks_view_ihp_v1_7.png)
+![Koppelvlak van het studentkeuzesysteem op de hoofdplaat v1.7.2](src/koppelvlak_sks_view_ihp_v1_7_2.png)
 
-De view toont het koppelvlak van het studentkeuzesysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.
+De view toont het koppelvlak van het studentkeuzesysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.2.
+
+Het studentvolgsysteem meldt het studentkeuzesysteem welk opleidingsprogramma of welke onderwijseenheid de student heeft gevolgd en afgerond. Het studentkeuzesysteem laat een afgerond onderdeel daarna weg uit de keuzes. Deze stroom gaat alleen over afgeronde onderdelen; een vrijstelling hoort er niet bij.
 
 #### 3.7.2 Koppelvlakdiensten
 
@@ -892,7 +894,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#5-koppelvlakdienst
 
 ## 4 Koppelingen
 
-Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](src/informatiestromen_hoofdplaat_v1_7.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](#82-u2-koppeling-versus-koppelvlak), [release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
+Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](src/informatiestromen_hoofdplaat_v1_7_2.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](#82-u2-koppeling-versus-koppelvlak), [release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
 
 Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](#6-interactiepatronen) en de [koppelvlakdiensten](#5-koppelvlakdiensten) die hij inzet, en een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
 
