@@ -15,7 +15,7 @@ Deze map is de container *Reference Material* uit het repo-setupmodel: bronmater
 
 [`principes/`](principes/) bevat twee documenten die bij elkaar horen: de [architectuurprincipes](principes/principes.md) (AP01 tot en met AP13, abstract en stabiel: *waarom*) en de [OKx-uitgangspunten](principes/uitgangspunten.md) (concreter en evoluerend: *wat* en *hoe*). Samen leggen ze de richting onder alle uitwerkingen.
 
-Niet te verwarren met de uitgangspunten U1 tot en met U11 van de koppelingen ([`Koppelvlakspecificaties/uitgangspunten.md`](../Koppelvlakspecificaties/uitgangspunten.md)); die gaan specifiek over het schrijven van een koppeling en steunen op de principes hier.
+Niet te verwarren met de uitgangspunten U1 tot en met U11 van de koppelingen ([`Algemeen/uitgangspunten.md`](../Algemeen/uitgangspunten.md)); die gaan specifiek over het schrijven van een koppeling en steunen op de principes hier.
 
 ## Kaderscenario's en persona's
 

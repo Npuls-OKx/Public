@@ -4,14 +4,14 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-resultaatstructuur-ophalen` |
 
-![Resultaatstructuur ophalen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/resultaatstructuur-ophalen.png)
+![Resultaatstructuur ophalen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/resultaatstructuur-ophalen.png)
 
 ## Resultaatstructuur beschikbaar melden
 
@@ -19,14 +19,14 @@ Doel: het studentinformatiesysteem haalt de resultaatstructuur op zodra de exame
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | [resultaatstructuur-aanbieder](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md), [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [resultaatstructuur-aanbieder](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md), [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
 
 Endpoints:
 
 - [webhook `resultaatstructuur-beschikbaar`](../Koppelvlakdiensten/resultaatstructuur-afnemer.md)
 - [`GET /examenplanspecificaties/{id}`](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md)
 
-![Resultaatstructuur beschikbaar melden: volgorde van de interacties](../../src/diagrammen/koppelingen/resultaatstructuur-beschikbaar-melden.png)
+![Resultaatstructuur beschikbaar melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/resultaatstructuur-beschikbaar-melden.png)
 
 ## Examenplanwijziging melden
 
@@ -34,10 +34,10 @@ Doel: het studentinformatiesysteem hoort van een wijziging in een examenplanspec
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
 
 Endpoints:
 
 - [webhook `examenplanspecificatie-gewijzigd`](../Koppelvlakdiensten/resultaatstructuur-afnemer.md)
 
-![Examenplanwijziging melden: volgorde van de interacties](../../src/diagrammen/koppelingen/examenplanwijziging-melden.png)
+![Examenplanwijziging melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/examenplanwijziging-melden.png)

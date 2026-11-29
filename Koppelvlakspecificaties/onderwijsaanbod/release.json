@@ -1,5 +1,5 @@
 {
-  "$comment": "Manifest van de koppelvlakspecificatie van één interactieketen. Elke keten is een eigen releasepakket met een eigen versie. Documenten van deze keten staan in deze map; wat de keten uit een andere keten of uit het gedeelde deel gebruikt, staat er met ../ bij. Zie scripts/README.md voor wat een manifest kan en Algemeen/release-management/Release-management-algemeen.md voor het releaseproces.",
+  "$comment": "Manifest van de koppelvlakspecificatie van één interactieketen. Elke keten is een eigen releasepakket met een eigen versie. Documenten van deze keten staan in deze map; wat de keten uit een andere keten gebruikt, staat er met ../ bij, en wat voor elke keten geldt met ../../Algemeen/. Zie scripts/README.md voor wat een manifest kan en Algemeen/release-management/Release-management-algemeen.md voor het releaseproces.",
   "naam": "Koppelvlakspecificatie onderwijsaanbod",
   "bestandsnaam": "koppelvlakspecificatie-onderwijsaanbod",
   "versie": "0.0.1",
@@ -11,10 +11,10 @@
     }
   ],
   "meeleveren": [
-    "../src/likec4-model"
+    "../../Algemeen/src/likec4-model"
   ],
   "documenten": [
-    "../inleiding.md",
+    "../../Algemeen/inleiding.md",
     {
       "inhoudsopgave": true
     },
@@ -31,18 +31,18 @@
     },
     {
       "sectie": "Applicatiecomponenten",
-      "inleiding": "../Applicatiecomponenten/README.md",
+      "inleiding": "../../Algemeen/Applicatiecomponenten/README.md",
       "documenten": [
-        "../Applicatiecomponenten/curriculum-ontwerptool.md",
-        "../Applicatiecomponenten/onderwijscatalogus.md",
-        "../Applicatiecomponenten/planningssysteem.md",
-        "../Applicatiecomponenten/studentinformatiesysteem.md",
-        "../Applicatiecomponenten/leermanagementsysteem.md"
+        "../../Algemeen/Applicatiecomponenten/curriculum-ontwerptool.md",
+        "../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md",
+        "../../Algemeen/Applicatiecomponenten/planningssysteem.md",
+        "../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md",
+        "../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md"
       ]
     },
     {
       "sectie": "Koppelingen",
-      "inleiding": "../Koppelingen/README.md",
+      "inleiding": "../../Algemeen/Koppelingen/README.md",
       "documenten": [
         "Koppelingen/specificatie-ter-vaststelling-aanbieden.md",
         "Koppelingen/onderwijsspecificatie-ophalen.md",
@@ -52,13 +52,13 @@
         "Koppelingen/inschrijfbaar-aanbod-ontsluiten.md",
         "Koppelingen/leeromgeving-inrichten.md",
         "Koppelingen/leeromgeving-bijwerken.md",
-        "../Koppelingen/afleverabonnement-registreren.md",
-        "../Koppelingen/reconciliatie.md"
+        "../../Algemeen/Koppelingen/afleverabonnement-registreren.md",
+        "../../Algemeen/Koppelingen/reconciliatie.md"
       ]
     },
     {
       "sectie": "Koppelvlakdiensten",
-      "inleiding": "../Koppelvlakdiensten/README.md",
+      "inleiding": "../../Algemeen/Koppelvlakdiensten/README.md",
       "documenten": [
         "Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md",
         "Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md",
@@ -68,24 +68,24 @@
         "Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md",
         "Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md",
         "Koppelvlakdiensten/leermiddelkoppeling-afnemer.md",
-        "../Koppelvlakdiensten/afleverabonnement-aanbieder.md",
-        "../Koppelvlakdiensten/afleverabonnement-afnemer.md",
-        "../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md",
-        "../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md"
+        "../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md",
+        "../../Algemeen/Koppelvlakdiensten/afleverabonnement-afnemer.md",
+        "../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md",
+        "../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md"
       ]
     },
     {
       "sectie": "Interactiepatronen",
-      "inleiding": "../Interactiepatronen/README.md",
+      "inleiding": "../../Algemeen/Interactiepatronen/README.md",
       "documenten": [
-        "../Interactiepatronen/event-notification.md",
-        "../Interactiepatronen/event-carried-state-transfer.md",
-        "../Interactiepatronen/asynchronous-request-reply.md",
-        "../Interactiepatronen/request-reply.md",
-        "../Interactiepatronen/subscription-registration.md"
+        "../../Algemeen/Interactiepatronen/event-notification.md",
+        "../../Algemeen/Interactiepatronen/event-carried-state-transfer.md",
+        "../../Algemeen/Interactiepatronen/asynchronous-request-reply.md",
+        "../../Algemeen/Interactiepatronen/request-reply.md",
+        "../../Algemeen/Interactiepatronen/subscription-registration.md"
       ]
     },
-    "../auth-standaard.md",
-    "../uitgangspunten.md"
+    "../../Algemeen/auth-standaard.md",
+    "../../Algemeen/uitgangspunten.md"
   ]
 }

@@ -8,7 +8,8 @@ OKx werkt aan uniforme koppelvlakken zodat systemen in de onderwijsketen beter s
 
 | Map | Container | Inhoud |
 | --- | --- | --- |
-| [`Koppelvlakspecificaties/`](Koppelvlakspecificaties/) | Source Material | Het releasepakket **koppelvlakspecificatie**: uitgangspunten, de koppelingen met hun berichtstromen, en de templates om er een te schrijven |
+| [`Koppelvlakspecificaties/`](Koppelvlakspecificaties/) | Source Material | Per interactieketen een releasepakket **koppelvlakspecificatie**: de stromen van de keten, haar koppelingen met hun berichtstromen en haar koppelvlakdiensten |
+| [`Algemeen/`](Algemeen/) | Source Material | Wat voor elke keten geldt en in elk releasedocument meegaat: de uitgangspunten, de auth-standaard, de interactiepatronen, de applicatiecomponenten, de koppelingen en diensten die elke keten gebruikt, en het LikeC4-model. Daarnaast het releasebeheer voor alle pakketten |
 | [`Informatie-en-gegevensmodellen/`](Informatie-en-gegevensmodellen/) | Source Material | Het releasepakket **informatie- en gegevensmodellen**: het logisch gegevensmodel met de entiteiten achter de payloads, de JSON Schema's als technisch gegevensmodel, de regels die zo'n schema niet kan uitdrukken, en per koppeling welk deel ervan meegaat |
 | [`Referentiemateriaal/`](Referentiemateriaal/) | Reference Material | De principes en uitgangspunten, de kaderscenario's per leerroute met hun persona's, en de architectuurbesluiten (ADR's) waarop de specificaties steunen; onderbouwing, geen onderdeel van een releasepakket |
 | [`scripts/`](scripts/) | CI/CD | Gereedschap, waaronder de generator en validator voor de schema- en instantiebomen in de payload-specificaties |

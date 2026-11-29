@@ -2,9 +2,9 @@
 
 ## 1. Inleiding
 
-**Aanleiding.** De [algemene releaseregels](../Algemeen/release-management/Release-management-algemeen.md) en het [versiebeheer van dit pakket](release-management.md#4-versiebeheer) leggen vast wanneer een release een major, een minor of een patch is, en waaraan een partij zich houdt. Dat is de kant van de uitgever. Wat zo'n release doet bij de instelling die draaiende koppelvlakken heeft en bij de leveranciers die ze onderhouden, is niet doorgerekend, en daarmee is onbekend of de afspraken houden op het moment dat het erop aankomt.
+**Aanleiding.** De [algemene releaseregels](Release-management-algemeen.md) en het [versiebeheer van dit pakket](release-management.md#4-versiebeheer) leggen vast wanneer een release een major, een minor of een patch is, en waaraan een partij zich houdt. Dat is de kant van de uitgever. Wat zo'n release doet bij de instelling die draaiende koppelvlakken heeft en bij de leveranciers die ze onderhouden, is niet doorgerekend, en daarmee is onbekend of de afspraken houden op het moment dat het erop aankomt.
 
-**Context.** De koppelvlakspecificatie wordt onder een eigen tag uitgebracht en bouwt via `release.json` op een vastgelegde versie van de [informatie- en gegevensmodellen](../Informatie-en-gegevensmodellen/README.md). Wie een koppelvlak bouwt, neemt zo'n getagde versie als uitgangspunt.
+**Context.** De koppelvlakspecificatie wordt onder een eigen tag uitgebracht en bouwt via `release.json` op een vastgelegde versie van de [informatie- en gegevensmodellen](../../Informatie-en-gegevensmodellen/README.md). Wie een koppelvlak bouwt, neemt zo'n getagde versie als uitgangspunt.
 
 **Doel.** Laten zien hoe een instelling en haar leveranciers geïmplementeerde koppelvlakken op versie beheren, en toetsen of de manier van versioneren dat aankan. Vier vragen:
 
@@ -19,41 +19,41 @@ Geslaagd wanneer een architect eruit kan afleiden wat een aangekondigde major vo
 
 **Aanpak.** Eén major volledig doorgerekend, van het change request tot de laatste afnemer die overstapt. Het is een wijziging in plaats, de uitzondering uit [release management §4.4](release-management.md#44-twee-uitzonderingen), omdat het beleid daar het zwaarst op de proef staat. De gewone weg, een nieuwe major naast de vorige, komt erbij om te laten zien wat die uitzondering kost, net als een minor en een patch. Drie systemen is het kleinste aantal waarbij de partijen niet in hetzelfde tempo hoeven te bewegen, en dat tempoverschil stelt het beleid op de proef.
 
-**Scope.** Drie applicatiecomponenten binnen één instelling — de [onderwijscatalogus](Applicatiecomponenten/onderwijscatalogus.md), het [planningssysteem](Applicatiecomponenten/planningssysteem.md) en het [leermanagementsysteem](Applicatiecomponenten/leermanagementsysteem.md) — met de koppelingen daartussen. Het studentinformatiesysteem, het roostersysteem, de curriculum-ontwerptool, het studentkeuzesysteem en de OpenAPI-specificatie vallen erbuiten, en al het overige ook.
+**Scope.** Drie applicatiecomponenten binnen één instelling — de [onderwijscatalogus](../Applicatiecomponenten/onderwijscatalogus.md), het [planningssysteem](../Applicatiecomponenten/planningssysteem.md) en het [leermanagementsysteem](../Applicatiecomponenten/leermanagementsysteem.md) — met de koppelingen daartussen. Het studentinformatiesysteem, het roostersysteem, de curriculum-ontwerptool, het studentkeuzesysteem en de OpenAPI-specificatie vallen erbuiten, en al het overige ook.
 
 **Aanname.** De basisversie is aangenomen: zij draagt nog de endpointnamen die de specificatie inmiddels heeft rechtgetrokken, en de versienummers zijn voor dit scenario gekozen; het pakket staat vandaag op `0.0.1`. Houdbaar is het mechanisme en de verdeling van de last, niet de planning of de nummers.
 
 ## 2. Het referentiebeeld
 
-Dit document gaat niet over de hele keten maar over de koppelingen tussen drie systemen daarin. Diagram 1 toont die systemen en wat er per richting beweegt. Het volledige ecosysteem staat op de [informatiestromen-hoofdplaat](Applicatiecomponenten/README.md#ecosysteem).
+Dit document gaat niet over de hele keten maar over de koppelingen tussen drie systemen daarin. Diagram 1 toont die systemen en wat er per richting beweegt. Het volledige ecosysteem staat op de [informatiestromen-hoofdplaat](../Applicatiecomponenten/README.md#ecosysteem).
 
 **Diagram 1 — De drie systemen in dit scenario.**
 
-![De drie systemen in dit scenario](src/diagrammen/versiescenario/de-drie-systemen-in-dit-scenario.png)
+![De drie systemen in dit scenario](../src/diagrammen/versiescenario/de-drie-systemen-in-dit-scenario.png)
 
 Tussen die drie systemen lopen elf koppelingen. Negen daarvan hebben een versie en tellen in dit scenario mee, met samen elf berichtstromen; *Specificatie aanpassen op verzoek* en *Planningselementen ontsluiten* hebben nog geen endpoints en daarmee nog geen versie ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)). Diagram 2 toont ze, en daarmee meteen waar versiebeheer feitelijk op aangrijpt: elke koppeling draagt een eigen versienummer.
 
 **Diagram 2 — De koppelingen in dit scenario.**
 
-![De koppelingen in dit scenario](src/diagrammen/versiescenario/de-koppelingen-in-dit-scenario.png)
+![De koppelingen in dit scenario](../src/diagrammen/versiescenario/de-koppelingen-in-dit-scenario.png)
 
-De catalogus is de aanbieder van de koppelingen die specificaties ontsluiten: zij bezit de onderwijsspecificaties en meldt elke wijziging, waarna het planningssysteem en het leermanagementsysteem ophalen wanneer het hun uitkomt ([U3](uitgangspunten.md#u3-resource-eigenaarschap), [U4](uitgangspunten.md#u4-event-notification)). Hun uitkomst melden die twee terug in koppelingen waarvan zij zelf de aanbieder zijn, zodat elke koppeling één aanbieder heeft ([Koppelingen](Koppelingen/README.md)).
+De catalogus is de aanbieder van de koppelingen die specificaties ontsluiten: zij bezit de onderwijsspecificaties en meldt elke wijziging, waarna het planningssysteem en het leermanagementsysteem ophalen wanneer het hun uitkomt ([U3](../uitgangspunten.md#u3-resource-eigenaarschap), [U4](../uitgangspunten.md#u4-event-notification)). Hun uitkomst melden die twee terug in koppelingen waarvan zij zelf de aanbieder zijn, zodat elke koppeling één aanbieder heeft ([Koppelingen](../Koppelingen/README.md)).
 
 Onder die drie blokken zit het referentiebeeld van dit scenario: per systeem het koppelvlak, daarin de koppelvlakdiensten die het implementeert, en onder elke dienst de endpoints waarmee het die dienst levert. Diagram 3 tot en met 5 tonen dat koppelvlak per systeem, elk op een eigen plaat zodat de endpoints leesbaar blijven.
 
 **Diagram 3 — Koppelvlak van de onderwijscatalogus.**
 
-![Koppelvlak van de onderwijscatalogus](src/diagrammen/referentie/koppelvlak-van-de-onderwijscatalogus.png)
+![Koppelvlak van de onderwijscatalogus](../src/diagrammen/referentie/koppelvlak-van-de-onderwijscatalogus.png)
 
 **Diagram 4 — Koppelvlak van het planningssysteem.**
 
-![Koppelvlak van het planningssysteem](src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
+![Koppelvlak van het planningssysteem](../src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
 
 **Diagram 5 — Koppelvlak van het leermanagementsysteem.**
 
-![Koppelvlak van het leermanagementsysteem](src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
+![Koppelvlak van het leermanagementsysteem](../src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
 
-Op diagram 3 staat één dienst die buiten dit scenario valt: `resultaatstructuur-aanbieder` hoort bij de koppeling [Resultaatstructuur ophalen](student-instroom/Koppelingen/resultaatstructuur-ophalen.md), en staat er alleen om het koppelvlak van de catalogus compleet te tonen.
+Op diagram 3 staat één dienst die buiten dit scenario valt: `resultaatstructuur-aanbieder` hoort bij de koppeling [Resultaatstructuur ophalen](../../Koppelvlakspecificaties/student-instroom/Koppelingen/resultaatstructuur-ophalen.md), en staat er alleen om het koppelvlak van de catalogus compleet te tonen.
 
 De drie platen maken samen zichtbaar waarom een dienst en een endpoint niet hetzelfde zijn. Een dienst als `verwerkingsuitkomst-aanbieder`, op diagram 4 en 5, draagt geen endpoint: wie meldt, biedt niets aan. Zijn tegenhanger `verwerkingsuitkomst-afnemer` draagt in de catalogus één endpoint, `POST verwerkingsuitkomst`, voor de terugmelding uit alle koppelingen. In de basisversie van dit scenario waren dat er nog twee voor hetzelfde bericht, `POST verwerkingsstatus` en `POST inrichtingsstatus` ([§3](#3-de-basisversie)); die situatie ruimt de bump op.
 
@@ -63,22 +63,22 @@ Het vertrekpunt is `koppelvlakspecificatie-v1.0.0`, gebouwd op `informatie-en-ge
 
 **Diagram 6 — Basisversie: alle koppelingen op `1.0`, uit `koppelvlakspecificatie-v1.0.0`.**
 
-![Basisversie](src/diagrammen/versiescenario/basisversie.png)
+![Basisversie](../src/diagrammen/versiescenario/basisversie.png)
 
 De verdeling van de endpoints over de drie koppelvlakken ziet er in die basisversie zo uit. De naam in de derde kolom is wat het scenario straks raakt.
 
 | Systeem | Koppelvlakdienst | Endpoint in `v1.0.0` |
 |---|---|---|
-| Onderwijscatalogus | [onderwijsspecificatiestructuur-aanbieder](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md) | `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta`, `GET /onderwijsspecificaties` |
-| Onderwijscatalogus | [verwerkingsuitkomst-afnemer](Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) | `POST verwerkingsstatus` (van planning), `POST inrichtingsstatus` (van het LMS) |
-| Onderwijscatalogus | [leermiddelkoppeling-afnemer](onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | `POST leermiddelkoppeling-beschikbaar` |
-| Onderwijscatalogus | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
-| Planningssysteem | [onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-planbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
-| Planningssysteem | [planbaar-onderwijsaanbod-aanbieder](onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | `GET /onderwijsaanbod/{id}`, `GET /onderwijsaanbod` |
-| Planningssysteem | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
-| Leermanagementsysteem | [onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-beschikbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
-| Leermanagementsysteem | [leermiddelkoppeling-aanbieder](onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | `GET /leermiddelkoppelingen/{id}` |
-| Leermanagementsysteem | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
+| Onderwijscatalogus | [onderwijsspecificatiestructuur-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md) | `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta`, `GET /onderwijsspecificaties` |
+| Onderwijscatalogus | [verwerkingsuitkomst-afnemer](../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) | `POST verwerkingsstatus` (van planning), `POST inrichtingsstatus` (van het LMS) |
+| Onderwijscatalogus | [leermiddelkoppeling-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | `POST leermiddelkoppeling-beschikbaar` |
+| Onderwijscatalogus | [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
+| Planningssysteem | [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-planbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
+| Planningssysteem | [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | `GET /onderwijsaanbod/{id}`, `GET /onderwijsaanbod` |
+| Planningssysteem | [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
+| Leermanagementsysteem | [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-beschikbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
+| Leermanagementsysteem | [leermiddelkoppeling-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | `GET /leermiddelkoppelingen/{id}` |
+| Leermanagementsysteem | [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
 
 ## 4. Waar een versie zit
 
@@ -86,7 +86,7 @@ Het versienummer van het releasepakket is de buitenste schil, en niet de plek wa
 
 **Diagram 7 — Waar de versienummers zitten.**
 
-![Waar de versienummers zitten](src/diagrammen/bouwblokken/waar-de-versienummers-zitten.png)
+![Waar de versienummers zitten](../src/diagrammen/bouwblokken/waar-de-versienummers-zitten.png)
 
 Twee lagen dragen een eigen nummer: het releasepakket en de koppeling. De lagen daaronder — de berichtstroom, de koppelvlakdienst, het endpoint — hebben er geen, maar bewegen wel mee. Daar zit het gevolg dat de rest van deze paragraaf uitwerkt: **hoe ver een wijziging reikt, hangt af van waar in het bouwwerk zij begint**, en niet van welk bumptype erop geplakt wordt.
 
@@ -96,7 +96,7 @@ De vier platen hierna lopen van de kleinste reikwijdte naar de grootste. Ze zijn
 
 **Diagram 8 — Een wijziging in één berichtstroom.**
 
-![Een wijziging in één berichtstroom](src/diagrammen/bouwblokken/vertrekpunt-een-berichtstroom.png)
+![Een wijziging in één berichtstroom](../src/diagrammen/bouwblokken/vertrekpunt-een-berichtstroom.png)
 
 Een extra stap in `Acceptatietoets bij late wijziging` raakt die ene stroom en zijn koppeling, *Late wijziging toetsen*, en verder niets: de dienst, het endpoint en het schema blijven, en de acht andere koppelingen ook. De stroom verloopt anders, dus de koppeling krijgt een nieuwe major, `2.0`, naast `1.0` ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)). Voor het pakket is dat een minor, want `1.0` blijft staan ([§4.3](release-management.md#43-toevoegen-is-de-hoofdregel)). Geen enkele partij merkt er iets van: wie `1.0` implementeert blijft conform, en wie `2.0` wil stapt over wanneer het hem uitkomt. Dit is waar de modulariteit zijn werk doet.
 
@@ -104,7 +104,7 @@ Een extra stap in `Acceptatietoets bij late wijziging` raakt die ene stroom en z
 
 **Diagram 9 — Een wijziging in een koppelvlakdienst.**
 
-![Een wijziging in een koppelvlakdienst](src/diagrammen/bouwblokken/vertrekpunt-een-koppelvlakdienst.png)
+![Een wijziging in een koppelvlakdienst](../src/diagrammen/bouwblokken/vertrekpunt-een-koppelvlakdienst.png)
 
 Dit is de wijziging die in [§5](#5-de-wijziging-en-waarom-die-breekt) is doorgerekend, nu gezien vanuit het bouwwerk. Het hernoemen van de twee endpoints van `verwerkingsuitkomst-afnemer` raakt zes van de elf berichtstromen, verdeeld over vijf van de negen koppelingen. De dienst zelf staat op één plek, maar wordt op zes plekken ingezet, en dat is de reden dat een ogenschijnlijk kleine wijziging de hele keten aangaat.
 
@@ -112,7 +112,7 @@ Dit is de wijziging die in [§5](#5-de-wijziging-en-waarom-die-breekt) is doorge
 
 **Diagram 10 — Een wijziging in een interactiepatroon.**
 
-![Een wijziging in een interactiepatroon](src/diagrammen/bouwblokken/vertrekpunt-een-interactiepatroon.png)
+![Een wijziging in een interactiepatroon](../src/diagrammen/bouwblokken/vertrekpunt-een-interactiepatroon.png)
 
 Een patroon wordt over koppelingen heen hergebruikt. Event Notification zit onder drie van de elf stromen, in twee koppelingen, dus een wijziging daar raakt die twee zonder dat er één endpoint of één schema verandert. Dat maakt hem verraderlijk: er is niets aan het contract te zien, terwijl het gedrag van drie stromen verschuift.
 
@@ -120,7 +120,7 @@ Een patroon wordt over koppelingen heen hergebruikt. Event Notification zit onde
 
 **Diagram 11 — Een wijziging in een schema.**
 
-![Een wijziging in een schema](src/diagrammen/bouwblokken/vertrekpunt-een-schema.png)
+![Een wijziging in een schema](../src/diagrammen/bouwblokken/vertrekpunt-een-schema.png)
 
 Een schema staat onder endpoints van meerdere componenten. `specification-changed.json` staat onder het `specificatie-gewijzigd`-endpoint van zowel planning als het leermanagementsysteem. Rechtstreeks raakt het daarmee één stroom, *Specificatiewijziging melden* in *Onderwijsspecificatie ophalen*; maar vijf andere koppelingen vereisen die koppeling en bewegen via die afhankelijkheid mee. Kunnen zij haar nieuwe major aan, dan krijgen zij een minor waarin zij beide accepteren; kunnen zij dat niet, dan krijgen ook zij een nieuwe major ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)). Bovendien komt de wijziging uit het andere releasepakket, dus zij passeert ook nog de afhankelijkheid in `release.json`.
 
@@ -139,9 +139,9 @@ De koppeling heeft wél de goede maat, want een afnemer implementeert koppelinge
 
 ## 5. De wijziging en waarom die breekt
 
-De wijziging waarmee hier wordt gerekend is geen bedachte: het is een keuze die in de specificatie heeft opengestaan. In de basisversie heet hetzelfde bericht `specificatie-planbaar` bij het planningssysteem en `specificatie-beschikbaar` bij het leermanagementsysteem, en heet de uitkomst van een verwerking `verwerkingsstatus` bij de een en `inrichtingsstatus` bij de ander. De koppelingen zoals ze nu zijn, gebruiken de namen die de dienstpagina's voorstelden ([onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md), [verwerkingsuitkomst-afnemer](Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)). Zolang niemand bouwt kost beslechten niets; zodra er koppelvlakken draaien breekt het bestaande aanroepen. Dat maakt hem geschikt om het beleid mee te toetsen: hij is klein genoeg om te volgen en raakt toch alle drie de partijen.
+De wijziging waarmee hier wordt gerekend is geen bedachte: het is een keuze die in de specificatie heeft opengestaan. In de basisversie heet hetzelfde bericht `specificatie-planbaar` bij het planningssysteem en `specificatie-beschikbaar` bij het leermanagementsysteem, en heet de uitkomst van een verwerking `verwerkingsstatus` bij de een en `inrichtingsstatus` bij de ander. De koppelingen zoals ze nu zijn, gebruiken de namen die de dienstpagina's voorstelden ([onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md), [verwerkingsuitkomst-afnemer](../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)). Zolang niemand bouwt kost beslechten niets; zodra er koppelvlakken draaien breekt het bestaande aanroepen. Dat maakt hem geschikt om het beleid mee te toetsen: hij is klein genoeg om te volgen en raakt toch alle drie de partijen.
 
-Twee change requests komen samen in één release. Het eerste beslecht de naamkeuze: de melding dat een specificatie klaarstaat heet voortaan overal `specificatie-beschikbaar`, en de uitkomst van een verwerking heet overal `verwerkingsuitkomst`. Het tweede voegt een optioneel veld toe aan [education-specification.json](../Informatie-en-gegevensmodellen/schemas/education-specification.json).
+Twee change requests komen samen in één release. Het eerste beslecht de naamkeuze: de melding dat een specificatie klaarstaat heet voortaan overal `specificatie-beschikbaar`, en de uitkomst van een verwerking heet overal `verwerkingsuitkomst`. Het tweede voegt een optioneel veld toe aan [education-specification.json](../../Informatie-en-gegevensmodellen/schemas/education-specification.json).
 
 Het scenario rekent met hernoemen in plaats: de oude naam verdwijnt, in plaats van dat er een nieuwe major van de koppeling naast komt. Dat is een van de twee uitzonderingen in [release management §4.4](release-management.md#44-twee-uitzonderingen), en de enige vorm van wijzigen waarbij een migratievenster ontstaat. Het hernoemen van een endpoint breekt bestaande aanroepen en is daarmee een major. Het optionele veld breekt niemand: het schema zet `additionalProperties` niet, dus een afnemer die het veld niet kent valideert nog steeds en negeert het. Dat is een minor. Omdat de zwaarste wijziging de bump van het hele pakket bepaalt, gaat de koppelvlakspecificatie naar `v2.0.0` en de informatie- en gegevensmodellen naar `v1.1.0` — twee pakketten, twee bumps, één release.
 
@@ -159,11 +159,11 @@ Eén ding maakt deze major mild, en dat is de moeite waard om te benoemen omdat 
 
 Deze paragraaf gaat over de kant van de uitgever, en staat hier om twee redenen. In dit proces valt het besluit dat de bump een major is, en daar hangt alles aan wat de afnemers daarna moeten doen. En het levert de release notes op: het enige wat de drie leveranciers in handen krijgen, want zij lezen geen branches mee.
 
-Diagram 12 volgt de twee change requests tot op de release branches, met de rollen uit het [releaseproces](../Algemeen/release-management/Release-management-algemeen.md#6-releaseproces).
+Diagram 12 volgt de twee change requests tot op de release branches, met de rollen uit het [releaseproces](Release-management-algemeen.md#6-releaseproces).
 
 **Diagram 12 — Van change request naar de release branches.**
 
-![Van change request naar de release branches](src/diagrammen/versiescenario/van-change-request-naar-de-release-branches.png)
+![Van change request naar de release branches](../src/diagrammen/versiescenario/van-change-request-naar-de-release-branches.png)
 
 De contributor dient beide wijzigingen in op een feature branch en stelt per change request de bump voor. De maintainer reviewt en keurt goed, waarna de feature branch naar `dev` merget. Vanaf `dev` gaan beide wijzigingen naar release branch N, maar naar release branch N-1 gaat alleen het optionele veld: op de vorige major landt geen breaking change, dat is precies waar die tweede branch voor is. Dat de tweede branch hier in beeld komt, komt door de uitzondering: bij een uitgave die alleen toevoegt, landt alles op beide branches ([release management §6](release-management.md#6-releaseproces)).
 
@@ -171,7 +171,7 @@ Diagram 13 loopt door tot de gepubliceerde release.
 
 **Diagram 13 — Van baseline naar gepubliceerde release.**
 
-![Van baseline naar gepubliceerde release](src/diagrammen/versiescenario/van-baseline-naar-gepubliceerde-release.png)
+![Van baseline naar gepubliceerde release](../src/diagrammen/versiescenario/van-baseline-naar-gepubliceerde-release.png)
 
 De maintainer bepaalt de bump voor het pakket als geheel en controleert de afhankelijkheid. De tester toetst de baseline op beide release branches aan de kwaliteitsrichtlijnen. Daarna krijgen beide pakketten hun tag, `informatie-en-gegevensmodellen-v1.1.0` en `koppelvlakspecificatie-v2.0.0`, en legt `release.json` van het tweede vast op welke versie van het eerste het bouwt. De product manager publiceert de release notes langs de standaardroute. Die noemen per koppeling wat er anders is, en bij deze uitzondering ook welke koppelingen geraakt worden, welk bouwblok wijzigt en binnen welke termijn partijen over moeten ([release management §5](release-management.md#5-communicatie)).
 
@@ -183,7 +183,7 @@ De catalogus en het planningssysteem halen allebei de eerstvolgende kwartaalrele
 
 **Diagram 14 — Adoptie: de catalogus en het planningssysteem.**
 
-![Adoptie: de catalogus en het planningssysteem](src/diagrammen/versiescenario/adoptie-door-de-catalogus-en-het-planningssysteem.png)
+![Adoptie: de catalogus en het planningssysteem](../src/diagrammen/versiescenario/adoptie-door-de-catalogus-en-het-planningssysteem.png)
 
 De leverancier van de catalogus zet `POST verwerkingsuitkomst` naast de twee bestaande endpoints en laat die twee staan. De catalogus draagt daarmee beide majors tegelijk. Zolang het planningssysteem nog versie `1.0` spreekt, blijft de catalogus het daar ook op de oude naam melden; ze kan pas overschakelen als de tegenpartij het nieuwe endpoint aanbiedt.
 
@@ -193,7 +193,7 @@ Het leermanagementsysteem kan niet mee. Diagram 15 laat zien wat dat betekent.
 
 **Diagram 15 — Adoptie: het leermanagementsysteem.**
 
-![Adoptie: het leermanagementsysteem](src/diagrammen/versiescenario/adoptie-door-het-leermanagementsysteem.png)
+![Adoptie: het leermanagementsysteem](../src/diagrammen/versiescenario/adoptie-door-het-leermanagementsysteem.png)
 
 Zijn eigen endpoint draagt de vastgestelde naam al, dus aan de aanbiedende kant verandert er niets; alleen de aanroep naar de catalogus moet van `inrichtingsstatus` naar `verwerkingsuitkomst`. Die eenregelige wijziging komt niettemin pas in de halfjaarrelease vrij, en tot die tijd blijft het systeem op versie `1.0` van *Leeromgeving inrichten* en *Leeromgeving bijwerken* melden. De catalogus houdt daarom beide oude endpoints in de lucht tot die release is uitgerold. Dat de wijziging klein is, maakt haar niet snel: het tempo wordt gezet door de releasekalender, niet door de omvang van de aanpassing.
 
@@ -205,11 +205,11 @@ Diagram 16 en 17 tonen de toestand tijdens het venster, per paar systemen: welke
 
 **Diagram 16 — Migratievenster: de catalogus en het planningssysteem.**
 
-![Migratievenster: de catalogus en het planningssysteem](src/diagrammen/versiescenario/migratievenster-catalogus-en-planningssysteem.png)
+![Migratievenster: de catalogus en het planningssysteem](../src/diagrammen/versiescenario/migratievenster-catalogus-en-planningssysteem.png)
 
 **Diagram 17 — Migratievenster: de catalogus en het leermanagementsysteem.**
 
-![Migratievenster: de catalogus en het leermanagementsysteem](src/diagrammen/versiescenario/migratievenster-catalogus-en-leermanagementsysteem.png)
+![Migratievenster: de catalogus en het leermanagementsysteem](../src/diagrammen/versiescenario/migratievenster-catalogus-en-leermanagementsysteem.png)
 
 Het verschil tussen de twee platen is de kern van dit scenario. Tussen de catalogus en planning dragen beide partijen tijdelijk twee endpoints voor hetzelfde bericht; tussen de catalogus en het leermanagementsysteem alleen de catalogus, omdat het endpoint aan de andere kant zijn naam houdt.
 
@@ -217,7 +217,7 @@ Diagram 18 zet daar de versielijnen naast: op welke versie elk systeem zijn kopp
 
 **Diagram 18 — Na de bump: twee majors tegelijk in de lucht.**
 
-![Na de bump](src/diagrammen/versiescenario/na-de-bump.png)
+![Na de bump](../src/diagrammen/versiescenario/na-de-bump.png)
 
 Dezelfde release levert drie verschillende rekeningen op.
 
@@ -241,9 +241,9 @@ De rekening viel te betalen, en dat is geen toeval. Vijf eigenschappen van de sp
 | Een endpoint draagt een reeks modelversies ([release management §4.6](release-management.md#46-verhouding-tot-de-informatie--en-gegevensmodellen)) | Het optionele veld had een nieuwe major gevraagd van elke koppeling die het endpoint inzet, en het leermanagementsysteem had het pas na zijn eigen overstap gekregen |
 | Het schema zet `additionalProperties` niet | Elk nieuw veld was een major geweest, en de specificatie uitbreiden had de hele keten in beweging gezet |
 | Elke koppeling draagt een eigen versie | Drie van de negen koppelingen bewogen nu niet mee; zonder dat onderscheid had elke afnemer de hele release moeten beoordelen |
-| Het afleveradres is geregistreerd in plaats van vastgelegd in code ([afleverabonnement](Koppelvlakdiensten/afleverabonnement-aanbieder.md)) | Het verleggen van een melding was een codewijziging bij beide partijen geweest in plaats van een registratie |
+| Het afleveradres is geregistreerd in plaats van vastgelegd in code ([afleverabonnement](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)) | Het verleggen van een melding was een codewijziging bij beide partijen geweest in plaats van een registratie |
 
-Daar komt bij dat het bericht en het kanaal gescheiden zijn ([U5](uitgangspunten.md#u5-bericht-versus-kanaal)), en dat een melding alleen een verwijzing draagt en niet de inhoud ([U4](uitgangspunten.md#u4-event-notification)). Daardoor bleef deze major beperkt tot namen: er hoefde geen schema mee, en geen infrastructuur.
+Daar komt bij dat het bericht en het kanaal gescheiden zijn ([U5](../uitgangspunten.md#u5-bericht-versus-kanaal)), en dat een melding alleen een verwijzing draagt en niet de inhoud ([U4](../uitgangspunten.md#u4-event-notification)). Daardoor bleef deze major beperkt tot namen: er hoefde geen schema mee, en geen infrastructuur.
 
 ## 9. Wanneer niet iedereen meegaat
 
@@ -264,7 +264,7 @@ Diagram 19 loopt de vierde rij af. De afnemer doet precies wat de release notes 
 
 **Diagram 19 — Een afnemer die eerder overstapt dan zijn aanbieder.**
 
-![Een afnemer die eerder overstapt dan zijn aanbieder](src/diagrammen/situaties/de-volgorde-die-niet-werkt.png)
+![Een afnemer die eerder overstapt dan zijn aanbieder](../src/diagrammen/situaties/de-volgorde-die-niet-werkt.png)
 
 Daaruit volgt een regel die het beleid nergens uitspreekt: **bij een wijziging in plaats gaat de aanbieder eerst**. In [§7](#7-stap-voor-stap-de-adoptie) gaat dat goed omdat de catalogus en het planningssysteem in dezelfde kwartaalronde zitten en de catalogus toevoegt zonder weg te halen. Vallen die rondes anders, dan is dat geen detail maar een voorwaarde.
 
@@ -276,7 +276,7 @@ De leverancier van het leermanagementsysteem kan besluiten versie `2.0` over te 
 
 **Diagram 20 — De afnemer gaat niet mee: het venster sluit niet uit zichzelf.**
 
-![De afnemer gaat niet mee](src/diagrammen/situaties/de-afnemer-gaat-niet-mee.png)
+![De afnemer gaat niet mee](../src/diagrammen/situaties/de-afnemer-gaat-niet-mee.png)
 
 De catalogus draagt het oude pad zolang het leermanagementsysteem erop meldt. Release management laat versie `1.0` vervallen aan het eind van een aangekondigde termijn ([§4.4 en §4.5](release-management.md#44-twee-uitzonderingen)), maar zegt niet hoe lang die termijn is of wat er gebeurt als een afnemer hem niet haalt. Loopt de termijn af terwijl het leermanagementsysteem nog op `1.0` meldt, dan zijn er drie uitwegen, geen van alle belegd:
 
@@ -290,7 +290,7 @@ Loopt de aanbieder achter in plaats van een afnemer, dan heeft dat een andere vo
 
 **Diagram 21 — De aanbieder loopt achter: geen enkele afnemer kan over.**
 
-![De aanbieder loopt achter](src/diagrammen/situaties/de-aanbieder-loopt-achter.png)
+![De aanbieder loopt achter](../src/diagrammen/situaties/de-aanbieder-loopt-achter.png)
 
 Een achterblijvende afnemer houdt één koppeling op `1.0`; een achterblijvende aanbieder houdt ze allemaal tegen, want niemand kan overstappen naar een endpoint dat nog niet bestaat. De catalogus serveert in dit scenario de hernoemde terugmelding voor planning én het leermanagementsysteem, dus haar releasekalender is het plafond voor de hele keten. Voor de doorlooptijd van een migratie betekent dat: de aanbieder bepaalt wanneer het kan beginnen, de traagste afnemer wanneer het kan eindigen.
 
@@ -300,11 +300,11 @@ Komt er een nieuwe major van dezelfde koppeling voordat de traagste afnemer de v
 
 **Diagram 22 — Een tweede major terwijl er nog een koppeling op de oudste draait.**
 
-![Een tweede major tijdens het venster](src/diagrammen/situaties/een-tweede-major-tijdens-het-venster.png)
+![Een tweede major tijdens het venster](../src/diagrammen/situaties/een-tweede-major-tijdens-het-venster.png)
 
 Van *Leeromgeving inrichten* zijn dan drie versies tegelijk gepubliceerd: `1.0` tot het eind van zijn termijn, `2.0` en `3.0` zolang er partijen op draaien. De catalogus serveert in die periode drie varianten van dezelfde terugmelding. Release management noemt dat de prijs van de hoofdregel: versies stapelen zich op, en wie ze bedient onderhoudt ze allemaal.
 
-De [koppelvlakdiensten](Koppelvlakdiensten/README.md) noemen daarentegen hoogstens twee gelijktijdig actieve majors per koppeling. Met die grens had `1.0` moeten vallen zodra `3.0` verschijnt, terwijl het leermanagementsysteem er nog op draait. De twee regels spreken elkaar tegen ([§12](#12-houdt-de-huidige-manier-van-versioneren-stand)).
+De [koppelvlakdiensten](../Koppelvlakdiensten/README.md) noemen daarentegen hoogstens twee gelijktijdig actieve majors per koppeling. Met die grens had `1.0` moeten vallen zodra `3.0` verschijnt, terwijl het leermanagementsysteem er nog op draait. De twee regels spreken elkaar tegen ([§12](#12-houdt-de-huidige-manier-van-versioneren-stand)).
 
 ## 10. Wat een instelling en een leverancier bijhouden
 
@@ -329,7 +329,7 @@ Een major van het pakket is het zwaarste geval en daarmee niet het gewone geval.
 
 **Diagram 23 — Wat elke sprong van de partijen vraagt.**
 
-![Wat elke sprong van de partijen vraagt](src/diagrammen/versiescenario/reikwijdte-per-bumptype.png)
+![Wat elke sprong van de partijen vraagt](../src/diagrammen/versiescenario/reikwijdte-per-bumptype.png)
 
 | | Major | Minor | Patch |
 |---|---|---|---|
@@ -347,7 +347,7 @@ Dit is het geval dat [§5](#5-de-wijziging-en-waarom-die-breekt) tot en met [§1
 
 ### De minor: een optioneel veld erbij
 
-[education-specification.json](../Informatie-en-gegevensmodellen/schemas/education-specification.json) zet `additionalProperties` niet. Een afnemer die tegen dat schema valideert accepteert daardoor een veld dat hij niet kent, en negeert het. Een optioneel veld toevoegen breekt dus niemand.
+[education-specification.json](../../Informatie-en-gegevensmodellen/schemas/education-specification.json) zet `additionalProperties` niet. Een afnemer die tegen dat schema valideert accepteert daardoor een veld dat hij niet kent, en negeert het. Een optioneel veld toevoegen breekt dus niemand.
 
 Het endpoint dat de onderwijsspecificatie levert, `GET /onderwijsspecificaties/{id}`, draagt daarna twee modelversies, `1.0` en `1.1` ([release management §4.6](release-management.md#46-verhouding-tot-de-informatie--en-gegevensmodellen)). De koppeling die dat endpoint inzet, *Onderwijsspecificatie ophalen*, krijgt daarmee een minor ([§4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)); in deze release gaat zij al naar `2.0` vanwege de hernoeming. Omdat niets breekt, landt de wijziging ook op release branch N-1, en een afnemer die op `1.0` van zijn koppelingen blijft valideert nog steeds.
 
@@ -359,7 +359,7 @@ Dat botst met de algemene releaseregels en met [release management §4.5](releas
 
 ### De patch: een correctie zonder contractwijziging
 
-De endpointtabel bij [planbaar-onderwijsaanbod-aanbieder](onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) noemt de parameters van `GET /onderwijsaanbod`. Staat daar een parameternaam anders gespeld dan in het schema, dan is dat een fout in de tekst. Hem gelijktrekken verandert het contract niet, want het schema was al leidend. Het pakket gaat naar `v2.0.1`, geen koppeling krijgt een nieuwe versie ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)), en niemand hoeft iets.
+De endpointtabel bij [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) noemt de parameters van `GET /onderwijsaanbod`. Staat daar een parameternaam anders gespeld dan in het schema, dan is dat een fout in de tekst. Hem gelijktrekken verandert het contract niet, want het schema was al leidend. Het pakket gaat naar `v2.0.1`, geen koppeling krijgt een nieuwe versie ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)), en niemand hoeft iets.
 
 Daar zit wel een val in die het onderscheid scherp maakt. Bij een verschil tussen de tekst en het schema hangt het bumptype af van welke kant je corrigeert. Pas je de tekst aan het schema aan, dan is het een patch. Pas je het schema aan de tekst aan, dan wijzigt het contract en is het, afhankelijk van de wijziging, een minor of een major. Dezelfde waarneming levert dus drie verschillende releases op, en welke het wordt is een besluit en geen constatering.
 
@@ -369,14 +369,14 @@ Dit is de tweede vraag uit [§1](#1-inleiding). Het scenario heeft acht regels u
 
 | Regel | Waar | Uitkomst |
 |---|---|---|
-| MAJOR is breaking, MINOR additief, PATCH een correctie | [Algemene regels §3](../Algemeen/release-management/Release-management-algemeen.md#3-versienummering) | Houdt. Het onderscheid liet zich in elk van de drie gevallen maken |
-| Eén release, één bumptype: de zwaarste wint | [Algemene regels §3](../Algemeen/release-management/Release-management-algemeen.md#3-versienummering) | Houdt. Wel zegt het pakketnummer een afnemer niet of híj geraakt wordt, want het beweegt bij elke release mee ([§4](#4-waar-een-versie-zit)) |
+| MAJOR is breaking, MINOR additief, PATCH een correctie | [Algemene regels §3](Release-management-algemeen.md#3-versienummering) | Houdt. Het onderscheid liet zich in elk van de drie gevallen maken |
+| Eén release, één bumptype: de zwaarste wint | [Algemene regels §3](Release-management-algemeen.md#3-versienummering) | Houdt. Wel zegt het pakketnummer een afnemer niet of híj geraakt wordt, want het beweegt bij elke release mee ([§4](#4-waar-een-versie-zit)) |
 | Een koppeling draagt haar eigen versie | [Release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie) | Houdt. Zes koppelingen gingen naar `2.0`, drie bleven op `1.0`, en wie alleen die drie implementeert hoefde niets |
 | Een uitgave voegt toe; wijzigen in plaats is een besluit | [Release management §4.3 en §4.4](release-management.md#43-toevoegen-is-de-hoofdregel) | Houdt. Het scenario is die uitzondering, en laat zien wat zij kost: een migratie die alle drie de partijen raakt en waarvan de traagste het eind bepaalt |
 | Bij een wijziging in plaats stapt een afnemer over binnen de aangekondigde termijn | [Release management §4.5](release-management.md#45-wanneer-welke-bump) | **Niet toe te passen zoals het er staat.** De termijn heeft geen lengte en geen gevolg |
-| De versienummers van de twee pakketten zijn onafhankelijk; een endpoint draagt een reeks modelversies | [Algemene regels §4](../Algemeen/release-management/Release-management-algemeen.md#4-compatibiliteit-tussen-afhankelijke-artifacts), [release management §4.6](release-management.md#46-verhouding-tot-de-informatie--en-gegevensmodellen) | Houdt in het beleid: de koppelvlakspecificatie gaat naar `2.0.0` terwijl de gegevensmodellen binnen `1.x` blijven. Geen dienstpagina noemt nog op welke modelversies een endpoint staat |
-| Naar release branch N-1 gaat alleen wat niet breekt | [Algemene regels §6](../Algemeen/release-management/Release-management-algemeen.md#6-releaseproces), [release management §6](release-management.md#6-releaseproces) | Houdt. Het optionele veld landde op beide branches, de hernoeming alleen op N |
-| Een release ligt vast onder een tag, met release notes per koppeling | [Algemene regels §5](../Algemeen/release-management/Release-management-algemeen.md#5-communicatie-naar-belanghebbenden), [release management §5](release-management.md#5-communicatie) | Houdt, met één kanttekening: de migratieparagraaf moet per tegenpartij verschillen en de volgorde noemen, en het format zegt over geen van beide iets |
+| De versienummers van de twee pakketten zijn onafhankelijk; een endpoint draagt een reeks modelversies | [Algemene regels §4](Release-management-algemeen.md#4-compatibiliteit-tussen-afhankelijke-artifacts), [release management §4.6](release-management.md#46-verhouding-tot-de-informatie--en-gegevensmodellen) | Houdt in het beleid: de koppelvlakspecificatie gaat naar `2.0.0` terwijl de gegevensmodellen binnen `1.x` blijven. Geen dienstpagina noemt nog op welke modelversies een endpoint staat |
+| Naar release branch N-1 gaat alleen wat niet breekt | [Algemene regels §6](Release-management-algemeen.md#6-releaseproces), [release management §6](release-management.md#6-releaseproces) | Houdt. Het optionele veld landde op beide branches, de hernoeming alleen op N |
+| Een release ligt vast onder een tag, met release notes per koppeling | [Algemene regels §5](Release-management-algemeen.md#5-communicatie-naar-belanghebbenden), [release management §5](release-management.md#5-communicatie) | Houdt, met één kanttekening: de migratieparagraaf moet per tegenpartij verschillen en de volgorde noemen, en het format zegt over geen van beide iets |
 
 Het antwoord is daarmee: ja, ook voor de uitzondering, en wat knelt gaat niet over de regels zelf maar over wat eromheen niet is geregeld. Acht punten geven het beleid geen antwoord waar een instelling of leverancier er wel een nodig heeft. Ze staan hier als vaststelling, niet als voorstel. De eerste twee raken alleen de wijziging in plaats; de andere zes ook het gewone geval.
 
@@ -386,15 +386,15 @@ Het antwoord is daarmee: ja, ook voor de uitzondering, en wat knelt gaat niet ov
 
 **Een afnemer kan niet aangeven welke major hij spreekt.** Een aanbieder kan twee majors van een koppeling tegelijk bedienen, maar hoe een afnemer laat weten welke van de twee hij spreekt, in het pad, in een header of in zijn afleverabonnement, ligt nog niet vast ([release management §4.8](release-management.md#48-nog-te-beslissen)). Bij een hernoemd endpoint lost het zichzelf op, omdat de twee majors verschillende paden dragen. Bij een brekende wijziging in de payload is dat niet zo: zolang dit niet vastligt, is er geen manier om de nieuwe major op hetzelfde pad naast de oude te serveren.
 
-**De grens van twee majors spreekt de hoofdregel tegen.** De [koppelvlakdiensten](Koppelvlakdiensten/README.md) noemen hoogstens twee gelijktijdig actieve majors per koppeling. [Release management §4.3](release-management.md#43-toevoegen-is-de-hoofdregel) laat een major gepubliceerd zolang er partijen op draaien, en een versie vervalt daar alleen bij besluit, met een aankondiging vooraf. Komt er een derde major terwijl de oudste nog draait, dan zegt de ene regel dat de oudste valt en de andere dat hij blijft ([§9](#een-tweede-major-tijdens-het-venster)).
+**De grens van twee majors spreekt de hoofdregel tegen.** De [koppelvlakdiensten](../Koppelvlakdiensten/README.md) noemen hoogstens twee gelijktijdig actieve majors per koppeling. [Release management §4.3](release-management.md#43-toevoegen-is-de-hoofdregel) laat een major gepubliceerd zolang er partijen op draaien, en een versie vervalt daar alleen bij besluit, met een aankondiging vooraf. Komt er een derde major terwijl de oudste nog draait, dan zegt de ene regel dat de oudste valt en de andere dat hij blijft ([§9](#een-tweede-major-tijdens-het-venster)).
 
 **Wat een partij ondersteunt, is nog niet opvraagbaar.** Een partij noemt wat zij implementeert met koppeling, versie en rol ([release management §4.1](release-management.md#41-waaraan-een-partij-zich-houdt)), en die aanduidingen liggen vast. Het [metadata-endpoint](release-management.md#47-wat-een-component-ondersteunt) waarmee een component dat bij een ander opvraagt, is voorgesteld maar niet gespecificeerd. In dit scenario valt dat niet op, omdat één instelling drie leveranciers kent en het onderling afstemt. Een leverancier die tien instellingen bedient kan zich dat niet veroorloven: hij moet per klant weten wat er draait, terwijl hij één product uitrolt.
 
 **Geen endpoint noemt zijn modelversies.** Release management legt de afhankelijkheid op de gegevensmodellen bij het endpoint: elk endpoint noemt de reeks modelversies waarop zijn payload staat ([§4.6](release-management.md#46-verhouding-tot-de-informatie--en-gegevensmodellen)). Dat maakt de minor uit [§11](#de-minor-een-optioneel-veld-erbij) mogelijk zonder dat een koppeling een nieuwe major krijgt. Op de dienstpagina's staat die reeks bij geen enkel endpoint, dus een afnemer kan niet nalezen of een endpoint het nieuwe veld al draagt.
 
-**Een abonnement kun je niet intrekken.** De dienst [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) draagt één endpoint, `POST /abonnementen`. De koppeling [Afleverabonnement registreren](Koppelingen/afleverabonnement-registreren.md) legt vast dat herregistratie op dezelfde callback-URL plus event-type overschrijft en dus idempotent is. Verandert de URL, zoals bij deze wijziging, dan ontstaat er een tweede abonnement naast het eerste en levert de aanbieder dezelfde melding twee keer af. Hoe je het oude abonnement opruimt is niet vastgelegd.
+**Een abonnement kun je niet intrekken.** De dienst [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md) draagt één endpoint, `POST /abonnementen`. De koppeling [Afleverabonnement registreren](../Koppelingen/afleverabonnement-registreren.md) legt vast dat herregistratie op dezelfde callback-URL plus event-type overschrijft en dus idempotent is. Verandert de URL, zoals bij deze wijziging, dan ontstaat er een tweede abonnement naast het eerste en levert de aanbieder dezelfde melding twee keer af. Hoe je het oude abonnement opruimt is niet vastgelegd.
 
-**Een nieuwe enum-waarde is niet altijd een minor.** De algemene regels en [release management §4.5](release-management.md#45-wanneer-welke-bump) noemen een nieuwe enum-waarde als voorbeeld van een minor. Dat gaat op voor de velden die als open lijst zijn gemodelleerd, en niet voor de velden die een echte `enum` dragen: daar wijzigt het schema en wijst een validerende afnemer de nieuwe waarde af. Beide vormen staan naast elkaar in hetzelfde object van [education-specification.json](../Informatie-en-gegevensmodellen/schemas/education-specification.json), vier open lijsten tegen vijf gesloten enumeraties, zonder dat ergens staat wanneer je welke kiest. Daarmee bepaalt een modelleerkeuze ongemerkt of een latere uitbreiding gratis is of brekend.
+**Een nieuwe enum-waarde is niet altijd een minor.** De algemene regels en [release management §4.5](release-management.md#45-wanneer-welke-bump) noemen een nieuwe enum-waarde als voorbeeld van een minor. Dat gaat op voor de velden die als open lijst zijn gemodelleerd, en niet voor de velden die een echte `enum` dragen: daar wijzigt het schema en wijst een validerende afnemer de nieuwe waarde af. Beide vormen staan naast elkaar in hetzelfde object van [education-specification.json](../../Informatie-en-gegevensmodellen/schemas/education-specification.json), vier open lijsten tegen vijf gesloten enumeraties, zonder dat ergens staat wanneer je welke kiest. Daarmee bepaalt een modelleerkeuze ongemerkt of een latere uitbreiding gratis is of brekend.
 
 ## 13. Conclusie
 

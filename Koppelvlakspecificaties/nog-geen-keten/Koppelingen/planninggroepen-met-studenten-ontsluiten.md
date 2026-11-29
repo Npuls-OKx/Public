@@ -4,14 +4,14 @@ Het kernregistratiesysteem kent de planninggroepen met de studenten die erin zij
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Roostersysteem](../../Applicatiecomponenten/roostersysteem.md) |
-| Afnemer | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
+| Aanbieder | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
+| Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-planninggroepen-met-studenten-ontsluiten` |
 
-![Planninggroepen met studenten ontsluiten op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/planninggroepen-met-studenten-ontsluiten.png)
+![Planninggroepen met studenten ontsluiten op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/planninggroepen-met-studenten-ontsluiten.png)
 
 ## Planninggroepen met studenten melden
 
@@ -19,6 +19,6 @@ Doel: het kernregistratiesysteem haalt een planninggroep op wanneer de plaatsing
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

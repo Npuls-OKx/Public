@@ -30,11 +30,11 @@ heeft vastgesteld of dat hier doorwerkt.
 
 ## Binnen de koppelvlakspecificaties
 
-Elke interactieketen krijgt een eigen map met een eigen `release.json`, en is daarmee een eigen releasepakket met een eigen versie. Binnen de map volgt de keten de bouwblokken van de productafbakening: de keten zelf, de koppelingen en de koppelvlakdiensten met hun endpoints. Wat voor elke keten geldt, staat buiten de ketenmappen.
+Elke interactieketen krijgt een eigen map met een eigen `release.json`, en is daarmee een eigen releasepakket met een eigen versie. Binnen de map volgt de keten de bouwblokken van de productafbakening: de keten zelf, de koppelingen en de koppelvlakdiensten met hun endpoints. In `Koppelvlakspecificaties/` staan alleen de ketens. Wat voor elke keten geldt, staat in `Algemeen/`.
 
 ```
-Koppelvlakspecificaties/
-├── README.md                    instap: wat er staat en waar
+Koppelvlakspecificaties/         alleen de interactieketens
+├── README.md                    instap: welke ketens er zijn
 ├── onderwijsaanbod/             een interactieketen, een eigen releasepakket
 │   ├── README.md                de keten: stromen, volgorde, diensten, componenten
 │   ├── Koppelingen/             de koppelingen die deze keten als eerste gebruikt
@@ -43,21 +43,24 @@ Koppelvlakspecificaties/
 │   └── koppelvlakspecificatie-onderwijsaanbod.md   gegenereerd releasedocument
 ├── student-instroom/            idem
 ├── bijsturen/                   idem
-├── nog-geen-keten/              koppelingen en diensten zonder uitgewerkte keten; gaan niet mee in een release
+└── nog-geen-keten/              koppelingen en diensten zonder uitgewerkte keten; gaan niet mee in een release
+```
+```
+Algemeen/                        wat voor elke keten geldt
+├── README.md                    instap: wat er staat en welke keten het gebruikt
 ├── inleiding.md                 de inleiding van elk releasedocument
 ├── uitgangspunten.md            U1 t/m U11, gelden voor elke keten
 ├── auth-standaard.md            authenticatiemechanisme, geldt voor elk endpoint
-├── release-management.md        versiebeheer: de versie zit op de keten en op de koppeling
-├── versiebeheer-in-de-praktijk.md  één versiesprong doorgerekend
 ├── Applicatiecomponenten/       per component het koppelvlak, over alle ketens heen
 ├── Koppelingen/                 wat een koppeling is, het overzicht, en de koppelingen die elke keten gebruikt
 ├── Koppelvlakdiensten/          wat een dienst is, het overzicht, en de diensten die elke keten gebruikt
 ├── Interactiepatronen/          de patronen, in rollen in plaats van systeemnamen
+├── release-management/          het releaseproces, versiebeheer en één versiesprong doorgerekend
 ├── src/likec4-model/            het LikeC4-model, bron van de diagrammen
 └── src/diagrammen/              de gerenderde platen, per categorie
 ```
 
-**Een bouwblok woont bij de keten die het als eerste gebruikt.** Gebruikt een latere keten dezelfde koppeling of dienst, dan verwijst die ernaar en neemt het document op in haar eigen `release.json`; er komt geen kopie. Alleen wat elke keten nodig heeft, zoals afleverabonnementen en reconciliatie, staat in het gedeelde deel.
+**Een bouwblok woont bij de keten die het als eerste gebruikt.** Gebruikt een latere keten dezelfde koppeling of dienst, dan verwijst die ernaar en neemt het document op in haar eigen `release.json`; er komt geen kopie. Alleen wat elke keten nodig heeft, zoals afleverabonnementen en reconciliatie, staat in `Algemeen/`.
 
 Een **koppeling** is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer, afgeleid van een applicatiedienst uit de domeinarchitectuur. Een **koppelvlak** is de verzameling koppelingen die één component raken. Een **interactieketen** is de reeks stromen tussen componenten die samen één proces van de instelling dragen, zoals het ontwerpen en ontsluiten van onderwijsaanbod. Elke stroom van een keten wordt gerealiseerd door een of meer koppelingen.
 
@@ -79,4 +82,4 @@ Referentiemateriaal/
 
 - **Een nieuwe koppeling spiegel je aan een bestaande.** Er is geen template; de koppelingen in de mappen `Koppelingen/` hebben allemaal dezelfde opbouw, en [`/nieuwe-specificatie`](../commands/nieuwe-specificatie.md) noemt wat er verder bij hoort.
 - **Elke map heeft een README** die zegt wat erin staat en in welke volgorde je het leest. Maak je een nieuw document, werk dan de index van de bovenliggende README bij.
-- **Afbeeldingen staan in een `img/` naast het document** dat ze gebruikt, niet in een centrale beeldmap. Verhuist het document, dan verhuizen de afbeeldingen mee. Uitzondering: de platen van de koppelvlakspecificatie komen uit het LikeC4-model en staan in `Koppelvlakspecificaties/src/diagrammen/<categorie>/` ([diagrammen](diagrammen.mdc)).
+- **Afbeeldingen staan in een `img/` naast het document** dat ze gebruikt, niet in een centrale beeldmap. Verhuist het document, dan verhuizen de afbeeldingen mee. Uitzondering: de platen van de koppelvlakspecificatie komen uit het LikeC4-model en staan in `Algemeen/src/diagrammen/<categorie>/` ([diagrammen](diagrammen.mdc)).

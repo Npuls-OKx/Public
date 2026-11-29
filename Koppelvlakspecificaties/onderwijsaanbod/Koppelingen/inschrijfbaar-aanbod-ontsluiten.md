@@ -4,14 +4,14 @@ Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingspro
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (KRS), EduHub, Voorziening Centraal Aanmelden (CAMBO) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS), EduHub, Voorziening Centraal Aanmelden (CAMBO) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-inschrijfbaar-aanbod-ontsluiten` |
 
-![Inschrijfbaar aanbod ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/inschrijfbaar-aanbod-ontsluiten.png)
+![Inschrijfbaar aanbod ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/inschrijfbaar-aanbod-ontsluiten.png)
 
 ## Inschrijfbaar aanbod melden
 
@@ -19,6 +19,6 @@ Doel: afnemers horen dat er opleidingsprogramma-aanbod is waarvoor aanmelding op
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

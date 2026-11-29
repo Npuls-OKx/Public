@@ -4,14 +4,14 @@ Het studentkeuzesysteem kent het onderwijsprogramma-aanbod waaruit een student k
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
-| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-keuzeaanbod-ontsluiten` |
 
-![Keuzeaanbod ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/keuzeaanbod-ontsluiten.png)
+![Keuzeaanbod ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/keuzeaanbod-ontsluiten.png)
 
 ## Keuzeregelset melden
 
@@ -19,6 +19,6 @@ Doel: het studentkeuzesysteem haalt de regelset op die de keuzeruimte binnen een
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | [keuzeregelset-aanbieder](../Koppelvlakdiensten/keuzeregelset-aanbieder.md), [keuzeregelset-afnemer](../Koppelvlakdiensten/keuzeregelset-afnemer.md) |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [keuzeregelset-aanbieder](../Koppelvlakdiensten/keuzeregelset-aanbieder.md), [keuzeregelset-afnemer](../Koppelvlakdiensten/keuzeregelset-afnemer.md) |
 
 Endpoints: nog niet vastgelegd.

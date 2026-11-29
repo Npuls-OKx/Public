@@ -4,14 +4,14 @@ Het roostersysteem plaatst de geplande leergelegenheden in tijd en ruimte en mel
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Roostersysteem](../../Applicatiecomponenten/roostersysteem.md) |
-| Afnemer | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
+| Aanbieder | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
+| Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
-| Vereist | [Planninggroepen ontsluiten](planninggroepen-ontsluiten.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Planninggroepen ontsluiten](planninggroepen-ontsluiten.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-leergelegenheden-roosteren` |
 
-![Leergelegenheden roosteren op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/leergelegenheden-roosteren.png)
+![Leergelegenheden roosteren op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/leergelegenheden-roosteren.png)
 
 ## Roosteren aanvragen
 
@@ -19,6 +19,6 @@ Doel: geplande leergelegenheden een plek in tijd en ruimte geven, met het rooste
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [geroosterd-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md), [geroosterd-onderwijsaanbod-afnemer](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [geroosterd-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md), [geroosterd-onderwijsaanbod-afnemer](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md) |
 
 Endpoints: nog niet vastgelegd.

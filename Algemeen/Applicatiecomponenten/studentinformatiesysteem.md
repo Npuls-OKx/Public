@@ -18,23 +18,23 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
-- [resultaatstructuur-afnemer](../student-instroom/Koppelvlakdiensten/resultaatstructuur-afnemer.md)
-- [verbintenistoestand-aanbieder](../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
+- [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [resultaatstructuur-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/resultaatstructuur-afnemer.md)
+- [verbintenistoestand-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer (SVS) |
-| [Resultaatstructuur ophalen](../student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Afnemer (SVS) |
-| [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
-| [Plaatsingsgroepen ontsluiten](../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Aanbieder (KRS) |
-| [Opleidingsprogrammaverbintenis ontsluiten](../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Aanbieder (KRS) |
-| [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |
-| [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Afnemer (SVS) |
-| [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Afnemer (KRS) |
-| [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Afnemer (SVS) |
-| [Nominaal template inrichten](../student-instroom/Koppelingen/nominaal-template-inrichten.md) | Aanbieder (SVS) |
-| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Aanbieder (SVS) |
+| [Onderwijsspecificatie ophalen](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer (SVS) |
+| [Resultaatstructuur ophalen](../../Koppelvlakspecificaties/student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Afnemer (SVS) |
+| [Inschrijfbaar aanbod ontsluiten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
+| [Plaatsingsgroepen ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Aanbieder (KRS) |
+| [Opleidingsprogrammaverbintenis ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Aanbieder (KRS) |
+| [Keuzeverbintenis vastleggen](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |
+| [Onderwijseenheidverbintenis doorgeven](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Afnemer (SVS) |
+| [Planninggroepen met studenten ontsluiten](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Afnemer (KRS) |
+| [Toetsresultaat doorgeven](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Afnemer (SVS) |
+| [Nominaal template inrichten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/nominaal-template-inrichten.md) | Aanbieder (SVS) |
+| [Examenplanwijziging toetsen](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Aanbieder (SVS) |

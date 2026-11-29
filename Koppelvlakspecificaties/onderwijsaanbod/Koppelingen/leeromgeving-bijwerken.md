@@ -4,14 +4,14 @@ Het leermanagementsysteem laat een bestaande inrichting volgen op een nieuwe spe
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-leeromgeving-bijwerken` |
 
-![Leeromgeving bijwerken op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/leeromgeving-bijwerken.png)
+![Leeromgeving bijwerken op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/leeromgeving-bijwerken.png)
 
 ## Stories
 
@@ -25,10 +25,10 @@ Doel: een bestaande inrichting laten volgen op een nieuwe specificatieversie, me
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
-![Inrichting bijwerken na wijziging: volgorde van de interacties](../../src/diagrammen/koppelingen/inrichting-bijwerken-na-wijziging.png)
+![Inrichting bijwerken na wijziging: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/inrichting-bijwerken-na-wijziging.png)

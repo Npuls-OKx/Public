@@ -4,14 +4,14 @@ Een examenplanwijziging raakt lopende verbintenissen alleen als het studentinfor
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
-| Vereist | [Resultaatstructuur ophalen](../../student-instroom/Koppelingen/resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Resultaatstructuur ophalen](../../student-instroom/Koppelingen/resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-examenplanwijziging-toetsen` |
 
-![Examenplanwijziging toetsen op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/examenplanwijziging-toetsen.png)
+![Examenplanwijziging toetsen op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/examenplanwijziging-toetsen.png)
 
 ## Stories
 
@@ -25,10 +25,10 @@ Doel: lopende verbintenissen beschermen tegen een examenplanwijziging die er ong
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
-![Acceptatietoets bij wijziging examenplan: volgorde van de interacties](../../src/diagrammen/koppelingen/acceptatietoets-bij-wijziging-examenplan.png)
+![Acceptatietoets bij wijziging examenplan: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/acceptatietoets-bij-wijziging-examenplan.png)

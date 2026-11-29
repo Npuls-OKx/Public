@@ -10,7 +10,7 @@ Dat ene feit stuurt alles. De lezer van een document hier is een architect of on
 |---|---|
 | [`README.md`](README.md) | Wat er in dit repository staat en in welke container |
 | [`.cursor/rules/`](.cursor/rules/) | De conventies: governance, structuur, documenten, verwijzingen, stijl |
-| [`Koppelvlakspecificaties/uitgangspunten.md`](Koppelvlakspecificaties/uitgangspunten.md) | U1 tot en met U10, de aannames onder alle specificaties |
+| [`Algemeen/uitgangspunten.md`](Algemeen/uitgangspunten.md) | U1 tot en met U10, de aannames onder alle specificaties |
 | [`.agents/skills/okx-public-artefact/`](.agents/skills/okx-public-artefact/) | Hoe je hier een document schrijft, en welke valkuilen erbij horen |
 | [`.agents/skills/okx-diagrammen/`](.agents/skills/okx-diagrammen/) | Hoe je hier een structuurdiagram maakt: uit het LikeC4-model, niet als losse tekening |
 

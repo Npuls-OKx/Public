@@ -4,14 +4,14 @@ Het studentinformatiesysteem richt met een gepubliceerde specificatie en resulta
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Resultaatstructuur ophalen](resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Resultaatstructuur ophalen](resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-nominaal-template-inrichten` |
 
-![Nominaal template inrichten op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/nominaal-template-inrichten.png)
+![Nominaal template inrichten op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/nominaal-template-inrichten.png)
 
 ## Stories
 
@@ -26,10 +26,10 @@ Doel: een gepubliceerde specificatie en examenplanspecificatie omzetten in een i
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
-![Nominaal template en resultaatstructuur inrichten: volgorde van de interacties](../../src/diagrammen/koppelingen/nominaal-template-en-resultaatstructuur-inrichten.png)
+![Nominaal template en resultaatstructuur inrichten: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/nominaal-template-en-resultaatstructuur-inrichten.png)

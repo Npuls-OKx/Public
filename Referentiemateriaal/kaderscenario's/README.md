@@ -2,7 +2,7 @@
 
 Per **Npuls-leerroute** één document dat de route uitwerkt tot een kaderstellend scenario: wat er in de keten gebeurt, wie welke rol speelt, welke informatie ontstaat en wat er tussen systemen moet bewegen. Deze documenten zijn de gedeelde basis waarop de koppelingen en latere uitwerkingen doorbouwen.
 
-"Kaderstellend" betekent: beschrijvend en onderbouwend, niet voorschrijvend. Een kaderscenario legt niet op hoe een instelling haar onderwijs organiseert; het maakt zichtbaar welke informatie-uitwisseling nodig is om die route mogelijk te maken. Dat is dezelfde doelbinding als uitgangspunt U1 van de [koppelingen](../../Koppelvlakspecificaties/uitgangspunten.md).
+"Kaderstellend" betekent: beschrijvend en onderbouwend, niet voorschrijvend. Een kaderscenario legt niet op hoe een instelling haar onderwijs organiseert; het maakt zichtbaar welke informatie-uitwisseling nodig is om die route mogelijk te maken. Dat is dezelfde doelbinding als uitgangspunt U1 van de [koppelingen](../../Algemeen/uitgangspunten.md).
 
 ## De reeks
 

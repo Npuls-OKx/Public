@@ -4,14 +4,14 @@ Het studentvolgsysteem ontvangt het resultaat dat een student op een toetsgelege
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md) |
-| Afnemer | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Aanbieder | [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
+| Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-toetsresultaat-doorgeven` |
 
-![Toetsresultaat doorgeven op de hoofdplaat, met de aanbieder en de afnemer](../../src/diagrammen/hoofdplaat/toetsresultaat-doorgeven.png)
+![Toetsresultaat doorgeven op de hoofdplaat, met de aanbieder en de afnemer](../../../Algemeen/src/diagrammen/hoofdplaat/toetsresultaat-doorgeven.png)
 
 ## Toetsresultaat melden
 
@@ -19,6 +19,6 @@ Doel: het studentvolgsysteem haalt een vastgesteld resultaat op een toetsgelegen
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

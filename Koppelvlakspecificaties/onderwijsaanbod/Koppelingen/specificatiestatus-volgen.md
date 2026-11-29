@@ -4,14 +4,14 @@ Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status 
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md), [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md), [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-specificatiestatus-volgen` |
 
-![Specificatiestatus volgen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/specificatiestatus-volgen.png)
+![Specificatiestatus volgen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/specificatiestatus-volgen.png)
 
 ## Stories
 
@@ -25,10 +25,10 @@ Doel: de onderwijscatalogus een statuswijziging laten melden die los staat van e
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event-Carried State Transfer](../../Interactiepatronen/event-carried-state-transfer.md) | [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
+| [Event-Carried State Transfer](../../../Algemeen/Interactiepatronen/event-carried-state-transfer.md) | [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
 
 Endpoints:
 
 - [webhook `specificatie-status-gewijzigd`](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
 
-![Specificatiestatus gewijzigd melden: volgorde van de interacties](../../src/diagrammen/koppelingen/specificatiestatus-gewijzigd-melden.png)
+![Specificatiestatus gewijzigd melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/specificatiestatus-gewijzigd-melden.png)

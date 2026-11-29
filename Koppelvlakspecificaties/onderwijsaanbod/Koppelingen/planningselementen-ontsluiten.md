@@ -4,14 +4,14 @@ De onderwijscatalogus kent de planningselementen die het planningssysteem hantee
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-planningselementen-ontsluiten` |
 
-![Planningselementen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/planningselementen-ontsluiten.png)
+![Planningselementen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/planningselementen-ontsluiten.png)
 
 ## Planningselementen melden
 
@@ -19,6 +19,6 @@ Doel: de onderwijscatalogus haalt de planningselementen op wanneer het plannings
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

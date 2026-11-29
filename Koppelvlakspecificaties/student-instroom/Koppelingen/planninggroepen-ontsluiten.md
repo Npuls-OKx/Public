@@ -4,14 +4,14 @@ Het roostersysteem kent de planninggroepen bij de leergelegenheden die het roost
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
-| Afnemer | [Roostersysteem](../../Applicatiecomponenten/roostersysteem.md) |
+| Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Afnemer | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
 | Afgeleid van | *Periode planning*, applicatiedienst van het planningssysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-planninggroepen-ontsluiten` |
 
-![Planninggroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/planninggroepen-ontsluiten.png)
+![Planninggroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/planninggroepen-ontsluiten.png)
 
 ## Planninggroepen melden
 
@@ -19,6 +19,6 @@ Doel: het roostersysteem haalt de planninggroepen van een periode op zodra die z
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

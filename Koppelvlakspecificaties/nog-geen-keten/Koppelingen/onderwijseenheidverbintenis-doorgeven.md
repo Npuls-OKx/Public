@@ -4,14 +4,14 @@ Het studentvolgsysteem kent de opleidingsprogramma- en onderwijseenheidverbinten
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md) |
-| Afnemer | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
 | Afgeleid van | *Verwerken van definitieve keuzes*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-onderwijseenheidverbintenis-doorgeven` |
 
-![Onderwijseenheidverbintenis doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/onderwijseenheidverbintenis-doorgeven.png)
+![Onderwijseenheidverbintenis doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/onderwijseenheidverbintenis-doorgeven.png)
 
 ## Definitieve keuze melden
 
@@ -19,6 +19,6 @@ Doel: het studentvolgsysteem haalt een definitieve keuze op en neemt de verbinte
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

@@ -4,14 +4,14 @@ Het planningssysteem kent de belangstelling van studenten voor opleidingsprogram
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md) |
-| Afnemer | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
+| Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afgeleid van | *Keuze aanvraag beheer*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-animo-doorgeven` |
 
-![Animo doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/animo-doorgeven.png)
+![Animo doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/animo-doorgeven.png)
 
 ## Animo melden
 
@@ -19,6 +19,6 @@ Doel: het planningssysteem haalt de intekeningen op nog niet gepland aanbod op, 
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

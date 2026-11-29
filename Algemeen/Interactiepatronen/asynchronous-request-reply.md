@@ -29,10 +29,10 @@ OKx duwt de status terug als event. Het alternatief uit AIP-151, de verwerking a
 
 | Koppeling | Wat teruggemeld wordt | Referentie naar |
 |---|---|---|
-| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Uitkomst van het planproces | Het opleidingsaanbod |
-| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Uitkomst van het herplanproces | Het opleidingsaanbod |
-| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |
-| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Uitkomst van de inrichting | De inrichting |
-| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Uitkomst van het bijwerken | — |
-| [Nominaal template inrichten](../student-instroom/Koppelingen/nominaal-template-inrichten.md) | Uitkomst van de inrichting | De inrichting |
-| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |
+| [Opleidingsaanbod aanmaken](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Uitkomst van het planproces | Het opleidingsaanbod |
+| [Opleidingsaanbod herplannen](../../Koppelvlakspecificaties/bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Uitkomst van het herplanproces | Het opleidingsaanbod |
+| [Late wijziging toetsen](../../Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |
+| [Leeromgeving inrichten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Uitkomst van de inrichting | De inrichting |
+| [Leeromgeving bijwerken](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Uitkomst van het bijwerken | — |
+| [Nominaal template inrichten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/nominaal-template-inrichten.md) | Uitkomst van de inrichting | De inrichting |
+| [Examenplanwijziging toetsen](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |

@@ -19,7 +19,9 @@ import unittest
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO_ROOT, "scripts", "validate-requirementsboom-navigatie.py")
 TREE_DIR = os.path.join(REPO_ROOT, "Referentiemateriaal", "requirementsboom")
-KS_DIR = os.path.join(REPO_ROOT, "Koppelvlakspecificaties")
+# De koppelingen staan per keten onder Koppelvlakspecificaties, en wat elke
+# keten gebruikt onder Algemeen.
+KOPPELING_MAPPEN = ("Koppelvlakspecificaties", "Algemeen")
 
 
 def run_validator(tree_dir: str) -> tuple[int, str]:
@@ -30,15 +32,16 @@ def run_validator(tree_dir: str) -> tuple[int, str]:
 
 
 def copy_tree(tmp: str) -> str:
-    """Kopieer boom en koppelvlakspecificaties in de echte mappenstructuur.
+    """Kopieer boom en koppelingen in de echte mappenstructuur.
 
-    De koppelingen staan in een map per interactieketen; de platen in src/ doen
-    voor de controle niet mee en blijven achter.
+    De koppelingen staan in een map per interactieketen en in Algemeen/;
+    de platen in src/ doen voor de controle niet mee en blijven achter.
     """
     boom = os.path.join(tmp, "Referentiemateriaal", "requirementsboom")
     shutil.copytree(TREE_DIR, boom)
-    shutil.copytree(KS_DIR, os.path.join(tmp, "Koppelvlakspecificaties"),
-                    ignore=shutil.ignore_patterns("src"))
+    for map_ in KOPPELING_MAPPEN:
+        shutil.copytree(os.path.join(REPO_ROOT, map_), os.path.join(tmp, map_),
+                        ignore=shutil.ignore_patterns("src"))
     return boom
 
 
@@ -171,6 +174,16 @@ class BrokenTreeTest(unittest.TestCase):
             self.BOOM + "stories.md",
             "Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md#",
             "Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/late-wijziging-toetsen.md#",
+            "wijst naar onbekende")
+
+    def test_given_shared_koppeling_linked_under_keten_root_when_validated_then_unknown(self):
+        # Een koppeling die elke keten gebruikt, staat in Algemeen/Koppelingen/.
+        # Wijst een story naar dezelfde naam onder Koppelvlakspecificaties/, dan
+        # bestaat die koppeling daar niet.
+        self.assert_break_detected(
+            self.BOOM + "stories.md",
+            "../../Algemeen/Koppelingen/reconciliatie.md#",
+            "../../Koppelvlakspecificaties/Koppelingen/reconciliatie.md#",
             "wijst naar onbekende")
 
     def test_given_requirement_link_removed_from_story_when_validated_then_orphan_backlink(self):

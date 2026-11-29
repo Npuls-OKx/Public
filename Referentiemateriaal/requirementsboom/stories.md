@@ -1,6 +1,6 @@
 # Stories
 
-Laag 4 van de [requirementsboom](README.md): toetsbare wensen van één actor, per uitgewerkte [epic](epics.md). Een story traceert via zijn feature terug naar de epic; de kolom Ingevuld door linkt naar de berichtstroom in een [koppeling](../../Koppelvlakspecificaties/Koppelingen/README.md) die de story realiseert. Die stroom noemt de koppelvlakdiensten en het interactiepatroon waarmee dat gebeurt.
+Laag 4 van de [requirementsboom](README.md): toetsbare wensen van één actor, per uitgewerkte [epic](epics.md). Een story traceert via zijn feature terug naar de epic; de kolom Ingevuld door linkt naar de berichtstroom in een [koppeling](../../Algemeen/Koppelingen/README.md) die de story realiseert. Die stroom noemt de koppelvlakdiensten en het interactiepatroon waarmee dat gebeurt.
 
 ## [Onderwijsaanbod specificeren en ontsluiten](epics.md#epic-0002)
 
@@ -31,8 +31,8 @@ Laag 4 van de [requirementsboom](README.md): toetsbare wensen van één actor, p
 
 | Id | Story | Feature | Bron | Ingevuld door |
 |---|---|---|---|---|
-| <a id="story-0010"></a>story-0010 | Als beheerder van een afnemend systeem wil ik een afleveradres met event-typen kunnen registreren voordat events afgeleverd worden, zodat de aflevering vastligt. | [feature-0016 Betrouwbaar berichtenverkeer](features.md#feature-0016) | [Koppeling Afleverabonnement registreren](../../Koppelvlakspecificaties/Koppelingen/afleverabonnement-registreren.md) | [Abonnement registreren](../../Koppelvlakspecificaties/Koppelingen/afleverabonnement-registreren.md#abonnement-registreren) |
-| <a id="story-0011"></a>story-0011 | Als beheerder van een afnemend systeem wil ik na een gemist of onverwerkbaar event de gepubliceerde specificaties en aanbod-instanties opnieuw kunnen opvragen, zodat uitval geen informatie kost. | [feature-0016 Betrouwbaar berichtenverkeer](features.md#feature-0016) | [Koppeling Reconciliatie](../../Koppelvlakspecificaties/Koppelingen/reconciliatie.md) | [Reconciliatie na gemist event](../../Koppelvlakspecificaties/Koppelingen/reconciliatie.md#reconciliatie-na-gemist-event) |
+| <a id="story-0010"></a>story-0010 | Als beheerder van een afnemend systeem wil ik een afleveradres met event-typen kunnen registreren voordat events afgeleverd worden, zodat de aflevering vastligt. | [feature-0016 Betrouwbaar berichtenverkeer](features.md#feature-0016) | [Koppeling Afleverabonnement registreren](../../Algemeen/Koppelingen/afleverabonnement-registreren.md) | [Abonnement registreren](../../Algemeen/Koppelingen/afleverabonnement-registreren.md#abonnement-registreren) |
+| <a id="story-0011"></a>story-0011 | Als beheerder van een afnemend systeem wil ik na een gemist of onverwerkbaar event de gepubliceerde specificaties en aanbod-instanties opnieuw kunnen opvragen, zodat uitval geen informatie kost. | [feature-0016 Betrouwbaar berichtenverkeer](features.md#feature-0016) | [Koppeling Reconciliatie](../../Algemeen/Koppelingen/reconciliatie.md) | [Reconciliatie na gemist event](../../Algemeen/Koppelingen/reconciliatie.md#reconciliatie-na-gemist-event) |
 
 ## [Student kiest onderwijsspecificaties](epics.md#epic-0006)
 

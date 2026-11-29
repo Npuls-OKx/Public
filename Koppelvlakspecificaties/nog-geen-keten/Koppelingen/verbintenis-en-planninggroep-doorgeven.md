@@ -4,14 +4,14 @@ Het leermanagementsysteem geeft een student toegang tot de gekozen opleidingseen
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md) |
-| Afnemer | [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md) |
+| Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Afnemer | [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
 | Afgeleid van | *Verwerken van definitieve keuzes*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-verbintenis-en-planninggroep-doorgeven` |
 
-![Verbintenis en planninggroep doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/verbintenis-en-planninggroep-doorgeven.png)
+![Verbintenis en planninggroep doorgeven op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/verbintenis-en-planninggroep-doorgeven.png)
 
 ## Definitieve keuze melden
 
@@ -19,6 +19,6 @@ Doel: het leermanagementsysteem haalt een definitieve keuze op met de verbinteni
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | Nog niet belegd |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

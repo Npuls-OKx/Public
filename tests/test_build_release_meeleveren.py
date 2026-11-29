@@ -2,7 +2,7 @@
 """Testgevallen voor `meeleveren` in scripts/build-release.py.
 
 Een manifest kan bestanden noemen die als bestand met de release meegaan, zoals het
-LikeC4-model. De pakketten per interactieketen delen dat model een map hoger, dus het
+LikeC4-model. De pakketten per interactieketen delen dat model buiten hun eigen map, dus het
 pad mag buiten de pakketmap wijzen. De naam in de zip mag dan geen `../` dragen.
 
 Volgt de given-when-then-conventie.
@@ -23,7 +23,7 @@ spec.loader.exec_module(build_release)
 
 
 def repository() -> pathlib.Path:
-    """Een pakketmap per keten, met het gedeelde model een map hoger."""
+    """Een pakketmap per keten, met het gedeelde model buiten die map."""
     wortel = pathlib.Path(tempfile.mkdtemp(prefix="okx-test-"))
     model = wortel / "src" / "model"
     model.mkdir(parents=True)

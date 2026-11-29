@@ -4,14 +4,14 @@ Het planningssysteem vraagt een aanpassing aan van een specificatie die niet pla
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-specificatie-aanpassen-op-verzoek` |
 
-![Specificatie aanpassen op verzoek op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/specificatie-aanpassen-op-verzoek.png)
+![Specificatie aanpassen op verzoek op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/specificatie-aanpassen-op-verzoek.png)
 
 ## Aanpassing aanvragen
 
@@ -19,6 +19,6 @@ Doel: een specificatie die niet planbaar blijkt, laten aanpassen in plaats van d
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | Nog niet belegd |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

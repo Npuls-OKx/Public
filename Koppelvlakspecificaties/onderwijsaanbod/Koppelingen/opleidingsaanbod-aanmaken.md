@@ -4,14 +4,14 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-opleidingsaanbod-aanmaken` |
 
-![Opleidingsaanbod aanmaken op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/opleidingsaanbod-aanmaken.png)
+![Opleidingsaanbod aanmaken op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/opleidingsaanbod-aanmaken.png)
 
 ## Stories
 
@@ -25,14 +25,14 @@ Doel: het planningssysteem meldt of het van een opgehaalde specificatie planbaar
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [planbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md), [planbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [planbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md), [planbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 - [`GET /onderwijsaanbod/{id}` (optioneel)](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
 
-![Planuitkomst melden: volgorde van de interacties](../../src/diagrammen/koppelingen/planuitkomst-melden.png)
+![Planuitkomst melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/planuitkomst-melden.png)
 
 ## Planning niet gelukt melden
 
@@ -40,11 +40,11 @@ Doel: de onderwijscatalogus in kennis stellen dat een specificatie voor een of m
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [planbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [planbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 - [`GET /onderwijsaanbod/{id}` (optioneel)](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
 
-![Planning niet gelukt melden: volgorde van de interacties](../../src/diagrammen/koppelingen/planning-niet-gelukt-melden.png)
+![Planning niet gelukt melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/planning-niet-gelukt-melden.png)

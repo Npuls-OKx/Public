@@ -26,4 +26,4 @@ Wat de ontvanger met de overgang doet is applicatiefunctionaliteit en valt buite
 
 | Koppeling | Wat gemeld wordt |
 |---|---|
-| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Specificatiestatus gewijzigd buiten een versiewijziging om, bijvoorbeeld van `gepubliceerd` naar `gedeactiveerd` |
+| [Specificatiestatus volgen](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Specificatiestatus gewijzigd buiten een versiewijziging om, bijvoorbeeld van `gepubliceerd` naar `gedeactiveerd` |

@@ -4,14 +4,14 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
-| Afnemer | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md), [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (SVS), [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md), [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md) |
+| Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md), [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS), [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md), [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-onderwijsspecificatie-ophalen` |
 
-![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
+![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
 
 ## Stories
 
@@ -26,14 +26,14 @@ Doel: een afnemer haalt een gepubliceerde specificatie op zodra die beschikbaar 
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
 
 Endpoints:
 
 - [webhook `specificatie-beschikbaar`](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
 - [`GET /onderwijsspecificaties/{id}`](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md)
 
-![Specificatie beschikbaar melden: volgorde van de interacties](../../src/diagrammen/koppelingen/specificatie-beschikbaar-melden.png)
+![Specificatie beschikbaar melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/specificatie-beschikbaar-melden.png)
 
 ## Specificatiewijziging melden
 
@@ -41,11 +41,11 @@ Doel: een afnemer volgt een nieuwe versie van een specificatie die hij al gebrui
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](../../Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
 
 Endpoints:
 
 - [webhook `specificatie-gewijzigd`](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
 - [`GET /onderwijsspecificaties/{id}/delta` of `GET /onderwijsspecificaties/{id}`](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md)
 
-![Specificatiewijziging melden: volgorde van de interacties](../../src/diagrammen/koppelingen/specificatiewijziging-melden.png)
+![Specificatiewijziging melden: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/specificatiewijziging-melden.png)

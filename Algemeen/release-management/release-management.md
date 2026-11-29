@@ -2,19 +2,19 @@
 
 ## 1. Inleiding
 
-**Aanleiding.** De [algemene releaseregels](../Algemeen/release-management/Release-management-algemeen.md) definiëren een major als een niet-backward-compatibele wijziging waarna afnemers wordt geadviseerd te migreren. Die definitie gaat uit van een artifact waaraan een afnemer zich houdt. Dat is de koppelvlakspecificatie niet. Zij beschrijft hoe partijen kúnnen koppelen, niet of ze moeten koppelen, en welke koppeling een partij aangaat bepaalt die partij zelf. Het generieke schema toepassen alsof dit pakket een contract is, dwingt migraties af die niemand nodig heeft; wat dat kost is doorgerekend in het versiescenario.
+**Aanleiding.** De [algemene releaseregels](Release-management-algemeen.md) definiëren een major als een niet-backward-compatibele wijziging waarna afnemers wordt geadviseerd te migreren. Die definitie gaat uit van een artifact waaraan een afnemer zich houdt. Dat is de koppelvlakspecificatie niet. Zij beschrijft hoe partijen kúnnen koppelen, niet of ze moeten koppelen, en welke koppeling een partij aangaat bepaalt die partij zelf. Het generieke schema toepassen alsof dit pakket een contract is, dwingt migraties af die niemand nodig heeft; wat dat kost is doorgerekend in het versiescenario.
 
 **Context.** Het pakket bevat koppelingen, elk met één doel, één aanbieder en een eigen versie, en per koppeling de berichtstromen die wie haar implementeert allemaal levert. Een berichtstroom is samengesteld uit bouwblokken die los daarvan zijn vastgelegd: koppelvlakdiensten met hun endpoints en payloads, en interactiepatronen. Die bouwblokken zijn wat een implementatie deelt met andere implementaties.
 
 **Doel.** Vastleggen wat versiebeheer voor dit pakket betekent: waar een partij zich aan houdt, wat een versienummer wel en niet zegt, en langs welke weg de inhoud wijzigt. Het beantwoordt daarmee de vraag wanneer een release een major, een minor of een patch is, en wat een afnemer bij elk van die drie moet doen.
 
-**Scope.** Het releasepakket koppelvlakspecificatie. De [informatie- en gegevensmodellen](../Informatie-en-gegevensmodellen/README.md) vormen een eigen pakket met een eigen versie en leggen hun versiebeheer zelf vast; dit document legt alleen de verhouding met dat pakket vast. De OpenAPI-specificatie valt erbuiten, net als de vraag welke partij met welke andere partij koppelt. Al het overige valt buiten dit document.
+**Scope.** Het releasepakket koppelvlakspecificatie. De [informatie- en gegevensmodellen](../../Informatie-en-gegevensmodellen/README.md) vormen een eigen pakket met een eigen versie en leggen hun versiebeheer zelf vast; dit document legt alleen de verhouding met dat pakket vast. De OpenAPI-specificatie valt erbuiten, net als de vraag welke partij met welke andere partij koppelt. Al het overige valt buiten dit document.
 
 ---
 
 ## 2. Releasepakket
 
-Elke interactieketen is een eigen pakket, met een eigen versie: [onderwijsaanbod](onderwijsaanbod/README.md), [student-instroom](student-instroom/README.md) en [bijsturen](bijsturen/README.md). Een pakket bestaat uit de inleiding en de uitgangspunten, de requirementsboom, de keten zelf, de applicatiecomponenten die eraan meedoen, de koppelingen met de berichtstromen, de koppelvlakdiensten met hun endpoints, de interactiepatronen en de auth-standaard. Wat er in welke volgorde in het gebouwde document komt, en op welke versie van de informatie- en gegevensmodellen het bouwt, staat in de `release.json` van de keten, zoals die van [onderwijsaanbod](onderwijsaanbod/release.json).
+Elke interactieketen is een eigen pakket, met een eigen versie: [onderwijsaanbod](../../Koppelvlakspecificaties/onderwijsaanbod/README.md), [student-instroom](../../Koppelvlakspecificaties/student-instroom/README.md) en [bijsturen](../../Koppelvlakspecificaties/bijsturen/README.md). Een pakket bestaat uit de inleiding en de uitgangspunten, de requirementsboom, de keten zelf, de applicatiecomponenten die eraan meedoen, de koppelingen met de berichtstromen, de koppelvlakdiensten met hun endpoints, de interactiepatronen en de auth-standaard. Wat er in welke volgorde in het gebouwde document komt, en op welke versie van de informatie- en gegevensmodellen het bouwt, staat in de `release.json` van de keten, zoals die van [onderwijsaanbod](../../Koppelvlakspecificaties/onderwijsaanbod/release.json).
 
 ---
 
@@ -28,26 +28,26 @@ Elke interactieketen is een eigen pakket, met een eigen versie: [onderwijsaanbod
 | Vaststellen dat een versie van een koppeling vervalt | A | R | C |
 | Communicatie naar belanghebbenden | C | C | R/A |
 
-Het eigenaar-team is het OKx-team dat in dit repository merget. De twee rijen die in het [template](../Algemeen/release-management/Release-management-template.md#3-eigenaarschap) samen één regel vormen zijn hier gesplitst, omdat dit de twee besluiten zijn die in [§4](#4-versiebeheer) een uitzondering vormen op de hoofdregel. Welke teams de kolommen invullen is nog niet belegd.
+Het eigenaar-team is het OKx-team dat in dit repository merget. De twee rijen die in het [template](Release-management-template.md#3-eigenaarschap) samen één regel vormen zijn hier gesplitst, omdat dit de twee besluiten zijn die in [§4](#4-versiebeheer) een uitzondering vormen op de hoofdregel. Welke teams de kolommen invullen is nog niet belegd.
 
 ---
 
 ## 4. Versiebeheer
 
-Dit pakket volgt het SemVer-schema en de definities uit [algemene regels §3](../Algemeen/release-management/Release-management-algemeen.md#3-versienummering). Wat hieronder staat is wat daar specifiek voor dit pakket bij komt.
+Dit pakket volgt het SemVer-schema en de definities uit [algemene regels §3](Release-management-algemeen.md#3-versienummering). Wat hieronder staat is wat daar specifiek voor dit pakket bij komt.
 
-Dat begint bij de structuur, want die bepaalt waar een versie aan hangt. Een uitgave stelt koppelingen vast, elk met een eigen versie; elke koppeling bepaalt berichtstromen; een berichtstroom zet interactiepatronen en koppelvlakdiensten in; een dienst levert via endpoints. Aan het einde van die keten staat de afhankelijkheid op het pakket [informatie- en gegevensmodellen](../Informatie-en-gegevensmodellen/README.md).
+Dat begint bij de structuur, want die bepaalt waar een versie aan hangt. Een uitgave stelt koppelingen vast, elk met een eigen versie; elke koppeling bepaalt berichtstromen; een berichtstroom zet interactiepatronen en koppelvlakdiensten in; een dienst levert via endpoints. Aan het einde van die keten staat de afhankelijkheid op het pakket [informatie- en gegevensmodellen](../../Informatie-en-gegevensmodellen/README.md).
 
-![Van koppelvlakspecificatie via koppeling, berichtstroom, interactiepatroon en koppelvlakdienst naar endpoint, en vandaar de afhankelijkheid op de informatie- en gegevensmodellen](src/diagrammen/conformiteit/structuur-van-de-koppelvlakspecificatie.png)
+![Van koppelvlakspecificatie via koppeling, berichtstroom, interactiepatroon en koppelvlakdienst naar endpoint, en vandaar de afhankelijkheid op de informatie- en gegevensmodellen](../src/diagrammen/conformiteit/structuur-van-de-koppelvlakspecificatie.png)
 
 ### 4.1 Waaraan een partij zich houdt
 
 Een partij houdt zich aan **koppelingen**, niet aan een uitgave van dit document. Twee dingen samen maken haar implementatie OKx-conform:
 
-1. **Zij implementeert de OKx-informatiemodellen.** De gegevens die zij uitwisselt hebben de vorm die het pakket [informatie- en gegevensmodellen](../Informatie-en-gegevensmodellen/README.md) beschrijft.
-2. **Zij implementeert minimaal één [koppeling](Koppelingen/README.md)** in haar rol, met elke berichtstroom daarvan en met de koppelingen die zij vereist.
+1. **Zij implementeert de OKx-informatiemodellen.** De gegevens die zij uitwisselt hebben de vorm die het pakket [informatie- en gegevensmodellen](../../Informatie-en-gegevensmodellen/README.md) beschrijft.
+2. **Zij implementeert minimaal één [koppeling](../Koppelingen/README.md)** in haar rol, met elke berichtstroom daarvan en met de koppelingen die zij vereist.
 
-Wat een partij implementeert, noemt zij met drie gegevens: de koppeling, de versie en haar rol, aanbieder of afnemer. Een component dat in meer koppelingen optreedt, noemt er meer. Wat een partij buiten zulke koppelingen implementeert, telt niet mee voor haar conformiteit ([U1](uitgangspunten.md#u1-bouwblokken-liggen-vast-de-keuze-van-koppelingen-is-vrij)).
+Wat een partij implementeert, noemt zij met drie gegevens: de koppeling, de versie en haar rol, aanbieder of afnemer. Een component dat in meer koppelingen optreedt, noemt er meer. Wat een partij buiten zulke koppelingen implementeert, telt niet mee voor haar conformiteit ([U1](../uitgangspunten.md#u1-bouwblokken-liggen-vast-de-keuze-van-koppelingen-is-vrij)).
 
 Samen zijn die twee precies wat een implementatie deelt met andere implementaties: dezelfde gegevensvorm, en per koppeling dezelfde stromen over dezelfde interface. Twee partijen die dezelfde versie van een koppeling in de twee rollen implementeren, sluiten zonder aanvullende afspraak op elkaar aan, en daar slaat de term OKx-conform op.
 
@@ -86,7 +86,7 @@ Een uitgewerkt geval. In uitgave `1.1` van het pakket willen we de stroom `A` va
 | Interactiepatroon `Q` | — | nieuw |
 | Koppelvlakdienst `D` | endpoint staat op modellen `1.0` | ongewijzigd; het endpoint draagt `1.0` én `1.1` |
 
-![Uitgave 1.0 en 1.1 naast elkaar: koppeling K versie 1.0, het patroon en de koppelvlakdienst blijven staan; versie 2.0 van de koppeling en het nieuwe patroon komen erbij](src/diagrammen/conformiteit/wat-een-uitgave-toevoegt.png)
+![Uitgave 1.0 en 1.1 naast elkaar: koppeling K versie 1.0, het patroon en de koppelvlakdienst blijven staan; versie 2.0 van de koppeling en het nieuwe patroon komen erbij](../src/diagrammen/conformiteit/wat-een-uitgave-toevoegt.png)
 
 Koppelvlakdienst `D` wijzigt niet. Het nieuwe veld is optioneel, dus het endpoint waarmee `D` geleverd wordt draagt beide modelversies: wie tegen `1.0` bouwde valideert nog steeds, wie versie `2.0` van `K` gebruikt krijgt het veld erbij ([§4.6](#46-verhouding-tot-de-informatie--en-gegevensmodellen)). Voor het pakket is de nieuwe major van `K` een minor, want versie `1.0` blijft staan.
 
@@ -146,10 +146,10 @@ Dit endpoint is nog niet gespecificeerd. De aanduidingen waarnaar het verwijst l
 
 ## 5. Communicatie
 
-Standaard geldt [algemene regels §5](../Algemeen/release-management/Release-management-algemeen.md#5-communicatie-naar-belanghebbenden). Aanvullend geldt voor dit pakket dat de release notes **per koppeling benoemen wat er bij is gekomen**: een nieuwe koppeling, of een nieuwe versie van een bestaande met wat daarin anders is, zodat een afnemer kan zien of er iets bij zit dat hij wil gebruiken. Bij een van de twee uitzonderingen uit [§4.4](#44-twee-uitzonderingen) noemen de release notes bovendien welke koppelingen geraakt worden, welk bouwblok wijzigt of welke versie vervalt, en binnen welke termijn.
+Standaard geldt [algemene regels §5](Release-management-algemeen.md#5-communicatie-naar-belanghebbenden). Aanvullend geldt voor dit pakket dat de release notes **per koppeling benoemen wat er bij is gekomen**: een nieuwe koppeling, of een nieuwe versie van een bestaande met wat daarin anders is, zodat een afnemer kan zien of er iets bij zit dat hij wil gebruiken. Bij een van de twee uitzonderingen uit [§4.4](#44-twee-uitzonderingen) noemen de release notes bovendien welke koppelingen geraakt worden, welk bouwblok wijzigt of welke versie vervalt, en binnen welke termijn.
 
 ---
 
 ## 6. Releaseproces
 
-Standaard geldt het proces uit [algemene regels §6](../Algemeen/release-management/Release-management-algemeen.md#6-releaseproces). Eén aanvulling: omdat een uitgave in de regel toevoegt en niet wijzigt, landt vrijwel alles op zowel release branch N als N-1. De tweede branch komt pas in beeld bij een van de twee uitzonderingen, en is de rest van de tijd een kopie van de eerste.
+Standaard geldt het proces uit [algemene regels §6](Release-management-algemeen.md#6-releaseproces). Eén aanvulling: omdat een uitgave in de regel toevoegt en niet wijzigt, landt vrijwel alles op zowel release branch N als N-1. De tweede branch komt pas in beeld bij een van de twee uitzonderingen, en is de rest van de tijd een kopie van de eerste.

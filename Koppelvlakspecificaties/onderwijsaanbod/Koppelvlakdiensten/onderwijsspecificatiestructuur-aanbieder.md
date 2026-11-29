@@ -7,7 +7,7 @@ Het implementerende component stelt de vastgestelde onderwijsspecificatiestructu
 Een component dat deze dienst implementeert:
 
 - stelt de structuur beschikbaar op id, met de versie als parameter en de laatst gepubliceerde als standaard.
-- stelt daarnaast de delta tussen twee versies beschikbaar, zodat de afnemer kan kiezen wat hij ophaalt ([U11](../../uitgangspunten.md#u11-toekomstvaste-endpoints-volledige-structuur-en-delta)).
+- stelt daarnaast de delta tussen twee versies beschikbaar, zodat de afnemer kan kiezen wat hij ophaalt ([U11](../../../Algemeen/uitgangspunten.md#u11-toekomstvaste-endpoints-volledige-structuur-en-delta)).
 - stelt een lijst beschikbaar met filter op status en wijzigingsmoment, zodat een afnemer kan vaststellen wat hij mist.
 - maakt bekend dat een specificatie beschikbaar is, dat hij is gewijzigd, en dat zijn status is gewijzigd zonder nieuwe versie.
 - houdt een eerder afgegeven verwijzing geldig: de vorige versie blijft beschikbaar voor lopend gebruik, de nieuwe geldt voor nieuw gebruik.
@@ -27,4 +27,4 @@ Het bekendmaken van een wijziging vraagt geen endpoint van de aanbieder: waar di
 ## Gebruikt in
 
 - [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md)
-- [Reconciliatie](../../Koppelingen/reconciliatie.md)
+- [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md)

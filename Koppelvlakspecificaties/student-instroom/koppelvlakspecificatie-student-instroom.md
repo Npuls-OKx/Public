@@ -27,13 +27,13 @@ De uitwerking volgt leerroute 1, de reguliere route, aan de hand van persona Joc
 
 ### 1.2 Koppelvlak versus koppeling
 
-![Het koppelvlak van het leermanagementsysteem: de zeven koppelingen die het raken, elk met de rol die het daarin heeft](../src/diagrammen/uitgangspunten/koppelvlak-versus-koppeling.png)
+![Het koppelvlak van het leermanagementsysteem: de zeven koppelingen die het raken, elk met de rol die het daarin heeft](../../Algemeen/src/diagrammen/uitgangspunten/koppelvlak-versus-koppeling.png)
 
 Een koppeling is één of meer endpoint-interacties met één doel; een koppelvlak is de optelsom van alle koppelingen die één component raken ([U2](#92-u2-koppeling-versus-koppelvlak)). Dit document volgt die knip: de koppelingen beschrijven per doel de berichtstromen en het berichtgedrag, en de applicatiecomponent-hoofdstukken tonen per component het koppelvlak met de endpoints en events die het serveert.
 
 Elke interactie van een koppelvlak is te herleiden tot een informatiestroom op de informatiestromen-hoofdplaat:
 
-![Informatiestromen-hoofdplaat v1.7.2](../src/informatiestromen_hoofdplaat_v1_7_2.png)
+![Informatiestromen-hoofdplaat v1.7.2](../../Algemeen/src/informatiestromen_hoofdplaat_v1_7_2.png)
 
 Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvlak: een scenario maakt zichtbaar welke informatie moet bewegen, de hoofdplaat toont die beweging als stroom (versie 1.7.2 is leidend; de legenda draagt nog "concept", dus richtinggevend), de koppelingen standaardiseren die stroom, elk voor één doel, en het koppelvlak bundelt wat één component daarvan serveert. Per component staat die bundel als view op de hoofdplaat in het bijbehorende hoofdstuk.
 
@@ -287,7 +287,7 @@ Deze diensten zijn in deze keten voor het eerst nodig. Ze staan daarom hier, ook
 | [geroosterd-onderwijsaanbod](#64-geroosterd-onderwijsaanbod-aanbieder) | [geroosterd-onderwijsaanbod](#65-geroosterd-onderwijsaanbod-afnemer) | Aanbod in het laatste stadium, per periode |
 | [resultaatstructuur](#66-resultaatstructuur-aanbieder) | [resultaatstructuur](#67-resultaatstructuur-afnemer) | Toetsonderdelen, weging en aggregatie |
 
-Uit de keten onderwijsaanbod gebruikt deze keten [onderwijsspecificatiestructuur](#68-onderwijsspecificatiestructuur-aanbieder). Uit het gedeelde deel gebruikt zij [afleverabonnement](#610-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#612-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#511-afleverabonnement-registreren) en [Reconciliatie](#512-reconciliatie).
+Uit de keten onderwijsaanbod gebruikt deze keten [onderwijsspecificatiestructuur](#68-onderwijsspecificatiestructuur-aanbieder). Net als elke keten gebruikt zij [afleverabonnement](#610-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#612-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#511-afleverabonnement-registreren) en [Reconciliatie](#512-reconciliatie).
 
 ### 2.4 Applicatiecomponenten
 
@@ -304,7 +304,7 @@ De gelaagde breakdown van de OKx-requirements: van de opdracht (Leren zonder Dre
 
 De plaat toont de opdracht (Leren zonder Drempels), de OKx-projectdoelen en de epics; onder elke epic hangen features en daaronder stories, als twee gestippelde verzamelknopen. De uitwerking per rij staat in de tabellen, uitgelegd in de leeswijzer hieronder. De plaat heeft geen klikbare knopen, dus de leeswijzer is de klikroute.
 
-![Van opdracht naar story: Leren zonder Drempels, de projectdoelen en de epics, met features en stories daaronder](../src/diagrammen/requirementsboom/van-opdracht-naar-story.png)
+![Van opdracht naar story: Leren zonder Drempels, de projectdoelen en de epics, met features en stories daaronder](../../Algemeen/src/diagrammen/requirementsboom/van-opdracht-naar-story.png)
 
 ### 3.2 Requirementsleeswijzer
 
@@ -332,7 +332,7 @@ Elke rij draagt een id om naar te verwijzen (doel-0001, epic-0001, feature-0001,
 
 ### 3.3 Aansluiting op de techniek
 
-![Aansluiting op de techniek: een story wordt ingevuld door een berichtstroom in een koppeling, die koppelvlakdiensten en endpoints inzet](../src/diagrammen/requirementsboom/aansluiting-op-de-techniek.png)
+![Aansluiting op de techniek: een story wordt ingevuld door een berichtstroom in een koppeling, die koppelvlakdiensten en endpoints inzet](../../Algemeen/src/diagrammen/requirementsboom/aansluiting-op-de-techniek.png)
 
 Een [koppeling](#5-koppelingen) beschrijft welke berichtstromen erover lopen. De kolom Ingevuld door van een story wijst de stroom aan die haar realiseert; die stroom noemt de story terug. Een stroom zet [koppelvlakdiensten](#6-koppelvlakdiensten) in, en elke dienst legt zijn verplichtingen en endpoints vast. Wie een featureset wil ondersteunen, implementeert de koppelingen waarvan de stromen de stories invullen, elk op een versie en in een rol.
 
@@ -567,12 +567,12 @@ Laag 4 van de [requirementsboom](#3-requirementsboom): toetsbare wensen van éé
 
 ## 4 Applicatiecomponenten
 
-Het koppelvlak van een component is de optelsom van alle koppelingen die het raken ([instap-README](../README.md), [ADR 0021](../../Referentiemateriaal/adr/0021-koppeling-versus-koppelvlak-terminologie.md)). Deze map maakt die optelsom concreet: één document per systeem, met de [koppelvlakdiensten](../Koppelvlakdiensten) die het implementeert en de [koppelingen](#5-koppelingen) waarin het optreedt. Het contract van een dienst — verplichtingen, endpoints, payloads — staat bij die dienst. Elk systeem uit de keten heeft een eigen document, ook wanneer dit pakket er nog geen dienst bij belegt: dan beschrijft het document wat het systeem voorstelt en waar het in de keten staat.
+Het koppelvlak van een component is de optelsom van alle koppelingen die het raken ([instap-README](../README.md), [ADR 0021](../../Referentiemateriaal/adr/0021-koppeling-versus-koppelvlak-terminologie.md)). Deze map maakt die optelsom concreet: één document per systeem, met de [koppelvlakdiensten](../../Algemeen/Koppelvlakdiensten) die het implementeert en de [koppelingen](#5-koppelingen) waarin het optreedt. Het contract van een dienst — verplichtingen, endpoints, payloads — staat bij die dienst. Elk systeem uit de keten heeft een eigen document, ook wanneer dit pakket er nog geen dienst bij belegt: dan beschrijft het document wat het systeem voorstelt en waar het in de keten staat.
 
 
 ### 4.1 Ecosysteem
 
-![Informatiestromen-hoofdplaat v1.7.2](../src/informatiestromen_hoofdplaat_v1_7_2.png)
+![Informatiestromen-hoofdplaat v1.7.2](../../Algemeen/src/informatiestromen_hoofdplaat_v1_7_2.png)
 
 De hoofdplaat toont het volledige ecosysteem: alle informatiestromen tussen de applicatiecomponenten in de keten. Versie 1.7.2 is leidend; de legenda draagt nog de aanduiding "concept", dus de plaat is richtinggevend.
 
@@ -586,13 +586,13 @@ Het studentinformatiesysteem is hier de combinatie van het **kernregistratiesyst
 
 #### 4.2.1 Koppelvlak
 
-![Koppelvlak van het studentinformatiesysteem op de hoofdplaat v1.7.2](../src/koppelvlak_sis_krs_svs_view_ihp_v1_7_2.png)
+![Koppelvlak van het studentinformatiesysteem op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_sis_krs_svs_view_ihp_v1_7_2.png)
 
 De view toont het koppelvlak van het studentinformatiesysteem op de informatiestromen-hoofdplaat v1.7.2. Het kernregistratiesysteem (KRS) en het studentvolgsysteem (SVS) maken er deel van uit. Het studentvolgsysteem meldt afgeronde onderdelen aan het [studentkeuzesysteem](#431-koppelvlak).
 
-![Koppelvlakdiensten en endpoints van het koppelvlak](../src/diagrammen/referentie/koppelvlak-van-het-studentinformatiesysteem.png)
+![Koppelvlakdiensten en endpoints van het koppelvlak](../../Algemeen/src/diagrammen/referentie/koppelvlak-van-het-studentinformatiesysteem.png)
 
-Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
+Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../../Algemeen/src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
 
 #### 4.2.2 Koppelvlakdiensten
 
@@ -630,7 +630,7 @@ Het studentkeuzesysteem is de component waar de student zijn keuzes maakt. Het i
 
 #### 4.3.1 Koppelvlak
 
-![Koppelvlak van het studentkeuzesysteem op de hoofdplaat v1.7.2](../src/koppelvlak_sks_view_ihp_v1_7_2.png)
+![Koppelvlak van het studentkeuzesysteem op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_sks_view_ihp_v1_7_2.png)
 
 De view toont het koppelvlak van het studentkeuzesysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.2.
 
@@ -672,13 +672,13 @@ Het planningssysteem maakt van een gepubliceerde onderwijsspecificatie planbaar 
 
 #### 4.4.1 Koppelvlak
 
-![Planning en roostering op de hoofdplaat v1.7.2](../src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
+![Planning en roostering op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
 
 De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7.2 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#92-u2-koppeling-versus-koppelvlak)).
 
-![Koppelvlakdiensten en endpoints van het koppelvlak](../src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
+![Koppelvlakdiensten en endpoints van het koppelvlak](../../Algemeen/src/diagrammen/referentie/koppelvlak-van-het-planningssysteem.png)
 
-Dezelfde optelsom van binnen: elke koppelvlakdienst die het planningssysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
+Dezelfde optelsom van binnen: elke koppelvlakdienst die het planningssysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../../Algemeen/src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
 
 #### 4.4.2 Koppelvlakdiensten
 
@@ -717,7 +717,7 @@ Het roostersysteem plaatst het geplande onderwijs in tijd en ruimte: het maakt v
 
 #### 4.5.1 Koppelvlak
 
-![Planning en roostering op de hoofdplaat v1.7.2](../src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
+![Planning en roostering op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_p_en_r_view_ihp_v1_7_2.png)
 
 De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaat v1.7.2 ze tekent. Elk van de twee heeft wel een eigen koppelvlak: de optelsom van de koppelingen die het raken ([U2](#92-u2-koppeling-versus-koppelvlak)).
 
@@ -748,13 +748,13 @@ Het leermanagementsysteem is de online leeromgeving waarin de student het onderw
 
 #### 4.6.1 Koppelvlak
 
-![Koppelvlak van het leermanagementsysteem op de hoofdplaat v1.7.2](../src/koppelvlak_lms_view_ihp_v1_7_2.png)
+![Koppelvlak van het leermanagementsysteem op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_lms_view_ihp_v1_7_2.png)
 
 De view toont het koppelvlak van het leermanagementsysteem: de optelsom van zijn koppelingen op de informatiestromen-hoofdplaat v1.7.2.
 
-![Koppelvlakdiensten en endpoints van het koppelvlak](../src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
+![Koppelvlakdiensten en endpoints van het koppelvlak](../../Algemeen/src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
 
-Dezelfde optelsom van binnen: elke koppelvlakdienst die het leermanagementsysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
+Dezelfde optelsom van binnen: elke koppelvlakdienst die het leermanagementsysteem implementeert, met daaronder de endpoints waarmee het die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../../Algemeen/src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
 
 #### 4.6.2 Koppelvlakdiensten
 
@@ -788,13 +788,13 @@ De onderwijscatalogus is het distributiepunt voor onderwijsspecificaties: zij ne
 
 #### 4.7.1 Koppelvlak
 
-![Koppelvlak van de onderwijscatalogus op de hoofdplaat v1.7.2](../src/koppelvlak_oc_view_ihp_v1_7_2.png)
+![Koppelvlak van de onderwijscatalogus op de hoofdplaat v1.7.2](../../Algemeen/src/koppelvlak_oc_view_ihp_v1_7_2.png)
 
 De view toont het koppelvlak van de onderwijscatalogus: de optelsom van haar koppelingen op de informatiestromen-hoofdplaat v1.7.2.
 
-![Koppelvlakdiensten en endpoints van het koppelvlak](../src/diagrammen/referentie/koppelvlak-van-de-onderwijscatalogus.png)
+![Koppelvlakdiensten en endpoints van het koppelvlak](../../Algemeen/src/diagrammen/referentie/koppelvlak-van-de-onderwijscatalogus.png)
 
-Dezelfde optelsom van binnen: elke koppelvlakdienst die de catalogus implementeert, met daaronder de endpoints waarmee zij die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
+Dezelfde optelsom van binnen: elke koppelvlakdienst die de catalogus implementeert, met daaronder de endpoints waarmee zij die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../../Algemeen/src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
 
 #### 4.7.2 Koppelvlakdiensten
 
@@ -835,7 +835,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 
 ## 5 Koppelingen
 
-Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](../src/informatiestromen_hoofdplaat_v1_7_2.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](#92-u2-koppeling-versus-koppelvlak), [release management §4.2](../release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
+Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](../../Algemeen/src/informatiestromen_hoofdplaat_v1_7_2.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](#92-u2-koppeling-versus-koppelvlak), [release management §4.2](../../Algemeen/release-management/release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
 
 Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](#7-interactiepatronen) en de [koppelvlakdiensten](#6-koppelvlakdiensten) die hij inzet, en een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
 
@@ -902,7 +902,7 @@ Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn opl
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-opleidingsprogrammaverbintenis-ontsluiten` |
 
-![Opleidingsprogrammaverbintenis ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../src/diagrammen/hoofdplaat/opleidingsprogrammaverbintenis-ontsluiten.png)
+![Opleidingsprogrammaverbintenis ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/opleidingsprogrammaverbintenis-ontsluiten.png)
 
 #### 5.3.1 Verbintenistoestand melden
 
@@ -930,7 +930,7 @@ Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plan
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-plaatsingsgroepen-ontsluiten` |
 
-![Plaatsingsgroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../src/diagrammen/hoofdplaat/plaatsingsgroepen-ontsluiten.png)
+![Plaatsingsgroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/plaatsingsgroepen-ontsluiten.png)
 
 #### 5.4.1 Plaatsingsgroepen melden
 
@@ -958,7 +958,7 @@ Het roostersysteem kent de planninggroepen bij de leergelegenheden die het roost
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-planninggroepen-ontsluiten` |
 
-![Planninggroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../src/diagrammen/hoofdplaat/planninggroepen-ontsluiten.png)
+![Planninggroepen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/planninggroepen-ontsluiten.png)
 
 #### 5.5.1 Planninggroepen melden
 
@@ -986,7 +986,7 @@ Het roostersysteem plaatst de geplande leergelegenheden in tijd en ruimte en mel
 | Vereist | [Planninggroepen ontsluiten](#55-planninggroepen-ontsluiten), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-leergelegenheden-roosteren` |
 
-![Leergelegenheden roosteren op de hoofdplaat, met de aanbieder en de afnemer](../src/diagrammen/hoofdplaat/leergelegenheden-roosteren.png)
+![Leergelegenheden roosteren op de hoofdplaat, met de aanbieder en de afnemer](../../Algemeen/src/diagrammen/hoofdplaat/leergelegenheden-roosteren.png)
 
 #### 5.6.1 Roosteren aanvragen
 
@@ -1014,7 +1014,7 @@ Het studentkeuzesysteem kent de geroosterde leergelegenheden met hun details en 
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-geroosterde-leergelegenheden-ontsluiten` |
 
-![Geroosterde leergelegenheden ontsluiten op de hoofdplaat, met de aanbieder en de afnemer](../src/diagrammen/hoofdplaat/geroosterde-leergelegenheden-ontsluiten.png)
+![Geroosterde leergelegenheden ontsluiten op de hoofdplaat, met de aanbieder en de afnemer](../../Algemeen/src/diagrammen/hoofdplaat/geroosterde-leergelegenheden-ontsluiten.png)
 
 #### 5.7.1 Geroosterde leergelegenheden melden
 
@@ -1042,7 +1042,7 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-resultaatstructuur-ophalen` |
 
-![Resultaatstructuur ophalen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../src/diagrammen/hoofdplaat/resultaatstructuur-ophalen.png)
+![Resultaatstructuur ophalen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/resultaatstructuur-ophalen.png)
 
 #### 5.8.1 Resultaatstructuur beschikbaar melden
 
@@ -1057,7 +1057,7 @@ Endpoints:
 - [webhook `resultaatstructuur-beschikbaar`](#67-resultaatstructuur-afnemer)
 - [`GET /examenplanspecificaties/{id}`](#66-resultaatstructuur-aanbieder)
 
-![Resultaatstructuur beschikbaar melden: volgorde van de interacties](../src/diagrammen/koppelingen/resultaatstructuur-beschikbaar-melden.png)
+![Resultaatstructuur beschikbaar melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/resultaatstructuur-beschikbaar-melden.png)
 
 #### 5.8.2 Examenplanwijziging melden
 
@@ -1071,7 +1071,7 @@ Endpoints:
 
 - [webhook `examenplanspecificatie-gewijzigd`](#67-resultaatstructuur-afnemer)
 
-![Examenplanwijziging melden: volgorde van de interacties](../src/diagrammen/koppelingen/examenplanwijziging-melden.png)
+![Examenplanwijziging melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/examenplanwijziging-melden.png)
 
 
 <!-- pagina-einde -->
@@ -1089,7 +1089,7 @@ Het studentinformatiesysteem richt met een gepubliceerde specificatie en resulta
 | Vereist | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen), [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-nominaal-template-inrichten` |
 
-![Nominaal template inrichten op de hoofdplaat, met de aanbieder en de afnemer](../src/diagrammen/hoofdplaat/nominaal-template-inrichten.png)
+![Nominaal template inrichten op de hoofdplaat, met de aanbieder en de afnemer](../../Algemeen/src/diagrammen/hoofdplaat/nominaal-template-inrichten.png)
 
 #### 5.9.1 Stories
 
@@ -1110,7 +1110,7 @@ Endpoints:
 
 - [webhook `verwerkingsuitkomst`](#613-verwerkingsuitkomst-afnemer)
 
-![Nominaal template en resultaatstructuur inrichten: volgorde van de interacties](../src/diagrammen/koppelingen/nominaal-template-en-resultaatstructuur-inrichten.png)
+![Nominaal template en resultaatstructuur inrichten: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/nominaal-template-en-resultaatstructuur-inrichten.png)
 
 
 <!-- pagina-einde -->
@@ -1128,7 +1128,7 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-onderwijsspecificatie-ophalen` |
 
-![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
+![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
 
 #### 5.10.1 Stories
 
@@ -1150,7 +1150,7 @@ Endpoints:
 - [webhook `specificatie-beschikbaar`](#69-onderwijsspecificatiestructuur-afnemer)
 - [`GET /onderwijsspecificaties/{id}`](#68-onderwijsspecificatiestructuur-aanbieder)
 
-![Specificatie beschikbaar melden: volgorde van de interacties](../src/diagrammen/koppelingen/specificatie-beschikbaar-melden.png)
+![Specificatie beschikbaar melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/specificatie-beschikbaar-melden.png)
 
 #### 5.10.3 Specificatiewijziging melden
 
@@ -1165,7 +1165,7 @@ Endpoints:
 - [webhook `specificatie-gewijzigd`](#69-onderwijsspecificatiestructuur-afnemer)
 - [`GET /onderwijsspecificaties/{id}/delta` of `GET /onderwijsspecificaties/{id}`](#68-onderwijsspecificatiestructuur-aanbieder)
 
-![Specificatiewijziging melden: volgorde van de interacties](../src/diagrammen/koppelingen/specificatiewijziging-melden.png)
+![Specificatiewijziging melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/specificatiewijziging-melden.png)
 
 
 <!-- pagina-einde -->
@@ -1201,7 +1201,7 @@ Endpoints:
 
 - [`POST /abonnementen`](#610-afleverabonnement-aanbieder)
 
-![Abonnement registreren: volgorde van de interacties](../src/diagrammen/koppelingen/abonnement-registreren.png)
+![Abonnement registreren: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/abonnement-registreren.png)
 
 
 <!-- pagina-einde -->
@@ -1240,7 +1240,7 @@ Endpoints:
 
 De opvraag hoort bij de koppelvlakdienst van de resource waarover de melding ging. Voor de onderwijscatalogus en het planningssysteem ligt zij vast; voor de andere aanbieders nog niet.
 
-![Reconciliatie na gemist event: volgorde van de interacties](../src/diagrammen/koppelingen/reconciliatie-na-gemist-event.png)
+![Reconciliatie na gemist event: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/reconciliatie-na-gemist-event.png)
 
 
 <!-- pagina-einde -->
@@ -1249,7 +1249,7 @@ De opvraag hoort bij de koppelvlakdienst van de resource waarover de melding gin
 
 Een koppelvlakdienst is het contract waarmee een component een deel van zijn gedrag over een koppeling aanbiedt of afneemt. Diensten zijn de bouwstenen waaruit een [koppeling](#5-koppelingen) wordt samengesteld. De dienst zegt wát er moet kunnen, niet welk systeem het doet: elk component kan hem implementeren, en een component implementeert er meestal meer dan één. Op elke dienstpagina is de handelende partij daarom het component dat de dienst implementeert, en niemand anders; waar die dienst voor dient blijkt uit de koppeling die hem inzet, onder **Gebruikt in**.
 
-Een aanbieder zorgt dat hij een gegeven of een functionaliteit levert; een afnemer zorgt dat hij die kan afnemen. Dat zijn **twee losse diensten**, niet twee kanten van één, en op een pagina staan daarom alleen verplichtingen van één van beide richtingen. Een component dat onderwijsspecificaties publiceert implementeert `onderwijsspecificatiestructuur-aanbieder`; een component dat ze wil gebruiken implementeert `onderwijsspecificatiestructuur-afnemer`. Beide zijn zelfstandig te implementeren; een versie draagt alleen de koppeling die ze inzet ([release management §4.2](../release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
+Een aanbieder zorgt dat hij een gegeven of een functionaliteit levert; een afnemer zorgt dat hij die kan afnemen. Dat zijn **twee losse diensten**, niet twee kanten van één, en op een pagina staan daarom alleen verplichtingen van één van beide richtingen. Een component dat onderwijsspecificaties publiceert implementeert `onderwijsspecificatiestructuur-aanbieder`; een component dat ze wil gebruiken implementeert `onderwijsspecificatiestructuur-afnemer`. Beide zijn zelfstandig te implementeren; een versie draagt alleen de koppeling die ze inzet ([release management §4.2](../../Algemeen/release-management/release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
 
 **Wie gegevens aanneemt, heeft een endpoint.** Krijgt een component gegevens toegestuurd, dan heeft het een endpoint nodig: de verzender moet ze ergens heen sturen. Een dienst zonder eigen endpoint neemt dus niets aan; het component haalt op of verstuurt alleen. Haalt het op, dan staat op de dienstpagina dat ophalen vereist is.
 
@@ -1638,7 +1638,7 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Een interactiepatroon beschrijft hoe twee partijen informatie uitwisselen, los van welke partijen dat zijn en welke informatie het betreft. De [koppelingen](#5-koppelingen) kiezen per berichtstroom een patroon en vullen het in met de systemen, de berichten en de payloads van die koppeling; het patroon zelf staat hier één keer, in rollen in plaats van systeemnamen.
 
-Die rollen worden vervuld door [applicatiecomponenten](../Applicatiecomponenten). Welke component welke rol heeft volgt uit resource-eigenaarschap ([U3](#93-u3-resource-eigenaarschap)): het component dat de resource bezit is de **bezitter**, het component dat hem afneemt de **consument**. Dat wisselt per resource, ook voor één component: de onderwijscatalogus is bezitter van de onderwijsspecificaties in [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen), en consument van het opleidingsaanbod dat planning bezit in [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md).
+Die rollen worden vervuld door [applicatiecomponenten](../../Algemeen/Applicatiecomponenten). Welke component welke rol heeft volgt uit resource-eigenaarschap ([U3](#93-u3-resource-eigenaarschap)): het component dat de resource bezit is de **bezitter**, het component dat hem afneemt de **consument**. Dat wisselt per resource, ook voor één component: de onderwijscatalogus is bezitter van de onderwijsspecificaties in [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen), en consument van het opleidingsaanbod dat planning bezit in [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md).
 
 Alle vijf komen uit bestaande catalogi en dragen de naam die daar geldt; per patroon staat de keuze om het te gebruiken en de beperking die OKx eroverheen legt. De eisen aan aflevering, idempotentie, foutafhandeling en volgorde gelden voor elk asynchroon bericht in dit pakket en staan in [ADR 0018](../../Referentiemateriaal/adr/0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md); hoe een bericht bij de ontvanger komt is een inrichtingskeuze ([U5](#95-u5-bericht-versus-kanaal)).
 
@@ -1667,7 +1667,7 @@ Event Notification haalt die twee uit elkaar. Het event draagt de aanleiding, de
 
 #### 7.1.2 Verloop
 
-![Event Notification: volgorde van de interacties](../src/diagrammen/interactiepatronen/event-notification.png)
+![Event Notification: volgorde van de interacties](../../Algemeen/src/diagrammen/interactiepatronen/event-notification.png)
 
 | Bericht | Richting | Synchroniciteit | Draagt | Draagt niet |
 |---|---|---|---|---|
@@ -1706,7 +1706,7 @@ De wijziging is volledig in het event uit te drukken en er valt niets zinnigs op
 
 #### 7.2.2 Verloop
 
-![Event-Carried State Transfer: volgorde van de interacties](../src/diagrammen/interactiepatronen/event-carried-state-transfer.png)
+![Event-Carried State Transfer: volgorde van de interacties](../../Algemeen/src/diagrammen/interactiepatronen/event-carried-state-transfer.png)
 
 | Bericht | Richting | Synchroniciteit | Draagt | Draagt niet |
 |---|---|---|---|---|
@@ -1739,7 +1739,7 @@ De consument kan niet in dezelfde aanroep antwoorden. Zijn verwerking duurt te l
 
 #### 7.3.2 Verloop
 
-![Asynchronous Request-Reply: volgorde van de interacties](../src/diagrammen/interactiepatronen/asynchronous-request-reply.png)
+![Asynchronous Request-Reply: volgorde van de interacties](../../Algemeen/src/diagrammen/interactiepatronen/asynchronous-request-reply.png)
 
 | Bericht | Richting | Synchroniciteit | Draagt | Draagt niet |
 |---|---|---|---|---|
@@ -1781,7 +1781,7 @@ Er is geen aanleiding van de andere kant, of de aanleiding is er wel geweest maa
 
 #### 7.4.2 Verloop
 
-![Request-Reply: volgorde van de interacties](../src/diagrammen/interactiepatronen/request-reply.png)
+![Request-Reply: volgorde van de interacties](../../Algemeen/src/diagrammen/interactiepatronen/request-reply.png)
 
 | Bericht | Richting | Synchroniciteit | Draagt | Draagt niet |
 |---|---|---|---|---|
@@ -1816,7 +1816,7 @@ Voorwaarde onder elk push-patroon. Zolang de bezitter geen afleveradres kent, ka
 
 #### 7.5.2 Verloop
 
-![Subscription registration: volgorde van de interacties](../src/diagrammen/interactiepatronen/subscription-registration.png)
+![Subscription registration: volgorde van de interacties](../../Algemeen/src/diagrammen/interactiepatronen/subscription-registration.png)
 
 | Bericht | Richting | Synchroniciteit | Draagt | Draagt niet |
 |---|---|---|---|---|
@@ -1852,7 +1852,7 @@ Consument en leverancier wisselen vooraf, buiten de koppeling om, een `client_id
 
 Elk systeem dat endpoints serveert is verantwoordelijk voor zijn eigen token-endpoint (of een eigen identity provider erachter); er is geen centrale OKx-brede autorisatieserver. Dat sluit aan bij [U3, resource-eigenaarschap](#93-u3-resource-eigenaarschap): wie de resource bezit, bezit ook de toegang ertoe.
 
-![Token ophalen en een endpoint aanroepen: volgorde van de interacties](../src/diagrammen/beveiliging/token-ophalen-en-een-endpoint-aanroepen.png)
+![Token ophalen en een endpoint aanroepen: volgorde van de interacties](../../Algemeen/src/diagrammen/beveiliging/token-ophalen-en-een-endpoint-aanroepen.png)
 
 ### 8.2 Toepassing op webhook-aflevering
 
@@ -1890,7 +1890,7 @@ De scenario's waarmee een stroom wordt toegelicht zijn illustratief: ze onderbou
 
 De bouwblokken komen voort uit die scenario's. We hebben nog beperkt zicht op de werking van het ecosysteem; door koppeling voor koppeling en scenario voor scenario de interacties te bestuderen, ontdekken we welke operaties, endpoints en data nodig zijn. De **som** van de koppelingbeschrijvingen levert de koppelvlakspecificatie per referentiecomponent op: de endpoints en operaties die dat component kan bieden, elk gegrond in een beschreven interactie.
 
-![Van scenario naar koppelvlakspecificatie: scenario's en latere behoeften leveren koppelingen op, die samen per component de koppelvlakspecificatie vormen](../src/diagrammen/uitgangspunten/van-scenario-naar-koppelvlakspecificatie.png)
+![Van scenario naar koppelvlakspecificatie: scenario's en latere behoeften leveren koppelingen op, die samen per component de koppelvlakspecificatie vormen](../../Algemeen/src/diagrammen/uitgangspunten/van-scenario-naar-koppelvlakspecificatie.png)
 
 De beschreven koppelingen zijn **niet uitputtend**. Nieuwe functionaliteit kan operaties vragen die niet uit de huidige scenario's naar voren komen. Voorbeeld: een studentkeuzesysteem dat namens een student onderwijs aanvraagt dat nog niet bestaat. Zo'n behoefte komt binnen als nieuw scenario met een eigen koppelingbeschrijving, en onderbouwt daarmee een nieuwe operatie op het koppelvlak. Het koppelvlak houdt die ruimte.
 

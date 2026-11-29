@@ -6,7 +6,7 @@ De gelaagde breakdown van de OKx-requirements: van de opdracht (Leren zonder Dre
 
 De plaat toont de opdracht (Leren zonder Drempels), de OKx-projectdoelen en de epics; onder elke epic hangen features en daaronder stories, als twee gestippelde verzamelknopen. De uitwerking per rij staat in de tabellen, uitgelegd in de leeswijzer hieronder. De plaat heeft geen klikbare knopen, dus de leeswijzer is de klikroute.
 
-![Van opdracht naar story: Leren zonder Drempels, de projectdoelen en de epics, met features en stories daaronder](../../Koppelvlakspecificaties/src/diagrammen/requirementsboom/van-opdracht-naar-story.png)
+![Van opdracht naar story: Leren zonder Drempels, de projectdoelen en de epics, met features en stories daaronder](../../Algemeen/src/diagrammen/requirementsboom/van-opdracht-naar-story.png)
 
 ## Requirementsleeswijzer
 
@@ -34,9 +34,9 @@ Elke rij draagt een id om naar te verwijzen (doel-0001, epic-0001, feature-0001,
 
 ## Aansluiting op de techniek
 
-![Aansluiting op de techniek: een story wordt ingevuld door een berichtstroom in een koppeling, die koppelvlakdiensten en endpoints inzet](../../Koppelvlakspecificaties/src/diagrammen/requirementsboom/aansluiting-op-de-techniek.png)
+![Aansluiting op de techniek: een story wordt ingevuld door een berichtstroom in een koppeling, die koppelvlakdiensten en endpoints inzet](../../Algemeen/src/diagrammen/requirementsboom/aansluiting-op-de-techniek.png)
 
-Een [koppeling](../../Koppelvlakspecificaties/Koppelingen/README.md) beschrijft welke berichtstromen erover lopen. De kolom Ingevuld door van een story wijst de stroom aan die haar realiseert; die stroom noemt de story terug. Een stroom zet [koppelvlakdiensten](../../Koppelvlakspecificaties/Koppelvlakdiensten/README.md) in, en elke dienst legt zijn verplichtingen en endpoints vast. Wie een featureset wil ondersteunen, implementeert de koppelingen waarvan de stromen de stories invullen, elk op een versie en in een rol.
+Een [koppeling](../../Algemeen/Koppelingen/README.md) beschrijft welke berichtstromen erover lopen. De kolom Ingevuld door van een story wijst de stroom aan die haar realiseert; die stroom noemt de story terug. Een stroom zet [koppelvlakdiensten](../../Algemeen/Koppelvlakdiensten/README.md) in, en elke dienst legt zijn verplichtingen en endpoints vast. Wie een featureset wil ondersteunen, implementeert de koppelingen waarvan de stromen de stories invullen, elk op een versie en in een rol.
 
 ## Bijdragen
 

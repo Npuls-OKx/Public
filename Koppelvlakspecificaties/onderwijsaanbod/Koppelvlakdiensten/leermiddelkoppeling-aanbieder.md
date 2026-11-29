@@ -8,7 +8,7 @@ Een component dat deze dienst implementeert:
 
 - kent de gelegde koppeling een eigen identiteit toe en serveert haar op die identiteit.
 - meldt dat de koppeling beschikbaar is, met de referentie en de specificatie waarop zij slaat.
-- blijft eigenaar: levert de referentie, niet de inhoud, in de melding ([U3](../../uitgangspunten.md#u3-resource-eigenaarschap)).
+- blijft eigenaar: levert de referentie, niet de inhoud, in de melding ([U3](../../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap)).
 
 ### Endpoints
 

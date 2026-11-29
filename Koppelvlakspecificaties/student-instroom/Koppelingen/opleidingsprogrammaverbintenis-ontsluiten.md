@@ -4,14 +4,14 @@ Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn opl
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Studentinformatiesysteem](../../Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
-| Afnemer | [Studentkeuzesysteem](../../Applicatiecomponenten/studentkeuzesysteem.md), [Leermanagementsysteem](../../Applicatiecomponenten/leermanagementsysteem.md) |
+| Aanbieder | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
+| Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md), [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
 | Afgeleid van | *Inschrijving op opleidingsprogramma*, applicatiedienst van het kernregistratiesysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-opleidingsprogrammaverbintenis-ontsluiten` |
 
-![Opleidingsprogrammaverbintenis ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/opleidingsprogrammaverbintenis-ontsluiten.png)
+![Opleidingsprogrammaverbintenis ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/opleidingsprogrammaverbintenis-ontsluiten.png)
 
 ## Verbintenistoestand melden
 
@@ -19,6 +19,6 @@ Doel: afnemers werken hun beeld van de verbintenis bij zonder op te halen. Trigg
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event-Carried State Transfer](../../Interactiepatronen/event-carried-state-transfer.md) | [verbintenistoestand-aanbieder](../Koppelvlakdiensten/verbintenistoestand-aanbieder.md), [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md) |
+| [Event-Carried State Transfer](../../../Algemeen/Interactiepatronen/event-carried-state-transfer.md) | [verbintenistoestand-aanbieder](../Koppelvlakdiensten/verbintenistoestand-aanbieder.md), [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md) |
 
 Endpoints: nog niet vastgelegd.

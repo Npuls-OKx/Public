@@ -152,7 +152,7 @@ def meelever_ingangen(pakket: pathlib.Path, manifest: dict, paden: list) -> list
     """Per bestand onder `meeleveren` het bronbestand en zijn naam in de zip.
 
     Een pad in `meeleveren` mag, net als een manifestpad, buiten de pakketmap wijzen:
-    de pakketten per interactieketen delen het LikeC4-model een map hoger. De naam in
+    de pakketten per interactieketen delen het LikeC4-model in Algemeen/. De naam in
     de zip volgt dan `uitvoerpad`, zonder de `../`.
     """
     ingangen = []

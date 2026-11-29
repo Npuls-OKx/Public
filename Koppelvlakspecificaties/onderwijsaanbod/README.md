@@ -2,7 +2,7 @@
 
 Deze specificatie beschrijft hoe een instelling haar onderwijsaanbod ontwerpt, plant en ontsluit. De keten begint bij het ontwerp in de curriculum-ontwerptool. Zij eindigt bij aanbod waarop een student zich kan aanmelden, en bij een leeromgeving die op de opleiding is ingericht. Een leverancier leest hier welke koppelingen een product voor deze keten nodig heeft.
 
-De keten heeft een eigen versie en komt los van de andere ketens uit. De aanmelding zelf en alles daarna vallen erbuiten: die staan in de keten [student-instroom](../student-instroom/README.md). Wat voor elke keten geldt, staat in de [uitgangspunten](../uitgangspunten.md), de [auth-standaard](../auth-standaard.md) en de [interactiepatronen](../Interactiepatronen/README.md).
+De keten heeft een eigen versie en komt los van de andere ketens uit. De aanmelding zelf en alles daarna vallen erbuiten: die staan in de keten [student-instroom](../student-instroom/README.md). Wat voor elke keten geldt, staat in de [uitgangspunten](../../Algemeen/uitgangspunten.md), de [auth-standaard](../../Algemeen/auth-standaard.md) en de [interactiepatronen](../../Algemeen/Interactiepatronen/README.md).
 
 ## Stromen
 
@@ -46,8 +46,8 @@ Deze diensten zijn in deze keten voor het eerst nodig. Ze staan daarom hier, ook
 | [planbaar-onderwijsaanbod](Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | [planbaar-onderwijsaanbod](Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) | Aanbod in het stadium tussen specificatie en rooster |
 | [leermiddelkoppeling](Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | [leermiddelkoppeling](Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | De gelegde koppeling naar leermiddelen |
 
-Uit het gedeelde deel gebruikt deze keten [afleverabonnement](../Koppelvlakdiensten/afleverabonnement-aanbieder.md) en [verwerkingsuitkomst](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), met de koppelingen [Afleverabonnement registreren](../Koppelingen/afleverabonnement-registreren.md) en [Reconciliatie](../Koppelingen/reconciliatie.md).
+Net als elke keten gebruikt deze keten [afleverabonnement](../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md) en [verwerkingsuitkomst](../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), met de koppelingen [Afleverabonnement registreren](../../Algemeen/Koppelingen/afleverabonnement-registreren.md) en [Reconciliatie](../../Algemeen/Koppelingen/reconciliatie.md).
 
 ## Applicatiecomponenten
 
-Aan deze keten doen vijf componenten mee: de [curriculum-ontwerptool](../Applicatiecomponenten/curriculum-ontwerptool.md), de [onderwijscatalogus](../Applicatiecomponenten/onderwijscatalogus.md), het [planningssysteem](../Applicatiecomponenten/planningssysteem.md), het [studentinformatiesysteem](../Applicatiecomponenten/studentinformatiesysteem.md) en het [leermanagementsysteem](../Applicatiecomponenten/leermanagementsysteem.md). Elke componentpagina toont het hele koppelvlak van dat systeem, over alle ketens heen.
+Aan deze keten doen vijf componenten mee: de [curriculum-ontwerptool](../../Algemeen/Applicatiecomponenten/curriculum-ontwerptool.md), de [onderwijscatalogus](../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md), het [planningssysteem](../../Algemeen/Applicatiecomponenten/planningssysteem.md), het [studentinformatiesysteem](../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) en het [leermanagementsysteem](../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md). Elke componentpagina toont het hele koppelvlak van dat systeem, over alle ketens heen.

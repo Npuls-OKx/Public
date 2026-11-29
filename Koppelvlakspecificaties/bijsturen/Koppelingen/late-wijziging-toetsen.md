@@ -4,14 +4,14 @@ Een specificatiewijziging na een afgeronde planning komt alleen in de planning t
 
 | Kenmerk | Waarde |
 |---|---|
-| Aanbieder | [Planningssysteem](../../Applicatiecomponenten/planningssysteem.md) |
-| Afnemer | [Onderwijscatalogus](../../Applicatiecomponenten/onderwijscatalogus.md) |
+| Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../Koppelingen/reconciliatie.md) |
+| Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-late-wijziging-toetsen` |
 
-![Late wijziging toetsen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../src/diagrammen/hoofdplaat/late-wijziging-toetsen.png)
+![Late wijziging toetsen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/late-wijziging-toetsen.png)
 
 ## Stories
 
@@ -25,10 +25,10 @@ Doel: een afgeronde planning beschermen tegen een wijziging die er ongecontrolee
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](../../Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](../../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
+- [webhook `verwerkingsuitkomst`](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
-![Acceptatietoets bij late wijziging: volgorde van de interacties](../../src/diagrammen/koppelingen/acceptatietoets-bij-late-wijziging.png)
+![Acceptatietoets bij late wijziging: volgorde van de interacties](../../../Algemeen/src/diagrammen/koppelingen/acceptatietoets-bij-late-wijziging.png)

@@ -15,8 +15,8 @@ Controleert de laagverwijzingen in Referentiemateriaal/requirementsboom/:
    met hun featurecel terugwijzen (of "geen").
 5. story -> berichtstroom: elke link uit de kolom "Ingevuld door" resolvet
    naar een kop in een koppeling van deze repository. Een koppeling staat in
-   een map Koppelingen/ ergens onder Koppelvlakspecificaties/: in de map van
-   haar interactieketen, of in het gedeelde deel.
+   een map Koppelingen/: onder Koppelvlakspecificaties/ in de map van haar
+   interactieketen, of in Algemeen/Koppelingen/ als elke keten haar gebruikt.
 6. Terugleiding: de Stories-tabel in de koppelingen is exact de
    inverse van de kolom "Ingevuld door" in stories.md (set-gelijkheid).
 
@@ -28,7 +28,7 @@ veilige kant); de featurecel vereist id en naam als linktekst.
 Gebruik: python3 scripts/validate-requirementsboom-navigatie.py [boom-map]
 Standaard: Referentiemateriaal/requirementsboom (koppelingen worden
 twee mappen hoger in elke map Koppelingen/ onder Koppelvlakspecificaties
-gezocht, en heten naar hun pad vanaf die map).
+en Algemeen gezocht, en heten naar hun pad vanaf de root).
 Exitcodes: 0 = schoon, 1 = problemen gevonden, 2 = pad niet gevonden.
 Testgevallen: python3 -m unittest discover -s tests -v.
 """
@@ -38,9 +38,12 @@ import sys
 
 KINDS = ("doel", "epic", "feature", "story")
 ID_RE = re.compile(r"^(?:%s)-\d{4}$" % "|".join(KINDS))
+# De mappen waaronder koppelingen staan: per keten, en wat elke keten gebruikt.
+KOPPELING_MAPPEN = ("Koppelvlakspecificaties", "Algemeen")
 ANCHOR_RE = re.compile(r'<a id="([^"]+)"></a>')
 STROOM_LINK_RE = re.compile(
-    r"\]\(\.\./\.\./Koppelvlakspecificaties/((?:[\w\-]+/)*Koppelingen/[\w\-]+\.md)#([\w\-]+)\)")
+    r"\]\(\.\./\.\./((?:%s)/(?:[\w\-]+/)*Koppelingen/[\w\-]+\.md)#([\w\-]+)\)"
+    % "|".join(KOPPELING_MAPPEN))
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$", re.MULTILINE)
 LINK_MARKUP_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 
@@ -182,16 +185,17 @@ def main() -> int:
                 f"!= terugwijzend {sorted(stories_backward.get(feature, []))}")
 
     # 5 en 6. story -> berichtstroom en de terugleiding in de koppelingen
-    ks_dir = os.path.normpath(os.path.join(tree_dir, "..", "..", "Koppelvlakspecificaties"))
+    root_dir = os.path.normpath(os.path.join(tree_dir, "..", ".."))
     total_links = sum(len(v) for v in requirement_links.values())
     ks_texts = {}
-    for folder, _, names in os.walk(ks_dir):
-        if os.path.basename(folder) != "Koppelingen":
-            continue
-        for name in names:
-            if name.endswith(".md"):
-                key = os.path.relpath(os.path.join(folder, name), ks_dir).replace(os.sep, "/")
-                ks_texts[key] = read_text(os.path.join(folder, name))
+    for map_ in KOPPELING_MAPPEN:
+        for folder, _, names in os.walk(os.path.join(root_dir, map_)):
+            if os.path.basename(folder) != "Koppelingen":
+                continue
+            for name in names:
+                if name.endswith(".md"):
+                    key = os.path.relpath(os.path.join(folder, name), root_dir).replace(os.sep, "/")
+                    ks_texts[key] = read_text(os.path.join(folder, name))
     if ks_texts:
         koppen = {name: {slug(strip_links(m.group(2)))
                          for m in HEADING_RE.finditer(content)}
@@ -219,7 +223,8 @@ def main() -> int:
                     f"terugleiding: {story} stories.md {sorted(requirement_links.get(story, []))} "
                     f"!= koppelingen {sorted(reverse.get(story, []))}")
     else:
-        problems.append(f"geen map Koppelingen gevonden onder {ks_dir}")
+        problems.append(f"geen map Koppelingen gevonden onder "
+                        f"{', '.join(KOPPELING_MAPPEN)} in {root_dir}")
 
     for problem in problems:
         print(problem)
