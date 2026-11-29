@@ -18,23 +18,23 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
-- [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md)
-- [verbintenistoestand-aanbieder](../Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
+- [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [resultaatstructuur-afnemer](../student-instroom/Koppelvlakdiensten/resultaatstructuur-afnemer.md)
+- [verbintenistoestand-aanbieder](../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer (SVS) |
-| [Resultaatstructuur ophalen](../Koppelingen/resultaatstructuur-ophalen.md) | Afnemer (SVS) |
-| [Inschrijfbaar aanbod ontsluiten](../Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
-| [Plaatsingsgroepen ontsluiten](../Koppelingen/plaatsingsgroepen-ontsluiten.md) | Aanbieder (KRS) |
-| [Opleidingsprogrammaverbintenis ontsluiten](../Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Aanbieder (KRS) |
-| [Keuzeverbintenis vastleggen](../Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |
-| [Onderwijseenheidverbintenis doorgeven](../Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Afnemer (SVS) |
-| [Planninggroepen met studenten ontsluiten](../Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Afnemer (KRS) |
-| [Toetsresultaat doorgeven](../Koppelingen/toetsresultaat-doorgeven.md) | Afnemer (SVS) |
-| [Nominaal template inrichten](../Koppelingen/nominaal-template-inrichten.md) | Aanbieder (SVS) |
-| [Examenplanwijziging toetsen](../Koppelingen/examenplanwijziging-toetsen.md) | Aanbieder (SVS) |
+| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer (SVS) |
+| [Resultaatstructuur ophalen](../student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Afnemer (SVS) |
+| [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
+| [Plaatsingsgroepen ontsluiten](../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Aanbieder (KRS) |
+| [Opleidingsprogrammaverbintenis ontsluiten](../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Aanbieder (KRS) |
+| [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |
+| [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Afnemer (SVS) |
+| [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Afnemer (KRS) |
+| [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Afnemer (SVS) |
+| [Nominaal template inrichten](../student-instroom/Koppelingen/nominaal-template-inrichten.md) | Aanbieder (SVS) |
+| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Aanbieder (SVS) |

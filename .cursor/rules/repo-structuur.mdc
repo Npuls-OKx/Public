@@ -28,26 +28,38 @@ Bouwt het ene pakket op het andere, dan legt het manifest dat vast onder
 tag van die versie, en de bouw faalt zodra het andere pakket doorschuift zonder dat iemand
 heeft vastgesteld of dat hier doorwerkt.
 
-## Binnen het releasepakket
+## Binnen de koppelvlakspecificaties
+
+Elke interactieketen krijgt een eigen map met een eigen `release.json`, en is daarmee een eigen releasepakket met een eigen versie. Binnen de map volgt de keten de bouwblokken van de productafbakening: de keten zelf, de koppelingen en de koppelvlakdiensten met hun endpoints. Wat voor elke keten geldt, staat buiten de ketenmappen.
 
 ```
 Koppelvlakspecificaties/
 ├── README.md                    instap: wat er staat en waar
-├── inleiding.md                 de inleiding van het releasedocument
-├── uitgangspunten.md            U1 t/m U11, gelden voor alles hieronder
+├── onderwijsaanbod/             een interactieketen, een eigen releasepakket
+│   ├── README.md                de keten: stromen, volgorde, diensten, componenten
+│   ├── Koppelingen/             de koppelingen die deze keten als eerste gebruikt
+│   ├── Koppelvlakdiensten/      de diensten die deze keten als eerste gebruikt
+│   ├── release.json             manifest: wat er in welke volgorde in de release komt
+│   └── koppelvlakspecificatie-onderwijsaanbod.md   gegenereerd releasedocument
+├── student-instroom/            idem
+├── bijsturen/                   idem
+├── nog-geen-keten/              koppelingen en diensten zonder uitgewerkte keten; gaan niet mee in een release
+├── inleiding.md                 de inleiding van elk releasedocument
+├── uitgangspunten.md            U1 t/m U11, gelden voor elke keten
 ├── auth-standaard.md            authenticatiemechanisme, geldt voor elk endpoint
-├── release-management.md        versiebeheer van dit pakket: de versie zit op de koppeling
+├── release-management.md        versiebeheer: de versie zit op de keten en op de koppeling
 ├── versiebeheer-in-de-praktijk.md  één versiesprong doorgerekend
-├── Applicatiecomponenten/       per component het koppelvlak: de optelsom van zijn koppelingen
-├── Koppelingen/                 per koppeling één document: één doel, één aanbieder, één OEAPI-profiel
-├── Koppelvlakdiensten/          per dienst de verplichtingen en endpoints
+├── Applicatiecomponenten/       per component het koppelvlak, over alle ketens heen
+├── Koppelingen/                 wat een koppeling is, het overzicht, en de koppelingen die elke keten gebruikt
+├── Koppelvlakdiensten/          wat een dienst is, het overzicht, en de diensten die elke keten gebruikt
 ├── Interactiepatronen/          de patronen, in rollen in plaats van systeemnamen
 ├── src/likec4-model/            het LikeC4-model, bron van de diagrammen
-├── src/diagrammen/              de gerenderde platen, per categorie
-└── release.json                 manifest: wat er in welke volgorde in de release komt
+└── src/diagrammen/              de gerenderde platen, per categorie
 ```
 
-Een **koppeling** is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer, afgeleid van een applicatiedienst uit de domeinarchitectuur. Een **koppelvlak** is de verzameling koppelingen die één component raken. De koppelvlakspecificatie is dus de optelsom van de koppelingen, en daarom zitten de koppelingen ín het koppelvlakspecificatie-pakket.
+**Een bouwblok woont bij de keten die het als eerste gebruikt.** Gebruikt een latere keten dezelfde koppeling of dienst, dan verwijst die ernaar en neemt het document op in haar eigen `release.json`; er komt geen kopie. Alleen wat elke keten nodig heeft, zoals afleverabonnementen en reconciliatie, staat in het gedeelde deel.
+
+Een **koppeling** is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer, afgeleid van een applicatiedienst uit de domeinarchitectuur. Een **koppelvlak** is de verzameling koppelingen die één component raken. Een **interactieketen** is de reeks stromen tussen componenten die samen één proces van de instelling dragen, zoals het ontwerpen en ontsluiten van onderwijsaanbod. Elke stroom van een keten wordt gerealiseerd door een of meer koppelingen.
 
 Payloads staan **eenmaal centraal**, als JSON Schema in de [informatie- en gegevensmodellen](../../Informatie-en-gegevensmodellen/README.md). Per afnemer legt een **gebruiksprofiel** daar vast welke onderdelen hij gebruikt. Kopieer nooit een payload naar een koppeling omdat je er net iets anders mee wilt.
 
@@ -65,6 +77,6 @@ Referentiemateriaal/
 
 ## Vaste gewoonten
 
-- **Een nieuwe koppeling spiegel je aan een bestaande.** Er is geen template; de koppelingen in `Koppelingen/` hebben allemaal dezelfde opbouw, en [`/nieuwe-specificatie`](../commands/nieuwe-specificatie.md) noemt wat er verder bij hoort.
+- **Een nieuwe koppeling spiegel je aan een bestaande.** Er is geen template; de koppelingen in de mappen `Koppelingen/` hebben allemaal dezelfde opbouw, en [`/nieuwe-specificatie`](../commands/nieuwe-specificatie.md) noemt wat er verder bij hoort.
 - **Elke map heeft een README** die zegt wat erin staat en in welke volgorde je het leest. Maak je een nieuw document, werk dan de index van de bovenliggende README bij.
 - **Afbeeldingen staan in een `img/` naast het document** dat ze gebruikt, niet in een centrale beeldmap. Verhuist het document, dan verhuizen de afbeeldingen mee. Uitzondering: de platen van de koppelvlakspecificatie komen uit het LikeC4-model en staan in `Koppelvlakspecificaties/src/diagrammen/<categorie>/` ([diagrammen](diagrammen.mdc)).

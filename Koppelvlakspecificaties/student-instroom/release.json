@@ -1,0 +1,92 @@
+{
+  "$comment": "Manifest van de koppelvlakspecificatie van één interactieketen. Elke keten is een eigen releasepakket met een eigen versie. Documenten van deze keten staan in deze map; wat de keten uit een andere keten of uit het gedeelde deel gebruikt, staat er met ../ bij. Zie scripts/README.md voor wat een manifest kan en Algemeen/release-management/Release-management-algemeen.md voor het releaseproces.",
+  "naam": "Koppelvlakspecificatie student-instroom",
+  "bestandsnaam": "koppelvlakspecificatie-student-instroom",
+  "versie": "0.0.1",
+  "omschrijving": "Wat er tussen systemen gebeurt van de aanmelding van een student tot de start van de opleiding.",
+  "afhankelijkheden": [
+    {
+      "pakket": "../../Informatie-en-gegevensmodellen",
+      "versie": "0.1.0"
+    }
+  ],
+  "meeleveren": [
+    "../src/likec4-model"
+  ],
+  "documenten": [
+    "../inleiding.md",
+    {
+      "inhoudsopgave": true
+    },
+    "README.md",
+    {
+      "sectie": "Requirementsboom",
+      "inleiding": "../../Referentiemateriaal/requirementsboom/README.md",
+      "documenten": [
+        "../../Referentiemateriaal/requirementsboom/opdracht.md",
+        "../../Referentiemateriaal/requirementsboom/epics.md",
+        "../../Referentiemateriaal/requirementsboom/features.md",
+        "../../Referentiemateriaal/requirementsboom/stories.md"
+      ]
+    },
+    {
+      "sectie": "Applicatiecomponenten",
+      "inleiding": "../Applicatiecomponenten/README.md",
+      "documenten": [
+        "../Applicatiecomponenten/studentinformatiesysteem.md",
+        "../Applicatiecomponenten/studentkeuzesysteem.md",
+        "../Applicatiecomponenten/planningssysteem.md",
+        "../Applicatiecomponenten/roostersysteem.md",
+        "../Applicatiecomponenten/leermanagementsysteem.md",
+        "../Applicatiecomponenten/onderwijscatalogus.md"
+      ]
+    },
+    {
+      "sectie": "Koppelingen",
+      "inleiding": "../Koppelingen/README.md",
+      "documenten": [
+        "Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md",
+        "Koppelingen/plaatsingsgroepen-ontsluiten.md",
+        "Koppelingen/planninggroepen-ontsluiten.md",
+        "Koppelingen/leergelegenheden-roosteren.md",
+        "Koppelingen/geroosterde-leergelegenheden-ontsluiten.md",
+        "Koppelingen/resultaatstructuur-ophalen.md",
+        "Koppelingen/nominaal-template-inrichten.md",
+        "../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md",
+        "../Koppelingen/afleverabonnement-registreren.md",
+        "../Koppelingen/reconciliatie.md"
+      ]
+    },
+    {
+      "sectie": "Koppelvlakdiensten",
+      "inleiding": "../Koppelvlakdiensten/README.md",
+      "documenten": [
+        "Koppelvlakdiensten/verbintenistoestand-aanbieder.md",
+        "Koppelvlakdiensten/verbintenistoestand-afnemer.md",
+        "Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md",
+        "Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md",
+        "Koppelvlakdiensten/resultaatstructuur-aanbieder.md",
+        "Koppelvlakdiensten/resultaatstructuur-afnemer.md",
+        "../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md",
+        "../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md",
+        "../Koppelvlakdiensten/afleverabonnement-aanbieder.md",
+        "../Koppelvlakdiensten/afleverabonnement-afnemer.md",
+        "../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md",
+        "../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md"
+      ]
+    },
+    {
+      "sectie": "Interactiepatronen",
+      "inleiding": "../Interactiepatronen/README.md",
+      "documenten": [
+        "../Interactiepatronen/event-notification.md",
+        "../Interactiepatronen/event-carried-state-transfer.md",
+        "../Interactiepatronen/asynchronous-request-reply.md",
+        "../Interactiepatronen/request-reply.md",
+        "../Interactiepatronen/subscription-registration.md"
+      ]
+    },
+    "../auth-standaard.md",
+    "../uitgangspunten.md"
+  ]
+}

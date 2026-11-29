@@ -14,14 +14,14 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [geroosterd-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md)
+- [geroosterd-onderwijsaanbod-aanbieder](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Planninggroepen ontsluiten](../Koppelingen/planninggroepen-ontsluiten.md) | Afnemer |
-| [Plaatsing op lesgelegenheid aanvragen](../Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Aanbieder |
-| [Leergelegenheden roosteren](../Koppelingen/leergelegenheden-roosteren.md) | Aanbieder |
-| [Geroosterde leergelegenheden ontsluiten](../Koppelingen/geroosterde-leergelegenheden-ontsluiten.md) | Aanbieder |
-| [Planninggroepen met studenten ontsluiten](../Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Aanbieder |
+| [Planninggroepen ontsluiten](../student-instroom/Koppelingen/planninggroepen-ontsluiten.md) | Afnemer |
+| [Plaatsing op lesgelegenheid aanvragen](../nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Aanbieder |
+| [Leergelegenheden roosteren](../student-instroom/Koppelingen/leergelegenheden-roosteren.md) | Aanbieder |
+| [Geroosterde leergelegenheden ontsluiten](../student-instroom/Koppelingen/geroosterde-leergelegenheden-ontsluiten.md) | Aanbieder |
+| [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Aanbieder |

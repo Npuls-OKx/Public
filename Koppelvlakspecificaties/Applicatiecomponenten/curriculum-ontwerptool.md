@@ -9,10 +9,10 @@ Hoe de curriculum-ontwerptool en de catalogus zich tot elkaar verhouden is wel a
 Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdiensten/README.md):
 
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [onderwijsspecificatie-inname-afnemer](../Koppelvlakdiensten/onderwijsspecificatie-inname-afnemer.md)
+- [onderwijsspecificatie-inname-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-afnemer.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Specificatie ter vaststelling aanbieden](../Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Afnemer |
+| [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Afnemer |

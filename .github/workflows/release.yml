@@ -7,7 +7,8 @@ name: Releasepakket
 # store. Deze workflow automatiseert het bouwen en klaarzetten; het publiceren blijft een
 # handeling van een mens, zodat de QA-stap niet wordt overgeslagen.
 #
-# Een pakket is een map met een release.json; de workflow zoekt ze zelf op. Een nieuw
+# Een pakket is een map met een release.json, ook een map per interactieketen onder
+# Koppelvlakspecificaties/; de workflow zoekt ze zelf op. Een nieuw
 # pakket toevoegen vraagt dus geen wijziging hier. Elk pakket draagt een eigen versie en
 # een eigen tag, want elk pakket heeft een eigen ritme en eigen afnemers.
 #
@@ -53,7 +54,7 @@ jobs:
             fi
             lijst=$(jq -cn --arg p "$GEVRAAGD" '[$p]')
           else
-            lijst=$(find . -mindepth 2 -maxdepth 2 -name release.json -printf '%h\n' \
+            lijst=$(find . -mindepth 2 -maxdepth 3 -name release.json -not -path './node_modules/*' -printf '%h\n' \
               | sed 's|^\./||' | sort | jq -R . | jq -cs .)
           fi
           if [ "$lijst" = "[]" ]; then

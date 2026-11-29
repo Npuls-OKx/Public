@@ -19,7 +19,7 @@ import unittest
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO_ROOT, "scripts", "validate-requirementsboom-navigatie.py")
 TREE_DIR = os.path.join(REPO_ROOT, "Referentiemateriaal", "requirementsboom")
-KS_DIR = os.path.join(REPO_ROOT, "Koppelvlakspecificaties", "Koppelingen")
+KS_DIR = os.path.join(REPO_ROOT, "Koppelvlakspecificaties")
 
 
 def run_validator(tree_dir: str) -> tuple[int, str]:
@@ -30,10 +30,15 @@ def run_validator(tree_dir: str) -> tuple[int, str]:
 
 
 def copy_tree(tmp: str) -> str:
-    """Kopieer boom en koppelingen in de echte mappenstructuur."""
+    """Kopieer boom en koppelvlakspecificaties in de echte mappenstructuur.
+
+    De koppelingen staan in een map per interactieketen; de platen in src/ doen
+    voor de controle niet mee en blijven achter.
+    """
     boom = os.path.join(tmp, "Referentiemateriaal", "requirementsboom")
     shutil.copytree(TREE_DIR, boom)
-    shutil.copytree(KS_DIR, os.path.join(tmp, "Koppelvlakspecificaties", "Koppelingen"))
+    shutil.copytree(KS_DIR, os.path.join(tmp, "Koppelvlakspecificaties"),
+                    ignore=shutil.ignore_patterns("src"))
     return boom
 
 
@@ -91,7 +96,7 @@ class BrokenTreeTest(unittest.TestCase):
             self.assertIn(expected_fragment, output)
 
     BOOM = "Referentiemateriaal/requirementsboom/"
-    IP = "Koppelvlakspecificaties/Koppelingen/"
+    IP = "Koppelvlakspecificaties/bijsturen/Koppelingen/"
 
     def test_given_removed_anchor_when_validated_then_dead_link_reported(self):
         self.assert_break_detected(
@@ -147,23 +152,33 @@ class BrokenTreeTest(unittest.TestCase):
         # Terugleiding: de Stories-tabel noemt de story niet meer.
         self.assert_break_detected(
             self.IP + "late-wijziging-toetsen.md",
-            "| [story-0002](../../Referentiemateriaal/requirementsboom/stories.md#story-0002) |",
+            "| [story-0002](../../../Referentiemateriaal/requirementsboom/stories.md#story-0002) |",
             "| geen |", "terugleiding")
 
     def test_given_backlink_to_unrelated_story_when_validated_then_mismatch(self):
         # Terugleiding: de Stories-tabel noemt een story die niet terugwijst.
         self.assert_break_detected(
             self.IP + "late-wijziging-toetsen.md",
-            "[story-0002](../../Referentiemateriaal/requirementsboom/stories.md#story-0002)",
-            "[story-0009](../../Referentiemateriaal/requirementsboom/stories.md#story-0009)",
+            "[story-0002](../../../Referentiemateriaal/requirementsboom/stories.md#story-0002)",
+            "[story-0009](../../../Referentiemateriaal/requirementsboom/stories.md#story-0009)",
             "terugleiding")
+
+    def test_given_requirement_link_into_other_keten_folder_when_validated_then_unknown(self):
+        # Een koppeling staat in de map van haar interactieketen. Wijst een story
+        # naar dezelfde bestandsnaam in de map van een andere keten, dan bestaat
+        # die koppeling daar niet.
+        self.assert_break_detected(
+            self.BOOM + "stories.md",
+            "Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md#",
+            "Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/late-wijziging-toetsen.md#",
+            "wijst naar onbekende")
 
     def test_given_requirement_link_removed_from_story_when_validated_then_orphan_backlink(self):
         # Terugleiding, omgekeerde tak: stories.md wijst de berichtstroom niet
         # meer aan, terwijl de Stories-tabel de story blijft noemen.
         self.assert_break_detected(
             self.BOOM + "stories.md",
-            "[Acceptatietoets bij late wijziging](../../Koppelvlakspecificaties/Koppelingen/"
+            "[Acceptatietoets bij late wijziging](../../Koppelvlakspecificaties/bijsturen/Koppelingen/"
             "late-wijziging-toetsen.md#acceptatietoets-bij-late-wijziging)",
             "geen", "terugleiding")
 

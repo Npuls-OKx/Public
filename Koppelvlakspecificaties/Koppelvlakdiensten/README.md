@@ -8,22 +8,24 @@ Een aanbieder zorgt dat hij een gegeven of een functionaliteit levert; een afnem
 
 Met welk patroon een dienst wordt gebruikt is een keuze van de berichtstroom die hem inzet, niet een eigenschap van de dienst.
 
-| Aanbieder | Afnemer | Waarover |
-|---|---|---|
-| [onderwijsspecificatiestructuur](onderwijsspecificatiestructuur-aanbieder.md) | [onderwijsspecificatiestructuur](onderwijsspecificatiestructuur-afnemer.md) | De vastgestelde specificatiestructuur met haar versies |
-| [onderwijsspecificatie-inname](onderwijsspecificatie-inname-aanbieder.md) | [onderwijsspecificatie-inname](onderwijsspecificatie-inname-afnemer.md) | Een elders ontworpen specificatie vaststellen en opnemen |
-| [keuzeregelset](keuzeregelset-aanbieder.md) | [keuzeregelset](keuzeregelset-afnemer.md) | De regels die keuzeruimte begrenzen, los van de items |
-| [planbaar-onderwijsaanbod](planbaar-onderwijsaanbod-aanbieder.md) | [planbaar-onderwijsaanbod](planbaar-onderwijsaanbod-afnemer.md) | Aanbod in het stadium tussen specificatie en rooster |
-| [onderwijsaanbod-zoekvraag](onderwijsaanbod-zoekvraag-aanbieder.md) | [onderwijsaanbod-zoekvraag](onderwijsaanbod-zoekvraag-afnemer.md) | Aanbod doorzoeken op criteria uit de leervraag |
-| [onderwijsaanbod-haalbaarheidstoets](onderwijsaanbod-haalbaarheidstoets-aanbieder.md) | [onderwijsaanbod-haalbaarheidstoets](onderwijsaanbod-haalbaarheidstoets-afnemer.md) | Een voorstel beoordelen vóór vastlegging |
-| [geroosterd-onderwijsaanbod](geroosterd-onderwijsaanbod-aanbieder.md) | [geroosterd-onderwijsaanbod](geroosterd-onderwijsaanbod-afnemer.md) | Aanbod in het laatste stadium, per periode |
-| [kiesbaarheidsbepaling](kiesbaarheidsbepaling-aanbieder.md) | [kiesbaarheidsbepaling](kiesbaarheidsbepaling-afnemer.md) | Wat een student op elk niveau mag kiezen |
-| [verbintenistoestand](verbintenistoestand-aanbieder.md) | [verbintenistoestand](verbintenistoestand-afnemer.md) | De toestand van de onderwijsverbintenis per niveau |
-| [resultaatstructuur](resultaatstructuur-aanbieder.md) | [resultaatstructuur](resultaatstructuur-afnemer.md) | Toetsonderdelen, weging en aggregatie |
-| [behaalde-leeruitkomst](behaalde-leeruitkomst-aanbieder.md) | [behaalde-leeruitkomst](behaalde-leeruitkomst-afnemer.md) | Wat een student heeft behaald, met bewijsvoering |
-| [leermiddelkoppeling](leermiddelkoppeling-aanbieder.md) | [leermiddelkoppeling](leermiddelkoppeling-afnemer.md) | De gelegde koppeling naar leermiddelen |
-| [verwerkingsuitkomst](verwerkingsuitkomst-aanbieder.md) | [verwerkingsuitkomst](verwerkingsuitkomst-afnemer.md) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
-| [afleverabonnement](afleverabonnement-aanbieder.md) | [afleverabonnement](afleverabonnement-afnemer.md) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
+Een dienst staat in de map van de interactieketen die hem als eerste nodig heeft; een latere keten verwijst ernaar. Hier staan alleen de diensten die elke keten gebruikt.
+
+| Interactieketen | Aanbieder | Afnemer | Waarover |
+|---|---|---|---|
+| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [onderwijsspecificatiestructuur](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md) | [onderwijsspecificatiestructuur](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | De vastgestelde specificatiestructuur met haar versies |
+| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [onderwijsspecificatie-inname](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md) | [onderwijsspecificatie-inname](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-afnemer.md) | Een elders ontworpen specificatie vaststellen en opnemen |
+| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [planbaar-onderwijsaanbod](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | [planbaar-onderwijsaanbod](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) | Aanbod in het stadium tussen specificatie en rooster |
+| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [leermiddelkoppeling](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | [leermiddelkoppeling](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | De gelegde koppeling naar leermiddelen |
+| [Student-instroom](../student-instroom/README.md) | [geroosterd-onderwijsaanbod](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md) | [geroosterd-onderwijsaanbod](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md) | Aanbod in het laatste stadium, per periode |
+| [Student-instroom](../student-instroom/README.md) | [verbintenistoestand](../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md) | [verbintenistoestand](../student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md) | De toestand van de onderwijsverbintenis per niveau |
+| [Student-instroom](../student-instroom/README.md) | [resultaatstructuur](../student-instroom/Koppelvlakdiensten/resultaatstructuur-aanbieder.md) | [resultaatstructuur](../student-instroom/Koppelvlakdiensten/resultaatstructuur-afnemer.md) | Toetsonderdelen, weging en aggregatie |
+| Gedeeld | [verwerkingsuitkomst](verwerkingsuitkomst-aanbieder.md) | [verwerkingsuitkomst](verwerkingsuitkomst-afnemer.md) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
+| Gedeeld | [afleverabonnement](afleverabonnement-aanbieder.md) | [afleverabonnement](afleverabonnement-afnemer.md) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
+| [Nog geen keten](../nog-geen-keten/README.md) | [keuzeregelset](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-aanbieder.md) | [keuzeregelset](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-afnemer.md) | De regels die keuzeruimte begrenzen, los van de items |
+| [Nog geen keten](../nog-geen-keten/README.md) | [onderwijsaanbod-zoekvraag](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-zoekvraag-aanbieder.md) | [onderwijsaanbod-zoekvraag](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-zoekvraag-afnemer.md) | Aanbod doorzoeken op criteria uit de leervraag |
+| [Nog geen keten](../nog-geen-keten/README.md) | [onderwijsaanbod-haalbaarheidstoets](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-haalbaarheidstoets-aanbieder.md) | [onderwijsaanbod-haalbaarheidstoets](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-haalbaarheidstoets-afnemer.md) | Een voorstel beoordelen vóór vastlegging |
+| [Nog geen keten](../nog-geen-keten/README.md) | [kiesbaarheidsbepaling](../nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-aanbieder.md) | [kiesbaarheidsbepaling](../nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-afnemer.md) | Wat een student op elk niveau mag kiezen |
+| [Nog geen keten](../nog-geen-keten/README.md) | [behaalde-leeruitkomst](../nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-aanbieder.md) | [behaalde-leeruitkomst](../nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-afnemer.md) | Wat een student heeft behaald, met bewijsvoering |
 
 ## Wat op elke dienst drukt
 

@@ -89,7 +89,7 @@ jobs:
         # opgesomd, zodat een nieuw pakket hier geen wijziging vraagt.
         run: |
           set -euo pipefail
-          find . -mindepth 2 -maxdepth 2 -name release.json -printf '%h\n' \
+          find . -mindepth 2 -maxdepth 3 -name release.json -not -path './node_modules/*' -printf '%h\n' \
             | sed 's|^\./||' | sort | while read -r pakket; do
               echo "::group::${pakket}"
               python3 scripts/build-release.py "$pakket" --alleen-controle

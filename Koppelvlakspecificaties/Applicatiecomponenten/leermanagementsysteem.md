@@ -1,6 +1,6 @@
 # Leermanagementsysteem (LMS)
 
-Het leermanagementsysteem is de online leeromgeving waarin de student het onderwijs volgt. Het neemt de onderwijsspecificatiestructuur van de catalogus over, inclusief de inhoudsvelden van de leeruitkomsten die het aan de student toont, en richt daarmee de leeromgeving in. Het bezit de leermiddelkoppeling, de koppeling tussen leermiddelgroepen en specificatie ([U3](../uitgangspunten.md#u3-resource-eigenaarschap)), en meldt die terug aan de catalogus. Kiesbaarheid is niet zijn domein: in [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) laat het de regelsets liggen ([gebruiksprofielen](../../Informatie-en-gegevensmodellen/gebruiksprofielen.md)).
+Het leermanagementsysteem is de online leeromgeving waarin de student het onderwijs volgt. Het neemt de onderwijsspecificatiestructuur van de catalogus over, inclusief de inhoudsvelden van de leeruitkomsten die het aan de student toont, en richt daarmee de leeromgeving in. Het bezit de leermiddelkoppeling, de koppeling tussen leermiddelgroepen en specificatie ([U3](../uitgangspunten.md#u3-resource-eigenaarschap)), en meldt die terug aan de catalogus. Kiesbaarheid is niet zijn domein: in [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) laat het de regelsets liggen ([gebruiksprofielen](../../Informatie-en-gegevensmodellen/gebruiksprofielen.md)).
 
 ## Koppelvlak
 
@@ -18,19 +18,19 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [leermiddelkoppeling-aanbieder](../Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md)
-- [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
-- [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md)
+- [leermiddelkoppeling-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md)
+- [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [verbintenistoestand-afnemer](../student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
-| [Specificatiestatus volgen](../Koppelingen/specificatiestatus-volgen.md) | Afnemer |
-| [Opleidingsprogrammaverbintenis ontsluiten](../Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Afnemer |
-| [Verbintenis en planninggroep doorgeven](../Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Afnemer |
-| [Leeromgeving inrichten](../Koppelingen/leeromgeving-inrichten.md) | Aanbieder |
-| [Leeromgeving bijwerken](../Koppelingen/leeromgeving-bijwerken.md) | Aanbieder |
-| [Toetsresultaat doorgeven](../Koppelingen/toetsresultaat-doorgeven.md) | Aanbieder |
+| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
+| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Afnemer |
+| [Opleidingsprogrammaverbintenis ontsluiten](../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Afnemer |
+| [Verbintenis en planninggroep doorgeven](../nog-geen-keten/Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Afnemer |
+| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Aanbieder |
+| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Aanbieder |
+| [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Aanbieder |

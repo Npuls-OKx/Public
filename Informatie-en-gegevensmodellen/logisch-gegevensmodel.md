@@ -254,7 +254,7 @@ erDiagram
 
 ## Specificatie en opleidingsaanbod
 
-De begrippen uit het semantisch kader en hun relaties, in de context van dit proces. Links de wereld van OC (specificeren), rechts die van P (instantiëren); de koppelingen [Onderwijsspecificatie ophalen](../Koppelvlakspecificaties/Koppelingen/onderwijsspecificatie-ophalen.md) en [Opleidingsaanbod aanmaken](../Koppelvlakspecificaties/Koppelingen/opleidingsaanbod-aanmaken.md) verbinden ze via de verwijzing "instantieert".
+De begrippen uit het semantisch kader en hun relaties, in de context van dit proces. Links de wereld van OC (specificeren), rechts die van P (instantiëren); de koppelingen [Onderwijsspecificatie ophalen](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) en [Opleidingsaanbod aanmaken](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) verbinden ze via de verwijzing "instantieert".
 
 ```mermaid
 erDiagram

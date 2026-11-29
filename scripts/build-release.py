@@ -119,6 +119,20 @@ def slug(tekst: str) -> str:
     return tekst.replace(" ", "-")
 
 
+def repo_wortel(pakket: pathlib.Path) -> pathlib.Path:
+    """De map van het repository waarin het pakket staat.
+
+    Een pakket per interactieketen staat een map dieper dan de andere pakketten
+    (Koppelvlakspecificaties/<keten>/). De wortel is daarom de dichtstbijzijnde map
+    met een .git, en zonder die map de map boven het pakket.
+    """
+    pad = pakket.resolve()
+    for map_ in (pad, *pad.parents):
+        if (map_ / ".git").exists():
+            return map_
+    return pad.parent
+
+
 def doc_slug(relatief_pad: str) -> str:
     """Uniek voorvoegsel per document, afgeleid van het pad binnen het pakket."""
     return re.sub(r"[^\w]+", "-", relatief_pad[:-3] if relatief_pad.endswith(".md") else relatief_pad).strip("-").lower()
@@ -132,6 +146,28 @@ def uitvoerpad(doc: str) -> str:
     waarna het document onder zijn eigen mapnaam uit het repository staat.
     """
     return "/".join(deel for deel in doc.split("/") if deel != "..")
+
+
+def meelever_ingangen(pakket: pathlib.Path, manifest: dict, paden: list) -> list:
+    """Per bestand onder `meeleveren` het bronbestand en zijn naam in de zip.
+
+    Een pad in `meeleveren` mag, net als een manifestpad, buiten de pakketmap wijzen:
+    de pakketten per interactieketen delen het LikeC4-model een map hoger. De naam in
+    de zip volgt dan `uitvoerpad`, zonder de `../`.
+    """
+    ingangen = []
+    for extra in manifest.get("meeleveren", []):
+        bron = pakket / extra
+        if bron.is_dir():
+            for bestand in sorted(bron.rglob("*")):
+                relatief = os.path.relpath(bestand, pakket).replace(os.sep, "/")
+                # Een document uit het manifest zit al als docx in de zip; de
+                # markdown-bron er dan naast leggen levert twee versies op.
+                if bestand.is_file() and relatief not in paden:
+                    ingangen.append((bestand, uitvoerpad(relatief)))
+        elif bron.is_file():
+            ingangen.append((bron, uitvoerpad(extra)))
+    return ingangen
 
 
 def maskeer_codeblokken(inhoud: str):
@@ -422,7 +458,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
         pin = next((g for g in gepind
                     if doelpad == g["map"] or g["map"] in doelpad.parents), None)
         if pin is not None:
-            vanaf_root = doelpad.relative_to(pakket.resolve().parent).as_posix()
+            vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
             url = f"{repo_url}/blob/{pin['tag']}/{vanaf_root}".replace(" ", "%20")
             return f"[{tekst}]({url}#{anchor})" if anchor else f"[{tekst}]({url})"
 
@@ -438,7 +474,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
             return f"[{tekst}](#{nieuw})"
 
         try:
-            doelpad.relative_to(pakket.resolve().parent)
+            doelpad.relative_to(repo_wortel(pakket))
         except ValueError:
             return m.group(0)
 
@@ -453,7 +489,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
 
         # Losse documenten: naar GitHub, want zo'n URL blijft werken waar een relatief
         # pad in een docx niets betekent.
-        vanaf_root = doelpad.relative_to(pakket.resolve().parent).as_posix()
+        vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
         url = f"{repo_url}/blob/{ref}/{vanaf_root}".replace(" ", "%20")
         return f"[{tekst}]({url}#{anchor})" if anchor else f"[{tekst}]({url})"
 
@@ -610,7 +646,7 @@ def naar_github_urls(bundel: str, pakket: pathlib.Path, repo_url: str, ref: str)
         pad, _, anchor = doel.partition("#")
         doelpad = (pakket / pad.strip("<>").replace("%20", " ")).resolve()
         try:
-            vanaf_root = doelpad.relative_to(pakket.resolve().parent).as_posix()
+            vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
         except ValueError:
             return m.group(0)
         url = f"{repo_url}/blob/{ref}/{vanaf_root}".replace(" ", "%20")
@@ -1089,17 +1125,8 @@ def main(argv: list) -> int:
                 ])
                 tabellen_laten_meebewegen(docx)
                 z.write(docx, uitvoerpad(doc)[:-3] + ".docx")
-            for extra in manifest.get("meeleveren", []):
-                bron = pakket / extra
-                if bron.is_dir():
-                    for bestand in sorted(bron.rglob("*")):
-                        naam = bestand.relative_to(pakket).as_posix()
-                        # Een document uit het manifest zit al als docx in de zip; de
-                        # markdown-bron er dan naast leggen levert twee versies op.
-                        if bestand.is_file() and naam not in paden:
-                            z.write(bestand, naam)
-                elif bron.is_file():
-                    z.write(bron, extra)
+            for bestand, naam in meelever_ingangen(pakket, manifest, paden):
+                z.write(bestand, naam)
         print(f"  {zip_pad.name}")
 
     if args.alleen_controle:

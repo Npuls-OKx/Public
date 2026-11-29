@@ -1,27 +1,36 @@
 # Koppelvlakspecificaties
 
-Het releasepakket **koppelvlakspecificatie**. De inhoudelijke inleiding staat in [inleiding.md](inleiding.md); die gaat mee in het gebouwde document. Deze README beschrijft de map en gaat niet mee: een gereleased document kent de repostructuur niet.
+De koppelvlakspecificaties, met een eigen specificatie per interactieketen. Een interactieketen is de reeks stromen tussen systemen die samen één proces van een instelling dragen, zoals het ontwerpen en ontsluiten van onderwijsaanbod. Elke keten is een eigen releasepakket met een eigen versie. Deze README beschrijft de map en gaat niet mee in een release: een gereleased document kent de repostructuur niet.
 
-## Wat staat waar
+## De interactieketens
+
+| Keten | Wat zij beschrijft | Releasedocument |
+|---|---|---|
+| [Onderwijsaanbod](onderwijsaanbod/README.md) | Van het ontwerp van een opleiding tot aanbod waarop een student zich kan aanmelden | [koppelvlakspecificatie-onderwijsaanbod.md](onderwijsaanbod/koppelvlakspecificatie-onderwijsaanbod.md) |
+| [Student-instroom](student-instroom/README.md) | Van de aanmelding van een student tot de start van de opleiding | [koppelvlakspecificatie-student-instroom.md](student-instroom/koppelvlakspecificatie-student-instroom.md) |
+| [Bijsturen](bijsturen/README.md) | Planning, aanbod en rooster bijsturen tijdens het jaar | [koppelvlakspecificatie-bijsturen.md](bijsturen/koppelvlakspecificatie-bijsturen.md) |
+
+Elke ketenmap volgt dezelfde bouwblokken: de keten zelf in de README, de koppelingen en de koppelvlakdiensten met hun endpoints. Een bouwblok staat bij de keten die het als eerste gebruikt; een latere keten verwijst ernaar. Het releasedocument is **gegenereerd** uit de `release.json` in de ketenmap: bouw opnieuw in plaats van het met de hand te wijzigen.
+
+Koppelingen en diensten die nog bij geen uitgewerkte keten horen, staan in [nog-geen-keten/](nog-geen-keten/README.md). Ze gaan in geen release mee.
+
+## Wat voor elke keten geldt
 
 | Waar | Wat erin staat |
 |---|---|
-| [koppelvlakspecificatie.md](koppelvlakspecificatie.md) | Het volledige releasedocument als markdown. **Gegenereerd**: bouw opnieuw in plaats van het met de hand te wijzigen |
-| [inleiding.md](inleiding.md) | De inleiding van het releasedocument: context, kernbegrippen, leeswijzer en afkortingen |
-| [`../Referentiemateriaal/requirementsboom/`](../Referentiemateriaal/requirementsboom/) | De requirementsboom: opdracht, epics, features en stories. Staat buiten deze map en gaat wel mee in het gebouwde document |
-| [`Applicatiecomponenten/`](Applicatiecomponenten/) | Per systeem het koppelvlak: de koppelvlakdiensten die het implementeert en de koppelingen waarin het optreedt |
-| [`Koppelingen/`](Koppelingen/) | Per koppeling het doel, de aanbieder en de afnemer, de applicatiedienst waarvan zij is afgeleid, de stories die zij invult en de berichtstromen met hun sequentiediagrammen |
-| [`Koppelvlakdiensten/`](Koppelvlakdiensten/) | Per koppelvlakdienst wat een component implementeert, met de endpoints, en welke koppelingen hem inzetten |
-| [`Interactiepatronen/`](Interactiepatronen/) | De patronen waarmee een uitwisseling wordt gerealiseerd, in rollen in plaats van systeemnamen |
+| [inleiding.md](inleiding.md) | De inleiding van elk releasedocument: context, kernbegrippen, leeswijzer en afkortingen |
+| [uitgangspunten.md](uitgangspunten.md) | U1 tot en met U11, de aannames onder alles |
 | [auth-standaard.md](auth-standaard.md) | De authenticatie die voor elk endpoint geldt |
-| [release-management.md](release-management.md) | Wat versiebeheer voor dit pakket betekent: waar een partij zich aan houdt en langs welke weg de inhoud wijzigt |
+| [`Interactiepatronen/`](Interactiepatronen/) | De patronen waarmee een uitwisseling wordt gerealiseerd, in rollen in plaats van systeemnamen |
+| [`Applicatiecomponenten/`](Applicatiecomponenten/) | Per systeem het koppelvlak over alle ketens heen: de koppelvlakdiensten die het implementeert en de koppelingen waarin het optreedt |
+| [`Koppelingen/`](Koppelingen/) | Wat een koppeling is, de ontwerpregels, het overzicht van alle koppelingen per keten, en de koppelingen die elke keten gebruikt |
+| [`Koppelvlakdiensten/`](Koppelvlakdiensten/) | Wat een koppelvlakdienst is, het overzicht per keten, en de diensten die elke keten gebruikt |
+| [release-management.md](release-management.md) | Wat versiebeheer betekent: waar een partij zich aan houdt en langs welke weg de inhoud wijzigt |
 | [versiebeheer-in-de-praktijk.md](versiebeheer-in-de-praktijk.md) | Eén versiesprong doorgerekend over drie gekoppelde systemen, met wat dat van elke partij vraagt |
+| [`../Referentiemateriaal/requirementsboom/`](../Referentiemateriaal/requirementsboom/) | De requirementsboom: opdracht, epics, features en stories. Staat buiten deze map en gaat wel mee in elk releasedocument |
 | [`src/likec4-model/`](src/likec4-model/) | Het LikeC4-model waaruit de structuurdiagrammen komen. **Bron**: wijzig hier, niet de platen |
 | [`src/diagrammen/`](src/diagrammen/) | De gerenderde platen, in een map per categorie. **Gegenereerd**: `npm run diagrammen:render` |
-| [uitgangspunten.md](uitgangspunten.md) | U1 tot en met U11, de aannames onder alles |
-| [`../Informatie-en-gegevensmodellen/`](../Informatie-en-gegevensmodellen/) | De vorm van de uitgewisselde gegevens. Een eigen releasepakket; [release.json](release.json) noemt onder `afhankelijkheden` op welke versie dit pakket bouwt |
-
-Wat er in welke volgorde in het releasedocument komt staat in [release.json](release.json).
+| [`../Informatie-en-gegevensmodellen/`](../Informatie-en-gegevensmodellen/) | De vorm van de uitgewisselde gegevens. Een eigen releasepakket; de `release.json` van elke keten noemt onder `afhankelijkheden` op welke versie zij bouwt |
 
 ## Koppelvlak versus koppeling
 

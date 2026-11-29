@@ -28,4 +28,4 @@ Een lijstantwoord draagt verwijzingen, geen inhoud: id's met hun laatste versie,
 | Koppeling | Waarvoor |
 |---|---|
 | [Reconciliatie](../Koppelingen/reconciliatie.md) | Gepubliceerde specificaties of aanbod-instanties opnieuw opvragen na een gemist event |
-| [Resultaatstructuur ophalen](../Koppelingen/resultaatstructuur-ophalen.md) | Resultaatstructuur ophalen bij inrichting |
+| [Resultaatstructuur ophalen](../student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Resultaatstructuur ophalen bij inrichting |

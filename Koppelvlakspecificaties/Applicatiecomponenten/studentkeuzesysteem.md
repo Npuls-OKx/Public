@@ -16,23 +16,23 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [geroosterd-onderwijsaanbod-afnemer](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
-- [keuzeregelset-afnemer](../Koppelvlakdiensten/keuzeregelset-afnemer.md)
-- [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
-- [planbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
-- [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md)
+- [geroosterd-onderwijsaanbod-afnemer](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
+- [keuzeregelset-afnemer](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-afnemer.md)
+- [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [planbaar-onderwijsaanbod-afnemer](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
+- [verbintenistoestand-afnemer](../student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
-| [Keuzeaanbod ontsluiten](../Koppelingen/keuzeaanbod-ontsluiten.md) | Afnemer |
-| [Geplande leergelegenheden ontsluiten](../Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Afnemer |
-| [Opleidingsprogrammaverbintenis ontsluiten](../Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Afnemer |
-| [Animo doorgeven](../Koppelingen/animo-doorgeven.md) | Aanbieder |
-| [Plaatsing op lesgelegenheid aanvragen](../Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Afnemer |
-| [Keuzeverbintenis vastleggen](../Koppelingen/keuzeverbintenis-vastleggen.md) | Aanbieder |
-| [Onderwijseenheidverbintenis doorgeven](../Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Aanbieder |
-| [Verbintenis en planninggroep doorgeven](../Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Aanbieder |
-| [Geroosterde leergelegenheden ontsluiten](../Koppelingen/geroosterde-leergelegenheden-ontsluiten.md) | Afnemer |
+| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
+| [Keuzeaanbod ontsluiten](../nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Afnemer |
+| [Geplande leergelegenheden ontsluiten](../nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Afnemer |
+| [Opleidingsprogrammaverbintenis ontsluiten](../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Afnemer |
+| [Animo doorgeven](../nog-geen-keten/Koppelingen/animo-doorgeven.md) | Aanbieder |
+| [Plaatsing op lesgelegenheid aanvragen](../nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Afnemer |
+| [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Aanbieder |
+| [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Aanbieder |
+| [Verbintenis en planninggroep doorgeven](../nog-geen-keten/Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Aanbieder |
+| [Geroosterde leergelegenheden ontsluiten](../student-instroom/Koppelingen/geroosterde-leergelegenheden-ontsluiten.md) | Afnemer |

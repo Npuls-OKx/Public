@@ -20,10 +20,10 @@ Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint da
 
 ## Gebruikt in
 
-- [Opleidingsaanbod aanmaken](../Koppelingen/opleidingsaanbod-aanmaken.md)
-- [Opleidingsaanbod herplannen](../Koppelingen/opleidingsaanbod-herplannen.md)
-- [Late wijziging toetsen](../Koppelingen/late-wijziging-toetsen.md)
-- [Leeromgeving inrichten](../Koppelingen/leeromgeving-inrichten.md)
-- [Leeromgeving bijwerken](../Koppelingen/leeromgeving-bijwerken.md)
-- [Nominaal template inrichten](../Koppelingen/nominaal-template-inrichten.md)
-- [Examenplanwijziging toetsen](../Koppelingen/examenplanwijziging-toetsen.md)
+- [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md)
+- [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md)
+- [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md)
+- [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md)
+- [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md)
+- [Nominaal template inrichten](../student-instroom/Koppelingen/nominaal-template-inrichten.md)
+- [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md)

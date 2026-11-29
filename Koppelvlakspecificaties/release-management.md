@@ -14,7 +14,7 @@
 
 ## 2. Releasepakket
 
-Het pakket bestaat uit de inleiding en de uitgangspunten, de requirementsboom, de applicatiecomponenten met hun koppelvlak, de koppelingen met de berichtstromen, de koppelvlakdiensten met hun endpoints, de interactiepatronen en de auth-standaard. Wat er in welke volgorde in het gebouwde document komt, en op welke versie van de informatie- en gegevensmodellen het bouwt, staat in [`release.json`](release.json).
+Elke interactieketen is een eigen pakket, met een eigen versie: [onderwijsaanbod](onderwijsaanbod/README.md), [student-instroom](student-instroom/README.md) en [bijsturen](bijsturen/README.md). Een pakket bestaat uit de inleiding en de uitgangspunten, de requirementsboom, de keten zelf, de applicatiecomponenten die eraan meedoen, de koppelingen met de berichtstromen, de koppelvlakdiensten met hun endpoints, de interactiepatronen en de auth-standaard. Wat er in welke volgorde in het gebouwde document komt, en op welke versie van de informatie- en gegevensmodellen het bouwt, staat in de `release.json` van de keten, zoals die van [onderwijsaanbod](onderwijsaanbod/release.json).
 
 ---
 

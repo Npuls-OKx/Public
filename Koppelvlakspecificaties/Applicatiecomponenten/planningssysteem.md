@@ -18,24 +18,24 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [geroosterd-onderwijsaanbod-afnemer](../Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
-- [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
-- [planbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
+- [geroosterd-onderwijsaanbod-afnemer](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
+- [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [planbaar-onderwijsaanbod-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
-| [Specificatiestatus volgen](../Koppelingen/specificatiestatus-volgen.md) | Afnemer |
-| [Specificatie aanpassen op verzoek](../Koppelingen/specificatie-aanpassen-op-verzoek.md) | Afnemer |
-| [Opleidingsaanbod aanmaken](../Koppelingen/opleidingsaanbod-aanmaken.md) | Aanbieder |
-| [Opleidingsaanbod herplannen](../Koppelingen/opleidingsaanbod-herplannen.md) | Aanbieder |
-| [Late wijziging toetsen](../Koppelingen/late-wijziging-toetsen.md) | Aanbieder |
-| [Planningselementen ontsluiten](../Koppelingen/planningselementen-ontsluiten.md) | Aanbieder |
-| [Geplande leergelegenheden ontsluiten](../Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Aanbieder |
-| [Planninggroepen ontsluiten](../Koppelingen/planninggroepen-ontsluiten.md) | Aanbieder |
-| [Plaatsingsgroepen ontsluiten](../Koppelingen/plaatsingsgroepen-ontsluiten.md) | Afnemer |
-| [Animo doorgeven](../Koppelingen/animo-doorgeven.md) | Afnemer |
-| [Leergelegenheden roosteren](../Koppelingen/leergelegenheden-roosteren.md) | Afnemer |
+| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer |
+| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Afnemer |
+| [Specificatie aanpassen op verzoek](../bijsturen/Koppelingen/specificatie-aanpassen-op-verzoek.md) | Afnemer |
+| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Aanbieder |
+| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Aanbieder |
+| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Aanbieder |
+| [Planningselementen ontsluiten](../onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Aanbieder |
+| [Geplande leergelegenheden ontsluiten](../nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Aanbieder |
+| [Planninggroepen ontsluiten](../student-instroom/Koppelingen/planninggroepen-ontsluiten.md) | Aanbieder |
+| [Plaatsingsgroepen ontsluiten](../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Afnemer |
+| [Animo doorgeven](../nog-geen-keten/Koppelingen/animo-doorgeven.md) | Afnemer |
+| [Leergelegenheden roosteren](../student-instroom/Koppelingen/leergelegenheden-roosteren.md) | Afnemer |

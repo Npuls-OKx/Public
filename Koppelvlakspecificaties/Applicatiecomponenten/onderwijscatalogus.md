@@ -18,30 +18,30 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [keuzeregelset-aanbieder](../Koppelvlakdiensten/keuzeregelset-aanbieder.md)
-- [leermiddelkoppeling-afnemer](../Koppelvlakdiensten/leermiddelkoppeling-afnemer.md)
-- [onderwijsspecificatie-inname-aanbieder](../Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md)
-- [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md)
-- [planbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
-- [resultaatstructuur-aanbieder](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md)
+- [keuzeregelset-aanbieder](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-aanbieder.md)
+- [leermiddelkoppeling-afnemer](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md)
+- [onderwijsspecificatie-inname-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md)
+- [onderwijsspecificatiestructuur-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md)
+- [planbaar-onderwijsaanbod-afnemer](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
+- [resultaatstructuur-aanbieder](../student-instroom/Koppelvlakdiensten/resultaatstructuur-aanbieder.md)
 - [verwerkingsuitkomst-afnemer](../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md) | Aanbieder |
-| [Specificatiestatus volgen](../Koppelingen/specificatiestatus-volgen.md) | Aanbieder |
-| [Resultaatstructuur ophalen](../Koppelingen/resultaatstructuur-ophalen.md) | Aanbieder |
-| [Specificatie aanpassen op verzoek](../Koppelingen/specificatie-aanpassen-op-verzoek.md) | Aanbieder |
-| [Keuzeaanbod ontsluiten](../Koppelingen/keuzeaanbod-ontsluiten.md) | Aanbieder |
-| [Inschrijfbaar aanbod ontsluiten](../Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Aanbieder |
-| [Specificatie ter vaststelling aanbieden](../Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Aanbieder |
-| [Opleidingsaanbod aanmaken](../Koppelingen/opleidingsaanbod-aanmaken.md) | Afnemer |
-| [Opleidingsaanbod herplannen](../Koppelingen/opleidingsaanbod-herplannen.md) | Afnemer |
-| [Late wijziging toetsen](../Koppelingen/late-wijziging-toetsen.md) | Afnemer |
-| [Planningselementen ontsluiten](../Koppelingen/planningselementen-ontsluiten.md) | Afnemer |
-| [Leeromgeving inrichten](../Koppelingen/leeromgeving-inrichten.md) | Afnemer |
-| [Leeromgeving bijwerken](../Koppelingen/leeromgeving-bijwerken.md) | Afnemer |
-| [Nominaal template inrichten](../Koppelingen/nominaal-template-inrichten.md) | Afnemer |
-| [Examenplanwijziging toetsen](../Koppelingen/examenplanwijziging-toetsen.md) | Afnemer |
+| [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Aanbieder |
+| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Aanbieder |
+| [Resultaatstructuur ophalen](../student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Aanbieder |
+| [Specificatie aanpassen op verzoek](../bijsturen/Koppelingen/specificatie-aanpassen-op-verzoek.md) | Aanbieder |
+| [Keuzeaanbod ontsluiten](../nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Aanbieder |
+| [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Aanbieder |
+| [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Aanbieder |
+| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Afnemer |
+| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Afnemer |
+| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Afnemer |
+| [Planningselementen ontsluiten](../onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Afnemer |
+| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Afnemer |
+| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Afnemer |
+| [Nominaal template inrichten](../student-instroom/Koppelingen/nominaal-template-inrichten.md) | Afnemer |
+| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Afnemer |

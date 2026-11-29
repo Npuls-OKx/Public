@@ -53,7 +53,7 @@ Onder die drie blokken zit het referentiebeeld van dit scenario: per systeem het
 
 ![Koppelvlak van het leermanagementsysteem](src/diagrammen/referentie/koppelvlak-van-het-leermanagementsysteem.png)
 
-Op diagram 3 staat één dienst die buiten dit scenario valt: `resultaatstructuur-aanbieder` hoort bij de koppeling [Resultaatstructuur ophalen](Koppelingen/resultaatstructuur-ophalen.md), en staat er alleen om het koppelvlak van de catalogus compleet te tonen.
+Op diagram 3 staat één dienst die buiten dit scenario valt: `resultaatstructuur-aanbieder` hoort bij de koppeling [Resultaatstructuur ophalen](student-instroom/Koppelingen/resultaatstructuur-ophalen.md), en staat er alleen om het koppelvlak van de catalogus compleet te tonen.
 
 De drie platen maken samen zichtbaar waarom een dienst en een endpoint niet hetzelfde zijn. Een dienst als `verwerkingsuitkomst-aanbieder`, op diagram 4 en 5, draagt geen endpoint: wie meldt, biedt niets aan. Zijn tegenhanger `verwerkingsuitkomst-afnemer` draagt in de catalogus één endpoint, `POST verwerkingsuitkomst`, voor de terugmelding uit alle koppelingen. In de basisversie van dit scenario waren dat er nog twee voor hetzelfde bericht, `POST verwerkingsstatus` en `POST inrichtingsstatus` ([§3](#3-de-basisversie)); die situatie ruimt de bump op.
 
@@ -69,15 +69,15 @@ De verdeling van de endpoints over de drie koppelvlakken ziet er in die basisver
 
 | Systeem | Koppelvlakdienst | Endpoint in `v1.0.0` |
 |---|---|---|
-| Onderwijscatalogus | [onderwijsspecificatiestructuur-aanbieder](Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md) | `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta`, `GET /onderwijsspecificaties` |
+| Onderwijscatalogus | [onderwijsspecificatiestructuur-aanbieder](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md) | `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta`, `GET /onderwijsspecificaties` |
 | Onderwijscatalogus | [verwerkingsuitkomst-afnemer](Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) | `POST verwerkingsstatus` (van planning), `POST inrichtingsstatus` (van het LMS) |
-| Onderwijscatalogus | [leermiddelkoppeling-afnemer](Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | `POST leermiddelkoppeling-beschikbaar` |
+| Onderwijscatalogus | [leermiddelkoppeling-afnemer](onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | `POST leermiddelkoppeling-beschikbaar` |
 | Onderwijscatalogus | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
-| Planningssysteem | [onderwijsspecificatiestructuur-afnemer](Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-planbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
-| Planningssysteem | [planbaar-onderwijsaanbod-aanbieder](Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | `GET /onderwijsaanbod/{id}`, `GET /onderwijsaanbod` |
+| Planningssysteem | [onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-planbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
+| Planningssysteem | [planbaar-onderwijsaanbod-aanbieder](onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | `GET /onderwijsaanbod/{id}`, `GET /onderwijsaanbod` |
 | Planningssysteem | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
-| Leermanagementsysteem | [onderwijsspecificatiestructuur-afnemer](Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-beschikbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
-| Leermanagementsysteem | [leermiddelkoppeling-aanbieder](Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | `GET /leermiddelkoppelingen/{id}` |
+| Leermanagementsysteem | [onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) | `POST specificatie-beschikbaar`, `POST specificatie-gewijzigd`, `POST specificatie-status-gewijzigd` |
+| Leermanagementsysteem | [leermiddelkoppeling-aanbieder](onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | `GET /leermiddelkoppelingen/{id}` |
 | Leermanagementsysteem | [afleverabonnement-aanbieder](Koppelvlakdiensten/afleverabonnement-aanbieder.md) | `POST /abonnementen` |
 
 ## 4. Waar een versie zit
@@ -139,7 +139,7 @@ De koppeling heeft wél de goede maat, want een afnemer implementeert koppelinge
 
 ## 5. De wijziging en waarom die breekt
 
-De wijziging waarmee hier wordt gerekend is geen bedachte: het is een keuze die in de specificatie heeft opengestaan. In de basisversie heet hetzelfde bericht `specificatie-planbaar` bij het planningssysteem en `specificatie-beschikbaar` bij het leermanagementsysteem, en heet de uitkomst van een verwerking `verwerkingsstatus` bij de een en `inrichtingsstatus` bij de ander. De koppelingen zoals ze nu zijn, gebruiken de namen die de dienstpagina's voorstelden ([onderwijsspecificatiestructuur-afnemer](Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md), [verwerkingsuitkomst-afnemer](Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)). Zolang niemand bouwt kost beslechten niets; zodra er koppelvlakken draaien breekt het bestaande aanroepen. Dat maakt hem geschikt om het beleid mee te toetsen: hij is klein genoeg om te volgen en raakt toch alle drie de partijen.
+De wijziging waarmee hier wordt gerekend is geen bedachte: het is een keuze die in de specificatie heeft opengestaan. In de basisversie heet hetzelfde bericht `specificatie-planbaar` bij het planningssysteem en `specificatie-beschikbaar` bij het leermanagementsysteem, en heet de uitkomst van een verwerking `verwerkingsstatus` bij de een en `inrichtingsstatus` bij de ander. De koppelingen zoals ze nu zijn, gebruiken de namen die de dienstpagina's voorstelden ([onderwijsspecificatiestructuur-afnemer](onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md), [verwerkingsuitkomst-afnemer](Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)). Zolang niemand bouwt kost beslechten niets; zodra er koppelvlakken draaien breekt het bestaande aanroepen. Dat maakt hem geschikt om het beleid mee te toetsen: hij is klein genoeg om te volgen en raakt toch alle drie de partijen.
 
 Twee change requests komen samen in één release. Het eerste beslecht de naamkeuze: de melding dat een specificatie klaarstaat heet voortaan overal `specificatie-beschikbaar`, en de uitkomst van een verwerking heet overal `verwerkingsuitkomst`. Het tweede voegt een optioneel veld toe aan [education-specification.json](../Informatie-en-gegevensmodellen/schemas/education-specification.json).
 
@@ -359,7 +359,7 @@ Dat botst met de algemene releaseregels en met [release management §4.5](releas
 
 ### De patch: een correctie zonder contractwijziging
 
-De endpointtabel bij [planbaar-onderwijsaanbod-aanbieder](Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) noemt de parameters van `GET /onderwijsaanbod`. Staat daar een parameternaam anders gespeld dan in het schema, dan is dat een fout in de tekst. Hem gelijktrekken verandert het contract niet, want het schema was al leidend. Het pakket gaat naar `v2.0.1`, geen koppeling krijgt een nieuwe versie ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)), en niemand hoeft iets.
+De endpointtabel bij [planbaar-onderwijsaanbod-aanbieder](onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) noemt de parameters van `GET /onderwijsaanbod`. Staat daar een parameternaam anders gespeld dan in het schema, dan is dat een fout in de tekst. Hem gelijktrekken verandert het contract niet, want het schema was al leidend. Het pakket gaat naar `v2.0.1`, geen koppeling krijgt een nieuwe versie ([release management §4.2](release-management.md#42-een-koppeling-draagt-haar-eigen-versie)), en niemand hoeft iets.
 
 Daar zit wel een val in die het onderscheid scherp maakt. Bij een verschil tussen de tekst en het schema hangt het bumptype af van welke kant je corrigeert. Pas je de tekst aan het schema aan, dan is het een patch. Pas je het schema aan de tekst aan, dan wijzigt het contract en is het, afhankelijk van de wijziging, een minor of een major. Dezelfde waarneming levert dus drie verschillende releases op, en welke het wordt is een besluit en geen constatering.
 
