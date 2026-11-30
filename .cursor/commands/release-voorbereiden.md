@@ -8,8 +8,11 @@ Welk releasepakket gaat eruit, en welke wijzigingen zitten erin sinds de vorige 
 
 ```bash
 git log --oneline <vorige-tag>..dev -- <pakketmap>
-grep -rl '"pakket": "../<pakketmap>"' */release.json    # wie bouwt hierop
+git diff <vorige-tag>..dev -- <pakketmap>/<bestandsnaam>.md   # alles wat in de release gaat
+grep -rl '"pakket": "../<pakketmap>"' */release.json */*/release.json    # wie bouwt hierop
 ```
+
+Een interactieketen is een eigen pakket, maar neemt ook documenten op uit `Algemeen/` en uit andere ketens. Een wijziging daar verandert dus ook haar release, zonder dat haar eigen map verandert. Het gebundelde document `<bestandsnaam>.md` in de pakketmap bevat alles wat meegaat; het verschil daarin is de echte scope van de release.
 
 ## 2. Bepaal de bump
 

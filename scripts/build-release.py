@@ -217,8 +217,9 @@ def render_mermaid(inhoud: str, doc: str, beeldmap: pathlib.Path, teller: list,
         bron = beeldmap / f"{naam}.mmd"
         doel = beeldmap / f"{naam}.png"
         bron.write_text(diagram, encoding="utf-8")
+        # shutil.which vindt ook npx.cmd; zonder dat start de bouw op Windows niet.
         resultaat = subprocess.run(
-            ["npx", "--yes", "@mermaid-js/mermaid-cli",
+            [shutil.which("npx") or "npx", "--yes", "@mermaid-js/mermaid-cli",
              "-i", str(bron), "-o", str(doel),
              "-b", "white", "-s", "3", "-p", str(puppeteer)],
             capture_output=True, text=True,

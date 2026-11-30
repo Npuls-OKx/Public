@@ -60,15 +60,22 @@ Drie dingen doet het script die pandoc alleen niet doet.
 
 **Botsende anchors voorkomen.** Elke koppeling draagt een kop `## Stories`. Gebundeld levert dat dubbele id's op, en dan landt een verwijzing stilzwijgend in het verkeerde hoofdstuk. Elke kop krijgt daarom een id met het document als voorvoegsel.
 
-Lokaal bouwen vraagt `pandoc`, `node` en `npx`. In de workflow staat pandoc op een vaste versie: een releaseartefact hoort reproduceerbaar te zijn, en de pandoc uit apt verschilt per runner-image.
+Lokaal bouwen vraagt `pandoc`, `node` en `npx`, en werkt ook op Windows. In de workflow staat pandoc op een vaste versie: een releaseartefact hoort reproduceerbaar te zijn, en de pandoc uit apt verschilt per runner-image. Neem lokaal dezelfde versie, en geef met `--ref` de tag mee die de workflow zou zetten, zodat de verwijzingen in het document zijn zoals bij een echte release:
+
+```bash
+python3 scripts/build-release.py Koppelvlakspecificaties/onderwijsaanbod --uit dist \
+  --ref koppelvlakspecificatie-onderwijsaanbod-v0.0.1
+```
 
 ## Wat er in CI draait
 
 | Workflow | Wanneer | Wat |
 |---|---|---|
 | [`validatie.yml`](../.github/workflows/validatie.yml) | pull request, push naar `dev` | De drie controlescripts, plus een bouwcontrole die bewijst dat elk pakket nog te bouwen is |
-| [`release.yml`](../.github/workflows/release.yml) | push naar `release-*` | Bouwt elk pakket en zet het klaar als **concept**-release, elk onder een eigen tag |
+| [`release.yml`](../.github/workflows/release.yml) | push naar `release-*` | Bouwt elk gewijzigd pakket en zet het klaar als **concept**-release, elk onder een eigen tag |
 
 Het publiceren van een concept-release blijft handwerk. Dat is met opzet: het [releaseproces](../Algemeen/release-management/Release-management-algemeen.md#6-releaseproces) legt de kwaliteitstoets bij de Tester, en een workflow die zelf publiceert zou die stap overslaan.
 
-De versie komt uit `release.json`, niet uit een tag: de bron bepaalt welke versie hij draagt, de tag is het gevolg. De workflow zet die tag bij het bouwen en bouwt er ook mee, zodat de verwijzingen in de uitgeleverde documenten naar de tag wijzen en niet naar de release branch. Staat er een versie in die al gepubliceerd is, dan faalt de workflow met de vraag om de versie te verhogen. De tag draagt de pakketnaam (`koppelvlakspecificatie-v1.2.0`), omdat deze repository meerdere releasepakketten bevat en een kale `v1.2.0` dan niet zegt waarover het gaat.
+De versie komt uit `release.json`, niet uit een tag: de bron bepaalt welke versie hij draagt, de tag is het gevolg. De workflow zet die tag bij het bouwen en bouwt er ook mee, zodat de verwijzingen in de uitgeleverde documenten naar de tag wijzen en niet naar de release branch. De tag draagt de bestandsnaam van het pakket (`koppelvlakspecificatie-onderwijsaanbod-v1.2.0`), omdat deze repository meerdere releasepakketten bevat en een kale `v1.2.0` dan niet zegt waarover het gaat.
+
+Elke interactieketen komt los uit, met een eigen document en een eigen versie. Een push naar een release branch loopt alle pakketten langs. Is de versie van een pakket al gepubliceerd en is zijn gebundelde document sinds die tag niet veranderd, dan slaat de workflow het over. Is het document wel veranderd, dan faalt de workflow met de vraag om de versie te verhogen. Het gebundelde document is daarvoor de goede maat, want het bevat alles wat in de release gaat, ook wat een keten uit `Algemeen/` of uit een andere keten opneemt. Eén keten uitbrengen kan ook met de hand: start de workflow met de pakketmap als invoer.

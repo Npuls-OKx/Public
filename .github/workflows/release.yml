@@ -12,6 +12,12 @@ name: Releasepakket
 # pakket toevoegen vraagt dus geen wijziging hier. Elk pakket draagt een eigen versie en
 # een eigen tag, want elk pakket heeft een eigen ritme en eigen afnemers.
 #
+# Elke interactieketen komt zo los uit, als eigen document met een eigen versie. Een push
+# naar een release branch loopt alle pakketten langs, maar alleen een pakket dat sinds
+# zijn laatst gepubliceerde versie veranderd is, krijgt een nieuwe release. Een pakket
+# dat niet veranderd is, wordt overgeslagen; een pakket dat wel veranderd is maar zijn
+# versie niet verhoogde, laat de bouw falen.
+#
 # De versie komt uit release.json in de pakketmap, niet uit de tag. Zo bepaalt de bron
 # welke versie hij draagt en is de tag het gevolg, niet de invoer.
 
@@ -109,19 +115,33 @@ jobs:
             echo "tag=${bestandsnaam}-v${versie}"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Controleren dat de versie nog niet gepubliceerd is
+      - name: Controleren of deze versie al gepubliceerd is
+        id: gepubliceerd
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.manifest.outputs.tag }}
+          BESTANDSNAAM: ${{ steps.manifest.outputs.bestandsnaam }}
+        # Het gebundelde document in de pakketmap is de maat voor "veranderd": het bevat
+        # alles wat in de release gaat, ook wat de keten uit Algemeen/ of uit een andere
+        # keten opneemt, en de validatie bewaakt dat het bij de bronnen past.
         run: |
           set -euo pipefail
+          bundel="${PAKKET}/${BESTANDSNAAM}.md"
           if gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null | grep -qx false; then
-            echo "::error::${TAG} is al gepubliceerd. Verhoog de versie in ${PAKKET}/release.json"
+            git fetch --quiet --depth=1 origin "refs/tags/${TAG}:refs/tags/${TAG}"
+            if git diff --quiet "$TAG" HEAD -- "$bundel"; then
+              echo "::notice::${TAG} is al gepubliceerd en ${bundel} is sindsdien niet veranderd; dit pakket wordt overgeslagen"
+              echo "overslaan=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::error::${TAG} is al gepubliceerd, maar ${bundel} is sindsdien veranderd. Verhoog de versie in ${PAKKET}/release.json"
             echo "::error::(zwaarste wijziging bepaalt de bump, zie Release-management-algemeen.md §3)"
             exit 1
           fi
+          echo "overslaan=false" >> "$GITHUB_OUTPUT"
 
       - name: Tag zetten op de gebouwde commit
+        if: steps.gepubliceerd.outputs.overslaan != 'true'
         env:
           TAG: ${{ steps.manifest.outputs.tag }}
         run: |
@@ -136,6 +156,7 @@ jobs:
           git push --force origin "refs/tags/${TAG}"
 
       - name: Pakket bouwen
+        if: steps.gepubliceerd.outputs.overslaan != 'true'
         env:
           TAG: ${{ steps.manifest.outputs.tag }}
         # --ref bepaalt waarheen de verwijzingen in de gebouwde documenten wijzen. Dat
@@ -145,6 +166,7 @@ jobs:
         run: python3 scripts/build-release.py "$PAKKET" --uit dist --ref "$TAG"
 
       - name: Concept-release bijwerken
+        if: steps.gepubliceerd.outputs.overslaan != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.manifest.outputs.tag }}
@@ -189,6 +211,7 @@ jobs:
           gh release upload "$TAG" dist/* --clobber
 
       - name: Artefacten ook aan de run hangen
+        if: steps.gepubliceerd.outputs.overslaan != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.manifest.outputs.tag }}
