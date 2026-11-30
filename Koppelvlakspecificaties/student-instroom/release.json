@@ -3,6 +3,7 @@
   "naam": "Koppelvlakspecificatie student-instroom",
   "bestandsnaam": "koppelvlakspecificatie-student-instroom",
   "versie": "0.0.1",
+  "alleen_eigen_bouwblokken": true,
   "omschrijving": "Wat er tussen systemen gebeurt van de aanmelding van een student tot de start van de opleiding.",
   "afhankelijkheden": [
     {
@@ -21,6 +22,7 @@
     "README.md",
     {
       "sectie": "Requirementsboom",
+      "volledig": true,
       "inleiding": "../../Referentiemateriaal/requirementsboom/README.md",
       "documenten": [
         "../../Referentiemateriaal/requirementsboom/opdracht.md",

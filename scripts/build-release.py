@@ -36,6 +36,18 @@ vandaag op de branch staat. Verwijzingen die in zo'n pakket landen krijgen daaro
 van die versie. Staat het andere pakket inmiddels op een hogere versie, dan faalt de
 bouw: dan is er iets veranderd waarvan nog niet is vastgesteld of het hier doorwerkt.
 
+Een interactieketen is een eigen pakket, maar de documenten die elke keten deelt, zoals
+de pagina's van de applicatiecomponenten en de overzichten van koppelingen en diensten,
+noemen alle koppelingen over alle ketens heen. Met `"alleen_eigen_bouwblokken": true` in
+het manifest gaan daarvan alleen de koppelingen en diensten van deze release mee: een
+tabelrij of lijstitem dat uitsluitend verwijst naar een koppeling of koppelvlakdienst
+buiten de release, valt weg. Blijft er van een tabel geen rij over, dan staat er "Geen in
+deze specificatie." voor in de plaats. De bronnen zelf blijven volledig. Een koppeling
+zelf wordt niet gefilterd, want wat zij noemt is haar specificatie; wijst zij naar een
+bouwblok buiten de release, dan meldt de bouw dat. Een sectie met `"volledig": true` gaat
+ongefilterd mee; dat geldt voor de requirementsboom, die als geheel meegaat en waarin een
+weggelaten rij een dode verwijzing zou achterlaten.
+
 `{"inhoudsopgave": true}` bepaalt waar de inhoudsopgave staat. Zonder dat item komt zij
 direct achter de titelpagina; ervoor kan dan bijvoorbeeld eerst een inleiding staan.
 
@@ -81,6 +93,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import zipfile
 
 MERMAID = re.compile(r"^([ \t]*)```mermaid[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.DOTALL | re.MULTILINE)
@@ -261,6 +274,116 @@ def paden_van(documenten: list) -> list:
             uit.append(item["inleiding"])
         uit.extend(item.get("documenten") or [])
     return uit
+
+
+def volledige_paden(documenten: list) -> set:
+    """De documenten uit secties met `"volledig": true`: die gaan ongefilterd mee."""
+    uit = set()
+    for item in documenten:
+        if isinstance(item, dict) and item.get("volledig"):
+            if item.get("inleiding"):
+                uit.add(item["inleiding"])
+            uit.update(item.get("documenten") or [])
+    return uit
+
+
+BOUWBLOKMAPPEN = ("Koppelingen", "Koppelvlakdiensten")
+GEEN_IN_RELEASE = "*Geen in deze specificatie.*"
+LIJSTITEM = re.compile(r"^([ \t]*)(?:[-*+]|\d+\.)[ \t]")
+TABELSCHEIDING = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$")
+
+
+def sleutel_van(pad: str) -> str:
+    """Een absoluut pad in een vorm die op elk platform hetzelfde vergelijkt."""
+    return os.path.normcase(os.path.normpath(pad))
+
+
+def bouwblokken_in(regel: str, map_: str) -> list:
+    """De koppelingen en koppelvlakdiensten waarnaar een regel verwijst, als absoluut pad.
+
+    Een bouwblok is een document in een map Koppelingen of Koppelvlakdiensten; de README
+    van zo'n map is een overzicht en telt niet mee.
+    """
+    uit = []
+    for m in LINK.finditer(regel):
+        doel = m.group(3).strip("<>").split("#", 1)[0]
+        if not doel or re.match(r"^[a-z]+:", doel) or doel.startswith("/"):
+            continue
+        pad = os.path.normpath(os.path.join(map_, urllib.parse.unquote(doel)))
+        naam = os.path.basename(pad)
+        if (naam.endswith(".md") and naam != "README.md"
+                and os.path.basename(os.path.dirname(pad)) in BOUWBLOKMAPPEN):
+            uit.append(pad)
+    return uit
+
+
+def is_koppeling(doc: str) -> bool:
+    """Een koppeling zelf, geen overzicht: een document in een map Koppelingen."""
+    pad = pathlib.PurePosixPath(doc)
+    return pad.name != "README.md" and pad.parent.name == "Koppelingen"
+
+
+def bouwblokken_buiten_release(inhoud: str, doc: str, pakket: pathlib.Path,
+                               in_release: set) -> list:
+    """De bouwblokken buiten de release waarnaar een document verwijst, vanaf de pakketmap."""
+    gemaskeerd, _ = maskeer_codeblokken(inhoud)
+    wortel = str(pakket.resolve())
+    map_ = os.path.dirname(os.path.join(wortel, doc))
+    doelen = {d for d in bouwblokken_in(gemaskeerd, map_) if sleutel_van(d) not in in_release}
+    return sorted(os.path.relpath(d, wortel).replace(os.sep, "/") for d in doelen)
+
+
+def zonder_bouwblokken_buiten_release(inhoud: str, doc: str, pakket: pathlib.Path,
+                                      in_release: set) -> tuple:
+    """Laat tabelrijen en lijstitems weg die alleen naar bouwblokken buiten de release wijzen.
+
+    Geeft de inhoud terug, het aantal weggelaten rijen en items, en het aantal tabellen
+    dat in zijn geheel wegviel. Codeblokken blijven onaangeroerd. Een rij die ook naar
+    een bouwblok in de release wijst, blijft staan.
+    """
+    gemaskeerd, blokken = maskeer_codeblokken(inhoud)
+    regels = gemaskeerd.split("\n")
+    map_ = os.path.dirname(os.path.join(str(pakket.resolve()), doc))
+
+    def buiten(regel: str) -> bool:
+        doelen = bouwblokken_in(regel, map_)
+        return bool(doelen) and all(sleutel_van(d) not in in_release for d in doelen)
+
+    def inspringing(regel: str) -> int:
+        return len(regel) - len(regel.lstrip(" \t"))
+
+    uit, weggelaten, lege_tabellen = [], 0, 0
+    i = 0
+    while i < len(regels):
+        regel = regels[i]
+        if (regel.lstrip().startswith("|") and i + 1 < len(regels)
+                and TABELSCHEIDING.match(regels[i + 1])):
+            j = i + 2
+            while j < len(regels) and regels[j].lstrip().startswith("|"):
+                j += 1
+            rijen = regels[i + 2:j]
+            blijven = [r for r in rijen if not buiten(r)]
+            weggelaten += len(rijen) - len(blijven)
+            if rijen and not blijven:
+                # Een kop als "Toegepast in" zonder iets eronder leest als een fout.
+                lege_tabellen += 1
+                uit.append(GEEN_IN_RELEASE)
+            else:
+                uit.extend([regel, regels[i + 1], *blijven])
+            i = j
+            continue
+        m = LIJSTITEM.match(regel)
+        if m and buiten(regel):
+            weggelaten += 1
+            # Wat dieper inspringt hoort bij dit item en gaat mee weg.
+            diepte = len(m.group(1))
+            i += 1
+            while i < len(regels) and regels[i].strip() and inspringing(regels[i]) > diepte:
+                i += 1
+            continue
+        uit.append(regel)
+        i += 1
+    return herstel_codeblokken("\n".join(uit), blokken), weggelaten, lege_tabellen
 
 
 def schemabestanden(pakket: pathlib.Path, item: dict) -> list:
@@ -956,6 +1079,9 @@ def main(argv: list) -> int:
     gepind = gepinde_pakketten(pakket, manifest, args.repo_url)
     documenten = manifest["documenten"]
     paden = paden_van(documenten)
+    filteren = manifest.get("alleen_eigen_bouwblokken", False)
+    volledig = volledige_paden(documenten)
+    in_release = {sleutel_van(os.path.join(str(pakket.resolve()), p)) for p in paden}
     basisnaam = f"{manifest['bestandsnaam']}-v{versie}"
 
     ontbreekt = [d for d in paden if not (pakket / d).exists()]
@@ -982,6 +1108,7 @@ def main(argv: list) -> int:
         beelden = werk / "diagrammen"
         kaart = bouw_anchorkaart(pakket, paden)
         teller, mislukt, diagramcache = [0], [], {}
+        weggelaten, lege_tabellen, buiten_release = [0], [], []
         referentie = referentiedocument(werk)
 
         print(f"{manifest['naam']} v{versie}: {len(paden)} documenten")
@@ -991,6 +1118,17 @@ def main(argv: list) -> int:
         def bouw_deel(doc: str, in_sectie: bool) -> str:
             """Zet één document klaar: los voor de zip, en als deel van de bundel."""
             ruw = (pakket / doc).read_text(encoding="utf-8")
+            if filteren and is_koppeling(doc):
+                # Een koppeling zelf wordt niet gefilterd: wat zij noemt is haar
+                # specificatie. Wijst zij naar een bouwblok buiten de release, dan mist
+                # de release iets wat zij nodig heeft.
+                for doel in bouwblokken_buiten_release(ruw, doc, pakket, in_release):
+                    buiten_release.append((doc, doel))
+            elif filteren and doc not in volledig:
+                ruw, n, leeg = zonder_bouwblokken_buiten_release(ruw, doc, pakket, in_release)
+                weggelaten[0] += n
+                if leeg:
+                    lege_tabellen.append((doc, leeg))
             met_beelden = render_mermaid(ruw, doc, beelden, teller, mislukt, args.streng,
                                          diagramcache)
 
@@ -1056,6 +1194,13 @@ def main(argv: list) -> int:
         gebundelde_delen, nummers = nummer_delen(gebundelde_delen, {inhoud_op})
         gebundelde_delen[inhoud_op] = bouw_inhoudsopgave(pakket, documenten, kaart, nummers)
 
+        if filteren:
+            print(f"  {weggelaten[0]} rijen en lijstitems weggelaten die alleen naar "
+                  "koppelingen of diensten buiten deze release wijzen")
+            for doc, n in lege_tabellen:
+                print(f"    {n} tabel(len) zonder rij in deze release in {doc}")
+            for doc, doel in buiten_release:
+                print(f"    let op: koppeling {doc} gebruikt {doel}, dat niet in deze release zit")
         print(f"  {teller[0] - len(mislukt)} van {teller[0]} mermaid-diagrammen gerenderd")
         for doc, n, reden in mislukt:
             print(f"    blijft codeblok: {doc} (diagram {n}) - {reden}")

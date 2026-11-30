@@ -3,6 +3,7 @@
   "naam": "Koppelvlakspecificatie onderwijsaanbod",
   "bestandsnaam": "koppelvlakspecificatie-onderwijsaanbod",
   "versie": "0.0.1",
+  "alleen_eigen_bouwblokken": true,
   "omschrijving": "Hoe een instelling haar onderwijsaanbod ontwerpt, plant en ontsluit: van het ontwerp in de curriculum-ontwerptool tot aanbod waarop een student zich kan aanmelden.",
   "afhankelijkheden": [
     {
@@ -21,6 +22,7 @@
     "README.md",
     {
       "sectie": "Requirementsboom",
+      "volledig": true,
       "inleiding": "../../Referentiemateriaal/requirementsboom/README.md",
       "documenten": [
         "../../Referentiemateriaal/requirementsboom/opdracht.md",

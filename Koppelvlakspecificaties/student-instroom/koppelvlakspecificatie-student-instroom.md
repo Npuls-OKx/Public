@@ -611,15 +611,9 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 |---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Afnemer (SVS) |
 | [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen) | Afnemer (SVS) |
-| [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
 | [Plaatsingsgroepen ontsluiten](#54-plaatsingsgroepen-ontsluiten) | Aanbieder (KRS) |
 | [Opleidingsprogrammaverbintenis ontsluiten](#53-opleidingsprogrammaverbintenis-ontsluiten) | Aanbieder (KRS) |
-| [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |
-| [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Afnemer (SVS) |
-| [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Afnemer (KRS) |
-| [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Afnemer (SVS) |
 | [Nominaal template inrichten](#59-nominaal-template-inrichten) | Aanbieder (SVS) |
-| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Aanbieder (SVS) |
 
 
 <!-- pagina-einde -->
@@ -643,9 +637,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 - [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
 - [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
 - [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer)
-- [keuzeregelset-afnemer](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-afnemer.md)
 - [onderwijsspecificatiestructuur-afnemer](#69-onderwijsspecificatiestructuur-afnemer)
-- [planbaar-onderwijsaanbod-afnemer](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
 - [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer)
 
 #### 4.3.3 Koppelingen
@@ -653,14 +645,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 | Koppeling | Rol |
 |---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Afnemer |
-| [Keuzeaanbod ontsluiten](../nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Afnemer |
-| [Geplande leergelegenheden ontsluiten](../nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Afnemer |
 | [Opleidingsprogrammaverbintenis ontsluiten](#53-opleidingsprogrammaverbintenis-ontsluiten) | Afnemer |
-| [Animo doorgeven](../nog-geen-keten/Koppelingen/animo-doorgeven.md) | Aanbieder |
-| [Plaatsing op lesgelegenheid aanvragen](../nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Afnemer |
-| [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Aanbieder |
-| [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Aanbieder |
-| [Verbintenis en planninggroep doorgeven](../nog-geen-keten/Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Aanbieder |
 | [Geroosterde leergelegenheden ontsluiten](#57-geroosterde-leergelegenheden-ontsluiten) | Afnemer |
 
 
@@ -688,7 +673,6 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 - [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
 - [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer)
 - [onderwijsspecificatiestructuur-afnemer](#69-onderwijsspecificatiestructuur-afnemer)
-- [planbaar-onderwijsaanbod-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
 - [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
 
 #### 4.4.3 Koppelingen
@@ -696,16 +680,8 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 | Koppeling | Rol |
 |---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Afnemer |
-| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Afnemer |
-| [Specificatie aanpassen op verzoek](../bijsturen/Koppelingen/specificatie-aanpassen-op-verzoek.md) | Afnemer |
-| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Aanbieder |
-| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Aanbieder |
-| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Aanbieder |
-| [Planningselementen ontsluiten](../onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Aanbieder |
-| [Geplande leergelegenheden ontsluiten](../nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Aanbieder |
 | [Planninggroepen ontsluiten](#55-planninggroepen-ontsluiten) | Aanbieder |
 | [Plaatsingsgroepen ontsluiten](#54-plaatsingsgroepen-ontsluiten) | Afnemer |
-| [Animo doorgeven](../nog-geen-keten/Koppelingen/animo-doorgeven.md) | Afnemer |
 | [Leergelegenheden roosteren](#56-leergelegenheden-roosteren) | Afnemer |
 
 
@@ -734,10 +710,8 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 | Koppeling | Rol |
 |---|---|
 | [Planninggroepen ontsluiten](#55-planninggroepen-ontsluiten) | Afnemer |
-| [Plaatsing op lesgelegenheid aanvragen](../nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Aanbieder |
 | [Leergelegenheden roosteren](#56-leergelegenheden-roosteren) | Aanbieder |
 | [Geroosterde leergelegenheden ontsluiten](#57-geroosterde-leergelegenheden-ontsluiten) | Aanbieder |
-| [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Aanbieder |
 
 
 <!-- pagina-einde -->
@@ -762,7 +736,6 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 
 - [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
 - [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
-- [leermiddelkoppeling-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md)
 - [onderwijsspecificatiestructuur-afnemer](#69-onderwijsspecificatiestructuur-afnemer)
 - [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer)
 - [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
@@ -772,12 +745,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 | Koppeling | Rol |
 |---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Afnemer |
-| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Afnemer |
 | [Opleidingsprogrammaverbintenis ontsluiten](#53-opleidingsprogrammaverbintenis-ontsluiten) | Afnemer |
-| [Verbintenis en planninggroep doorgeven](../nog-geen-keten/Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Afnemer |
-| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Aanbieder |
-| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Aanbieder |
-| [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Aanbieder |
 
 
 <!-- pagina-einde -->
@@ -802,11 +770,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 
 - [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
 - [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
-- [keuzeregelset-aanbieder](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-aanbieder.md)
-- [leermiddelkoppeling-afnemer](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md)
-- [onderwijsspecificatie-inname-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md)
 - [onderwijsspecificatiestructuur-aanbieder](#68-onderwijsspecificatiestructuur-aanbieder)
-- [planbaar-onderwijsaanbod-afnemer](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
 - [resultaatstructuur-aanbieder](#66-resultaatstructuur-aanbieder)
 - [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer)
 
@@ -815,20 +779,8 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 | Koppeling | Rol |
 |---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Aanbieder |
-| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Aanbieder |
 | [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen) | Aanbieder |
-| [Specificatie aanpassen op verzoek](../bijsturen/Koppelingen/specificatie-aanpassen-op-verzoek.md) | Aanbieder |
-| [Keuzeaanbod ontsluiten](../nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Aanbieder |
-| [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Aanbieder |
-| [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Aanbieder |
-| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Afnemer |
-| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Afnemer |
-| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Afnemer |
-| [Planningselementen ontsluiten](../onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Afnemer |
-| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Afnemer |
-| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Afnemer |
 | [Nominaal template inrichten](#59-nominaal-template-inrichten) | Afnemer |
-| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Afnemer |
 
 
 <!-- pagina-einde -->
@@ -856,13 +808,6 @@ Elke koppeling realiseert een of meer stromen van een interactieketen. Zij staat
 | Interactieketen | Afgeleid van | Koppeling | Aanbieder | Afnemer |
 |---|---|---|---|---|
 | [Onderwijsaanbod](../onderwijsaanbod/README.md) | *Onderwijsspecificatie uitwerking* | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Onderwijscatalogus | Planningssysteem, Studentinformatiesysteem (SVS), Leermanagementsysteem, Studentkeuzesysteem |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | *Onderwijsspecificatie uitwerking* | [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Onderwijscatalogus | Planningssysteem, Leermanagementsysteem |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | *Onderwijsspecificatie uitwerking* | [Inschrijfbaar aanbod ontsluiten](../onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Onderwijscatalogus | Studentinformatiesysteem (KRS), EduHub, CAMBO |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | *Nominale route meerjaar uitwerking* | [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Onderwijscatalogus | Curriculum-ontwerptool |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | *(Meer)jaar capaciteitsplanning* | [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Planningssysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | *(Meer)jaar capaciteitsplanning* | [Planningselementen ontsluiten](../onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Planningssysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | Geen (leermanagementsysteem) | [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Leermanagementsysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | Geen (leermanagementsysteem) | [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Leermanagementsysteem | Onderwijscatalogus |
 | [Student-instroom](#2-interactieketen-student-instroom) | *Onderwijsspecificatie uitwerking* | [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen) | Onderwijscatalogus | Studentinformatiesysteem (SVS) |
 | [Student-instroom](#2-interactieketen-student-instroom) | *Periode planning* | [Planninggroepen ontsluiten](#55-planninggroepen-ontsluiten) | Planningssysteem | Roostersysteem |
 | [Student-instroom](#2-interactieketen-student-instroom) | *Inschrijving op opleidingsprogramma* | [Plaatsingsgroepen ontsluiten](#54-plaatsingsgroepen-ontsluiten) | Studentinformatiesysteem (KRS) | Planningssysteem |
@@ -870,21 +815,8 @@ Elke koppeling realiseert een of meer stromen van een interactieketen. Zij staat
 | [Student-instroom](#2-interactieketen-student-instroom) | Geen (roostersysteem) | [Leergelegenheden roosteren](#56-leergelegenheden-roosteren) | Roostersysteem | Planningssysteem |
 | [Student-instroom](#2-interactieketen-student-instroom) | Geen (roostersysteem) | [Geroosterde leergelegenheden ontsluiten](#57-geroosterde-leergelegenheden-ontsluiten) | Roostersysteem | Studentkeuzesysteem |
 | [Student-instroom](#2-interactieketen-student-instroom) | Geen (studentvolgsysteem) | [Nominaal template inrichten](#59-nominaal-template-inrichten) | Studentinformatiesysteem (SVS) | Onderwijscatalogus |
-| [Bijsturen](../bijsturen/README.md) | *Onderwijsspecificatie uitwerking* | [Specificatie aanpassen op verzoek](../bijsturen/Koppelingen/specificatie-aanpassen-op-verzoek.md) | Onderwijscatalogus | Planningssysteem |
-| [Bijsturen](../bijsturen/README.md) | *(Meer)jaar capaciteitsplanning* | [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Planningssysteem | Onderwijscatalogus |
-| [Bijsturen](../bijsturen/README.md) | *(Meer)jaar capaciteitsplanning* | [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Planningssysteem | Onderwijscatalogus |
 | Gedeeld | Geen (ondersteunend) | [Afleverabonnement registreren](#511-afleverabonnement-registreren) | Wie meldt | Wie ontvangt |
 | Gedeeld | Geen (ondersteunend) | [Reconciliatie](#512-reconciliatie) | Wie meldde | Wie miste |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Onderwijsspecificatie uitwerking* | [Keuzeaanbod ontsluiten](../nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Onderwijscatalogus | Studentkeuzesysteem |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Periode planning* | [Geplande leergelegenheden ontsluiten](../nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Planningssysteem | Studentkeuzesysteem |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Keuze aanvraag beheer* | [Animo doorgeven](../nog-geen-keten/Koppelingen/animo-doorgeven.md) | Studentkeuzesysteem | Planningssysteem |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Verwerken van definitieve keuzes* | [Plaatsing op lesgelegenheid aanvragen](../nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Roostersysteem | Studentkeuzesysteem |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Verwerken van definitieve keuzes* | [Keuzeverbintenis vastleggen](../nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Studentkeuzesysteem | Studentinformatiesysteem (KRS) |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Verwerken van definitieve keuzes* | [Onderwijseenheidverbintenis doorgeven](../nog-geen-keten/Koppelingen/onderwijseenheidverbintenis-doorgeven.md) | Studentkeuzesysteem | Studentinformatiesysteem (SVS) |
-| [Nog geen keten](../nog-geen-keten/README.md) | *Verwerken van definitieve keuzes* | [Verbintenis en planninggroep doorgeven](../nog-geen-keten/Koppelingen/verbintenis-en-planninggroep-doorgeven.md) | Studentkeuzesysteem | Leermanagementsysteem |
-| [Nog geen keten](../nog-geen-keten/README.md) | Geen (roostersysteem) | [Planninggroepen met studenten ontsluiten](../nog-geen-keten/Koppelingen/planninggroepen-met-studenten-ontsluiten.md) | Roostersysteem | Studentinformatiesysteem (KRS) |
-| [Nog geen keten](../nog-geen-keten/README.md) | Geen (leermanagementsysteem) | [Toetsresultaat doorgeven](../nog-geen-keten/Koppelingen/toetsresultaat-doorgeven.md) | Leermanagementsysteem | Studentinformatiesysteem (SVS) |
-| [Nog geen keten](../nog-geen-keten/README.md) | Geen (studentvolgsysteem) | [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Studentinformatiesysteem (SVS) | Onderwijscatalogus |
 
 
 <!-- pagina-einde -->
@@ -1260,19 +1192,11 @@ Een dienst staat in de map van de interactieketen die hem als eerste nodig heeft
 | Interactieketen | Aanbieder | Afnemer | Waarover |
 |---|---|---|---|
 | [Onderwijsaanbod](../onderwijsaanbod/README.md) | [onderwijsspecificatiestructuur](#68-onderwijsspecificatiestructuur-aanbieder) | [onderwijsspecificatiestructuur](#69-onderwijsspecificatiestructuur-afnemer) | De vastgestelde specificatiestructuur met haar versies |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [onderwijsspecificatie-inname](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md) | [onderwijsspecificatie-inname](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-afnemer.md) | Een elders ontworpen specificatie vaststellen en opnemen |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [planbaar-onderwijsaanbod](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | [planbaar-onderwijsaanbod](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) | Aanbod in het stadium tussen specificatie en rooster |
-| [Onderwijsaanbod](../onderwijsaanbod/README.md) | [leermiddelkoppeling](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | [leermiddelkoppeling](../onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) | De gelegde koppeling naar leermiddelen |
 | [Student-instroom](#2-interactieketen-student-instroom) | [geroosterd-onderwijsaanbod](#64-geroosterd-onderwijsaanbod-aanbieder) | [geroosterd-onderwijsaanbod](#65-geroosterd-onderwijsaanbod-afnemer) | Aanbod in het laatste stadium, per periode |
 | [Student-instroom](#2-interactieketen-student-instroom) | [verbintenistoestand](#62-verbintenistoestand-aanbieder) | [verbintenistoestand](#63-verbintenistoestand-afnemer) | De toestand van de onderwijsverbintenis per niveau |
 | [Student-instroom](#2-interactieketen-student-instroom) | [resultaatstructuur](#66-resultaatstructuur-aanbieder) | [resultaatstructuur](#67-resultaatstructuur-afnemer) | Toetsonderdelen, weging en aggregatie |
 | Gedeeld | [verwerkingsuitkomst](#612-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst](#613-verwerkingsuitkomst-afnemer) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
 | Gedeeld | [afleverabonnement](#610-afleverabonnement-aanbieder) | [afleverabonnement](#611-afleverabonnement-afnemer) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
-| [Nog geen keten](../nog-geen-keten/README.md) | [keuzeregelset](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-aanbieder.md) | [keuzeregelset](../nog-geen-keten/Koppelvlakdiensten/keuzeregelset-afnemer.md) | De regels die keuzeruimte begrenzen, los van de items |
-| [Nog geen keten](../nog-geen-keten/README.md) | [onderwijsaanbod-zoekvraag](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-zoekvraag-aanbieder.md) | [onderwijsaanbod-zoekvraag](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-zoekvraag-afnemer.md) | Aanbod doorzoeken op criteria uit de leervraag |
-| [Nog geen keten](../nog-geen-keten/README.md) | [onderwijsaanbod-haalbaarheidstoets](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-haalbaarheidstoets-aanbieder.md) | [onderwijsaanbod-haalbaarheidstoets](../nog-geen-keten/Koppelvlakdiensten/onderwijsaanbod-haalbaarheidstoets-afnemer.md) | Een voorstel beoordelen vóór vastlegging |
-| [Nog geen keten](../nog-geen-keten/README.md) | [kiesbaarheidsbepaling](../nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-aanbieder.md) | [kiesbaarheidsbepaling](../nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-afnemer.md) | Wat een student op elk niveau mag kiezen |
-| [Nog geen keten](../nog-geen-keten/README.md) | [behaalde-leeruitkomst](../nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-aanbieder.md) | [behaalde-leeruitkomst](../nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-afnemer.md) | Wat een student heeft behaald, met bewijsvoering |
 
 ### 6.1 Wat op elke dienst drukt
 
@@ -1510,7 +1434,6 @@ Daarnaast haalt het component op bij [onderwijsspecificatiestructuur-aanbieder](
 #### 6.9.2 Gebruikt in
 
 - [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen)
-- [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md)
 
 
 <!-- pagina-einde -->
@@ -1589,13 +1512,7 @@ Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint da
 
 #### 6.12.2 Gebruikt in
 
-- [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md)
-- [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md)
-- [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md)
-- [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md)
-- [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md)
 - [Nominaal template inrichten](#59-nominaal-template-inrichten)
-- [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md)
 
 
 <!-- pagina-einde -->
@@ -1623,13 +1540,7 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 #### 6.13.2 Gebruikt in
 
-- [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md)
-- [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md)
-- [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md)
-- [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md)
-- [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md)
 - [Nominaal template inrichten](#59-nominaal-template-inrichten)
-- [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md)
 
 
 <!-- pagina-einde -->
@@ -1691,7 +1602,6 @@ Het event is idempotent op event-id en de volgorde blijft behouden per resource-
 |---|---|---|
 | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) | Specificatie beschikbaar; specificatie gewijzigd | Onderwijsspecificatiestructuur of delta |
 | [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen) | Resultaatstructuur beschikbaar; examenplanspecificatie gewijzigd | Resultaatstructuur |
-| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Leermiddelkoppeling beschikbaar, met referentie | De leermiddelkoppeling, op die referentie |
 
 
 <!-- pagina-einde -->
@@ -1722,9 +1632,7 @@ Wat de ontvanger met de overgang doet is applicatiefunctionaliteit en valt buite
 
 #### 7.2.4 Toegepast in
 
-| Koppeling | Wat gemeld wordt |
-|---|---|
-| [Specificatiestatus volgen](../onderwijsaanbod/Koppelingen/specificatiestatus-volgen.md) | Specificatiestatus gewijzigd buiten een versiewijziging om, bijvoorbeeld van `gepubliceerd` naar `gedeactiveerd` |
+*Geen in deze specificatie.*
 
 
 <!-- pagina-einde -->
@@ -1760,13 +1668,7 @@ OKx duwt de status terug als event. Het alternatief uit AIP-151, de verwerking a
 
 | Koppeling | Wat teruggemeld wordt | Referentie naar |
 |---|---|---|
-| [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Uitkomst van het planproces | Het opleidingsaanbod |
-| [Opleidingsaanbod herplannen](../bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Uitkomst van het herplanproces | Het opleidingsaanbod |
-| [Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |
-| [Leeromgeving inrichten](../onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | Uitkomst van de inrichting | De inrichting |
-| [Leeromgeving bijwerken](../onderwijsaanbod/Koppelingen/leeromgeving-bijwerken.md) | Uitkomst van het bijwerken | — |
 | [Nominaal template inrichten](#59-nominaal-template-inrichten) | Uitkomst van de inrichting | De inrichting |
-| [Examenplanwijziging toetsen](../nog-geen-keten/Koppelingen/examenplanwijziging-toetsen.md) | Uitkomst van de acceptatietoets | — |
 
 
 <!-- pagina-einde -->
