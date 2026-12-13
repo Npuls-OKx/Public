@@ -366,6 +366,29 @@ model {
     }
   }
 
+  // Onderwijsontwerp ophalen
+  spec.koppelingen.k_onderwijsontwerp_ophalen -> instelling.co.ad_nominale_route_meerjaar 'afgeleid van' {
+    #hoofdplaat
+    style {
+      line dotted
+      head onormal
+    }
+  }
+  spec.koppelingen.k_onderwijsontwerp_ophalen -> instelling.co 'aanbieder' {
+    #hoofdplaat
+    style {
+      line solid
+      head none
+    }
+  }
+  spec.koppelingen.k_onderwijsontwerp_ophalen -> instelling.oc 'afnemer' {
+    #hoofdplaat
+    style {
+      line solid
+      head none
+    }
+  }
+
   // Opleidingsaanbod aanmaken
   spec.koppelingen.k_opleidingsaanbod_aanmaken -> instelling.p.ad_capaciteitsplanning 'afgeleid van' {
     #hoofdplaat

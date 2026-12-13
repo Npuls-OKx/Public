@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-reference/alfa",
+  "title": "Offering reference",
+  "DutchName": "Aanbod-referentie",
+  "$comment": "Alfa en indicatief. Dezelfde vorm als specification-reference.json, met het aanbod als onderwerp. arrangement-status.json en offering-processing-status.json wijzen er beide naar.",
+  "type": "object",
+  "required": ["offeringId", "version"],
+  "properties": {
+    "offeringId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "aanbodId"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "versie"
+    }
+  },
+  "additionalProperties": false
+}

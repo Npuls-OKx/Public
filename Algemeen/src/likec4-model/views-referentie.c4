@@ -6,6 +6,22 @@
 
 views {
 
+  view koppelvlak_co {
+    title 'Referentie / Koppelvlak van de curriculum-ontwerptool'
+    description '
+      De curriculum-ontwerptool levert de specificatie aan de catalogus en stelt het
+      ontwerp met zijn uitvoeringskenmerken beschikbaar.
+    '
+    order 1
+
+    autoLayout TopBottom 40 40
+
+    include instelling.co, instelling.co.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
   view koppelvlak_oc {
     title 'Referentie / Koppelvlak van de onderwijscatalogus'
     description '
@@ -42,8 +58,9 @@ views {
   view koppelvlak_sis {
     title 'Referentie / Koppelvlak van het studentinformatiesysteem'
     description '
-      Het studentinformatiesysteem neemt twee dingen aan uit de catalogus: de
-      onderwijsspecificatiestructuur en de resultaatstructuur.
+      Het studentinformatiesysteem neemt drie dingen aan uit de catalogus: de
+      onderwijsspecificatiestructuur, de resultaatstructuur en het aanmeldbare
+      aanbod.
     '
     order 4
 
@@ -58,7 +75,7 @@ views {
   view koppelvlak_lms {
     title 'Referentie / Koppelvlak van het leermanagementsysteem'
     description '
-      De lichtste van de vier: de leeromgeving neemt de structuur aan en biedt de
+      De lichtste van de vijf: de leeromgeving neemt de structuur aan en biedt de
       leermiddelkoppeling aan.
     '
     order 5
@@ -76,6 +93,66 @@ views {
   // leermanagementsysteem: drie koppelingen als aanbieder, vier als afnemer. Met
   // de tag #hoofdplaat legt scripts/likec4-hoofdplaat.py de plaat neer, zoals bij
   // de hoofdplaatviews: het component onderaan, de koppelingen op een rij erboven.
+  view stromen_onderwijsaanbod {
+    title 'Referentie / Stromen in de keten onderwijsaanbod'
+    description '
+      Welke informatie in de keten onderwijsaanbod van welk systeem naar welk ander
+      gaat, met het nummer en de naam uit de tabel Stromen.
+    '
+    order 6
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include extern.cambo, instelling.co, instelling.oc, instelling.p, instelling.sis, instelling.lms
+    exclude extern
+    exclude * -> *
+    include * -> * where tag is #onderwijsaanbod
+    include instelling.co -> instelling.oc where tag is #onderwijsaanbod with {
+      title 'IS-OA-01 Ontwerp naar de catalogus en IS-OA-02 Onderwijsontwerp naar de catalogus'
+    }
+  }
+
+  view stromen_student_instroom {
+    title 'Referentie / Stromen in de keten student-instroom'
+    description '
+      Welke informatie in de keten student-instroom van welk systeem naar welk ander
+      gaat, met het nummer en de naam uit de tabel Stromen. De gestippelde stroom
+      heeft nog geen koppeling.
+    '
+    order 7
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include extern.cambo, instelling.sis, instelling.sks, instelling.p, instelling.rooster, instelling.lms, instelling.oc
+    exclude extern
+    exclude * -> *
+    include * -> * where tag is #student_instroom
+    include extern.cambo -> instelling.sis where tag is #student_instroom with {
+      line dotted
+    }
+  }
+
+  view stromen_bijsturen {
+    title 'Referentie / Stromen in de keten bijsturen'
+    description '
+      Welke informatie in de keten bijsturen van welk systeem naar welk ander gaat,
+      met het nummer en de naam uit de tabel Stromen.
+    '
+    order 8
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include instelling.sis, instelling.sks, instelling.lms, instelling.p, instelling.oc, instelling.rooster
+    exclude * -> *
+    include * -> * where tag is #bijsturen
+    include instelling.p -> instelling.oc where tag is #bijsturen with {
+      title 'IS-BS-03 Het verzoek tot bijwerken van de specificatie en IS-BS-04 Het bijgestuurde aanbod naar de catalogus'
+    }
+  }
+
   view koppelvlak_versus_koppeling {
     #hoofdplaat
     title 'Uitgangspunten / Koppelvlak versus koppeling'

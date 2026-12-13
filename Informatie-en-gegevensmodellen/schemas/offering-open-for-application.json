@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-open-for-application/alfa",
+  "title": "Offering open for application",
+  "DutchName": "Aanmeldbaar aanbod voor centraal aanmelden",
+  "$comment": "Alfa en indicatief. De snede van education-offering.json waarmee een afnemer een opleiding aanmeldbaar toont en een aspirant-student een startmoment kiest: twee aanbodlagen, met het aanmeldvenster, de uiterste inschrijfdatum en de herkomst in het kwalificatiekader erbij. Voor een voorziening die meer instellingen dient komen de leerweg, de doelgroep en de aanbieder erbij. De sloten (additionalProperties false) drukken de snede uit: groups (groepen), bottlenecks (knelpunten) en de lagen eronder blijven bij de instelling. Welke lagen en statuswaarden per koppeling reizen staat in het gebruiksprofiel van die koppeling.",
+  "type": "object",
+  "required": ["offeringInstances"],
+  "properties": {
+    "offeringInstances": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "offeringType", "version", "parentOfferingId", "specificationReference", "name", "status"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "DutchName": "id" },
+          "offeringType": {
+            "enum": ["opleidingsaanbod", "opleidingsprogramma-aanbod"],
+            "DutchName": "aanbodType",
+            "$comment": "De opleidingslaag groepeert, de programmalaag draagt het startmoment waarop de aanmelding ontstaat. De lagen onderwijseenheid-aanbod en leergelegenheid uit education-offering.json blijven buiten deze snede."
+          },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "DutchName": "versie" },
+          "parentOfferingId": {
+            "type": ["string", "null"],
+            "format": "uuid",
+            "DutchName": "bovenliggendAanbodId",
+            "$comment": "De programmalaag hangt hiermee onder de opleidingslaag, zodat de startmomenten van een opleiding bij elkaar staan."
+          },
+          "specificationReference": { "$ref": "./specification-reference.json", "DutchName": "specificatieVerwijzing" },
+          "name": { "type": "string", "DutchName": "naam" },
+          "status": {
+            "enum": ["aanmeldbaar", "geannuleerd"],
+            "DutchName": "status",
+            "$comment": "de waarde aanmeldbaar naast de vier waarden van status in education-offering.json. Deze snede draagt de twee waarden die de voorziening voor centraal aanmelden aangaan: aanmeldbaar zet het aanbod in de etalage, geannuleerd haalt het eruit."
+          },
+          "cohort": { "type": "string", "DutchName": "cohort" },
+          "period": {
+            "$ref": "./period.json",
+            "DutchName": "periode",
+            "$comment": "start draagt het startmoment dat de aspirant-student kiest, end de verwachte einddatum."
+          },
+          "applicationWindow": {
+            "$ref": "./period.json",
+            "DutchName": "aanmeldvenster",
+            "$comment": "de termijn waarin aanmelden op dit startmoment openstaat, in de vorm van period.json."
+          },
+          "enrolmentDeadline": {
+            "type": "string",
+            "format": "date",
+            "DutchName": "uitersteInschrijfdatum",
+            "$comment": "de uiterste inschrijfdatum, die het conceptueel gegevensoverzicht van leerroute 1 op de opleidingslaag legt, naast de opleidingsspecificatie."
+          },
+          "learningPathway": {
+            "enum": ["BOL", "BBL"],
+            "DutchName": "leerweg",
+            "$comment": "de leerweg, met de sleutel en de waarden die learningPathway in education-specification.json draagt op de programmalaag leerweg."
+          },
+          "targetGroup": {
+            "type": "string",
+            "DutchName": "doelgroep",
+            "$comment": "open lijst met de sleutel die targetGroup in education-specification.json draagt op de programmalaag doelgroep: regulier, zijinstromer, hybride, organisatiespecifiek."
+          },
+          "source": {
+            "type": "array",
+            "items": { "$ref": "./source.json" },
+            "DutchName": "bron",
+            "$comment": "de herkomst in het kwalificatiekader, zodat het crebo-dossier en de kwalificatie meekomen zonder de leeruitkomstboom. source.json staat op learning-outcome.json als enkel object; op de aanbodinstantie is het een array."
+          },
+          "providerId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "aanbiederId",
+            "$comment": "de onderwijsaanbieder uit de definitie van Opleiding aanbod, op de opleidingslaag, op te lossen in organisationUnits."
+          },
+          "minStudentCount": { "type": "integer", "minimum": 0, "DutchName": "minAantalStudenten" },
+          "maxStudentCount": {
+            "type": "integer",
+            "minimum": 0,
+            "DutchName": "maxAantalStudenten",
+            "$comment": "De capaciteit instroom die het conceptueel gegevensoverzicht van leerroute 1 op de opleidingslaag legt."
+          },
+          "locationId": { "type": "string", "format": "uuid", "DutchName": "locatieId", "$comment": "Op te lossen in locations." },
+          "executingTeamId": { "type": "string", "format": "uuid", "DutchName": "uitvoerendTeamId", "$comment": "Op te lossen in organisationUnits." }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "$comment": "Een aanmeldbaar startmoment draagt het venster waarin aanmelden openstaat.",
+            "if": {
+              "properties": { "offeringType": { "const": "opleidingsprogramma-aanbod" }, "status": { "const": "aanmeldbaar" } },
+              "required": ["offeringType", "status"]
+            },
+            "then": { "required": ["applicationWindow", "period"] }
+          }
+        ]
+      },
+      "DutchName": "aanbodInstanties"
+    },
+    "locations": {
+      "type": "array",
+      "items": { "$ref": "./location.json" },
+      "DutchName": "locaties",
+      "$comment": "codes draagt de vestigingscode, de sleutel waarop een sectorale partij de locatie terugvindt."
+    },
+    "organisationUnits": {
+      "type": "array",
+      "items": { "$ref": "./organisation-unit.json" },
+      "DutchName": "organisatieEenheden"
+    }
+  },
+  "additionalProperties": false
+}

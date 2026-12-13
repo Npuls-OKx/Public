@@ -16,6 +16,7 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesys
 
 Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdiensten/README.md):
 
+- [aanmeldbaar-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-afnemer.md)
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
 - [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)

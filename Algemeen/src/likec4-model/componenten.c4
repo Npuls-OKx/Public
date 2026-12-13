@@ -39,6 +39,48 @@ model {
           }
         }
 
+        oc_inname_aanbieder = dienst 'onderwijsspecificatie-inname-aanbieder' {
+          description 'Neemt een elders ontworpen specificatie aan, stelt haar vast en houdt de uitkomst opvraagbaar.'
+
+          oc_post_spec = endpoint 'POST /onderwijsspecificaties' {
+            description 'education-specification.json'
+          }
+          oc_post_examenplan = endpoint 'POST /examenplanspecificaties' {
+            description 'result-structure.json'
+          }
+          oc_get_levering = endpoint 'GET /leveringen/{leveringId}' {
+            description 'intake-outcome.json'
+          }
+        }
+
+        oc_spec_afnemer = dienst 'onderwijsspecificatiestructuur-afnemer' {
+          description 'Neemt de melding aan dat een ontwerp gereed is en haalt het op bij de curriculum-ontwerptool.'
+
+          oc_hook_ontwerp = endpoint 'POST ontwerp-gereed' {
+            description 'specification-changed.json'
+          }
+          oc_ontwerp_ophalen = gedrag 'Haalt het ontwerp op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        oc_aanmeldbaar_aanbieder = dienst 'aanmeldbaar-onderwijsaanbod-aanbieder' {
+          description 'Stelt het aanbod beschikbaar waarvoor aanmelding openstaat, in de snede die aanmelden vraagt.'
+
+          oc_get_aanmeldbaar_id = endpoint 'GET /aanmeldbaar-aanbod/{id}' {
+            description 'offering-open-for-application.json'
+          }
+          oc_get_aanmeldbaar_delta = endpoint 'GET /aanmeldbaar-aanbod/{id}/delta' {
+            description 'JSON Patch, RFC 6902'
+          }
+          oc_get_aanmeldbaar = endpoint 'GET /aanmeldbaar-aanbod' {
+            description 'offering-reference.json, als lijst'
+          }
+          oc_aanmeldbaar_melden = gedrag 'Maakt bekend dat aanbod aanmeldbaar is' {
+            description 'Verstuurt de melding naar het endpoint van de afnemer.'
+          }
+        }
+
         oc_resultaat_aanbieder = dienst 'resultaatstructuur-aanbieder' {
           description 'Toetsonderdelen, weging en aggregatie.'
 
@@ -52,6 +94,14 @@ model {
 
           oc_hook_verwerkingsuitkomst = endpoint 'POST verwerkingsuitkomst' {
             description 'processing-status.json; van planning, het SIS en het LMS'
+          }
+        }
+
+        oc_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          oc_uitkomst_melden = gedrag 'Meldt de uitkomst van de inname' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
           }
         }
 
@@ -196,6 +246,17 @@ model {
           }
         }
 
+        sis_aanmeldbaar_afnemer = dienst 'aanmeldbaar-onderwijsaanbod-afnemer' {
+          description 'Neemt de melding aan dat aanbod aanmeldbaar is en haalt het op wanneer het hem uitkomt.'
+
+          sis_hook_aanmeldbaar = endpoint 'POST aanbod-aanmeldbaar' {
+            description 'offering-status-changed.json'
+          }
+          sis_aanmeldbaar_ophalen = gedrag 'Haalt het aanmeldbare aanbod op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
         sis_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
           description 'Meldt de uitkomst; heeft geen eigen endpoint.'
 
@@ -283,13 +344,77 @@ model {
     }
 
     // ─────────────────────────────────────────────────────────────────────
-    // Componenten waarvan dit pakket nog geen koppelvlakdienst met endpoints beschrijft;
-    // hun koppelvlakdiensten staan op de componentpagina's
+    // Curriculum-ontwerptool
     // ─────────────────────────────────────────────────────────────────────
     co = systeem 'Curriculum-ontwerptool' {
       description 'Ontwerpt de onderwijsspecificatie die de catalogus vaststelt.'
       technology 'CO'
+
+      kv_co = koppelvlak 'Koppelvlak curriculum-ontwerptool' {
+
+        co_inname_afnemer = dienst 'onderwijsspecificatie-inname-afnemer' {
+          description 'Levert de specificatiestructuur aan; heeft geen eigen endpoint.'
+
+          co_spec_aanleveren = gedrag 'Levert de specificatiestructuur aan bij de aanbieder' {
+            description 'Bewaart het leverings-id en haalt daarmee een gemiste uitkomst op.'
+          }
+        }
+
+        co_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van de inname aan.'
+
+          co_hook_verwerkingsuitkomst = endpoint 'POST verwerkingsuitkomst' {
+            description 'intake-outcome.json; van de catalogus'
+          }
+        }
+
+        co_spec_aanbieder = dienst 'onderwijsspecificatiestructuur-aanbieder' {
+          description 'Stelt het ontwerp beschikbaar, met de uitvoeringskenmerken, en maakt bekend dat het gereed is.'
+
+          co_get_spec = endpoint 'GET /onderwijsspecificaties/{id}' {
+            description 'education-specification.json met education-design.json'
+          }
+          co_get_delta = endpoint 'GET /onderwijsspecificaties/{id}/delta' {
+            description 'JSON Patch, RFC 6902'
+          }
+          co_get_speclijst = endpoint 'GET /onderwijsspecificaties' {
+            description 'specification-reference.json'
+          }
+          co_ontwerp_melden = gedrag 'Maakt bekend dat een ontwerp gereed is' {
+            description 'Verstuurt de melding naar het endpoint van de afnemer.'
+          }
+        }
+
+        co_resultaat_aanbieder = dienst 'resultaatstructuur-aanbieder' {
+          description 'De toetskant van het ontwerp.'
+
+          co_get_examenplan = endpoint 'GET /examenplanspecificaties/{id}' {
+            description 'result-structure.json met education-design.json'
+          }
+        }
+
+        co_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          co_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        co_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          co_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
     }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Componenten waarvan dit pakket nog geen koppelvlakdienst met endpoints beschrijft;
+    // hun koppelvlakdiensten staan op de componentpagina's
+    // ─────────────────────────────────────────────────────────────────────
 
     rooster = systeem 'Roostersysteem' {
       description 'Plaatst het geplande aanbod in tijd en ruimte.'
@@ -333,12 +458,29 @@ model {
   lms_leermiddel_aanbieder -[melding]-> oc_hook_leermiddel 'meldt: leermiddelkoppeling beschikbaar'
   oc_leermiddel_afnemer -[aanroep]-> lms_get_leermiddel 'haalt leermiddelkoppeling op'
 
+  co_spec_aanleveren -[aanroep]-> oc_post_spec 'levert specificatiestructuur aan'
+  co_spec_aanleveren -[aanroep]-> oc_post_examenplan 'levert resultaatstructuur aan'
+  co_spec_aanleveren -[aanroep]-> oc_get_levering 'haalt gemiste uitkomst op'
+  oc_uitkomst_melden -[melding]-> co_hook_verwerkingsuitkomst 'meldt: uitkomst inname'
+  co_ontwerp_melden -[melding]-> oc_hook_ontwerp 'meldt: ontwerp gereed'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_spec 'haalt ontwerp op'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_delta 'haalt delta op'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_examenplan 'haalt toetskant van het ontwerp op'
+  co_abonnement_registreren -[aanroep]-> oc_post_abonnementen 'registreert afleveradres'
+  oc_abonnement_registreren -[aanroep]-> co_post_abonnementen 'registreert afleveradres'
+
+  oc_aanmeldbaar_melden -[melding]-> sis_hook_aanmeldbaar 'meldt: aanbod aanmeldbaar'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar_id 'haalt aanmeldbaar aanbod op'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar_delta 'haalt delta op'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar 'reconciliatie na gemiste melding'
+
   // Samenvattende relaties op componentniveau, voor het ketenbeeld.
-  instelling.co -> instelling.oc 'levert de ontworpen onderwijsspecificatie'
+  instelling.co -> instelling.oc 'levert de ontworpen onderwijsspecificatie, meldt dat een ontwerp gereed is'
+  instelling.oc -> instelling.co 'meldt de uitkomst van de inname, haalt het ontwerp op'
   instelling.oc -> instelling.p 'meldt specificaties, haalt opleidingsaanbod op'
   instelling.p -> instelling.oc 'haalt structuur op, meldt de uitkomst van het planproces'
-  instelling.oc -> instelling.sis 'meldt specificatie en resultaatstructuur'
-  instelling.sis -> instelling.oc 'haalt structuur en resultaatstructuur op, meldt de inrichting'
+  instelling.oc -> instelling.sis 'meldt specificatie, resultaatstructuur en aanmeldbaar aanbod'
+  instelling.sis -> instelling.oc 'haalt structuur, resultaatstructuur en aanmeldbaar aanbod op, meldt de inrichting'
   instelling.oc -> instelling.lms 'meldt specificaties, haalt de leermiddelkoppeling op'
   instelling.lms -> instelling.oc 'haalt structuur op, meldt inrichting en leermiddelkoppeling'
   instelling.p -> instelling.rooster 'meldt dat de planning beschikbaar is'

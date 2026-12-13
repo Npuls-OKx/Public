@@ -16,14 +16,17 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die de catalogus implementee
 
 Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdiensten/README.md):
 
+- [aanmeldbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-aanbieder.md)
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
 - [keuzeregelset-aanbieder](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/keuzeregelset-aanbieder.md)
 - [leermiddelkoppeling-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-afnemer.md)
 - [onderwijsspecificatie-inname-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md)
 - [onderwijsspecificatiestructuur-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md)
+- [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
 - [planbaar-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
 - [resultaatstructuur-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/resultaatstructuur-aanbieder.md)
+- [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 - [verwerkingsuitkomst-afnemer](../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
 ## Koppelingen
@@ -37,6 +40,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 | [Keuzeaanbod ontsluiten](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/keuzeaanbod-ontsluiten.md) | Aanbieder |
 | [Inschrijfbaar aanbod ontsluiten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Aanbieder |
 | [Specificatie ter vaststelling aanbieden](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | Aanbieder |
+| [Onderwijsontwerp ophalen](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsontwerp-ophalen.md) | Afnemer |
 | [Opleidingsaanbod aanmaken](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | Afnemer |
 | [Opleidingsaanbod herplannen](../../Koppelvlakspecificaties/bijsturen/Koppelingen/opleidingsaanbod-herplannen.md) | Afnemer |
 | [Late wijziging toetsen](../../Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md) | Afnemer |

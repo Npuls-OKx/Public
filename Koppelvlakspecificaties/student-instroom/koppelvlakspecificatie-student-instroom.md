@@ -264,18 +264,9 @@ IS-SI-02 en IS-SI-06 lopen over dezelfde koppeling: de kernregistratie bedient h
 
 ### 2.2 Volgorde
 
-```mermaid
-flowchart LR
-  CAMBO["Centraal aanmelden (CAMBO)"] -. "IS-SI-01" .-> KRS["Studentinformatiesysteem (KRS)"]
-  KRS -- "IS-SI-02" --> SKS["Studentkeuzesysteem"]
-  KRS -- "IS-SI-03" --> PL["Planningssysteem"]
-  PL -- "IS-SI-04" --> RS["Roostersysteem"]
-  RS -- "IS-SI-05" --> SKS
-  KRS -- "IS-SI-06" --> LMS["Leermanagementsysteem"]
-  OC["Onderwijscatalogus"] -- "IS-SI-07" --> SVS["Studentinformatiesysteem (SVS)"]
-```
+![De stromen in de keten student-instroom: welke informatie van welk systeem naar welk ander gaat, met het nummer en de naam uit de tabel Stromen](../../Algemeen/src/diagrammen/referentie/stromen-in-de-keten-student-instroom.png)
 
-De kernregistratie legt de inschrijving vast en deelt de verbintenis en de plaatsingsgroepen. Planning laat de leergelegenheden roosteren, en het rooster gaat naar het studentkeuzesysteem. Los daarvan haalt het studentvolgsysteem de resultaatstructuur bij de catalogus. De gestippelde stroom is nog niet uitgewerkt.
+De kernregistratie legt de inschrijving vast en deelt de verbintenis en de plaatsingsgroepen. Planning laat de leergelegenheden roosteren, en het rooster gaat naar het studentkeuzesysteem. Los daarvan haalt het studentvolgsysteem de resultaatstructuur bij de catalogus. De gestippelde stroom is nog niet uitgewerkt. Kernregistratie en studentvolgsysteem staan op de plaat samen als het studentinformatiesysteem.
 
 ### 2.3 Koppelvlakdiensten
 
@@ -771,7 +762,9 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 - [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
 - [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
 - [onderwijsspecificatiestructuur-aanbieder](#68-onderwijsspecificatiestructuur-aanbieder)
+- [onderwijsspecificatiestructuur-afnemer](#69-onderwijsspecificatiestructuur-afnemer)
 - [resultaatstructuur-aanbieder](#66-resultaatstructuur-aanbieder)
+- [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
 - [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer)
 
 #### 4.7.3 Koppelingen
@@ -1062,6 +1055,8 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 
 ![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
 
+De uitwerking op berichtniveau staat in [IS-OA-03 Verzoek om aanbod naar planning](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-03.md) en [IS-OA-07 Specificaties naar het leermanagementsysteem](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md).
+
 #### 5.10.1 Stories
 
 | Story | Ingevuld door |
@@ -1334,6 +1329,8 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het endpoint heet naar de resource, `examenplanspecificaties`, en levert de resultaatstructuur. Welke van de twee namen leidend is, is nog niet vastgelegd.
 
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt het endpoint ook de uitvoeringskenmerken van de toetsonderdelen, in de vorm van de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json).
+
 #### 6.6.2 Gebruikt in
 
 - [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen)
@@ -1397,6 +1394,8 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het bekendmaken van een wijziging vraagt geen endpoint van de aanbieder: waar die melding landt hangt af van hoe de koppeling is ingericht.
 
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt `GET /onderwijsspecificaties/{id}` ook de uitvoeringskenmerken van het ontwerp, in de vorm van de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json). Dat het ontwerp gereed is, maakt zij bekend met `ontwerp-gereed`.
+
 #### 6.8.2 Gebruikt in
 
 - [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen)
@@ -1428,8 +1427,11 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | `specificatie-beschikbaar` | POST | — | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-reference.json) | — | 200 |
 | `specificatie-gewijzigd` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json) | — | 200 |
 | `specificatie-status-gewijzigd` | POST | — | [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json) | — | 200 |
+| `ontwerp-gereed` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json), met wijzigingsklasse | — | 200 |
 
 Daarnaast haalt het component op bij [onderwijsspecificatiestructuur-aanbieder](#68-onderwijsspecificatiestructuur-aanbieder), met `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta` en `GET /onderwijsspecificaties`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
+
+Alleen de onderwijscatalogus, die het ontwerp ophaalt bij de curriculum-ontwerptool, neemt `ontwerp-gereed` aan.
 
 #### 6.9.2 Gebruikt in
 
@@ -1537,6 +1539,8 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
 | `verwerkingsuitkomst` | POST | — | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | — | 200 |
+
+Bij [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) draagt de uitkomst daarnaast het leverings-id en de bevindingen, in de vorm van [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json). Een uitkomst met een specificatieverwijzing valideert ook tegen processing-status.json.
 
 #### 6.13.2 Gebruikt in
 

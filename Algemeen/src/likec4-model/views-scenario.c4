@@ -242,6 +242,7 @@ views {
     autoLayout TopBottom 40 40
 
     include instelling, instelling.oc, instelling.p, instelling.lms
+    exclude * -> * where kind is stroom
     exclude instelling.oc.** -> instelling.p.**
     exclude instelling.p.** -> instelling.oc.**
     exclude instelling.oc.** -> instelling.lms.**

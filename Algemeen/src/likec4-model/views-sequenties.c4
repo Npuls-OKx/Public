@@ -57,6 +57,72 @@ views {
     instelling.sis -> instelling.sis "Of de wijziging wordt geaccepteerd, staat in de koppeling Examenplanwijziging toetsen"
   }
 
+  dynamic view seq_specificatie_ter_vaststelling_aanbieden_1 {
+    title "Koppelingen / Specificatie aanleveren"
+    variant sequence
+    instelling.co -> instelling.co "ontwerp gereed voor vaststelling, examenplan vastgesteld"
+    instelling.co -> instelling.oc "[POST /onderwijsspecificaties] leeruitkomsten, specificatiestructuur en regelsets" { line solid }
+    alt {
+      when "vorm en verwijzingen kloppen" {
+        instelling.oc -> instelling.co "202, leverings-id, status ontvangen"
+        instelling.co -> instelling.oc "[POST /examenplanspecificaties] examenplan, resultaateenheden en toetsonderdelen" { line solid }
+        instelling.oc -> instelling.co "202, leverings-id, status ontvangen"
+        instelling.oc -> instelling.oc "rekent studielast en manifest na"
+        alt {
+          when "de inhoud klopt" {
+            instelling.oc -> instelling.co "[verwerkingsuitkomst] status gelukt, met de toegekende identiteit en versie" { line dotted }
+          }
+          when "een invariant houdt niet" {
+            instelling.oc -> instelling.co "[verwerkingsuitkomst] status afgekeurd, met de bevindingen" { line dotted }
+          }
+        }
+      }
+      when "vorm of verwijzing vraagt herstel" {
+        instelling.oc -> instelling.co "400 met de bevindingen; er ontstaat geen levering"
+      }
+    }
+    opt "de melding blijft uit" {
+      instelling.co -> instelling.oc "[GET /leveringen/{leveringId}] toestand van de levering" { line solid }
+      instelling.oc -> instelling.co "innameuitkomst"
+    }
+  }
+
+  dynamic view seq_onderwijsontwerp_ophalen_1 {
+    title "Koppelingen / Ontwerp gereed melden"
+    variant sequence
+    instelling.co -> instelling.co "ontwerp van een specificatie gereed, nieuwe versie"
+    instelling.co -> instelling.oc "[ontwerp-gereed] Event: ontwerp gereed (object-id, oude versie, nieuwe versie, wijzigingsklasse)" { line dotted }
+    alt {
+      when "de catalogus haalt de volledige structuur op" {
+        instelling.oc -> instelling.co "[GET /onderwijsspecificaties/{id}] specificatie met ontwerpvelden (id, versie)" { line solid }
+        instelling.co -> instelling.oc "specificaties met ruimtetypen, expertiseprofielen en leermiddelgroepen"
+      }
+      when "de catalogus haalt de delta op" {
+        instelling.oc -> instelling.co "[GET /onderwijsspecificaties/{id}/delta] delta tussen versies (JSON Patch, RFC 6902)" { line solid }
+        instelling.co -> instelling.oc "delta tussen oude en nieuwe versie"
+      }
+    }
+    instelling.oc -> instelling.co "[GET /examenplanspecificaties/{id}] toetsonderdelen met ontwerpvelden (id, versie)" { line solid }
+    instelling.co -> instelling.oc "toetsvorm, toetsduur, instrument en examinatorprofiel"
+  }
+
+  dynamic view seq_inschrijfbaar_aanbod_ontsluiten_1 {
+    title "Koppelingen / Inschrijfbaar aanbod melden"
+    variant sequence
+    instelling.oc -> instelling.oc "opleidingsprogramma-aanbod wordt aanmeldbaar"
+    instelling.oc -> rollen.afnemer "[aanbod-aanmeldbaar] Event: aanbod aanmeldbaar (aanbod-id, versie, oude en nieuwe status)" { line dotted }
+    alt {
+      when "de afnemer kent het aanbod nog niet" {
+        rollen.afnemer -> instelling.oc "[GET /aanmeldbaar-aanbod/{id}] aanmeldbaar aanbod (id, versie)" { line solid }
+        instelling.oc -> rollen.afnemer "opleidingsaanbod en opleidingsprogramma-aanbod, met aanmeldvenster, capaciteit en herkomst"
+      }
+      when "de afnemer kent een eerdere versie" {
+        rollen.afnemer -> instelling.oc "[GET /aanmeldbaar-aanbod/{id}/delta] delta tussen versies (JSON Patch, RFC 6902)" { line solid }
+        instelling.oc -> rollen.afnemer "delta tussen de bekende en de nieuwe versie"
+      }
+    }
+  }
+
   dynamic view seq_opleidingsaanbod_aanmaken_1 {
     title "Koppelingen / Planuitkomst melden"
     variant sequence
@@ -263,5 +329,39 @@ views {
     rollen.token_endpoint -> rollen.consument "access_token (Bearer, met vervaltijd)"
     rollen.consument -> rollen.endpoint "GET/POST, Authorization: Bearer <token>" { line solid }
     rollen.endpoint -> rollen.consument "response"
+  }
+
+  // ── Releasemanagement en architectuurbesluiten ─────────────────────────
+
+  dynamic view seq_release_branchstrategie {
+    title "Releasemanagement / Branchstrategie"
+    description '
+      De branches uit paragraaf 6.1 van het releasemanagement: twee release branches
+      naast elkaar, en elke wijziging via de dev branch.
+    '
+    variant sequence
+    okx.repo.br_dev -> okx.repo.br_n "Aftakken; de baseline krijgt tag vN.0.0"
+    okx.repo.br_dev -> okx.repo.br_n1 "Aftakken; de baseline krijgt tag vN-1.0.0"
+    okx.repo.br_dev -> okx.repo.br_feature "Aftakken voor één change request"
+    okx.repo.br_feature -> okx.repo.br_feature "De wijziging"
+    okx.repo.br_feature -> okx.repo.br_dev "Merge na review"
+    okx.repo.br_dev -> okx.repo.br_n "Merge: alle wijzigingen"
+    okx.repo.br_dev -> okx.repo.br_n1 "Cherry-pick: alleen minor en patch"
+  }
+
+  dynamic view seq_adr_request_for_offering {
+    title "Architectuurbesluiten / Request for Offering tussen SKS en planning"
+    description '
+      De processtap uit ADR 0015. De technische vorm van verzoek en antwoord ligt
+      nog niet vast.
+    '
+    variant sequence
+    rollen.student -> instelling.sks "Kiest, met randvoorwaarden"
+    instelling.sks -> instelling.sks "Vertaalt keuze en randvoorwaarden naar queryparameters"
+    instelling.sks -> instelling.sks "Maakt de Request for Offering"
+    instelling.sks -> instelling.p "Verzoek: de Request for Offering"
+    instelling.p -> instelling.p "Toetst de haalbaarheid"
+    instelling.p -> instelling.sks "Terugkoppeling: de OfferingResponse"
+    instelling.sks -> rollen.student "Toont het resultaat"
   }
 }

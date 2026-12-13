@@ -104,8 +104,9 @@ Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvl
 - [4 Applicatiecomponenten](#4-applicatiecomponenten)
   - [4.1 Ecosysteem](#41-ecosysteem)
   - [4.2 Curriculum-ontwerptool (CO)](#42-curriculum-ontwerptool-co)
-    - [4.2.1 Koppelvlakdiensten](#421-koppelvlakdiensten)
-    - [4.2.2 Koppelingen](#422-koppelingen)
+    - [4.2.1 Koppelvlak](#421-koppelvlak)
+    - [4.2.2 Koppelvlakdiensten](#422-koppelvlakdiensten)
+    - [4.2.3 Koppelingen](#423-koppelingen)
   - [4.3 Onderwijscatalogus (OC)](#43-onderwijscatalogus-oc)
     - [4.3.1 Koppelvlak](#431-koppelvlak)
     - [4.3.2 Koppelvlakdiensten](#432-koppelvlakdiensten)
@@ -127,33 +128,35 @@ Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvl
   - [5.2 Overzicht](#52-overzicht)
   - [5.3 Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden)
     - [5.3.1 Specificatie aanleveren](#531-specificatie-aanleveren)
-  - [5.4 Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen)
-    - [5.4.1 Stories](#541-stories)
-    - [5.4.2 Specificatie beschikbaar melden](#542-specificatie-beschikbaar-melden)
-    - [5.4.3 Specificatiewijziging melden](#543-specificatiewijziging-melden)
-  - [5.5 Specificatiestatus volgen](#55-specificatiestatus-volgen)
+  - [5.4 Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen)
+    - [5.4.1 Ontwerp gereed melden](#541-ontwerp-gereed-melden)
+  - [5.5 Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen)
     - [5.5.1 Stories](#551-stories)
-    - [5.5.2 Specificatiestatus gewijzigd melden](#552-specificatiestatus-gewijzigd-melden)
-  - [5.6 Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken)
+    - [5.5.2 Specificatie beschikbaar melden](#552-specificatie-beschikbaar-melden)
+    - [5.5.3 Specificatiewijziging melden](#553-specificatiewijziging-melden)
+  - [5.6 Specificatiestatus volgen](#56-specificatiestatus-volgen)
     - [5.6.1 Stories](#561-stories)
-    - [5.6.2 Planuitkomst melden](#562-planuitkomst-melden)
-    - [5.6.3 Planning niet gelukt melden](#563-planning-niet-gelukt-melden)
-  - [5.7 Planningselementen ontsluiten](#57-planningselementen-ontsluiten)
-    - [5.7.1 Planningselementen melden](#571-planningselementen-melden)
-  - [5.8 Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten)
-    - [5.8.1 Inschrijfbaar aanbod melden](#581-inschrijfbaar-aanbod-melden)
-  - [5.9 Leeromgeving inrichten](#59-leeromgeving-inrichten)
-    - [5.9.1 Stories](#591-stories)
-    - [5.9.2 Leeromgeving inrichten en leermiddelkoppeling melden](#592-leeromgeving-inrichten-en-leermiddelkoppeling-melden)
-  - [5.10 Leeromgeving bijwerken](#510-leeromgeving-bijwerken)
+    - [5.6.2 Specificatiestatus gewijzigd melden](#562-specificatiestatus-gewijzigd-melden)
+  - [5.7 Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken)
+    - [5.7.1 Stories](#571-stories)
+    - [5.7.2 Planuitkomst melden](#572-planuitkomst-melden)
+    - [5.7.3 Planning niet gelukt melden](#573-planning-niet-gelukt-melden)
+  - [5.8 Planningselementen ontsluiten](#58-planningselementen-ontsluiten)
+    - [5.8.1 Planningselementen melden](#581-planningselementen-melden)
+  - [5.9 Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten)
+    - [5.9.1 Inschrijfbaar aanbod melden](#591-inschrijfbaar-aanbod-melden)
+  - [5.10 Leeromgeving inrichten](#510-leeromgeving-inrichten)
     - [5.10.1 Stories](#5101-stories)
-    - [5.10.2 Inrichting bijwerken na wijziging](#5102-inrichting-bijwerken-na-wijziging)
-  - [5.11 Afleverabonnement registreren](#511-afleverabonnement-registreren)
+    - [5.10.2 Leeromgeving inrichten en leermiddelkoppeling melden](#5102-leeromgeving-inrichten-en-leermiddelkoppeling-melden)
+  - [5.11 Leeromgeving bijwerken](#511-leeromgeving-bijwerken)
     - [5.11.1 Stories](#5111-stories)
-    - [5.11.2 Abonnement registreren](#5112-abonnement-registreren)
-  - [5.12 Reconciliatie](#512-reconciliatie)
+    - [5.11.2 Inrichting bijwerken na wijziging](#5112-inrichting-bijwerken-na-wijziging)
+  - [5.12 Afleverabonnement registreren](#512-afleverabonnement-registreren)
     - [5.12.1 Stories](#5121-stories)
-    - [5.12.2 Reconciliatie na gemist event](#5122-reconciliatie-na-gemist-event)
+    - [5.12.2 Abonnement registreren](#5122-abonnement-registreren)
+  - [5.13 Reconciliatie](#513-reconciliatie)
+    - [5.13.1 Stories](#5131-stories)
+    - [5.13.2 Reconciliatie na gemist event](#5132-reconciliatie-na-gemist-event)
 - [6 Koppelvlakdiensten](#6-koppelvlakdiensten)
   - [6.1 Wat op elke dienst drukt](#61-wat-op-elke-dienst-drukt)
   - [6.2 Onderwijsspecificatiestructuur-aanbieder](#62-onderwijsspecificatiestructuur-aanbieder)
@@ -174,24 +177,36 @@ Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvl
   - [6.7 Planbaar-onderwijsaanbod-afnemer](#67-planbaar-onderwijsaanbod-afnemer)
     - [6.7.1 Verplichtingen](#671-verplichtingen)
     - [6.7.2 Gebruikt in](#672-gebruikt-in)
-  - [6.8 Leermiddelkoppeling-aanbieder](#68-leermiddelkoppeling-aanbieder)
+  - [6.8 Aanmeldbaar-onderwijsaanbod-aanbieder](#68-aanmeldbaar-onderwijsaanbod-aanbieder)
     - [6.8.1 Verplichtingen](#681-verplichtingen)
     - [6.8.2 Gebruikt in](#682-gebruikt-in)
-  - [6.9 Leermiddelkoppeling-afnemer](#69-leermiddelkoppeling-afnemer)
+  - [6.9 Aanmeldbaar-onderwijsaanbod-afnemer](#69-aanmeldbaar-onderwijsaanbod-afnemer)
     - [6.9.1 Verplichtingen](#691-verplichtingen)
     - [6.9.2 Gebruikt in](#692-gebruikt-in)
-  - [6.10 Afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
+  - [6.10 Leermiddelkoppeling-aanbieder](#610-leermiddelkoppeling-aanbieder)
     - [6.10.1 Verplichtingen](#6101-verplichtingen)
     - [6.10.2 Gebruikt in](#6102-gebruikt-in)
-  - [6.11 Afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
+  - [6.11 Leermiddelkoppeling-afnemer](#611-leermiddelkoppeling-afnemer)
     - [6.11.1 Verplichtingen](#6111-verplichtingen)
     - [6.11.2 Gebruikt in](#6112-gebruikt-in)
-  - [6.12 Verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
+  - [6.12 Resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder)
     - [6.12.1 Verplichtingen](#6121-verplichtingen)
     - [6.12.2 Gebruikt in](#6122-gebruikt-in)
-  - [6.13 Verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer)
+  - [6.13 Resultaatstructuur-afnemer](#613-resultaatstructuur-afnemer)
     - [6.13.1 Verplichtingen](#6131-verplichtingen)
     - [6.13.2 Gebruikt in](#6132-gebruikt-in)
+  - [6.14 Afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+    - [6.14.1 Verplichtingen](#6141-verplichtingen)
+    - [6.14.2 Gebruikt in](#6142-gebruikt-in)
+  - [6.15 Afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
+    - [6.15.1 Verplichtingen](#6151-verplichtingen)
+    - [6.15.2 Gebruikt in](#6152-gebruikt-in)
+  - [6.16 Verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder)
+    - [6.16.1 Verplichtingen](#6161-verplichtingen)
+    - [6.16.2 Gebruikt in](#6162-gebruikt-in)
+  - [6.17 Verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer)
+    - [6.17.1 Verplichtingen](#6171-verplichtingen)
+    - [6.17.2 Gebruikt in](#6172-gebruikt-in)
 - [7 Interactiepatronen](#7-interactiepatronen)
   - [7.1 Event Notification](#71-event-notification)
     - [7.1.1 Wanneer](#711-wanneer)
@@ -246,34 +261,25 @@ De keten heeft een eigen versie en komt los van de andere ketens uit. De aanmeld
 
 ### 2.1 Stromen
 
-Een stroom is informatie die van het ene systeem naar het andere gaat. Elke stroom draagt een vast nummer, zodat een instelling kan aanwijzen wat zij uitvraagt. Het nummer blijft staan als de naam verandert. Een stroom wordt gerealiseerd door een of meer koppelingen.
+Een stroom is informatie die van het ene systeem naar het andere gaat. Elke stroom draagt een vast nummer, zodat een instelling kan aanwijzen wat zij uitvraagt. Het nummer blijft staan als de naam verandert. Een stroom wordt gerealiseerd door een of meer koppelingen. Het nummer verwijst naar de uitwerking van de stroom op berichtniveau, met de voorbeeldpayloads.
 
 | Nr | Stroom | Van | Naar | Koppelingen |
 |---|---|---|---|---|
-| IS-OA-01 | Ontwerp naar de catalogus | Curriculum-ontwerptool | Onderwijscatalogus | [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) |
-| IS-OA-02 | Onderwijsontwerp naar de catalogus | Curriculum-ontwerptool | Onderwijscatalogus | Nog niet uitgewerkt |
-| IS-OA-03 | Verzoek om aanbod naar planning | Onderwijscatalogus | Planningssysteem | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), [Specificatiestatus volgen](#55-specificatiestatus-volgen) |
-| IS-OA-04 | Gepland aanbod naar de catalogus | Planningssysteem | Onderwijscatalogus | [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken), [Planningselementen ontsluiten](#57-planningselementen-ontsluiten) |
-| IS-OA-05 | Aanmeldbaar aanbod naar de kernregistratie | Onderwijscatalogus | Studentinformatiesysteem (KRS) | [Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten) |
-| IS-OA-06 | Aanmeldbaar aanbod naar centraal aanmelden | Onderwijscatalogus | Voorziening Centraal Aanmelden (CAMBO) | [Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten) |
-| IS-OA-07 | Specificaties naar het leermanagementsysteem | Onderwijscatalogus | Leermanagementsysteem | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), [Specificatiestatus volgen](#55-specificatiestatus-volgen), [Leeromgeving inrichten](#59-leeromgeving-inrichten), [Leeromgeving bijwerken](#510-leeromgeving-bijwerken) |
+| [IS-OA-01](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-01.md) | Ontwerp naar de catalogus | Curriculum-ontwerptool | Onderwijscatalogus | [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) |
+| [IS-OA-02](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-02.md) | Onderwijsontwerp naar de catalogus | Curriculum-ontwerptool | Onderwijscatalogus | [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen) |
+| [IS-OA-03](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-03.md) | Verzoek om aanbod naar planning | Onderwijscatalogus | Planningssysteem | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Specificatiestatus volgen](#56-specificatiestatus-volgen) |
+| [IS-OA-04](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-04.md) | Gepland aanbod naar de catalogus | Planningssysteem | Onderwijscatalogus | [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken), [Planningselementen ontsluiten](#58-planningselementen-ontsluiten) |
+| [IS-OA-05](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-05.md) | Aanmeldbaar aanbod naar de kernregistratie | Onderwijscatalogus | Studentinformatiesysteem (KRS) | [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten) |
+| [IS-OA-06](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-06.md) | Aanmeldbaar aanbod naar centraal aanmelden | Onderwijscatalogus | Voorziening Centraal Aanmelden (CAMBO) | [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten) |
+| [IS-OA-07](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md) | Specificaties naar het leermanagementsysteem | Onderwijscatalogus | Leermanagementsysteem | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Specificatiestatus volgen](#56-specificatiestatus-volgen), [Leeromgeving inrichten](#510-leeromgeving-inrichten), [Leeromgeving bijwerken](#511-leeromgeving-bijwerken) |
 
-IS-OA-02 gaat over vorm, leeromgeving, docentprofiel, studiebelasting en toetsvorm. Die stroom heeft in deze versie nog geen koppeling.
+IS-OA-02 gaat over vorm, leeromgeving, docentprofiel, studiebelasting en toetsvorm.
 
 ### 2.2 Volgorde
 
-```mermaid
-flowchart LR
-  CO["Curriculum-ontwerptool"] -- "IS-OA-01" --> OC["Onderwijscatalogus"]
-  CO -. "IS-OA-02" .-> OC
-  OC -- "IS-OA-03" --> PL["Planningssysteem"]
-  PL -- "IS-OA-04" --> OC
-  OC -- "IS-OA-05" --> KRS["Studentinformatiesysteem (KRS)"]
-  OC -- "IS-OA-06" --> CAMBO["Centraal aanmelden (CAMBO)"]
-  OC -- "IS-OA-07" --> LMS["Leermanagementsysteem"]
-```
+![De stromen in de keten onderwijsaanbod: welke informatie van welk systeem naar welk ander gaat, met het nummer en de naam uit de tabel Stromen](../../Algemeen/src/diagrammen/referentie/stromen-in-de-keten-onderwijsaanbod.png)
 
-De catalogus ontvangt het ontwerp en vraagt planning om aanbod. Planning meldt het geplande aanbod terug. Daarna publiceert de catalogus het aanbod aan de kernregistratie en centraal aanmelden, en de specificaties aan de leeromgeving. De gestippelde stroom is nog niet uitgewerkt.
+De catalogus ontvangt het ontwerp en vraagt planning om aanbod. Planning meldt het geplande aanbod terug. Daarna publiceert de catalogus het aanbod aan de kernregistratie en centraal aanmelden, en de specificaties aan de leeromgeving.
 
 ### 2.3 Koppelvlakdiensten
 
@@ -284,9 +290,10 @@ Deze diensten zijn in deze keten voor het eerst nodig. Ze staan daarom hier, ook
 | [onderwijsspecificatiestructuur](#62-onderwijsspecificatiestructuur-aanbieder) | [onderwijsspecificatiestructuur](#63-onderwijsspecificatiestructuur-afnemer) | De vastgestelde specificatiestructuur met haar versies |
 | [onderwijsspecificatie-inname](#64-onderwijsspecificatie-inname-aanbieder) | [onderwijsspecificatie-inname](#65-onderwijsspecificatie-inname-afnemer) | Een elders ontworpen specificatie vaststellen en opnemen |
 | [planbaar-onderwijsaanbod](#66-planbaar-onderwijsaanbod-aanbieder) | [planbaar-onderwijsaanbod](#67-planbaar-onderwijsaanbod-afnemer) | Aanbod in het stadium tussen specificatie en rooster |
-| [leermiddelkoppeling](#68-leermiddelkoppeling-aanbieder) | [leermiddelkoppeling](#69-leermiddelkoppeling-afnemer) | De gelegde koppeling naar leermiddelen |
+| [aanmeldbaar-onderwijsaanbod](#68-aanmeldbaar-onderwijsaanbod-aanbieder) | [aanmeldbaar-onderwijsaanbod](#69-aanmeldbaar-onderwijsaanbod-afnemer) | Aanbod waarvoor aanmelding openstaat, in de snede die aanmelden vraagt |
+| [leermiddelkoppeling](#610-leermiddelkoppeling-aanbieder) | [leermiddelkoppeling](#611-leermiddelkoppeling-afnemer) | De gelegde koppeling naar leermiddelen |
 
-Net als elke keten gebruikt deze keten [afleverabonnement](#610-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#612-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#511-afleverabonnement-registreren) en [Reconciliatie](#512-reconciliatie).
+Net als elke keten gebruikt deze keten [afleverabonnement](#614-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#616-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#512-afleverabonnement-registreren) en [Reconciliatie](#513-reconciliatie). Uit de keten [student-instroom](../student-instroom/README.md) gebruikt zij [resultaatstructuur](#612-resultaatstructuur-aanbieder), waarmee de onderwijscatalogus de toetskant van een ontwerp ophaalt.
 
 ### 2.4 Applicatiecomponenten
 
@@ -434,7 +441,7 @@ Laag 3 van de [requirementsboom](#3-requirementsboom): afgebakend gedrag per [ep
 | <a id="feature-0007"></a>feature-0007 | Catalogus vullen vanuit curriculumontwerp | Alle ketenpartijen binnen de instelling vertrouwen op één actuele, formeel vastgestelde bron voor haar onderwijsspecificaties. | [ADR 0002](../../Referentiemateriaal/adr/0002-prioriteitsketen-catalogus-drielagen-fundament.md) | [epic-0002](#epic-0002) | geen |
 | <a id="feature-0008"></a>feature-0008 | Hiërarchische, refereerbare onderwijsspecificatiestructuur | Elk onderdeel van de onderwijsspecificatie is eenduidig herleidbaar en herbruikbaar, ook over leerwegen en doelgroepvarianten heen. | [Meetingverslag 10 juli, besluiten](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/meetings/20260710_okx_kernteam_inhoud_specificatie_uitwerken_OC_P/summary.md#besluiten) en [technische details](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/meetings/20260710_okx_kernteam_inhoud_specificatie_uitwerken_OC_P/summary.md#technische--implementatiedetails) | [epic-0002](#epic-0002) | [story-0001](#story-0001) |
 | <a id="feature-0009"></a>feature-0009 | Stabiele identiteit en versionering van specificaties | Verwijzingen van afnemers naar een specificatie blijven geldig, ook na inhoudelijke wijzigingen. | [Regels bij de schema's](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/regels.md) | [epic-0002](#epic-0002) | [story-0002](#story-0002); [story-0030](#story-0030); [story-0032](#story-0032) |
-| <a id="feature-0010"></a>feature-0010 | Leeromgeving inrichten op de specificatie | De leeromgeving is altijd inhoudelijk consistent met de specificatie, met ruimte voor eigen invulling op lesniveau. | [Koppeling Leeromgeving inrichten](#59-leeromgeving-inrichten) | [epic-0002](#epic-0002) | [story-0003](#story-0003); [story-0029](#story-0029); [story-0031](#story-0031) |
+| <a id="feature-0010"></a>feature-0010 | Leeromgeving inrichten op de specificatie | De leeromgeving is altijd inhoudelijk consistent met de specificatie, met ruimte voor eigen invulling op lesniveau. | [Koppeling Leeromgeving inrichten](#510-leeromgeving-inrichten) | [epic-0002](#epic-0002) | [story-0003](#story-0003); [story-0029](#story-0029); [story-0031](#story-0031) |
 
 #### 3.8.3 [Aanbod plannen en roosteren](#epic-0003)
 
@@ -505,11 +512,11 @@ Laag 4 van de [requirementsboom](#3-requirementsboom): toetsbare wensen van éé
 |---|---|---|---|---|
 | <a id="story-0001"></a>story-0001 | Als onderwijsontwerper wil ik dat de keten bij publicatie valideert dat de studielast (studiebelastingsuren en studiepunten, SBU/EC) van onderliggende delen optelt naar het bovenliggende niveau, zodat een aggregatiefout tot terugdraaien (rollback) leidt. | [feature-0008 Hiërarchische, refereerbare onderwijsspecificatiestructuur](#feature-0008) | [ADR 0017](../../Referentiemateriaal/adr/0017-hierarchisch-datamodel-aanbodstructuur-leeruitkomsten-en-sbuec-aggregatie.md) | geen |
 | <a id="story-0002"></a>story-0002 | Als planner wil ik dat bij een specificatie-update de vorige versie actief blijft voor lopend aanbod en de nieuwe alleen op nieuw aanbod geldt, zodat lopende planningen niet breken. | [feature-0009 Stabiele identiteit en versionering van specificaties](#feature-0009) | [Koppeling Late wijziging toetsen](../bijsturen/Koppelingen/late-wijziging-toetsen.md) | [Acceptatietoets bij late wijziging](../bijsturen/Koppelingen/late-wijziging-toetsen.md#acceptatietoets-bij-late-wijziging) |
-| <a id="story-0003"></a>story-0003 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem de gelegde leermiddelkoppeling als eigen resource terugmeldt, zodat de catalogus die kan ophalen en tonen bij het aanbod. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving inrichten](#59-leeromgeving-inrichten) | [Leeromgeving inrichten en leermiddelkoppeling melden](#592-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
-| <a id="story-0029"></a>story-0029 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem na de beschikbaar-melding de specificatiestructuur ophaalt, de leeromgeving inricht en de uitkomst van de inrichting met referentie terugmeldt, zodat de catalogus weet of de leeromgeving klaarstaat. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving inrichten](#59-leeromgeving-inrichten) | [Leeromgeving inrichten en leermiddelkoppeling melden](#592-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
-| <a id="story-0030"></a>story-0030 | Als planner wil ik bij een specificatiewijziging alleen het verschil met de vorige versie kunnen ophalen, zodat ik de planning kan bijwerken zonder de volledige structuur opnieuw te verwerken. | [feature-0009 Stabiele identiteit en versionering van specificaties](#feature-0009) | [Koppeling Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | [Specificatiewijziging melden](#543-specificatiewijziging-melden) |
-| <a id="story-0031"></a>story-0031 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem zijn inrichting bijwerkt op het verschil met de vorige specificatieversie, zodat een wijziging niet de volledige structuur opnieuw hoeft te doorlopen. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving bijwerken](#510-leeromgeving-bijwerken) | [Inrichting bijwerken na wijziging](#5102-inrichting-bijwerken-na-wijziging) |
-| <a id="story-0032"></a>story-0032 | Als beheerder van de onderwijscatalogus wil ik een statuswijziging kunnen melden die niet aan een nieuwe versie hangt, zoals van gepubliceerd naar gedeactiveerd, zodat afnemers hun afgeleide status bijwerken zonder herplanronde. | [feature-0009 Stabiele identiteit en versionering van specificaties](#feature-0009) | [Koppeling Specificatiestatus volgen](#55-specificatiestatus-volgen) | [Specificatiestatus gewijzigd melden](#552-specificatiestatus-gewijzigd-melden) |
+| <a id="story-0003"></a>story-0003 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem de gelegde leermiddelkoppeling als eigen resource terugmeldt, zodat de catalogus die kan ophalen en tonen bij het aanbod. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving inrichten](#510-leeromgeving-inrichten) | [Leeromgeving inrichten en leermiddelkoppeling melden](#5102-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
+| <a id="story-0029"></a>story-0029 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem na de beschikbaar-melding de specificatiestructuur ophaalt, de leeromgeving inricht en de uitkomst van de inrichting met referentie terugmeldt, zodat de catalogus weet of de leeromgeving klaarstaat. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving inrichten](#510-leeromgeving-inrichten) | [Leeromgeving inrichten en leermiddelkoppeling melden](#5102-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
+| <a id="story-0030"></a>story-0030 | Als planner wil ik bij een specificatiewijziging alleen het verschil met de vorige versie kunnen ophalen, zodat ik de planning kan bijwerken zonder de volledige structuur opnieuw te verwerken. | [feature-0009 Stabiele identiteit en versionering van specificaties](#feature-0009) | [Koppeling Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | [Specificatiewijziging melden](#553-specificatiewijziging-melden) |
+| <a id="story-0031"></a>story-0031 | Als onderwijsontwikkelaar wil ik dat het leermanagementsysteem zijn inrichting bijwerkt op het verschil met de vorige specificatieversie, zodat een wijziging niet de volledige structuur opnieuw hoeft te doorlopen. | [feature-0010 Leeromgeving inrichten op de specificatie](#feature-0010) | [Koppeling Leeromgeving bijwerken](#511-leeromgeving-bijwerken) | [Inrichting bijwerken na wijziging](#5112-inrichting-bijwerken-na-wijziging) |
+| <a id="story-0032"></a>story-0032 | Als beheerder van de onderwijscatalogus wil ik een statuswijziging kunnen melden die niet aan een nieuwe versie hangt, zoals van gepubliceerd naar gedeactiveerd, zodat afnemers hun afgeleide status bijwerken zonder herplanronde. | [feature-0009 Stabiele identiteit en versionering van specificaties](#feature-0009) | [Koppeling Specificatiestatus volgen](#56-specificatiestatus-volgen) | [Specificatiestatus gewijzigd melden](#562-specificatiestatus-gewijzigd-melden) |
 
 #### 3.9.2 [Aanbod plannen en roosteren](#epic-0003)
 
@@ -517,8 +524,8 @@ Laag 4 van de [requirementsboom](#3-requirementsboom): toetsbare wensen van éé
 |---|---|---|---|---|
 | <a id="story-0004"></a>story-0004 | Als roosteraar wil ik geroosterd aanbod per periode publiceren en beschikbaar stellen aan student en docent, zodat latere perioden planbaar blijven. | [feature-0011 Drie stadia van onderwijsaanbod](#feature-0011) | [Scenario 1.1](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/docs/specificatie/leerroute-uitwerking/doc/scenario-uitwerkingen/scenario-1.1-regulier-happyflow.md) | geen |
 | <a id="story-0005"></a>story-0005 | Als student wil ik voor de start van het onderwijs toegang tot het leermanagementsysteem en mijn periode-rooster krijgen, zodat ik op de eerste lesdag kan beginnen. | [feature-0011 Drie stadia van onderwijsaanbod](#feature-0011) | [Scenario 1.1](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/docs/specificatie/leerroute-uitwerking/doc/scenario-uitwerkingen/scenario-1.1-regulier-happyflow.md) | geen |
-| <a id="story-0006"></a>story-0006 | Als planner wil ik dat de catalogus een planbaar geworden specificatie met een dun event (id en versie) meldt en ik de structuur of delta kan ophalen, zodat ik er opleidingsaanbod van kan maken. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Koppeling Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | [Specificatie beschikbaar melden](#542-specificatie-beschikbaar-melden) |
-| <a id="story-0007"></a>story-0007 | Als onderwijsontwikkelaar wil ik dat planning de uitkomst van het planproces met referentie naar het opleidingsaanbod terugmeldt, zodat de catalogus weet of de specificatie planbaar bleek. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Koppeling Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken) | [Planuitkomst melden](#562-planuitkomst-melden) en [Planning niet gelukt melden](#563-planning-niet-gelukt-melden) |
+| <a id="story-0006"></a>story-0006 | Als planner wil ik dat de catalogus een planbaar geworden specificatie met een dun event (id en versie) meldt en ik de structuur of delta kan ophalen, zodat ik er opleidingsaanbod van kan maken. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Koppeling Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | [Specificatie beschikbaar melden](#552-specificatie-beschikbaar-melden) |
+| <a id="story-0007"></a>story-0007 | Als onderwijsontwikkelaar wil ik dat planning de uitkomst van het planproces met referentie naar het opleidingsaanbod terugmeldt, zodat de catalogus weet of de specificatie planbaar bleek. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Koppeling Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | [Planuitkomst melden](#572-planuitkomst-melden) en [Planning niet gelukt melden](#573-planning-niet-gelukt-melden) |
 | <a id="story-0008"></a>story-0008 | Als planner wil ik per combinatie keuzedeel, locatie en periode bepalen hoeveel groepen ik beschikbaar stel, zodat keuzes stabiel tussen systemen uitwisselbaar zijn. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Keuze-requirements R4](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/docs/specificatie/student-keuze/keuze-requirements.md#6-requirements) | geen |
 | <a id="story-0026"></a>story-0026 | Als planner wil ik leergelegenheden uit een latere periode vervroegd kunnen roosteren en hun capaciteit kunnen uitbreiden voor een versnellende student, zodat versnelling zonder herontwerp van de route kan. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Scenario 1.3](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/docs/specificatie/leerroute-uitwerking/doc/scenario-uitwerkingen/scenario-1.3-regulier-versnelling-by-accident.md) | geen |
 | <a id="story-0028"></a>story-0028 | Als student wil ik gemiste leergelegenheden in een latere periode kunnen inhalen, zodat ik met beperkte uitloop mijn diploma haal. | [feature-0013 Geldig, gefaseerd aanbod afleiden](#feature-0013) | [Scenario 1.2](https://github.com/Npuls-OKx/meta/blob/bd6fc9499b283fe974fd32c87bbb9307e75e7d1b/architecture/docs/specificatie/leerroute-uitwerking/doc/scenario-uitwerkingen/scenario-1.2-regulier-vertraging-by-accident.md) | geen |
@@ -528,8 +535,8 @@ Laag 4 van de [requirementsboom](#3-requirementsboom): toetsbare wensen van éé
 
 | Id | Story | Feature | Bron | Ingevuld door |
 |---|---|---|---|---|
-| <a id="story-0010"></a>story-0010 | Als beheerder van een afnemend systeem wil ik een afleveradres met event-typen kunnen registreren voordat events afgeleverd worden, zodat de aflevering vastligt. | [feature-0016 Betrouwbaar berichtenverkeer](#feature-0016) | [Koppeling Afleverabonnement registreren](#511-afleverabonnement-registreren) | [Abonnement registreren](#5112-abonnement-registreren) |
-| <a id="story-0011"></a>story-0011 | Als beheerder van een afnemend systeem wil ik na een gemist of onverwerkbaar event de gepubliceerde specificaties en aanbod-instanties opnieuw kunnen opvragen, zodat uitval geen informatie kost. | [feature-0016 Betrouwbaar berichtenverkeer](#feature-0016) | [Koppeling Reconciliatie](#512-reconciliatie) | [Reconciliatie na gemist event](#5122-reconciliatie-na-gemist-event) |
+| <a id="story-0010"></a>story-0010 | Als beheerder van een afnemend systeem wil ik een afleveradres met event-typen kunnen registreren voordat events afgeleverd worden, zodat de aflevering vastligt. | [feature-0016 Betrouwbaar berichtenverkeer](#feature-0016) | [Koppeling Afleverabonnement registreren](#512-afleverabonnement-registreren) | [Abonnement registreren](#5122-abonnement-registreren) |
+| <a id="story-0011"></a>story-0011 | Als beheerder van een afnemend systeem wil ik na een gemist of onverwerkbaar event de gepubliceerde specificaties en aanbod-instanties opnieuw kunnen opvragen, zodat uitval geen informatie kost. | [feature-0016 Betrouwbaar berichtenverkeer](#feature-0016) | [Koppeling Reconciliatie](#513-reconciliatie) | [Reconciliatie na gemist event](#5132-reconciliatie-na-gemist-event) |
 
 #### 3.9.4 [Student kiest onderwijsspecificaties](#epic-0006)
 
@@ -585,17 +592,28 @@ De curriculum-ontwerptool is waar onderwijsspecificaties ontstaan: ontwerpers we
 
 Hoe de curriculum-ontwerptool en de catalogus zich tot elkaar verhouden is wel als besluit vastgelegd: de catalogus synchroniseert de aangeleverde specificatie en kan die federatief overnemen ([ADR 0020](../../Referentiemateriaal/adr/0020-curriculumontwerp-onderwijscatalogus-happy-flow-synchronisatie-en-federatie-adopt-klonen.md)).
 
-#### 4.2.1 Koppelvlakdiensten
+#### 4.2.1 Koppelvlak
+
+![Koppelvlakdiensten en endpoints van het koppelvlak](../../Algemeen/src/diagrammen/referentie/koppelvlak-van-de-curriculum-ontwerptool.png)
+
+Het koppelvlak van de curriculum-ontwerptool is de optelsom van haar koppelingen. De plaat toont die optelsom van binnen: elke koppelvlakdienst die de curriculum-ontwerptool implementeert, met daaronder de endpoints waarmee zij die levert. Een dienst die zelf niets aanbiedt draagt in plaats daarvan een blok dat benoemt wat hij dan doet. De plaat wordt gegenereerd uit [`src/likec4-model/componenten.c4`](../../Algemeen/src/likec4-model/componenten.c4); die bron gaat met de release mee, zodat de inhoud machinaal te lezen is en niet alleen als plaat.
+
+#### 4.2.2 Koppelvlakdiensten
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
+- [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
 - [onderwijsspecificatie-inname-afnemer](#65-onderwijsspecificatie-inname-afnemer)
+- [onderwijsspecificatiestructuur-aanbieder](#62-onderwijsspecificatiestructuur-aanbieder)
+- [resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder)
+- [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer)
 
-#### 4.2.2 Koppelingen
+#### 4.2.3 Koppelingen
 
 | Koppeling | Rol |
 |---|---|
+| [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen) | Aanbieder |
 | [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) | Afnemer |
 
 
@@ -619,26 +637,31 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die de catalogus implementee
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
-- [leermiddelkoppeling-afnemer](#69-leermiddelkoppeling-afnemer)
+- [aanmeldbaar-onderwijsaanbod-aanbieder](#68-aanmeldbaar-onderwijsaanbod-aanbieder)
+- [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
+- [leermiddelkoppeling-afnemer](#611-leermiddelkoppeling-afnemer)
 - [onderwijsspecificatie-inname-aanbieder](#64-onderwijsspecificatie-inname-aanbieder)
 - [onderwijsspecificatiestructuur-aanbieder](#62-onderwijsspecificatiestructuur-aanbieder)
+- [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer)
 - [planbaar-onderwijsaanbod-afnemer](#67-planbaar-onderwijsaanbod-afnemer)
-- [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer)
+- [resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder)
+- [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder)
+- [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer)
 
 #### 4.3.3 Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Aanbieder |
-| [Specificatiestatus volgen](#55-specificatiestatus-volgen) | Aanbieder |
-| [Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten) | Aanbieder |
+| [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Aanbieder |
+| [Specificatiestatus volgen](#56-specificatiestatus-volgen) | Aanbieder |
+| [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten) | Aanbieder |
 | [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) | Aanbieder |
-| [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken) | Afnemer |
-| [Planningselementen ontsluiten](#57-planningselementen-ontsluiten) | Afnemer |
-| [Leeromgeving inrichten](#59-leeromgeving-inrichten) | Afnemer |
-| [Leeromgeving bijwerken](#510-leeromgeving-bijwerken) | Afnemer |
+| [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen) | Afnemer |
+| [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | Afnemer |
+| [Planningselementen ontsluiten](#58-planningselementen-ontsluiten) | Afnemer |
+| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | Afnemer |
+| [Leeromgeving bijwerken](#511-leeromgeving-bijwerken) | Afnemer |
 
 
 <!-- pagina-einde -->
@@ -661,20 +684,20 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het planningssysteem imp
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
+- [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
 - [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer)
 - [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder)
-- [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
+- [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder)
 
 #### 4.4.3 Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Afnemer |
-| [Specificatiestatus volgen](#55-specificatiestatus-volgen) | Afnemer |
-| [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken) | Aanbieder |
-| [Planningselementen ontsluiten](#57-planningselementen-ontsluiten) | Aanbieder |
+| [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Afnemer |
+| [Specificatiestatus volgen](#56-specificatiestatus-volgen) | Afnemer |
+| [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | Aanbieder |
+| [Planningselementen ontsluiten](#58-planningselementen-ontsluiten) | Aanbieder |
 
 
 <!-- pagina-einde -->
@@ -697,24 +720,26 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesys
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
+- [aanmeldbaar-onderwijsaanbod-afnemer](#69-aanmeldbaar-onderwijsaanbod-afnemer)
+- [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
 - [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer)
-- [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
+- [resultaatstructuur-afnemer](#613-resultaatstructuur-afnemer)
+- [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder)
 
 #### 4.5.3 Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Afnemer (SVS) |
-| [Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten) | Afnemer (KRS) |
+| [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Afnemer (SVS) |
+| [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten) | Afnemer (KRS) |
 
 
 <!-- pagina-einde -->
 
 ### 4.6 Leermanagementsysteem (LMS)
 
-Het leermanagementsysteem is de online leeromgeving waarin de student het onderwijs volgt. Het neemt de onderwijsspecificatiestructuur van de catalogus over, inclusief de inhoudsvelden van de leeruitkomsten die het aan de student toont, en richt daarmee de leeromgeving in. Het bezit de leermiddelkoppeling, de koppeling tussen leermiddelgroepen en specificatie ([U3](#93-u3-resource-eigenaarschap)), en meldt die terug aan de catalogus. Kiesbaarheid is niet zijn domein: in [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) laat het de regelsets liggen ([gebruiksprofielen](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/gebruiksprofielen.md)).
+Het leermanagementsysteem is de online leeromgeving waarin de student het onderwijs volgt. Het neemt de onderwijsspecificatiestructuur van de catalogus over, inclusief de inhoudsvelden van de leeruitkomsten die het aan de student toont, en richt daarmee de leeromgeving in. Het bezit de leermiddelkoppeling, de koppeling tussen leermiddelgroepen en specificatie ([U3](#93-u3-resource-eigenaarschap)), en meldt die terug aan de catalogus. Kiesbaarheid is niet zijn domein: in [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) laat het de regelsets liggen ([gebruiksprofielen](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/gebruiksprofielen.md)).
 
 #### 4.6.1 Koppelvlak
 
@@ -730,20 +755,20 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het leermanagementsystee
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#611-afleverabonnement-afnemer)
-- [leermiddelkoppeling-aanbieder](#68-leermiddelkoppeling-aanbieder)
+- [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#615-afleverabonnement-afnemer)
+- [leermiddelkoppeling-aanbieder](#610-leermiddelkoppeling-aanbieder)
 - [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer)
-- [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder)
+- [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder)
 
 #### 4.6.3 Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Afnemer |
-| [Specificatiestatus volgen](#55-specificatiestatus-volgen) | Afnemer |
-| [Leeromgeving inrichten](#59-leeromgeving-inrichten) | Aanbieder |
-| [Leeromgeving bijwerken](#510-leeromgeving-bijwerken) | Aanbieder |
+| [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Afnemer |
+| [Specificatiestatus volgen](#56-specificatiestatus-volgen) | Afnemer |
+| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | Aanbieder |
+| [Leeromgeving bijwerken](#511-leeromgeving-bijwerken) | Aanbieder |
 
 
 <!-- pagina-einde -->
@@ -756,9 +781,9 @@ Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactie
 
 ### 5.1 Ontwerpregels
 
-**Eén aanbieder.** Alle endpoints van een koppeling staan in het OpenAPI-document van één component: de paden die het serveert en de meldingen die het verstuurt. De afnemer roept die paden aan en ontvangt de meldingen op het adres dat hij heeft geregistreerd. Daardoor is een koppeling precies één OpenAPI-document en één OEAPI-profiel. Vraagt een uitwisseling aan beide kanten endpoints, dan zijn het twee koppelingen. De prijs is dat melden en terugmelden in twee koppelingen staan die naar elkaar verwijzen, zoals [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) en [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken).
+**Eén aanbieder.** Alle endpoints van een koppeling staan in het OpenAPI-document van één component: de paden die het serveert en de meldingen die het verstuurt. De afnemer roept die paden aan en ontvangt de meldingen op het adres dat hij heeft geregistreerd. Daardoor is een koppeling precies één OpenAPI-document en één OEAPI-profiel. Vraagt een uitwisseling aan beide kanten endpoints, dan zijn het twee koppelingen. De prijs is dat melden en terugmelden in twee koppelingen staan die naar elkaar verwijzen, zoals [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) en [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken).
 
-**Vereist in plaats van herhaald.** Een koppeling noemt onder *Vereist* de koppelingen waarop zij steunt; wie haar implementeert, implementeert die ook. Elke koppeling met meldingen steunt op [Afleverabonnement registreren](#511-afleverabonnement-registreren) en [Reconciliatie](#512-reconciliatie). Een OEAPI-profiel kan niet naar een ander profiel verwijzen en moet op zichzelf staan; het profiel van een koppeling neemt daarom de endpoints op van wat zij vereist.
+**Vereist in plaats van herhaald.** Een koppeling noemt onder *Vereist* de koppelingen waarop zij steunt; wie haar implementeert, implementeert die ook. Elke koppeling met meldingen steunt op [Afleverabonnement registreren](#512-afleverabonnement-registreren) en [Reconciliatie](#513-reconciliatie). Een OEAPI-profiel kan niet naar een ander profiel verwijzen en moet op zichzelf staan; het profiel van een koppeling neemt daarom de endpoints op van wat zij vereist.
 
 **Velden vereisen, niet verbieden.** Verschillende koppelingen zetten dezelfde koppelvlakdienst in, en daarmee hetzelfde endpoint. Een koppeling mag velden van dat endpoint verplicht stellen, maar niet verbieden: twee profielen met tegengestelde eisen aan hetzelfde endpoint kan één implementatie niet allebei halen. Verschil per afnemer loopt via een parameter van het endpoint.
 
@@ -770,16 +795,17 @@ Elke koppeling realiseert een of meer stromen van een interactieketen. Zij staat
 
 | Interactieketen | Afgeleid van | Koppeling | Aanbieder | Afnemer |
 |---|---|---|---|---|
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Onderwijscatalogus | Planningssysteem, Studentinformatiesysteem (SVS), Leermanagementsysteem, Studentkeuzesysteem |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Specificatiestatus volgen](#55-specificatiestatus-volgen) | Onderwijscatalogus | Planningssysteem, Leermanagementsysteem |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Inschrijfbaar aanbod ontsluiten](#58-inschrijfbaar-aanbod-ontsluiten) | Onderwijscatalogus | Studentinformatiesysteem (KRS), EduHub, CAMBO |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Onderwijscatalogus | Planningssysteem, Studentinformatiesysteem (SVS), Leermanagementsysteem, Studentkeuzesysteem |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Specificatiestatus volgen](#56-specificatiestatus-volgen) | Onderwijscatalogus | Planningssysteem, Leermanagementsysteem |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Onderwijsspecificatie uitwerking* | [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten) | Onderwijscatalogus | Studentinformatiesysteem (KRS), EduHub, CAMBO |
 | [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Nominale route meerjaar uitwerking* | [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) | Onderwijscatalogus | Curriculum-ontwerptool |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *(Meer)jaar capaciteitsplanning* | [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken) | Planningssysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *(Meer)jaar capaciteitsplanning* | [Planningselementen ontsluiten](#57-planningselementen-ontsluiten) | Planningssysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | Geen (leermanagementsysteem) | [Leeromgeving inrichten](#59-leeromgeving-inrichten) | Leermanagementsysteem | Onderwijscatalogus |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | Geen (leermanagementsysteem) | [Leeromgeving bijwerken](#510-leeromgeving-bijwerken) | Leermanagementsysteem | Onderwijscatalogus |
-| Gedeeld | Geen (ondersteunend) | [Afleverabonnement registreren](#511-afleverabonnement-registreren) | Wie meldt | Wie ontvangt |
-| Gedeeld | Geen (ondersteunend) | [Reconciliatie](#512-reconciliatie) | Wie meldde | Wie miste |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *Nominale route meerjaar uitwerking* | [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen) | Curriculum-ontwerptool | Onderwijscatalogus |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *(Meer)jaar capaciteitsplanning* | [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | Planningssysteem | Onderwijscatalogus |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | *(Meer)jaar capaciteitsplanning* | [Planningselementen ontsluiten](#58-planningselementen-ontsluiten) | Planningssysteem | Onderwijscatalogus |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | Geen (leermanagementsysteem) | [Leeromgeving inrichten](#510-leeromgeving-inrichten) | Leermanagementsysteem | Onderwijscatalogus |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | Geen (leermanagementsysteem) | [Leeromgeving bijwerken](#511-leeromgeving-bijwerken) | Leermanagementsysteem | Onderwijscatalogus |
+| Gedeeld | Geen (ondersteunend) | [Afleverabonnement registreren](#512-afleverabonnement-registreren) | Wie meldt | Wie ontvangt |
+| Gedeeld | Geen (ondersteunend) | [Reconciliatie](#513-reconciliatie) | Wie meldde | Wie miste |
 
 
 <!-- pagina-einde -->
@@ -794,10 +820,12 @@ Een in de curriculum-ontwerptool uitgewerkte meerjarige nominale route wordt in 
 | Afnemer | [Curriculum-ontwerptool](#42-curriculum-ontwerptool-co) |
 | Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-specificatie-ter-vaststelling-aanbieden` |
 
 ![Specificatie ter vaststelling aanbieden op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/specificatie-ter-vaststelling-aanbieden.png)
+
+De uitwerking op berichtniveau, met de toetsen, de foutcodes en de voorbeeldpayloads, staat in [IS-OA-01 Ontwerp naar de catalogus](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-01.md).
 
 #### 5.3.1 Specificatie aanleveren
 
@@ -805,14 +833,60 @@ Doel: een ontwerp vastleggen als onderwijsspecificatie met een eigen identiteit 
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [onderwijsspecificatie-inname-aanbieder](#64-onderwijsspecificatie-inname-aanbieder), [onderwijsspecificatie-inname-afnemer](#65-onderwijsspecificatie-inname-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [onderwijsspecificatie-inname-aanbieder](#64-onderwijsspecificatie-inname-aanbieder), [onderwijsspecificatie-inname-afnemer](#65-onderwijsspecificatie-inname-afnemer), [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer) |
 
-Endpoints: nog niet vastgelegd.
+Endpoints:
+
+- [`POST /onderwijsspecificaties` en `POST /examenplanspecificaties`](#64-onderwijsspecificatie-inname-aanbieder)
+- [webhook `verwerkingsuitkomst`](#617-verwerkingsuitkomst-afnemer), met [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json) als lading
+- [`GET /leveringen/{leveringId}` (optioneel)](#64-onderwijsspecificatie-inname-aanbieder)
+
+De endpoints volgen de uitwerking en zijn nog niet vastgesteld. Daarom draagt de koppeling nog geen versie.
+
+![Specificatie aanleveren: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/specificatie-aanleveren.png)
 
 
 <!-- pagina-einde -->
 
-### 5.4 Onderwijsspecificatie ophalen
+### 5.4 Onderwijsontwerp ophalen
+
+De onderwijscatalogus neemt de uitvoeringskenmerken van een ontwerp over uit de curriculum-ontwerptool: onderwijsvorm, ruimtetype, expertiseprofielen, leermiddelen, verdeling van de studiebelasting en toetsvorm. De curriculum-ontwerptool meldt dat het ontwerp gereed is, en de catalogus haalt het op.
+
+| Kenmerk | Waarde |
+|---|---|
+| Aanbieder | [Curriculum-ontwerptool](#42-curriculum-ontwerptool-co) |
+| Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
+| Versie | — |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren) |
+| OEAPI-profiel | `okx-onderwijsontwerp-ophalen` |
+
+![Onderwijsontwerp ophalen op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/onderwijsontwerp-ophalen.png)
+
+De uitwerking op berichtniveau, met de voorbeeldpayloads, staat in [IS-OA-02 Onderwijsontwerp naar de catalogus](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-02.md).
+
+#### 5.4.1 Ontwerp gereed melden
+
+Doel: de onderwijscatalogus haalt de uitvoeringskenmerken op die bij een specificatie horen, zodra het ontwerp daarvan gereed is. Trigger: het ontwerp van een specificatie is gereed in de curriculum-ontwerptool. Initiator: Curriculum-ontwerptool.
+
+| Interactiepatronen | Koppelvlakdiensten |
+|---|---|
+| [Event Notification](#71-event-notification) | [onderwijsspecificatiestructuur-aanbieder](#62-onderwijsspecificatiestructuur-aanbieder), [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer), [resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder) |
+
+Endpoints:
+
+- [webhook `ontwerp-gereed`](#63-onderwijsspecificatiestructuur-afnemer)
+- [`GET /onderwijsspecificaties/{id}` of `GET /onderwijsspecificaties/{id}/delta`](#62-onderwijsspecificatiestructuur-aanbieder), met de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json)
+- [`GET /examenplanspecificaties/{id}`](#612-resultaatstructuur-aanbieder), met dezelfde overlay
+
+De endpoints volgen de uitwerking en zijn nog niet vastgesteld. Daarom draagt de koppeling nog geen versie.
+
+![Ontwerp gereed melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/ontwerp-gereed-melden.png)
+
+
+<!-- pagina-einde -->
+
+### 5.5 Onderwijsspecificatie ophalen
 
 Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspecificatie op, volledig of als delta, nadat de onderwijscatalogus heeft gemeld dat zij beschikbaar of gewijzigd is.
 
@@ -822,19 +896,21 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Studentinformatiesysteem](#45-studentinformatiesysteem-sis) (SVS), [Leermanagementsysteem](#46-leermanagementsysteem-lms), [Studentkeuzesysteem](../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
-| Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-onderwijsspecificatie-ophalen` |
 
 ![Onderwijsspecificatie ophalen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/onderwijsspecificatie-ophalen.png)
 
-#### 5.4.1 Stories
+De uitwerking op berichtniveau staat in [IS-OA-03 Verzoek om aanbod naar planning](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-03.md) en [IS-OA-07 Specificaties naar het leermanagementsysteem](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md).
+
+#### 5.5.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0006](#story-0006) | [Specificatie beschikbaar melden](#542-specificatie-beschikbaar-melden) |
-| [story-0030](#story-0030) | [Specificatiewijziging melden](#543-specificatiewijziging-melden) |
+| [story-0006](#story-0006) | [Specificatie beschikbaar melden](#552-specificatie-beschikbaar-melden) |
+| [story-0030](#story-0030) | [Specificatiewijziging melden](#553-specificatiewijziging-melden) |
 
-#### 5.4.2 Specificatie beschikbaar melden
+#### 5.5.2 Specificatie beschikbaar melden
 
 Doel: een afnemer haalt een gepubliceerde specificatie op zodra die beschikbaar is. Trigger: onderwijsspecificatie krijgt status `gepubliceerd`. Initiator: Onderwijscatalogus.
 
@@ -849,7 +925,7 @@ Endpoints:
 
 ![Specificatie beschikbaar melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/specificatie-beschikbaar-melden.png)
 
-#### 5.4.3 Specificatiewijziging melden
+#### 5.5.3 Specificatiewijziging melden
 
 Doel: een afnemer volgt een nieuwe versie van een specificatie die hij al gebruikt, met de delta of de volledige structuur als zijn keuze. Trigger: nieuwe versie van een gepubliceerde specificatie. Initiator: Onderwijscatalogus.
 
@@ -867,7 +943,7 @@ Endpoints:
 
 <!-- pagina-einde -->
 
-### 5.5 Specificatiestatus volgen
+### 5.6 Specificatiestatus volgen
 
 Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status wisselt zonder nieuwe versie, zoals van `gepubliceerd` naar `gedeactiveerd`.
 
@@ -877,18 +953,20 @@ Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status 
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
-| Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-specificatiestatus-volgen` |
 
 ![Specificatiestatus volgen op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/specificatiestatus-volgen.png)
 
-#### 5.5.1 Stories
+De uitwerking op berichtniveau staat in [IS-OA-03 Verzoek om aanbod naar planning](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-03.md) en [IS-OA-07 Specificaties naar het leermanagementsysteem](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md).
+
+#### 5.6.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0032](#story-0032) | [Specificatiestatus gewijzigd melden](#552-specificatiestatus-gewijzigd-melden) |
+| [story-0032](#story-0032) | [Specificatiestatus gewijzigd melden](#562-specificatiestatus-gewijzigd-melden) |
 
-#### 5.5.2 Specificatiestatus gewijzigd melden
+#### 5.6.2 Specificatiestatus gewijzigd melden
 
 Doel: de onderwijscatalogus een statuswijziging laten melden die los staat van een nieuwe versie, zodat de afnemer zijn afgeleide status kan bijwerken zonder op te halen. Trigger: specificatie krijgt een nieuwe status buiten een versiewijziging om (bv. `gepubliceerd` naar `gedeactiveerd`, [regels bij de schema's](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/regels.md)). Initiator: Onderwijscatalogus. Voorbeeldgeval: een opleiding die voor een ouder cohort bewust niet meer wordt aangeboden is nog wel planbaar, maar wordt niet meer gepland; dat is deze statuswijziging (met archivering als vervolg), geen planningsfout.
 
@@ -905,7 +983,7 @@ Endpoints:
 
 <!-- pagina-einde -->
 
-### 5.6 Opleidingsaanbod aanmaken
+### 5.7 Opleidingsaanbod aanmaken
 
 Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwijseenheidspecificatie planbaar opleidingsaanbod, en meldt de uitkomst met een referentie naar dat aanbod terug aan de onderwijscatalogus.
 
@@ -915,43 +993,45 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-opleidingsaanbod-aanmaken` |
 
 ![Opleidingsaanbod aanmaken op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/opleidingsaanbod-aanmaken.png)
 
-#### 5.6.1 Stories
+De uitwerking op berichtniveau staat in [IS-OA-04 Gepland aanbod naar de catalogus](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-04.md).
+
+#### 5.7.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0007](#story-0007) | [Planuitkomst melden](#562-planuitkomst-melden) en [Planning niet gelukt melden](#563-planning-niet-gelukt-melden) |
+| [story-0007](#story-0007) | [Planuitkomst melden](#572-planuitkomst-melden) en [Planning niet gelukt melden](#573-planning-niet-gelukt-melden) |
 
-#### 5.6.2 Planuitkomst melden
+#### 5.7.2 Planuitkomst melden
 
-Doel: het planningssysteem meldt of het van een opgehaalde specificatie planbaar `opleidingsaanbod` kon maken, met een referentie naar dat aanbod. Trigger: de melding [Specificatie beschikbaar](#542-specificatie-beschikbaar-melden) en het ophalen van de structuur. Initiator: Planningssysteem.
+Doel: het planningssysteem meldt of het van een opgehaalde specificatie planbaar `opleidingsaanbod` kon maken, met een referentie naar dat aanbod. Trigger: de melding [Specificatie beschikbaar](#552-specificatie-beschikbaar-melden) en het ophalen van de structuur. Initiator: Planningssysteem.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer), [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder), [planbaar-onderwijsaanbod-afnemer](#67-planbaar-onderwijsaanbod-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer), [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder), [planbaar-onderwijsaanbod-afnemer](#67-planbaar-onderwijsaanbod-afnemer) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#613-verwerkingsuitkomst-afnemer)
+- [webhook `verwerkingsuitkomst`](#617-verwerkingsuitkomst-afnemer)
 - [`GET /onderwijsaanbod/{id}` (optioneel)](#66-planbaar-onderwijsaanbod-aanbieder)
 
 ![Planuitkomst melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/planuitkomst-melden.png)
 
-#### 5.6.3 Planning niet gelukt melden
+#### 5.7.3 Planning niet gelukt melden
 
 Doel: de onderwijscatalogus in kennis stellen dat een specificatie voor een of meer cohorten niet planbaar blijkt, met referentie en knelpunten, zonder de aanroep te blokkeren. Trigger: planproces bij het planningssysteem vindt geen geldige planning. Initiator: Planningssysteem.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer), [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer), [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#613-verwerkingsuitkomst-afnemer)
+- [webhook `verwerkingsuitkomst`](#617-verwerkingsuitkomst-afnemer)
 - [`GET /onderwijsaanbod/{id}` (optioneel)](#66-planbaar-onderwijsaanbod-aanbieder)
 
 ![Planning niet gelukt melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/planning-niet-gelukt-melden.png)
@@ -959,7 +1039,7 @@ Endpoints:
 
 <!-- pagina-einde -->
 
-### 5.7 Planningselementen ontsluiten
+### 5.8 Planningselementen ontsluiten
 
 De onderwijscatalogus kent de planningselementen die het planningssysteem hanteert, zodat specificaties daarbinnen blijven.
 
@@ -969,12 +1049,12 @@ De onderwijscatalogus kent de planningselementen die het planningssysteem hantee
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-planningselementen-ontsluiten` |
 
 ![Planningselementen ontsluiten op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/planningselementen-ontsluiten.png)
 
-#### 5.7.1 Planningselementen melden
+#### 5.8.1 Planningselementen melden
 
 Doel: de onderwijscatalogus haalt de planningselementen op wanneer het planningssysteem ze vastlegt of wijzigt. Trigger: het planningssysteem legt planningselementen vast of wijzigt ze. Initiator: Planningssysteem.
 
@@ -987,7 +1067,7 @@ Endpoints: nog niet vastgelegd.
 
 <!-- pagina-einde -->
 
-### 5.8 Inschrijfbaar aanbod ontsluiten
+### 5.9 Inschrijfbaar aanbod ontsluiten
 
 Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingsprogramma-aanbod waarvoor een student zich kan aanmelden en inschrijven.
 
@@ -997,25 +1077,34 @@ Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingspro
 | Afnemer | [Studentinformatiesysteem](#45-studentinformatiesysteem-sis) (KRS), EduHub, Voorziening Centraal Aanmelden (CAMBO) |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
-| Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-inschrijfbaar-aanbod-ontsluiten` |
 
 ![Inschrijfbaar aanbod ontsluiten op de hoofdplaat, met de aanbieder, de afnemers en de applicatiedienst waarvan zij is afgeleid](../../Algemeen/src/diagrammen/hoofdplaat/inschrijfbaar-aanbod-ontsluiten.png)
 
-#### 5.8.1 Inschrijfbaar aanbod melden
+De uitwerking op berichtniveau, met de voorbeeldpayloads, staat in [IS-OA-05 Aanmeldbaar aanbod naar de kernregistratie](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-05.md) en [IS-OA-06 Aanmeldbaar aanbod naar centraal aanmelden](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-06.md).
+
+#### 5.9.1 Inschrijfbaar aanbod melden
 
 Doel: afnemers horen dat er opleidingsprogramma-aanbod is waarvoor aanmelding openstaat, en halen het op. Trigger: opleidingsprogramma-aanbod wordt voor aanmelding opengesteld. Initiator: Onderwijscatalogus.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event Notification](#71-event-notification) | Nog niet belegd |
+| [Event Notification](#71-event-notification) | [aanmeldbaar-onderwijsaanbod-aanbieder](#68-aanmeldbaar-onderwijsaanbod-aanbieder), [aanmeldbaar-onderwijsaanbod-afnemer](#69-aanmeldbaar-onderwijsaanbod-afnemer) |
 
-Endpoints: nog niet vastgelegd.
+Endpoints:
+
+- [webhook `aanbod-aanmeldbaar`](#69-aanmeldbaar-onderwijsaanbod-afnemer)
+- [`GET /aanmeldbaar-aanbod/{id}` of `GET /aanmeldbaar-aanbod/{id}/delta`](#68-aanmeldbaar-onderwijsaanbod-aanbieder)
+
+De endpoints volgen de uitwerking en zijn nog niet vastgesteld. Daarom draagt de koppeling nog geen versie.
+
+![Inschrijfbaar aanbod melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/inschrijfbaar-aanbod-melden.png)
 
 
 <!-- pagina-einde -->
 
-### 5.9 Leeromgeving inrichten
+### 5.10 Leeromgeving inrichten
 
 Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specificatie en meldt de uitkomst en de gelegde leermiddelkoppeling terug aan de onderwijscatalogus.
 
@@ -1025,38 +1114,40 @@ Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specific
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-leeromgeving-inrichten` |
 
 ![Leeromgeving inrichten op de hoofdplaat, met de aanbieder en de afnemer](../../Algemeen/src/diagrammen/hoofdplaat/leeromgeving-inrichten.png)
 
-#### 5.9.1 Stories
+De uitwerking op berichtniveau staat in [IS-OA-07 Specificaties naar het leermanagementsysteem](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md).
+
+#### 5.10.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0003](#story-0003) | [Leeromgeving inrichten en leermiddelkoppeling melden](#592-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
-| [story-0029](#story-0029) | [Leeromgeving inrichten en leermiddelkoppeling melden](#592-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
+| [story-0003](#story-0003) | [Leeromgeving inrichten en leermiddelkoppeling melden](#5102-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
+| [story-0029](#story-0029) | [Leeromgeving inrichten en leermiddelkoppeling melden](#5102-leeromgeving-inrichten-en-leermiddelkoppeling-melden) |
 
-#### 5.9.2 Leeromgeving inrichten en leermiddelkoppeling melden
+#### 5.10.2 Leeromgeving inrichten en leermiddelkoppeling melden
 
-Doel: een gepubliceerde specificatie omzetten in een ingerichte leeromgeving, met een leermiddelkoppeling terug naar de onderwijscatalogus. Trigger: de melding [Specificatie beschikbaar](#542-specificatie-beschikbaar-melden) en het ophalen van de structuur. Initiator: Leermanagementsysteem.
+Doel: een gepubliceerde specificatie omzetten in een ingerichte leeromgeving, met een leermiddelkoppeling terug naar de onderwijscatalogus. Trigger: de melding [Specificatie beschikbaar](#552-specificatie-beschikbaar-melden) en het ophalen van de structuur. Initiator: Leermanagementsysteem.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply), [Event Notification](#71-event-notification) | [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer), [leermiddelkoppeling-aanbieder](#68-leermiddelkoppeling-aanbieder), [leermiddelkoppeling-afnemer](#69-leermiddelkoppeling-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply), [Event Notification](#71-event-notification) | [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer), [leermiddelkoppeling-aanbieder](#610-leermiddelkoppeling-aanbieder), [leermiddelkoppeling-afnemer](#611-leermiddelkoppeling-afnemer) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#613-verwerkingsuitkomst-afnemer)
-- [webhook `leermiddelkoppeling-beschikbaar`](#69-leermiddelkoppeling-afnemer)
-- [`GET /leermiddelkoppelingen/{id}` (optioneel)](#68-leermiddelkoppeling-aanbieder)
+- [webhook `verwerkingsuitkomst`](#617-verwerkingsuitkomst-afnemer)
+- [webhook `leermiddelkoppeling-beschikbaar`](#611-leermiddelkoppeling-afnemer)
+- [`GET /leermiddelkoppelingen/{id}` (optioneel)](#610-leermiddelkoppeling-aanbieder)
 
 ![Leeromgeving inrichten en leermiddelkoppeling melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/leeromgeving-inrichten-en-leermiddelkoppeling-melden.png)
 
 
 <!-- pagina-einde -->
 
-### 5.10 Leeromgeving bijwerken
+### 5.11 Leeromgeving bijwerken
 
 Het leermanagementsysteem laat een bestaande inrichting volgen op een nieuwe specificatieversie en meldt de uitkomst terug aan de onderwijscatalogus.
 
@@ -1066,35 +1157,37 @@ Het leermanagementsysteem laat een bestaande inrichting volgen op een nieuwe spe
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
-| Vereist | [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
+| Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-leeromgeving-bijwerken` |
 
 ![Leeromgeving bijwerken op de hoofdplaat, met de aanbieder en de afnemer](../../Algemeen/src/diagrammen/hoofdplaat/leeromgeving-bijwerken.png)
 
-#### 5.10.1 Stories
+De uitwerking op berichtniveau staat in [IS-OA-07 Specificaties naar het leermanagementsysteem](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-07.md).
+
+#### 5.11.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0031](#story-0031) | [Inrichting bijwerken na wijziging](#5102-inrichting-bijwerken-na-wijziging) |
+| [story-0031](#story-0031) | [Inrichting bijwerken na wijziging](#5112-inrichting-bijwerken-na-wijziging) |
 
-#### 5.10.2 Inrichting bijwerken na wijziging
+#### 5.11.2 Inrichting bijwerken na wijziging
 
-Doel: een bestaande inrichting laten volgen op een nieuwe specificatieversie, met delta of volledige structuur als keuze voor het leermanagementsysteem. Trigger: de melding [Specificatiewijziging](#543-specificatiewijziging-melden) voor een specificatie waarop het leermanagementsysteem is ingericht. Initiator: Leermanagementsysteem.
+Doel: een bestaande inrichting laten volgen op een nieuwe specificatieversie, met delta of volledige structuur als keuze voor het leermanagementsysteem. Trigger: de melding [Specificatiewijziging](#553-specificatiewijziging-melden) voor een specificatie waarop het leermanagementsysteem is ingericht. Initiator: Leermanagementsysteem.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#613-verwerkingsuitkomst-afnemer)
+- [webhook `verwerkingsuitkomst`](#617-verwerkingsuitkomst-afnemer)
 
 ![Inrichting bijwerken na wijziging: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/inrichting-bijwerken-na-wijziging.png)
 
 
 <!-- pagina-einde -->
 
-### 5.11 Afleverabonnement registreren
+### 5.12 Afleverabonnement registreren
 
 Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke meldingen wil ontvangen, voordat die worden afgeleverd.
 
@@ -1107,30 +1200,30 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 | Vereist | — |
 | OEAPI-profiel | `okx-afleverabonnement-registreren` |
 
-#### 5.11.1 Stories
+#### 5.12.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0010](#story-0010) | [Abonnement registreren](#5112-abonnement-registreren) |
+| [story-0010](#story-0010) | [Abonnement registreren](#5122-abonnement-registreren) |
 
-#### 5.11.2 Abonnement registreren
+#### 5.12.2 Abonnement registreren
 
 Doel: een afnemer een callback-URL laten vastleggen voor de meldingen die hij van de aanbieder ontvangt, als voorwaarde voor de event-gedreven stromen. Trigger: inrichting van een koppeling, of wijziging van de callback-URL. Initiator: de afnemer.
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder), [afleverabonnement-afnemer](#611-afleverabonnement-afnemer) |
+| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder), [afleverabonnement-afnemer](#615-afleverabonnement-afnemer) |
 
 Endpoints:
 
-- [`POST /abonnementen`](#610-afleverabonnement-aanbieder)
+- [`POST /abonnementen`](#614-afleverabonnement-aanbieder)
 
 ![Abonnement registreren: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/abonnement-registreren.png)
 
 
 <!-- pagina-einde -->
 
-### 5.12 Reconciliatie
+### 5.13 Reconciliatie
 
 Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare melding is ontgaan, met een gewone opvraag bij de aanbieder van die melding.
 
@@ -1143,13 +1236,13 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 | Vereist | — |
 | OEAPI-profiel | `okx-reconciliatie` |
 
-#### 5.12.1 Stories
+#### 5.13.1 Stories
 
 | Story | Ingevuld door |
 |---|---|
-| [story-0011](#story-0011) | [Reconciliatie na gemist event](#5122-reconciliatie-na-gemist-event) |
+| [story-0011](#story-0011) | [Reconciliatie na gemist event](#5132-reconciliatie-na-gemist-event) |
 
-#### 5.12.2 Reconciliatie na gemist event
+#### 5.13.2 Reconciliatie na gemist event
 
 Doel: de gemiste informatie via een gewone opvraag herstellen na een event dat in de Dead Letter Channel is beland, zonder op een herhaalde aflevering te wachten. Trigger: een event is niet aangekomen. Initiator: de afnemer.
 
@@ -1186,9 +1279,11 @@ Een dienst staat in de map van de interactieketen die hem als eerste nodig heeft
 | [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [onderwijsspecificatiestructuur](#62-onderwijsspecificatiestructuur-aanbieder) | [onderwijsspecificatiestructuur](#63-onderwijsspecificatiestructuur-afnemer) | De vastgestelde specificatiestructuur met haar versies |
 | [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [onderwijsspecificatie-inname](#64-onderwijsspecificatie-inname-aanbieder) | [onderwijsspecificatie-inname](#65-onderwijsspecificatie-inname-afnemer) | Een elders ontworpen specificatie vaststellen en opnemen |
 | [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [planbaar-onderwijsaanbod](#66-planbaar-onderwijsaanbod-aanbieder) | [planbaar-onderwijsaanbod](#67-planbaar-onderwijsaanbod-afnemer) | Aanbod in het stadium tussen specificatie en rooster |
-| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [leermiddelkoppeling](#68-leermiddelkoppeling-aanbieder) | [leermiddelkoppeling](#69-leermiddelkoppeling-afnemer) | De gelegde koppeling naar leermiddelen |
-| Gedeeld | [verwerkingsuitkomst](#612-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst](#613-verwerkingsuitkomst-afnemer) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
-| Gedeeld | [afleverabonnement](#610-afleverabonnement-aanbieder) | [afleverabonnement](#611-afleverabonnement-afnemer) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [aanmeldbaar-onderwijsaanbod](#68-aanmeldbaar-onderwijsaanbod-aanbieder) | [aanmeldbaar-onderwijsaanbod](#69-aanmeldbaar-onderwijsaanbod-afnemer) | Aanbod waarvoor aanmelding openstaat, in de snede die aanmelden vraagt |
+| [Onderwijsaanbod](#2-interactieketen-onderwijsaanbod) | [leermiddelkoppeling](#610-leermiddelkoppeling-aanbieder) | [leermiddelkoppeling](#611-leermiddelkoppeling-afnemer) | De gelegde koppeling naar leermiddelen |
+| [Student-instroom](../student-instroom/README.md) | [resultaatstructuur](#612-resultaatstructuur-aanbieder) | [resultaatstructuur](#613-resultaatstructuur-afnemer) | Toetsonderdelen, weging en aggregatie |
+| Gedeeld | [verwerkingsuitkomst](#616-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst](#617-verwerkingsuitkomst-afnemer) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
+| Gedeeld | [afleverabonnement](#614-afleverabonnement-aanbieder) | [afleverabonnement](#615-afleverabonnement-afnemer) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
 
 ### 6.1 Wat op elke dienst drukt
 
@@ -1228,10 +1323,13 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het bekendmaken van een wijziging vraagt geen endpoint van de aanbieder: waar die melding landt hangt af van hoe de koppeling is ingericht.
 
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt `GET /onderwijsspecificaties/{id}` ook de uitvoeringskenmerken van het ontwerp, in de vorm van de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json). Dat het ontwerp gereed is, maakt zij bekend met `ontwerp-gereed`.
+
 #### 6.2.2 Gebruikt in
 
-- [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen)
-- [Reconciliatie](#512-reconciliatie)
+- [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen)
+- [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen)
+- [Reconciliatie](#513-reconciliatie)
 
 
 <!-- pagina-einde -->
@@ -1259,13 +1357,17 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | `specificatie-beschikbaar` | POST | — | [specification-reference.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-reference.json) | — | 200 |
 | `specificatie-gewijzigd` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json) | — | 200 |
 | `specificatie-status-gewijzigd` | POST | — | [specification-status-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-status-changed.json) | — | 200 |
+| `ontwerp-gereed` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json), met wijzigingsklasse | — | 200 |
 
 Daarnaast haalt het component op bij [onderwijsspecificatiestructuur-aanbieder](#62-onderwijsspecificatiestructuur-aanbieder), met `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta` en `GET /onderwijsspecificaties`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
 
+Alleen de onderwijscatalogus, die het ontwerp ophaalt bij de curriculum-ontwerptool, neemt `ontwerp-gereed` aan.
+
 #### 6.3.2 Gebruikt in
 
-- [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen)
-- [Specificatiestatus volgen](#55-specificatiestatus-volgen)
+- [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen)
+- [Specificatiestatus volgen](#56-specificatiestatus-volgen)
+- [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen)
 
 
 <!-- pagina-einde -->
@@ -1280,14 +1382,24 @@ Een component dat deze dienst implementeert:
 
 - neemt een aangeleverde specificatiestructuur aan en valideert haar vorm.
 - valideert bij opname dat de studielast van onderliggende delen optelt naar het bovenliggende niveau, en wijst af wanneer dat niet klopt.
-- bevestigt de opname, of keur af met een reden die de aanleverende partij kan verwerken.
+- bevestigt de opname, of keurt af met een reden die de aanleverende partij kan verwerken.
 - kent de opgenomen specificatie een eigen identiteit en versie toe.
+- neemt een levering in haar geheel aan of wijst haar in haar geheel af; bij afwijzing blijft de eigen toestand zoals die was.
+- houdt de uitkomst van een aangenomen levering opvraagbaar op haar leverings-id, zodat een gemiste melding alsnog te halen is.
 
 ##### 6.4.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke endpoints hem dragen ligt nog niet vast.
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `/onderwijsspecificaties` | POST | — | [education-specification.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-specification.json): leeruitkomsten, specificatiestructuur en regelsets | 202: [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json) met status `ontvangen`; 400 en 409: [intake-rejection.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-rejection.json) | 202, 400, 409 |
+| `/examenplanspecificaties` | POST | — | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/result-structure.json): examenplan, resultaateenheden en toetsonderdelen | als bij `/onderwijsspecificaties` | 202, 400, 409 |
+| `/leveringen/{leveringId}` | GET | — | — | [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json): de huidige toestand van de levering | 200, 404 |
+
+Een afkeuring bij de poort komt synchroon terug, als 400 met de bevindingen, of als 409 wanneer de versie van de wortel al bekend is. Er ontstaat dan geen levering. Een afkeuring na aanname, bijvoorbeeld omdat de studielast niet optelt, meldt het component met [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder). De lading is dan [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json) met status `afgekeurd`. Een bevinding draagt een code, een omschrijving en de plek in de lading als JSON Pointer, in de vorm van [intake-finding.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-finding.json).
+
+De endpoints volgen de uitwerking in [IS-OA-01 Ontwerp naar de catalogus](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-01.md) en zijn nog niet vastgesteld. Daar staan ook de toetsen per moment en de foutcodes.
 
 #### 6.4.2 Gebruikt in
 
@@ -1307,12 +1419,13 @@ Een component dat deze dienst implementeert:
 - levert de specificatiestructuur aan in de vorm die de aanbieder vastlegt.
 - verwerkt de bevestiging of de afkeuring, inclusief de reden.
 - neemt de identiteit en versie over die de aanbieder toekent, en gebruikt die voortaan als verwijzing.
+- bewaart het leverings-id uit het antwoord op een aanlevering, en haalt daarmee de uitkomst op wanneer de melding uitblijft.
 
 ##### 6.5.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke endpoints hem dragen ligt nog niet vast.
+Geen eigen endpoint. **Aanleveren is vereist**: het component levert aan bij [onderwijsspecificatie-inname-aanbieder](#64-onderwijsspecificatie-inname-aanbieder), met `POST /onderwijsspecificaties` en `POST /examenplanspecificaties`, en haalt een gemiste uitkomst op met `GET /leveringen/{leveringId}`. De uitkomst zelf hoort het op het endpoint van [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer).
 
 #### 6.5.2 Gebruikt in
 
@@ -1345,8 +1458,8 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 #### 6.6.2 Gebruikt in
 
-- [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken)
-- [Reconciliatie](#512-reconciliatie)
+- [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken)
+- [Reconciliatie](#513-reconciliatie)
 
 
 <!-- pagina-einde -->
@@ -1367,26 +1480,28 @@ Een component dat deze dienst implementeert:
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint. **Ophalen is vereist**: het component haalt het aanbod op bij [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder), met `GET /onderwijsaanbod/{id}` en `GET /onderwijsaanbod`, wanneer het de inhoud nodig heeft. Dat er aanbod is, hoort het op het endpoint van [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer).
+Geen eigen endpoint. **Ophalen is vereist**: het component haalt het aanbod op bij [planbaar-onderwijsaanbod-aanbieder](#66-planbaar-onderwijsaanbod-aanbieder), met `GET /onderwijsaanbod/{id}` en `GET /onderwijsaanbod`, wanneer het de inhoud nodig heeft. Dat er aanbod is, hoort het op het endpoint van [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer).
 
 #### 6.7.2 Gebruikt in
 
-- [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken)
+- [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken)
 
 
 <!-- pagina-einde -->
 
-### 6.8 Leermiddelkoppeling-aanbieder
+### 6.8 Aanmeldbaar-onderwijsaanbod-aanbieder
 
-Het implementerende component publiceert de leermiddelkoppeling die het zelf heeft gelegd, als eigen resource met een eigen identiteit. Aan de andere kant staat een component dat [leermiddelkoppeling-afnemer](#69-leermiddelkoppeling-afnemer) implementeert.
+Het implementerende component maakt bekend dat onderwijsaanbod aanmeldbaar is, en stelt het deel van dat aanbod beschikbaar dat een afnemer nodig heeft om aanmelding en inschrijving mogelijk te maken. Aan de andere kant staat een component dat [aanmeldbaar-onderwijsaanbod-afnemer](#69-aanmeldbaar-onderwijsaanbod-afnemer) implementeert.
 
 #### 6.8.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
-- kent de gelegde koppeling een eigen identiteit toe en serveert haar op die identiteit.
-- meldt dat de koppeling beschikbaar is, met de referentie en de specificatie waarop zij slaat.
-- blijft eigenaar: levert de referentie, niet de inhoud, in de melding ([U3](#93-u3-resource-eigenaarschap)).
+- maakt bekend dat een aanbodinstantie aanmeldbaar is, met een verwijzing en niet met de inhoud.
+- stelt het aanmeldbare aanbod beschikbaar op id, met de versie als parameter en de laatst gepubliceerde als standaard.
+- stelt daarnaast de delta tussen twee versies beschikbaar, zodat de afnemer kan kiezen wat hij ophaalt ([U11](#912-u11-toekomstvaste-endpoints-volledige-structuur-en-delta)).
+- stelt een lijst beschikbaar met filter op cohort, status en wijzigingsmoment, zodat een afnemer kan vaststellen wat hij mist.
+- levert alleen wat aanmelden vraagt: het opleidingsaanbod en het opleidingsprogramma-aanbod met aanmeldvenster, capaciteit en herkomst. Groepen, knelpunten en de lagen daaronder blijven bij de bezitter ([U3](#93-u3-resource-eigenaarschap)).
 
 ##### 6.8.1.1 Endpoints
 
@@ -1394,25 +1509,33 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
-| `/leermiddelkoppelingen/{id}` | GET | — | — | Leermiddelkoppeling-instantie: leermiddelgroepen per specificatie. Payloadschema nog niet uitgewerkt | 200, 400, 404 |
+| `/aanmeldbaar-aanbod/{id}` | GET | `versie`, optioneel, standaard laatst gepubliceerd | — | [offering-open-for-application.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/offering-open-for-application.json) | 200, 400, 404 |
+| `/aanmeldbaar-aanbod/{id}/delta` | GET | `van` en `naar`, beide verplicht | — | JSON Patch (RFC 6902), [education-offering-delta.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-offering-delta.json) | 200, 400, 404 |
+| `/aanmeldbaar-aanbod` | GET | `cohort`, optioneel; `status`, optioneel, standaard `aanmeldbaar`; `gewijzigdSinds`, optioneel | — | Lijst van [offering-reference.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/offering-reference.json) | 200, 400 |
+
+Het bekendmaken vraagt geen endpoint van de aanbieder: de melding landt op het endpoint van de afnemer.
+
+De endpoints volgen de uitwerking in [IS-OA-05 Aanmeldbaar aanbod naar de kernregistratie](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-05.md) en zijn nog niet vastgesteld.
 
 #### 6.8.2 Gebruikt in
 
-- [Leeromgeving inrichten](#59-leeromgeving-inrichten)
+- [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten)
 
 
 <!-- pagina-einde -->
 
-### 6.9 Leermiddelkoppeling-afnemer
+### 6.9 Aanmeldbaar-onderwijsaanbod-afnemer
 
-Het implementerende component volgt de gelegde leermiddelkoppelingen en haalt ze op om ze bij het aanbod te tonen. Aan de andere kant staat een component dat [leermiddelkoppeling-aanbieder](#68-leermiddelkoppeling-aanbieder) implementeert.
+Het implementerende component neemt de melding aan dat onderwijsaanbod aanmeldbaar is, en haalt het aanmeldbare aanbod op wanneer het dat nodig heeft. Aan de andere kant staat een component dat [aanmeldbaar-onderwijsaanbod-aanbieder](#68-aanmeldbaar-onderwijsaanbod-aanbieder) implementeert.
 
 #### 6.9.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
-- ontvangt de melding dat een koppeling beschikbaar is.
-- haalt de koppeling op via de referentie, en toont of gebruikt haar zonder een eigen kopie aan te leggen.
+- neemt de melding aan dat een aanbodinstantie aanmeldbaar is.
+- haalt het aanbod of de delta op wanneer het hem uitkomt; bij de delta geeft het de versie waarop het staat mee als `van`.
+- verwerkt dezelfde melding tweemaal zonder effect.
+- stelt na een gemiste melding alsnog vast wat ontbreekt, via de lijst, en haalt dat op.
 
 ##### 6.9.1.1 Endpoints
 
@@ -1420,28 +1543,28 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
-| `leermiddelkoppeling-beschikbaar` | POST | — | Referentie naar de koppeling, specificatie-id en versie. Payloadschema nog niet uitgewerkt | — | 200 |
+| `aanbod-aanmeldbaar` | POST | — | [offering-status-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/offering-status-changed.json) | — | 200 |
 
-Daarnaast haalt het component de koppeling op bij [leermiddelkoppeling-aanbieder](#68-leermiddelkoppeling-aanbieder), met `GET /leermiddelkoppelingen/{id}`. **Ophalen is vereist** om de koppeling te tonen of te gebruiken: de melding draagt alleen een verwijzing.
+Daarnaast haalt het component op bij [aanmeldbaar-onderwijsaanbod-aanbieder](#68-aanmeldbaar-onderwijsaanbod-aanbieder), met `GET /aanmeldbaar-aanbod/{id}`, `GET /aanmeldbaar-aanbod/{id}/delta` en `GET /aanmeldbaar-aanbod`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
 
 #### 6.9.2 Gebruikt in
 
-- [Leeromgeving inrichten](#59-leeromgeving-inrichten)
+- [Inschrijfbaar aanbod ontsluiten](#59-inschrijfbaar-aanbod-ontsluiten)
 
 
 <!-- pagina-einde -->
 
-### 6.10 Afleverabonnement-aanbieder
+### 6.10 Leermiddelkoppeling-aanbieder
 
-Het implementerende component stelt de mogelijkheid beschikbaar om vast te leggen waar en waarvoor een ander component meldingen wil ontvangen. Elk component dat meldingen doet kan deze dienst implementeren; aan de andere kant staat een component dat [afleverabonnement-afnemer](#611-afleverabonnement-afnemer) implementeert.
+Het implementerende component publiceert de leermiddelkoppeling die het zelf heeft gelegd, als eigen resource met een eigen identiteit. Aan de andere kant staat een component dat [leermiddelkoppeling-afnemer](#611-leermiddelkoppeling-afnemer) implementeert.
 
 #### 6.10.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
-- neemt een registratie aan met een afleveradres en de soorten meldingen waarvoor die geldt.
-- maakt herregistratie idempotent op de combinatie van adres en soort: de vorige wordt overschreven, er ontstaat geen dubbele aflevering.
-- bevestigt met een identiteit waarmee de registratie later te wijzigen of in te trekken is.
+- kent de gelegde koppeling een eigen identiteit toe en serveert haar op die identiteit.
+- meldt dat de koppeling beschikbaar is, met de referentie en de specificatie waarop zij slaat.
+- blijft eigenaar: levert de referentie, niet de inhoud, in de melding ([U3](#93-u3-resource-eigenaarschap)).
 
 ##### 6.10.1.1 Endpoints
 
@@ -1449,20 +1572,136 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
-| `/abonnementen` | POST | — | [subscription.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/subscription.json): `callbackUrl` en de soorten meldingen | Abonnement-id | 201, 400 |
+| `/leermiddelkoppelingen/{id}` | GET | — | — | Leermiddelkoppeling-instantie: leermiddelgroepen per specificatie. Payloadschema nog niet uitgewerkt | 200, 400, 404 |
 
 #### 6.10.2 Gebruikt in
 
-- [Afleverabonnement registreren](#511-afleverabonnement-registreren)
+- [Leeromgeving inrichten](#510-leeromgeving-inrichten)
 
 
 <!-- pagina-einde -->
 
-### 6.11 Afleverabonnement-afnemer
+### 6.11 Leermiddelkoppeling-afnemer
 
-Het implementerende component legt zijn afleveradres vast bij het component waarvan het meldingen wil ontvangen. Dat andere component implementeert [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder).
+Het implementerende component volgt de gelegde leermiddelkoppelingen en haalt ze op om ze bij het aanbod te tonen. Aan de andere kant staat een component dat [leermiddelkoppeling-aanbieder](#610-leermiddelkoppeling-aanbieder) implementeert.
 
 #### 6.11.1 Verplichtingen
+
+Een component dat deze dienst implementeert:
+
+- ontvangt de melding dat een koppeling beschikbaar is.
+- haalt de koppeling op via de referentie, en toont of gebruikt haar zonder een eigen kopie aan te leggen.
+
+##### 6.11.1.1 Endpoints
+
+De endpoints die het component implementeert om deze dienst te leveren.
+
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `leermiddelkoppeling-beschikbaar` | POST | — | Referentie naar de koppeling, specificatie-id en versie. Payloadschema nog niet uitgewerkt | — | 200 |
+
+Daarnaast haalt het component de koppeling op bij [leermiddelkoppeling-aanbieder](#610-leermiddelkoppeling-aanbieder), met `GET /leermiddelkoppelingen/{id}`. **Ophalen is vereist** om de koppeling te tonen of te gebruiken: de melding draagt alleen een verwijzing.
+
+#### 6.11.2 Gebruikt in
+
+- [Leeromgeving inrichten](#510-leeromgeving-inrichten)
+
+
+<!-- pagina-einde -->
+
+### 6.12 Resultaatstructuur-aanbieder
+
+Het implementerende component stelt de resultaatstructuur beschikbaar: welke toetsonderdelen er zijn, hoe zij wegen en hoe zij aggregeren naar het bovenliggende niveau. Aan de andere kant staat een component dat [resultaatstructuur-afnemer](#613-resultaatstructuur-afnemer) implementeert.
+
+#### 6.12.1 Verplichtingen
+
+Een component dat deze dienst implementeert:
+
+- stelt de resultaatstructuur beschikbaar op id, met versie.
+- maakt bekend dat de structuur beschikbaar is en dat zij is gewijzigd.
+- draagt bij een wijziging de wijzigingsklasse mee, zodat de afnemer kan bepalen of hij hem kan doorvoeren.
+- houdt een eerdere versie beschikbaar, zodat een afnemer die op lopende verbintenissen kan blijven toepassen.
+
+##### 6.12.1.1 Endpoints
+
+De endpoints die het component implementeert om deze dienst te leveren.
+
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `/examenplanspecificaties/{id}` | GET | `versie`, optioneel, standaard laatst gepubliceerd | — | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/result-structure.json): toetsonderdelen, weging en aggregatie | 200, 400, 404 |
+
+Het endpoint heet naar de resource, `examenplanspecificaties`, en levert de resultaatstructuur. Welke van de twee namen leidend is, is nog niet vastgelegd.
+
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt het endpoint ook de uitvoeringskenmerken van de toetsonderdelen, in de vorm van de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json).
+
+#### 6.12.2 Gebruikt in
+
+- [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen)
+
+
+<!-- pagina-einde -->
+
+### 6.13 Resultaatstructuur-afnemer
+
+Het implementerende component neemt de resultaatstructuur af, richt zijn beoordeling erop in, en beoordeelt een gemelde wijziging voordat het die doorvoert. Aan de andere kant staat een component dat [resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder) implementeert.
+
+#### 6.13.1 Verplichtingen
+
+Een component dat deze dienst implementeert:
+
+- neemt de melding aan dat de resultaatstructuur beschikbaar is, en haalt haar op om het nominale template in te richten.
+- neemt een wijzigingsmelding aan en toetst die aan zijn acceptatieregels voordat hij hem doorvoert.
+- houdt de oude versie geldig voor lopende verbintenissen wanneer de nieuwe alleen op nieuwe instroom wordt toegepast.
+
+##### 6.13.1.1 Endpoints
+
+De endpoints die het component implementeert om deze dienst te leveren.
+
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `resultaatstructuur-beschikbaar` | POST | — | Specificatie-id en versie, examenplan-id en versie. Payloadschema nog niet uitgewerkt | — | 200 |
+| `examenplanspecificatie-gewijzigd` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json), met wijzigingsklasse | — | 200 |
+
+Daarnaast haalt het component de resultaatstructuur op bij [resultaatstructuur-aanbieder](#612-resultaatstructuur-aanbieder), met `GET /examenplanspecificaties/{id}`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
+
+#### 6.13.2 Gebruikt in
+
+
+
+<!-- pagina-einde -->
+
+### 6.14 Afleverabonnement-aanbieder
+
+Het implementerende component stelt de mogelijkheid beschikbaar om vast te leggen waar en waarvoor een ander component meldingen wil ontvangen. Elk component dat meldingen doet kan deze dienst implementeren; aan de andere kant staat een component dat [afleverabonnement-afnemer](#615-afleverabonnement-afnemer) implementeert.
+
+#### 6.14.1 Verplichtingen
+
+Een component dat deze dienst implementeert:
+
+- neemt een registratie aan met een afleveradres en de soorten meldingen waarvoor die geldt.
+- maakt herregistratie idempotent op de combinatie van adres en soort: de vorige wordt overschreven, er ontstaat geen dubbele aflevering.
+- bevestigt met een identiteit waarmee de registratie later te wijzigen of in te trekken is.
+
+##### 6.14.1.1 Endpoints
+
+De endpoints die het component implementeert om deze dienst te leveren.
+
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `/abonnementen` | POST | — | [subscription.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/subscription.json): `callbackUrl` en de soorten meldingen | Abonnement-id | 201, 400 |
+
+#### 6.14.2 Gebruikt in
+
+- [Afleverabonnement registreren](#512-afleverabonnement-registreren)
+
+
+<!-- pagina-einde -->
+
+### 6.15 Afleverabonnement-afnemer
+
+Het implementerende component legt zijn afleveradres vast bij het component waarvan het meldingen wil ontvangen. Dat andere component implementeert [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder).
+
+#### 6.15.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1470,24 +1709,24 @@ Een component dat deze dienst implementeert:
 - verwerkt een herregistratie als vervanging van de vorige, niet als een extra.
 - houdt de bevestigde identiteit vast, zodat de registratie te wijzigen of in te trekken is.
 
-##### 6.11.1.1 Endpoints
+##### 6.15.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint: het component verstuurt alleen, met `POST /abonnementen` bij [afleverabonnement-aanbieder](#610-afleverabonnement-aanbieder). De meldingen zelf neemt het aan op de endpoints van de afnemerdienst waarop het abonnement slaat, zoals `specificatie-beschikbaar` bij [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer); de `callbackUrl` wijst naar zo'n endpoint.
+Geen eigen endpoint: het component verstuurt alleen, met `POST /abonnementen` bij [afleverabonnement-aanbieder](#614-afleverabonnement-aanbieder). De meldingen zelf neemt het aan op de endpoints van de afnemerdienst waarop het abonnement slaat, zoals `specificatie-beschikbaar` bij [onderwijsspecificatiestructuur-afnemer](#63-onderwijsspecificatiestructuur-afnemer); de `callbackUrl` wijst naar zo'n endpoint.
 
-#### 6.11.2 Gebruikt in
+#### 6.15.2 Gebruikt in
 
-- [Afleverabonnement registreren](#511-afleverabonnement-registreren)
+- [Afleverabonnement registreren](#512-afleverabonnement-registreren)
 
 
 <!-- pagina-einde -->
 
-### 6.12 Verwerkingsuitkomst-aanbieder
+### 6.16 Verwerkingsuitkomst-aanbieder
 
-Het implementerende component maakt bekend wat zijn verwerking van een aangeleverde structuur heeft opgeleverd, met een referentie naar wat daarbij is aangemaakt. Aan de andere kant staat een component dat [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer) implementeert.
+Het implementerende component maakt bekend wat zijn verwerking van een aangeleverde structuur heeft opgeleverd, met een referentie naar wat daarbij is aangemaakt. Aan de andere kant staat een component dat [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer) implementeert.
 
-#### 6.12.1 Verplichtingen
+#### 6.16.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1497,26 +1736,27 @@ Een component dat deze dienst implementeert:
 - draagt bij afkeuring of falen de reden, in een vorm die de afnemer kan verwerken.
 - behandelt afkeuring als geldige uitkomst: niet kunnen of niet willen verwerken is een antwoord, geen fout.
 
-##### 6.12.1.1 Endpoints
+##### 6.16.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](#613-verwerkingsuitkomst-afnemer).
+Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](#617-verwerkingsuitkomst-afnemer).
 
-#### 6.12.2 Gebruikt in
+#### 6.16.2 Gebruikt in
 
-- [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken)
-- [Leeromgeving inrichten](#59-leeromgeving-inrichten)
-- [Leeromgeving bijwerken](#510-leeromgeving-bijwerken)
+- [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden)
+- [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken)
+- [Leeromgeving inrichten](#510-leeromgeving-inrichten)
+- [Leeromgeving bijwerken](#511-leeromgeving-bijwerken)
 
 
 <!-- pagina-einde -->
 
-### 6.13 Verwerkingsuitkomst-afnemer
+### 6.17 Verwerkingsuitkomst-afnemer
 
-Het implementerende component neemt de uitkomst van een verwerking af en stelt zijn eigen beeld daarop bij. Aan de andere kant staat een component dat [verwerkingsuitkomst-aanbieder](#612-verwerkingsuitkomst-aanbieder) implementeert.
+Het implementerende component neemt de uitkomst van een verwerking af en stelt zijn eigen beeld daarop bij. Aan de andere kant staat een component dat [verwerkingsuitkomst-aanbieder](#616-verwerkingsuitkomst-aanbieder) implementeert.
 
-#### 6.13.1 Verplichtingen
+#### 6.17.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1525,7 +1765,7 @@ Een component dat deze dienst implementeert:
 - behandelt afkeuring als geldige uitkomst en niet als fout van het kanaal.
 - haalt het aangemaakte op via de meegeleverde referentie wanneer hij het wil inzien.
 
-##### 6.13.1.1 Endpoints
+##### 6.17.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
@@ -1533,11 +1773,14 @@ De endpoints die het component implementeert om deze dienst te leveren.
 |---|---|---|---|---|---|
 | `verwerkingsuitkomst` | POST | — | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | — | 200 |
 
-#### 6.13.2 Gebruikt in
+Bij [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) draagt de uitkomst daarnaast het leverings-id en de bevindingen, in de vorm van [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json). Een uitkomst met een specificatieverwijzing valideert ook tegen processing-status.json.
 
-- [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken)
-- [Leeromgeving inrichten](#59-leeromgeving-inrichten)
-- [Leeromgeving bijwerken](#510-leeromgeving-bijwerken)
+#### 6.17.2 Gebruikt in
+
+- [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden)
+- [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken)
+- [Leeromgeving inrichten](#510-leeromgeving-inrichten)
+- [Leeromgeving bijwerken](#511-leeromgeving-bijwerken)
 
 
 <!-- pagina-einde -->
@@ -1546,7 +1789,7 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Een interactiepatroon beschrijft hoe twee partijen informatie uitwisselen, los van welke partijen dat zijn en welke informatie het betreft. De [koppelingen](#5-koppelingen) kiezen per berichtstroom een patroon en vullen het in met de systemen, de berichten en de payloads van die koppeling; het patroon zelf staat hier één keer, in rollen in plaats van systeemnamen.
 
-Die rollen worden vervuld door [applicatiecomponenten](../../Algemeen/Applicatiecomponenten). Welke component welke rol heeft volgt uit resource-eigenaarschap ([U3](#93-u3-resource-eigenaarschap)): het component dat de resource bezit is de **bezitter**, het component dat hem afneemt de **consument**. Dat wisselt per resource, ook voor één component: de onderwijscatalogus is bezitter van de onderwijsspecificaties in [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen), en consument van het opleidingsaanbod dat planning bezit in [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken).
+Die rollen worden vervuld door [applicatiecomponenten](../../Algemeen/Applicatiecomponenten). Welke component welke rol heeft volgt uit resource-eigenaarschap ([U3](#93-u3-resource-eigenaarschap)): het component dat de resource bezit is de **bezitter**, het component dat hem afneemt de **consument**. Dat wisselt per resource, ook voor één component: de onderwijscatalogus is bezitter van de onderwijsspecificaties in [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), en consument van het opleidingsaanbod dat planning bezit in [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken).
 
 Alle vijf komen uit bestaande catalogi en dragen de naam die daar geldt; per patroon staat de keuze om het te gebruiken en de beperking die OKx eroverheen legt. De eisen aan aflevering, idempotentie, foutafhandeling en volgorde gelden voor elk asynchroon bericht in dit pakket en staan in [ADR 0018](../../Referentiemateriaal/adr/0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md); hoe een bericht bij de ontvanger komt is een inrichtingskeuze ([U5](#95-u5-bericht-versus-kanaal)).
 
@@ -1597,8 +1840,8 @@ Het event is idempotent op event-id en de volgorde blijft behouden per resource-
 
 | Koppeling | Wat gemeld wordt | Wat opgehaald wordt |
 |---|---|---|
-| [Onderwijsspecificatie ophalen](#54-onderwijsspecificatie-ophalen) | Specificatie beschikbaar; specificatie gewijzigd | Onderwijsspecificatiestructuur of delta |
-| [Leeromgeving inrichten](#59-leeromgeving-inrichten) | Leermiddelkoppeling beschikbaar, met referentie | De leermiddelkoppeling, op die referentie |
+| [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen) | Specificatie beschikbaar; specificatie gewijzigd | Onderwijsspecificatiestructuur of delta |
+| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | Leermiddelkoppeling beschikbaar, met referentie | De leermiddelkoppeling, op die referentie |
 
 
 <!-- pagina-einde -->
@@ -1631,7 +1874,7 @@ Wat de ontvanger met de overgang doet is applicatiefunctionaliteit en valt buite
 
 | Koppeling | Wat gemeld wordt |
 |---|---|
-| [Specificatiestatus volgen](#55-specificatiestatus-volgen) | Specificatiestatus gewijzigd buiten een versiewijziging om, bijvoorbeeld van `gepubliceerd` naar `gedeactiveerd` |
+| [Specificatiestatus volgen](#56-specificatiestatus-volgen) | Specificatiestatus gewijzigd buiten een versiewijziging om, bijvoorbeeld van `gepubliceerd` naar `gedeactiveerd` |
 
 
 <!-- pagina-einde -->
@@ -1667,9 +1910,9 @@ OKx duwt de status terug als event. Het alternatief uit AIP-151, de verwerking a
 
 | Koppeling | Wat teruggemeld wordt | Referentie naar |
 |---|---|---|
-| [Opleidingsaanbod aanmaken](#56-opleidingsaanbod-aanmaken) | Uitkomst van het planproces | Het opleidingsaanbod |
-| [Leeromgeving inrichten](#59-leeromgeving-inrichten) | Uitkomst van de inrichting | De inrichting |
-| [Leeromgeving bijwerken](#510-leeromgeving-bijwerken) | Uitkomst van het bijwerken | — |
+| [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | Uitkomst van het planproces | Het opleidingsaanbod |
+| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | Uitkomst van de inrichting | De inrichting |
+| [Leeromgeving bijwerken](#511-leeromgeving-bijwerken) | Uitkomst van het bijwerken | — |
 
 
 <!-- pagina-einde -->
@@ -1703,7 +1946,7 @@ Een lijstantwoord draagt verwijzingen, geen inhoud: id's met hun laatste versie,
 
 | Koppeling | Waarvoor |
 |---|---|
-| [Reconciliatie](#512-reconciliatie) | Gepubliceerde specificaties of aanbod-instanties opnieuw opvragen na een gemist event |
+| [Reconciliatie](#513-reconciliatie) | Gepubliceerde specificaties of aanbod-instanties opnieuw opvragen na een gemist event |
 
 
 <!-- pagina-einde -->
@@ -1737,7 +1980,7 @@ WebSub voegt twee dingen toe die OKx nu niet vastlegt: een verificatiehandshake 
 
 | Koppeling | Waarvoor |
 |---|---|
-| [Afleverabonnement registreren](#511-afleverabonnement-registreren) | Afleveradres vastleggen voor de meldingen die een afnemer van een aanbieder ontvangt |
+| [Afleverabonnement registreren](#512-afleverabonnement-registreren) | Afleveradres vastleggen voor de meldingen die een afnemer van een aanbieder ontvangt |
 
 
 <!-- pagina-einde -->
@@ -1886,4 +2129,4 @@ OKx definieert endpoints die ook toekomstige scenario's mogelijk maken. Waar een
 
 Waarom: de keten kent implementaties van verschillende volwassenheid, en scenario's die we nog niet kennen. Eén verplichte vorm dwingt óf onnodige complexiteit af (delta-berekening voor wie die niet nodig heeft) óf onnodig zwaar verkeer (volledige structuur voor wie alleen de wijziging wil). Twee vormen op dezelfde resource houden beide routes open zonder de semantiek te splitsen.
 
-Zichtbaar in de koppeling [Onderwijsspecificatie ophalen](#543-specificatiewijziging-melden): de wijzigingsmelding is dun (conform U4), waarna de afnemer de volledige structuur of de delta ophaalt.
+Zichtbaar in de koppeling [Onderwijsspecificatie ophalen](#553-specificatiewijziging-melden): de wijzigingsmelding is dun (conform U4), waarna de afnemer de volledige structuur of de delta ophaalt.

@@ -160,12 +160,20 @@ specification {
     line solid
   }
 
+  relationship stroom {
+    notation 'Stroom: informatie die van het ene systeem naar het andere gaat'
+    line solid
+  }
+
   tag v1
   tag v2
   tag v3
   tag breaking
   tag additief
   tag ongewijzigd
+  tag onderwijsaanbod
+  tag student_instroom
+  tag bijsturen
 }
 
 global {

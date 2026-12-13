@@ -18,14 +18,7 @@ Een stroom is informatie die van het ene systeem naar het andere gaat. Elke stro
 
 ## Volgorde
 
-```mermaid
-flowchart LR
-  KRS["Studentinformatiesysteem (KRS)"] -- "IS-BS-01" --> SKS["Studentkeuzesysteem en leermanagementsysteem"]
-  KRS -- "IS-BS-02" --> PL["Planningssysteem"]
-  PL -- "IS-BS-03" --> OC["Onderwijscatalogus"]
-  PL -- "IS-BS-04" --> OC
-  PL -- "IS-BS-05" --> RS["Roostersysteem"]
-```
+![De stromen in de keten bijsturen: welke informatie van welk systeem naar welk ander gaat, met het nummer en de naam uit de tabel Stromen](../../Algemeen/src/diagrammen/referentie/stromen-in-de-keten-bijsturen.png)
 
 De kernregistratie annuleert de oude verbintenis en geeft de nieuwe groep door aan planning. Planning vraagt de catalogus zo nodig de specificatie bij te werken, meldt het bijgestuurde aanbod terug en laat de nieuwe leergelegenheden roosteren.
 

@@ -205,6 +205,34 @@ views {
     include legenda.koppeling -> legenda.*
   }
 
+  view hp_onderwijsontwerp_ophalen {
+    title 'Hoofdplaat / Onderwijsontwerp ophalen'
+    description 'Waar de koppeling Onderwijsontwerp ophalen op de hoofdplaat ligt, en van welke applicatiedienst zij is afgeleid.'
+
+    autoLayout TopBottom 50 50
+
+    include instelling, instelling.co, instelling.oc, instelling.p, instelling.rooster, instelling.sks, instelling.sis, instelling.lms
+    include instelling.co.ad_nominale_route_meerjaar, instelling.oc.ad_onderwijsspecificatie_uitwerking, instelling.p.ad_capaciteitsplanning, instelling.p.ad_jaarplanning, instelling.p.ad_nominale_route_schooljaar, instelling.p.ad_periode_planning, instelling.sis.ad_inschrijving, instelling.sks.ad_keuze_opleidingseenheid, instelling.sks.ad_keuze_leergelegenheid, instelling.sks.ad_keuze_lesgelegenheid, instelling.sks.ad_accorderen, instelling.sks.ad_keuze_aanvraag_beheer, instelling.sks.ad_verwerken_definitieve_keuzes
+    include legenda, legenda.*
+    include instelling.rooster with {
+      description ''
+    }
+    include instelling.lms with {
+      description ''
+    }
+    include spec.koppelingen.k_onderwijsontwerp_ophalen with {
+      color markering
+      description ''
+    }
+    include instelling.co.ad_nominale_route_meerjaar with {
+      color markering
+    }
+    exclude spec
+    exclude * -> *
+    include spec.koppelingen.k_onderwijsontwerp_ophalen -> instelling.** where tag is #hoofdplaat
+    include legenda.koppeling -> legenda.*
+  }
+
   view hp_opleidingsaanbod_aanmaken {
     title 'Hoofdplaat / Opleidingsaanbod aanmaken'
     description 'Waar de koppeling Opleidingsaanbod aanmaken op de hoofdplaat ligt, en van welke applicatiedienst zij is afgeleid.'

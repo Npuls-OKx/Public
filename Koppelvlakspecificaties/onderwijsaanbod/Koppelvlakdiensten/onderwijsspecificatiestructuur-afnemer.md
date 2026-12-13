@@ -21,10 +21,14 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | `specificatie-beschikbaar` | POST | — | [specification-reference.json](../../../Informatie-en-gegevensmodellen/schemas/specification-reference.json) | — | 200 |
 | `specificatie-gewijzigd` | POST | — | [specification-changed.json](../../../Informatie-en-gegevensmodellen/schemas/specification-changed.json) | — | 200 |
 | `specificatie-status-gewijzigd` | POST | — | [specification-status-changed.json](../../../Informatie-en-gegevensmodellen/schemas/specification-status-changed.json) | — | 200 |
+| `ontwerp-gereed` | POST | — | [specification-changed.json](../../../Informatie-en-gegevensmodellen/schemas/specification-changed.json), met wijzigingsklasse | — | 200 |
 
 Daarnaast haalt het component op bij [onderwijsspecificatiestructuur-aanbieder](onderwijsspecificatiestructuur-aanbieder.md), met `GET /onderwijsspecificaties/{id}`, `GET /onderwijsspecificaties/{id}/delta` en `GET /onderwijsspecificaties`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
+
+Alleen de onderwijscatalogus, die het ontwerp ophaalt bij de curriculum-ontwerptool, neemt `ontwerp-gereed` aan.
 
 ## Gebruikt in
 
 - [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md)
 - [Specificatiestatus volgen](../Koppelingen/specificatiestatus-volgen.md)
+- [Onderwijsontwerp ophalen](../Koppelingen/onderwijsontwerp-ophalen.md)

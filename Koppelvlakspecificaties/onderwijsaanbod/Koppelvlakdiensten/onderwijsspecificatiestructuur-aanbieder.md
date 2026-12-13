@@ -24,7 +24,10 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het bekendmaken van een wijziging vraagt geen endpoint van de aanbieder: waar die melding landt hangt af van hoe de koppeling is ingericht.
 
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt `GET /onderwijsspecificaties/{id}` ook de uitvoeringskenmerken van het ontwerp, in de vorm van de overlay [education-design.json](../../../Informatie-en-gegevensmodellen/schemas/education-design.json). Dat het ontwerp gereed is, maakt zij bekend met `ontwerp-gereed`.
+
 ## Gebruikt in
 
 - [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md)
+- [Onderwijsontwerp ophalen](../Koppelingen/onderwijsontwerp-ophalen.md)
 - [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md)

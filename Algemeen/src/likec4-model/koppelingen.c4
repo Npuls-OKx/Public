@@ -55,6 +55,11 @@ model {
       s1 = berichtstroom 'Specificatie aanleveren'
     }
 
+    k_onderwijsontwerp_ophalen = koppeling 'Onderwijsontwerp ophalen' {
+      description 'De onderwijscatalogus neemt de uitvoeringskenmerken van een ontwerp over uit de curriculum-ontwerptool: onderwijsvorm, ruimtetype, expertiseprofielen, leermiddelen, verdeling van de studiebelasting en toetsvorm.'
+      s1 = berichtstroom 'Ontwerp gereed melden'
+    }
+
     k_opleidingsaanbod_aanmaken = koppeling 'Opleidingsaanbod aanmaken' {
       description 'Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwijseenheidspecificatie planbaar opleidingsaanbod, en meldt de uitkomst met een referentie naar dat aanbod terug aan de onderwijscatalogus.'
       technology 'versie 1.0'
@@ -204,7 +209,17 @@ model {
   spec.koppelingen.k_specificatie_aanpassen_op_verzoek.s1 -> spec.patronen.pat_async
   spec.koppelingen.k_keuzeaanbod_ontsluiten.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_inschrijfbaar_aanbod_ontsluiten.s1 -> spec.patronen.pat_event
+  spec.koppelingen.k_inschrijfbaar_aanbod_ontsluiten.s1 -> instelling.oc.kv_oc.oc_aanmeldbaar_aanbieder
+  spec.koppelingen.k_inschrijfbaar_aanbod_ontsluiten.s1 -> instelling.sis.kv_sis.sis_aanmeldbaar_afnemer
   spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden.s1 -> spec.patronen.pat_async
+  spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden.s1 -> instelling.oc.kv_oc.oc_inname_aanbieder
+  spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden.s1 -> instelling.co.kv_co.co_inname_afnemer
+  spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden.s1 -> instelling.oc.kv_oc.oc_uitkomst_aanbieder
+  spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden.s1 -> instelling.co.kv_co.co_uitkomst_afnemer
+  spec.koppelingen.k_onderwijsontwerp_ophalen.s1 -> spec.patronen.pat_event
+  spec.koppelingen.k_onderwijsontwerp_ophalen.s1 -> instelling.co.kv_co.co_spec_aanbieder
+  spec.koppelingen.k_onderwijsontwerp_ophalen.s1 -> instelling.oc.kv_oc.oc_spec_afnemer
+  spec.koppelingen.k_onderwijsontwerp_ophalen.s1 -> instelling.co.kv_co.co_resultaat_aanbieder
   spec.koppelingen.k_opleidingsaanbod_aanmaken.s1 -> spec.patronen.pat_async
   spec.koppelingen.k_opleidingsaanbod_aanmaken.s1 -> instelling.p.kv_p.p_uitkomst_aanbieder
   spec.koppelingen.k_opleidingsaanbod_aanmaken.s1 -> instelling.oc.kv_oc.oc_uitkomst_afnemer
@@ -274,6 +289,7 @@ model {
   spec.koppelingen.k_inschrijfbaar_aanbod_ontsluiten -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_specificatie_ter_vaststelling_aanbieden -> spec.koppelingen.k_reconciliatie 'vereist'
+  spec.koppelingen.k_onderwijsontwerp_ophalen -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_opleidingsaanbod_aanmaken -> spec.koppelingen.k_onderwijsspecificatie_ophalen 'vereist'
   spec.koppelingen.k_opleidingsaanbod_aanmaken -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_opleidingsaanbod_aanmaken -> spec.koppelingen.k_reconciliatie 'vereist'

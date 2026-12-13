@@ -243,14 +243,7 @@ Een stroom is informatie die van het ene systeem naar het andere gaat. Elke stro
 
 ### 2.2 Volgorde
 
-```mermaid
-flowchart LR
-  KRS["Studentinformatiesysteem (KRS)"] -- "IS-BS-01" --> SKS["Studentkeuzesysteem en leermanagementsysteem"]
-  KRS -- "IS-BS-02" --> PL["Planningssysteem"]
-  PL -- "IS-BS-03" --> OC["Onderwijscatalogus"]
-  PL -- "IS-BS-04" --> OC
-  PL -- "IS-BS-05" --> RS["Roostersysteem"]
-```
+![De stromen in de keten bijsturen: welke informatie van welk systeem naar welk ander gaat, met het nummer en de naam uit de tabel Stromen](../../Algemeen/src/diagrammen/referentie/stromen-in-de-keten-bijsturen.png)
 
 De kernregistratie annuleert de oude verbintenis en geeft de nieuwe groep door aan planning. Planning vraagt de catalogus zo nodig de specificatie bij te werken, meldt het bijgestuurde aanbod terug en laat de nieuwe leergelegenheden roosteren.
 
@@ -701,6 +694,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 
 - [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
 - [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
+- [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
 - [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer)
 
 #### 4.6.3 Koppelingen
@@ -1292,6 +1286,8 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
 | `verwerkingsuitkomst` | POST | — | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | — | 200 |
+
+Bij [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) draagt de uitkomst daarnaast het leverings-id en de bevindingen, in de vorm van [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json). Een uitkomst met een specificatieverwijzing valideert ook tegen processing-status.json.
 
 #### 6.9.2 Gebruikt in
 

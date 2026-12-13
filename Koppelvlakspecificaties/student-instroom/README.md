@@ -22,18 +22,9 @@ IS-SI-02 en IS-SI-06 lopen over dezelfde koppeling: de kernregistratie bedient h
 
 ## Volgorde
 
-```mermaid
-flowchart LR
-  CAMBO["Centraal aanmelden (CAMBO)"] -. "IS-SI-01" .-> KRS["Studentinformatiesysteem (KRS)"]
-  KRS -- "IS-SI-02" --> SKS["Studentkeuzesysteem"]
-  KRS -- "IS-SI-03" --> PL["Planningssysteem"]
-  PL -- "IS-SI-04" --> RS["Roostersysteem"]
-  RS -- "IS-SI-05" --> SKS
-  KRS -- "IS-SI-06" --> LMS["Leermanagementsysteem"]
-  OC["Onderwijscatalogus"] -- "IS-SI-07" --> SVS["Studentinformatiesysteem (SVS)"]
-```
+![De stromen in de keten student-instroom: welke informatie van welk systeem naar welk ander gaat, met het nummer en de naam uit de tabel Stromen](../../Algemeen/src/diagrammen/referentie/stromen-in-de-keten-student-instroom.png)
 
-De kernregistratie legt de inschrijving vast en deelt de verbintenis en de plaatsingsgroepen. Planning laat de leergelegenheden roosteren, en het rooster gaat naar het studentkeuzesysteem. Los daarvan haalt het studentvolgsysteem de resultaatstructuur bij de catalogus. De gestippelde stroom is nog niet uitgewerkt.
+De kernregistratie legt de inschrijving vast en deelt de verbintenis en de plaatsingsgroepen. Planning laat de leergelegenheden roosteren, en het rooster gaat naar het studentkeuzesysteem. Los daarvan haalt het studentvolgsysteem de resultaatstructuur bij de catalogus. De gestippelde stroom is nog niet uitgewerkt. Kernregistratie en studentvolgsysteem staan op de plaat samen als het studentinformatiesysteem.
 
 ## Koppelvlakdiensten
 

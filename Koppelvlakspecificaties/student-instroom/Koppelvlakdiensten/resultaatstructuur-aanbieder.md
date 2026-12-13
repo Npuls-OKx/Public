@@ -21,6 +21,9 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het endpoint heet naar de resource, `examenplanspecificaties`, en levert de resultaatstructuur. Welke van de twee namen leidend is, is nog niet vastgelegd.
 
+Implementeert de curriculum-ontwerptool deze dienst, dan draagt het endpoint ook de uitvoeringskenmerken van de toetsonderdelen, in de vorm van de overlay [education-design.json](../../../Informatie-en-gegevensmodellen/schemas/education-design.json).
+
 ## Gebruikt in
 
 - [Resultaatstructuur ophalen](../Koppelingen/resultaatstructuur-ophalen.md)
+- [Onderwijsontwerp ophalen](../../onderwijsaanbod/Koppelingen/onderwijsontwerp-ophalen.md)

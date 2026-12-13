@@ -1298,3 +1298,358 @@ Loopt de planning vast, dan bestaat de instantie wel maar draagt die status en k
 **Hoe de weging doorwerkt.** Binnen kerntaak B1-K1 telt de proeve twee keer zo zwaar als de kennistoets (weging 2 tegen 1); de formatieve toets telt niet mee (weging 0). Het gewogen gemiddelde levert een cijfer met cesuur 5.5. Op examenplanniveau geldt `allenVoldoende`: alle vier de resultaateenheden moeten voldoende zijn voor het diploma.
 
 De resultaateenheid Keuzedelen heeft geen toetsonderdelen onder zich: welke keuzedeelresultaten meetellen bepaalt de regelset, niet de structuur. Dat is het mechanisme waarmee een examenplan keuzes kan verwerken die nog niet bestonden toen het werd vastgesteld.
+
+## Voorbeeld innameuitkomst
+
+De onderwijscatalogus heeft een levering in [Specificatie ter vaststelling aanbieden](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) aangenomen, rekent de studielast na en keurt af: de onderdelen van een onderwijseenheid tellen niet op naar de eenheid. De specificatie-id's komen uit de [voorbeeld onderwijsspecificatie](#voorbeeld-onderwijsspecificatie). De `locatie` is een JSON Pointer in de aangeleverde lading. Schema [intake-outcome.json](schemas/intake-outcome.json); een bevinding volgt [intake-finding.json](schemas/intake-finding.json).
+
+```json
+{
+  "leveringId": "d6d15731-fb31-4627-b51f-090a1e01be7b",
+  "status": "afgekeurd",
+  "specificatieVerwijzing": {
+    "specificatieId": "79736830-1c5c-470f-b2c2-005029c96733",
+    "versie": "0.1.0"
+  },
+  "bevindingen": [
+    {
+      "code": "studielastTeltNietOp",
+      "omschrijving": "De onderdelen van Blok B1-K1 tellen op naar 600 SBU, terwijl de eenheid 2000 SBU draagt.",
+      "locatie": "/onderwijsspecificaties/3/studielast",
+      "betrokkenSpecificatieIds": [
+        "402c2342-d897-4df4-a667-7fc5bd930944",
+        "327c8263-3516-4b5a-8d57-c16241ec008d"
+      ],
+      "verwachteWaarde": "2000 SBU",
+      "aangetroffenWaarde": "600 SBU"
+    }
+  ],
+  "eventId": "e432bfdb-b64f-4f0c-b56c-4b1a87ba2a7d"
+}
+```
+
+Bij `gelukt` vervallen de bevindingen en draagt `specificatieVerwijzing` de identiteit en de versie die de catalogus heeft toegekend.
+
+## Voorbeeld innameafkeuring
+
+Dezelfde aanlevering, nu gehouden bij de poort: een leeruitkomst waarnaar de lading verwijst, staat niet in de lading en niet bij de catalogus. Er ontstaat geen levering, dus ook geen leverings-id. Schema [intake-rejection.json](schemas/intake-rejection.json).
+
+```json
+{
+  "specificatieVerwijzing": {
+    "specificatieId": "79736830-1c5c-470f-b2c2-005029c96733",
+    "versie": "0.1.0"
+  },
+  "bevindingen": [
+    {
+      "code": "leeruitkomstOnbekend",
+      "omschrijving": "De leeruitkomst op kerntaakniveau ontbreekt in leeruitkomsten en bij de catalogus.",
+      "locatie": "/onderwijsspecificaties/3/leeruitkomstId",
+      "betrokkenSpecificatieIds": [
+        "402c2342-d897-4df4-a667-7fc5bd930944"
+      ],
+      "aangetroffenWaarde": "12301838-92d4-4040-aea2-050bb131ceb7"
+    }
+  ]
+}
+```
+
+## Voorbeeld onderwijsontwerp
+
+De uitvoeringskenmerken die de onderwijscatalogus in [Onderwijsontwerp ophalen](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsontwerp-ophalen.md) bij de curriculum-ontwerptool ophaalt, op een onderwijseenheid en een leeronderdeel uit de [voorbeeld onderwijsspecificatie](#voorbeeld-onderwijsspecificatie). De payload valideert tegen [education-specification.json](schemas/education-specification.json) en tegen de overlay [education-design.json](schemas/education-design.json). Het ontwerp verhoogt de versie van de specificaties van `0.1.0` naar `0.2.0`: de identiteit blijft, de kenmerken komen erbij. Een leeronderdeel verwijst naar een ruimtetype, een expertiseprofiel en een leermiddelgroep, die naast de specificaties staan.
+
+```json
+{
+  "onderwijsspecificaties": [
+    {
+      "id": "402c2342-d897-4df4-a667-7fc5bd930944",
+      "specificatieType": "onderwijseenheidspecificatie",
+      "versie": "0.2.0",
+      "bovenliggendSpecificatieId": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+      "leeruitkomstId": "12301838-92d4-4040-aea2-050bb131ceb7",
+      "naam": "Blok B1-K1",
+      "studielast": {
+        "waarde": 2000,
+        "eenheid": "SBU"
+      },
+      "onderwijsvorm": "simulatie",
+      "onderwijslocatieType": "skillslab",
+      "expertiseprofielIds": [
+        "8e1dcda7-ef4e-45d0-931a-e47c3c77ddef"
+      ],
+      "toelichting": "Simulatie in de leerapotheek, theorie ondersteunend"
+    },
+    {
+      "id": "327c8263-3516-4b5a-8d57-c16241ec008d",
+      "specificatieType": "leeronderdeelspecificatie",
+      "versie": "0.2.0",
+      "bovenliggendSpecificatieId": "402c2342-d897-4df4-a667-7fc5bd930944",
+      "leeruitkomstId": "78f25d62-9fd4-45c4-aa04-3d22f59213f5",
+      "naam": "Baliegesprekken 101",
+      "studielast": {
+        "waarde": 600,
+        "eenheid": "SBU"
+      },
+      "tijdsverdelingen": [
+        {
+          "tijdsverdeling": "BOT",
+          "omvang": {
+            "waarde": 300,
+            "eenheid": "SBU"
+          }
+        },
+        {
+          "tijdsverdeling": "OOT",
+          "omvang": {
+            "waarde": 300,
+            "eenheid": "SBU"
+          }
+        }
+      ],
+      "onderwijsvorm": "simulatie",
+      "onderwijslocatieType": "skillslab",
+      "expertiseprofielIds": [
+        "8e1dcda7-ef4e-45d0-931a-e47c3c77ddef"
+      ],
+      "leermiddelgroepIds": [
+        "7f220267-c1ec-4052-bfc0-fe6517f6f820"
+      ],
+      "toelichting": "Balie-simulatie in het skillslab, theorie ondersteunend"
+    }
+  ],
+  "onderwijslocatieTypen": [
+    {
+      "code": "skillslab",
+      "naam": "Skillslab met baliesimulatie",
+      "capaciteit": 24,
+      "kenmerken": [
+        "balie-opstelling",
+        "receptenlijnsysteem"
+      ],
+      "locatieIds": [
+        "59807057-a6f1-473b-9084-114644557a68"
+      ]
+    }
+  ],
+  "expertiseprofielen": [
+    {
+      "id": "8e1dcda7-ef4e-45d0-931a-e47c3c77ddef",
+      "naam": "Apothekersassistent-docent met baliepraktijk",
+      "rol": "docent",
+      "organisatieEenheidId": "d9561371-5ece-482d-a675-a076e63f980f",
+      "competenties": [
+        {
+          "type": "vaardigheid",
+          "naam": "Didactische en communicatieve vaardigheden",
+          "kader": "competentnl",
+          "niveau": "laag 2"
+        },
+        {
+          "type": "kennis",
+          "naam": "Farmacie",
+          "kader": "isced-f",
+          "code": "0916"
+        }
+      ]
+    }
+  ],
+  "leermiddelgroepen": [
+    {
+      "id": "7f220267-c1ec-4052-bfc0-fe6517f6f820",
+      "versie": "0.1.0",
+      "naam": "Leermiddelen voor de baliesimulatie",
+      "doel": "onderwijs",
+      "leermiddelen": [
+        "apotheekbalie-opstelling",
+        "receptenlijnsysteem",
+        "oefenmedicatie"
+      ]
+    }
+  ]
+}
+```
+
+## Voorbeeld verzoek tot aanbod
+
+De planopgave voor een cohort, met de verwachte instroom erbij. Het verzoek draagt een eigen id, zodat de catalogus haar aanvraag kan terugvinden. Schema [offering-request.json](schemas/offering-request.json).
+
+```json
+{
+  "verzoekId": "7ec74caa-0b5a-4de7-bf69-04415a02f214",
+  "specificatieVerwijzing": {
+    "specificatieId": "79736830-1c5c-470f-b2c2-005029c96733",
+    "versie": "0.1.0"
+  },
+  "naam": "Planopgave Apothekersassistent, cohort 2026",
+  "cohort": "2026",
+  "aanvraagmoment": "2025-04-01",
+  "verwachteInstroom": 48
+}
+```
+
+## Voorbeeld aanmeldbaar aanbod
+
+Wat de onderwijscatalogus in [Inschrijfbaar aanbod ontsluiten](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) levert: het opleidingsaanbod en het opleidingsprogramma-aanbod uit het [voorbeeld onderwijsaanbod](#voorbeeld-onderwijsaanbod), met het aanmeldvenster, de capaciteit en de herkomst in het kwalificatiekader. Groepen, knelpunten en de lagen onder het opleidingsprogramma-aanbod blijven bij de catalogus. Schema [offering-open-for-application.json](schemas/offering-open-for-application.json).
+
+```json
+{
+  "aanbodInstanties": [
+    {
+      "id": "7aa6609f-1d1b-471a-a0f8-beae490d31b5",
+      "aanbodType": "opleidingsaanbod",
+      "versie": "0.1.0",
+      "bovenliggendAanbodId": null,
+      "specificatieVerwijzing": {
+        "specificatieId": "79736830-1c5c-470f-b2c2-005029c96733",
+        "versie": "0.1.0"
+      },
+      "naam": "Apothekersassistent 2026",
+      "status": "aanmeldbaar",
+      "cohort": "2026",
+      "periode": {
+        "start": "2026-09-01",
+        "eind": "2029-07-15"
+      },
+      "uitersteInschrijfdatum": "2026-08-01",
+      "maxAantalStudenten": 48,
+      "bron": [
+        {
+          "standaard": "sbb-kwalificatiekader",
+          "type": "kwalificatiedossier",
+          "code": "23450"
+        },
+        {
+          "standaard": "sbb-kwalificatiekader",
+          "type": "kwalificatie",
+          "code": "27141"
+        }
+      ]
+    },
+    {
+      "id": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+      "aanbodType": "opleidingsprogramma-aanbod",
+      "versie": "0.1.0",
+      "bovenliggendAanbodId": "7aa6609f-1d1b-471a-a0f8-beae490d31b5",
+      "specificatieVerwijzing": {
+        "specificatieId": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+        "versie": "0.1.0"
+      },
+      "naam": "Regulier BOL 2026",
+      "status": "aanmeldbaar",
+      "cohort": "2026",
+      "periode": {
+        "start": "2026-09-01",
+        "eind": "2029-07-15"
+      },
+      "aanmeldvenster": {
+        "start": "2025-10-01",
+        "eind": "2026-08-01"
+      },
+      "minAantalStudenten": 24,
+      "maxAantalStudenten": 48,
+      "locatieId": "59807057-a6f1-473b-9084-114644557a68",
+      "uitvoerendTeamId": "d9561371-5ece-482d-a675-a076e63f980f"
+    }
+  ],
+  "locaties": [
+    {
+      "id": "59807057-a6f1-473b-9084-114644557a68",
+      "locatieType": "vestiging",
+      "naam": "Hoofdlocatie Utrecht",
+      "valtBinnenLocatieId": null,
+      "codes": [
+        {
+          "codeType": "vestigingscode",
+          "code": "UTR-01"
+        }
+      ]
+    }
+  ],
+  "organisatieEenheden": [
+    {
+      "id": "6132ece6-d75e-4e80-81ce-91ab7448794d",
+      "eenheidType": "instelling",
+      "naam": "ROC Leren Zonder Drempels",
+      "bovenliggendeEenheidId": null
+    },
+    {
+      "id": "d9561371-5ece-482d-a675-a076e63f980f",
+      "eenheidType": "onderwijsteam",
+      "naam": "Onderwijsteam Farmacie",
+      "bovenliggendeEenheidId": "6132ece6-d75e-4e80-81ce-91ab7448794d"
+    }
+  ]
+}
+```
+
+## Voorbeeld aanbod-status-gewijzigd
+
+De melding die aan het ophalen voorafgaat: het opleidingsprogramma-aanbod gaat van `gepland` naar `aanmeldbaar`. Schema [offering-status-changed.json](schemas/offering-status-changed.json).
+
+```json
+{
+  "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "versie": "0.1.0",
+  "aanbodType": "opleidingsprogramma-aanbod",
+  "specificatieVerwijzing": {
+    "specificatieId": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+    "versie": "0.1.0"
+  },
+  "oudeStatus": "gepland",
+  "nieuweStatus": "aanmeldbaar",
+  "cohort": "2026"
+}
+```
+
+## Voorbeeld onderwijsaanbod-delta
+
+Het aanmeldvenster van het opleidingsprogramma-aanbod sluit eerder, en het aanbod krijgt versie `0.2.0`. De paden wijzen in het [aanmeldbare aanbod](#voorbeeld-aanmeldbaar-aanbod). Schema [education-offering-delta.json](schemas/education-offering-delta.json).
+
+```json
+[
+  {
+    "op": "replace",
+    "path": "/aanbodInstanties/1/aanmeldvenster/eind",
+    "value": "2026-06-01"
+  },
+  {
+    "op": "replace",
+    "path": "/aanbodInstanties/1/versie",
+    "value": "0.2.0"
+  }
+]
+```
+
+## Voorbeeld inrichtingsstatus
+
+Het studentinformatiesysteem meldt dat het de inrichting op het aanmeldbare aanbod niet kon maken, met de reden erbij. Schema [arrangement-status.json](schemas/arrangement-status.json).
+
+```json
+{
+  "status": "nietIngericht",
+  "aanbodVerwijzing": {
+    "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+    "versie": "0.1.0"
+  },
+  "specificatieVerwijzing": {
+    "specificatieId": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+    "versie": "0.1.0"
+  },
+  "reden": "De resultaatstructuur achter specificatie 7ae25c1e staat bij de kernregistratie nog niet ingericht"
+}
+```
+
+## Voorbeeld verwerkingsstatus van aanbod
+
+Een afnemer van het aanmeldbare aanbod keurt het aanbod af, met de reden erbij. Schema [offering-processing-status.json](schemas/offering-processing-status.json).
+
+```json
+{
+  "status": "afgekeurd",
+  "aanbodVerwijzing": {
+    "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+    "versie": "0.1.0"
+  },
+  "reden": "De vestigingscode UTR-01 staat niet bij deze instelling in het Register Instellingen en Opleidingen"
+}
+```

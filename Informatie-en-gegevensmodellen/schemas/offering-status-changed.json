@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-status-changed/alfa",
+  "title": "Offering status changed",
+  "DutchName": "Aanbod-status-gewijzigd",
+  "$comment": "Alfa en indicatief. De melding dat een onderwijsaanbod van status wisselt, bijvoorbeeld van gepland naar aanmeldbaar. De vorm volgt specification-status-changed.json, met het aanbod als onderwerp en de statuswaarden van education-offering.json. De melding draagt de aanleiding en laat de inhoud bij de bezitter (U4). Welke overgangen over een koppeling reizen staat in het gebruiksprofiel van die koppeling.",
+  "type": "object",
+  "required": ["offeringId", "version", "offeringType", "specificationReference", "oldStatus", "newStatus"],
+  "properties": {
+    "offeringId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "aanbodId",
+      "$comment": "De sleutel id uit education-offering.json, met de naam die offering-reference.json draagt. specification-status-changed.json noemt dezelfde plek objectId."
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "DutchName": "versie" },
+    "offeringType": {
+      "enum": ["opleidingsaanbod", "opleidingsprogramma-aanbod", "onderwijseenheid-aanbod", "leergelegenheid"],
+      "DutchName": "aanbodType",
+      "$comment": "De vier lagen van offeringType in education-offering.json. Welke lagen een koppeling meldt staat in haar gebruiksprofiel."
+    },
+    "specificationReference": { "$ref": "./specification-reference.json", "DutchName": "specificatieVerwijzing" },
+    "oldStatus": {
+      "enum": ["inPlanning", "gepland", "nietRealiseerbaar", "geannuleerd", "aanmeldbaar"],
+      "DutchName": "oudeStatus",
+      "$comment": "de vier waarden van status in education-offering.json plus aanmeldbaar."
+    },
+    "newStatus": {
+      "enum": ["inPlanning", "gepland", "nietRealiseerbaar", "geannuleerd", "aanmeldbaar"],
+      "DutchName": "nieuweStatus",
+      "$comment": "dezelfde lijst als oldStatus."
+    },
+    "cohort": {
+      "type": "string",
+      "DutchName": "cohort",
+      "$comment": "Het cohort waarop de afnemer zijn opvraag filtert, zoals parameter cohort van GET /aanmeldbaar-aanbod."
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "het stabiele id waarop de ontvanger een herhaalde aflevering herkent, dat U5 vraagt."
+    }
+  }
+}

@@ -20,28 +20,7 @@ Bron: `architecture/meetings/20260417_okx_kernteam_inhoud_uitwerken_studentkeuze
 
 We leggen vast dat het OKx-proces een expliciete stap **Request for Offering (RFO)** bevat als **brug** tussen studentkeuze en planning/roostering:
 
-```mermaid
-flowchart TD
-  Student[Student]
-  SKS[SKS]
-  Planning[Planning]
-
-  subgraph rfoPattern ["Request for Offering (RFO) patroon"]
-    Criteria[Keuze_en_randvoorwaarden]
-    RFO[Request_for_Offering]
-    Feasibility[Haalbaarheidstoets]
-    Response[OfferingResponse]
-  end
-
-  Student -->|"Kies + randvoorwaarden"| SKS
-  SKS -->|"Vertaal naar queryparameters"| Criteria
-  Criteria -->|"Maak RFO"| RFO
-  RFO -->|"Verzoek"| Planning
-  Planning -->|"Toets"| Feasibility
-  Feasibility -->|"Resultaat"| Response
-  Response -->|"Terugkoppeling"| SKS
-  SKS -->|"Toon resultaat"| Student
-```
+![Request for Offering: het SKS vertaalt de keuze van de student naar een verzoek, planning toetst de haalbaarheid en het SKS toont het resultaat](../../Algemeen/src/diagrammen/architectuurbesluiten/request-for-offering-tussen-sks-en-planning.png)
 
 1. **Initiatie (SKS):** het SKS initieert een RFO op basis van leerroute/leervraag en de gekozen leeractiviteiten (keuzeniveau: leeractiviteit; zie [0011](0011-keuzeniveau-leeractiviteit-leervormen-als-aanbodkenmerk.md)).
 2. **Haalbaarheidstoets (Planning):** de planningsfunctie toetst haalbaarheid op schaarse middelen en planningsconstraints (o.a. beschikbaarheid, doorlooptijd/horizon, belastbaarheid in SBU/EC waar relevant; zie [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md)).

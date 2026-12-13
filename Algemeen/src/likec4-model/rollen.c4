@@ -1,6 +1,7 @@
 // De rollen in de sequentiediagrammen die geen component uit de keten zijn:
 // de generieke aanbieder en afnemer van de ondersteunende koppelingen, de
-// rollen uit de interactiepatronen en de partijen uit de auth-standaard.
+// rollen uit de interactiepatronen, de partijen uit de auth-standaard en de
+// student uit de architectuurbesluiten.
 
 model {
 
@@ -14,5 +15,6 @@ model {
     token_endpoint = rolsysteem 'Token-endpoint (bij de leverancier)'
     endpoint = rolsysteem 'Endpoint (bij de leverancier)'
     planner = rol 'Planner'
+    student = rol 'Student'
   }
 }
