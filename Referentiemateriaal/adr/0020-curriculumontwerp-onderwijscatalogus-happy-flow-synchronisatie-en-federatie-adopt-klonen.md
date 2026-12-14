@@ -1,7 +1,5 @@
 ## Curriculumontwerp en onderwijscatalogus: happy flow, synchronisatie (UUID, pub/sub) en federatie (adopteren vs klonen)
 
-Status: Voorstel
-
 Datum: 2026-05-01
 
 ### Context
@@ -18,7 +16,7 @@ Kern uit het transcript:
 
 Daarnaast: om **attribuutniveau** en OEAPI-consequentie te borgen, wordt in hetzelfde overleg overwogen de **volledige OEAPI-specificatie** in de ontwikkelcontext (repo/skill/context) beschikbaar te hebben — dat is een **werkwijze/tooling-besluit**, geen ketenstandaard op zich.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Ontwerp–catalogus happy flow:** CO → OC: query op **leeruitkomsten** (niet primair op kwalificatiedossier-sleutel als proxy) → OC retourneert **herbruikbare specificaties** o.a. via **UUID’s** en **kopmetadata** → voor ontbrekende stukken: **aanmaken + Request for detailed specification** in OC → na interne uitwerking: **callback/status** richting CO; **publicatie** is **uitsluitend** volgens **OC-regels**.
 2. **Wijzigingssync:** voor **updates** op education specifications (en vergelijkbare OC-kernobjecten) wordt het **doelarchitectuurpatroon** **event-gedreven synchronisatie** (pub/sub op bus), niet uitsluitend pull, met expliciete aansluiting op ketenbrede messaging-eisen ([0018](0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md)).

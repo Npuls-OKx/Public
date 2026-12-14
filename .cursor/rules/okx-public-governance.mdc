@@ -59,4 +59,5 @@ Draai vanuit de repo-root:
 python3 scripts/check-links.py        # dode links, ontsnappingen, dode anchors
 python3 scripts/check-conventies.py   # issueverwijzingen, metadatakoppen, branchlinks
 python3 scripts/json-tree.py --check <document>.md   # payload-documenten
+python3 scripts/check-adr.py          # architectuurbesluiten
 ```

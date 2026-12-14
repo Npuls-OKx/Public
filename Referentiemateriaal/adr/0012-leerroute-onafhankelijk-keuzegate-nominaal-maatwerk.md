@@ -1,7 +1,5 @@
 ## Leerroute als instellingsonafhankelijke entiteit; keuzegate nominaal vs. maatwerk
 
-Status: Voorstel
-
 Datum: 2026-04-13
 
 ### Context
@@ -14,7 +12,7 @@ Datum: 2026-04-13
 
 **Keuzegate:** bij de instelling volgt een **keuzegate**: neemt de student deel aan een **nominale** (voorontworpen) route, of wordt een **maatwerk**-leertraject samengesteld? Dit is primair een **systeem/proceskeuze**, geen onomkeerbare beslissing. Niels vergeleek het met een lego-plaat: nominaal krijg je een voorgeladen bouwplaat; maatwerk krijg je een lege plaat. Maar op **elk moment** kan de student switchen — "continuous change of state". Zelfs bij een nominale route kun je later verbreden, verdiepen of cherry-picken.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Leerroute als onafhankelijke entiteit:** de leerroute wordt in het informatiemodel en de procesarchitectuur behandeld als een **entiteit die onafhankelijk van een specifieke instelling kan bestaan**. Een student kan een leerroute opstellen en daarmee bij **één of meerdere instellingen** uitkomen. De leerroute bevat **globale leeruitkomsten**, **tijdshorizon** en **randvoorwaarden**, maar niet de logistieke details.
 2. **Leertraject binnen instelling:** het **leertraject** (gedetailleerde planning, roostering, toewijzing van leeractiviteiten aan periodes en locaties) wordt pas uitgewerkt **na** inschrijving bij een instelling. Eén leerroute kan leiden tot **meerdere parallelle leertrajecten** bij verschillende instellingen.

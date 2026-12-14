@@ -7,7 +7,9 @@ wanneer wat besloot. Daar volgen vijf controles uit.
 
 1. Geen issueverwijzingen. Een issuenummer zegt zo'n lezer niets en veroudert.
    Schrijf de aanleiding uit in de inleiding.
-2. Geen metadatakop. Auteur, datum en status komen uit de git-historie.
+2. Geen metadatakop. Auteur, datum en status komen uit de git-historie. Een ADR
+   draagt wel een datum maar geen status: het geldt zodra de review van zijn
+   pull request is afgerond, en blijft gelden tot het wordt verwijderd.
 3. Geen datum- of versieprefix in bestandsnamen. Dat is een werkproces-conventie.
 4. Verwijzingen naar de meta-repository zijn gepind op een commit. Een link naar
    een branch beweegt mee met de bron; een gereleased document mag dat niet.
@@ -42,6 +44,9 @@ METADATAKOP = re.compile(
     r"^\s*(?:\*\*)?(Relateert aan|Status|Datum|Auteur|Versie|Eigenaar)(?:\*\*)?\s*:",
     re.IGNORECASE,
 )
+STATUSKOP = re.compile(r"^\s*(?:\*\*)?Status(?:\*\*)?\s*:", re.IGNORECASE)
+# Een status kan ook in een kop staan, als "### Beslissing (concept)".
+STATUS_IN_KOP = re.compile(r"^#{2,4}\s+(?:Beslissing|Besluit)\s*\(([^)]*)\)\s*$", re.IGNORECASE)
 DATUMPREFIX = re.compile(r"^\d{6,8}[_-]")
 META_BRANCH = re.compile(
     r"https://github\.com/Npuls-OKx/meta/(?:blob|tree|raw)/(main|dev|master|refs/heads/[^/\s)]+)/"
@@ -114,10 +119,11 @@ def controleer(bestand: Path, root: Path) -> list[str]:
     # inleiding van een template is een invulinstructie; die kan per definitie
     # geen uitgeschreven aanleiding, doel en scope dragen.
     is_template = "templates" in bestand.parts or "template" in bestand.stem.lower()
-    # Referentiemateriaal is overgenomen bronmateriaal. Een ADR hoort een status
-    # en een datum te dragen; dat is onderdeel van het ADR-format en niet het
-    # soort metadatakop dat we in het releasepakket willen vermijden.
+    # Referentiemateriaal is overgenomen bronmateriaal en behoudt de vorm van de
+    # bron, zoals de datum van een ADR. Een status draagt een ADR niet: het geldt
+    # zodra de review van zijn pull request is afgerond, tot het wordt verwijderd.
     is_referentie = "Referentiemateriaal" in bestand.parts
+    is_adr = is_referentie and "adr" in bestand.parts
     meldingen: list[str] = []
 
     if DATUMPREFIX.match(bestand.name):
@@ -145,6 +151,13 @@ def controleer(bestand: Path, root: Path) -> list[str]:
             meldingen.append(
                 f"METADATAKOP  {hier}:{nr}  {regel.strip()[:60]}\n"
                 "             auteur, datum en status komen uit de git-historie"
+            )
+        elif is_adr and (
+            (nr <= kop_marge and STATUSKOP.match(regel)) or STATUS_IN_KOP.match(regel)
+        ):
+            meldingen.append(
+                f"ADRSTATUS    {hier}:{nr}  {regel.strip()[:60]}\n"
+                "             een ADR geldt vanaf de review tot het wordt verwijderd"
             )
 
         for treffer in META_BRANCH.finditer(regel):

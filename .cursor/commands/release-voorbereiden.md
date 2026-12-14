@@ -38,6 +38,7 @@ Draai over de volledige pakketmap:
 python3 scripts/check-links.py <pakketmap>
 python3 scripts/check-conventies.py <pakketmap>
 python3 scripts/json-tree.py --check <elk payload-document>
+python3 scripts/check-adr.py
 ```
 
 Loop daarnaast langs: staat er nog een open punt in dat de release blokkeert, en klopt elke README-index?

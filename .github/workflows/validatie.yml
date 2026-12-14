@@ -45,6 +45,12 @@ jobs:
       - name: Requirementsboom-navigatie en terugleiding
         run: python3 scripts/validate-requirementsboom-navigatie.py
 
+      # Elke pull request wordt getoetst aan de architectuurbesluiten: per besluit
+      # de gevolgen die een script kan nagaan. Een besluit zonder regels staat in
+      # het register met de reden, of als open punt; zie scripts/check-adr.py.
+      - name: Architectuurbesluiten
+        run: python3 scripts/check-adr.py
+
       - name: Testgevallen van de controlescripts
         run: python3 -m unittest discover -s tests
 

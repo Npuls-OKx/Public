@@ -1,7 +1,5 @@
 ## Domeinprincipes: student kiest, leeruitkomsten en onderwijskundige laag
 
-Status: Voorstel
-
 Datum: 2026-03-25
 
 ### Context
@@ -10,7 +8,7 @@ Flexibilisering en **“student kiest”** vereisen dat **onderwijskundige** en 
 
 **Samenhang:** [0001](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0001-publieke-repo-en-samenwerkingsmodel.md) beschrijft **waar** we dit vastleggen. [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md) beschrijft de **eerste technische keten en fundamenten** waarin deze principes **inhoudelijk** landen. [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) verankert **leeruitkomsten + SBU/EC** als maatstaf voor **logistieke containergrootte** in koppelvlakken.[0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) verankert het **Student Keuze Systeem (SKS)** als **zelfstandige referentiecomponent** in plaat en model.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Student kiest** is een **leidend uitgangspunt** voor OKx-uitwerking in het flexibele onderwijslandschap: architectuur en koppelvlakken moeten **keuze**, **personaliseren** en **ketenoverstijgende** routes **ondersteunen**, binnen wettelijke en kwaliteitskaders (niet: “alles vrij zonder onderwijskundige structuur”).
 2. **Leeruitkomsten** worden als **sleutel** gebruikt om flexibel onderwijs **inhoudelijk** te ordenen en te koppelen aan **logistiek** (o.a. wat staat in de catalogus, wat wordt gepland, wat wordt getoetst) — consistent met de verdieping op curriculum en catalogus in [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md).

@@ -1,7 +1,5 @@
 ## Enterprise messaging patronen voor betrouwbare koppelvlakken (delivery, idempotentie, dead-letter, ordering)
 
-Status: Voorstel
-
 Datum: 2026-04-20
 
 ### Context

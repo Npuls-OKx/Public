@@ -8,6 +8,7 @@ Gereedschap om te controleren wat machinaal te controleren is, en om het release
 | [`check-conventies.py`](check-conventies.py) | Vangt issueverwijzingen, metadatakoppen, datumprefixen, links naar een meta-branch in plaats van een commit, onvolledige inleidingen |
 | [`json-tree.py`](json-tree.py) | Vangt drift tussen de JSON, het schema en de gegenereerde bomen in een payload-document |
 | [`build-release.py`](build-release.py) | Bouwt het releasepakket: docx-documenten uit de markdown-bronnen |
+| [`check-adr.py`](check-adr.py) | Toetst de repository aan de architectuurbesluiten: per besluit de gevolgen die een script kan nagaan, zoals een vervallen term, een verplicht schemaveld of de aggregatie-invariant. Elk besluit staat in het register, met regels, met de reden waarom het niet toetsbaar is, of als open punt |
 | [`validate-requirementsboom-navigatie.py`](validate-requirementsboom-navigatie.py) | Vangt gebroken navigatie in de requirementsboom: dode ankers, eenzijdige laagverwijzingen, terugleiding die niet spoort met de stories |
 | [`likec4-render.sh`](likec4-render.sh) | Rendert de LikeC4-views van een pakket naar PNG: valideren, plaatsing berekenen, exporteren, marge eromheen |
 | [`likec4-layout.py`](likec4-layout.py) | Berekent de plaatsing van views zonder relaties, waar graphviz geen bruikbare oplevert |
@@ -21,6 +22,8 @@ python3 scripts/check-conventies.py <pad>         # of alleen een map of bestand
 python3 scripts/json-tree.py --check <doc>.md     # controleren
 python3 scripts/json-tree.py --write <doc>.md     # bomen bijwerken
 python3 scripts/validate-requirementsboom-navigatie.py   # requirementsboom
+python3 scripts/check-adr.py                      # architectuurbesluiten
+python3 scripts/check-adr.py --overzicht          # wat er per besluit wordt getoetst
 python3 -m unittest discover -s tests             # testgevallen van de scripts
 
 python3 scripts/build-release.py Koppelvlakspecificaties/onderwijsaanbod --uit dist
@@ -73,7 +76,7 @@ python3 scripts/build-release.py Koppelvlakspecificaties/onderwijsaanbod --uit d
 
 | Workflow | Wanneer | Wat |
 |---|---|---|
-| [`validatie.yml`](../.github/workflows/validatie.yml) | pull request, push naar `dev` | De drie controlescripts, plus een bouwcontrole die bewijst dat elk pakket nog te bouwen is |
+| [`validatie.yml`](../.github/workflows/validatie.yml) | pull request, push naar `dev` | De controlescripts, waaronder de toets aan de architectuurbesluiten, plus een bouwcontrole die bewijst dat elk pakket nog te bouwen is |
 | [`release.yml`](../.github/workflows/release.yml) | push naar `release-*` | Bouwt elk gewijzigd pakket en zet het klaar als **concept**-release, elk onder een eigen tag |
 
 Het publiceren van een concept-release blijft handwerk. Dat is met opzet: het [releaseproces](../Algemeen/release-management/Release-management-algemeen.md#6-releaseproces) legt de kwaliteitstoets bij de Tester, en een workflow die zelf publiceert zou die stap overslaan.

@@ -1,7 +1,5 @@
 ## Splitsing: inschrijving (ROD/KRS) en onderwijskundige keuze (SKS)
 
-Status: Voorstel
-
 Datum: 2026-04-20
 
 ### Context

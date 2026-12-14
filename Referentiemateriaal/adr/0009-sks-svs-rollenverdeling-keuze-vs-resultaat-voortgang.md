@@ -1,7 +1,5 @@
 ## Rollenverdeling SKS en SVS: keuze-interactie versus resultaatstructuren en LMS-voortgang
 
-Status: Voorstel
-
 Datum: 2026-03-31
 
 ### Context
@@ -10,7 +8,7 @@ Datum: 2026-03-31
 
 Dit ADR **verfijnt** de architectuurgrens **zonder** [0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) te vervangen: het vult **gedrag** en **datastromen** aan waar het kernteam technische **corruptie van verantwoordelijkheden** wil vermijden (keuze-flexibiliteit versus volg-/resultaatlogica).
 
-### Beslissing (concept)
+### Beslissing
 
 1. **SKS** is het **primaire** component voor **keuzemomenten** en **articulatie** van de leervraag richting **aanbod** (inclusief iteratieve keuze na inschrijving waar het proces dat vraagt — zoals in de samenvatting: recursief aanbod ophalen).
 2. **SVS** focust op **volgsysteemkern**: o.a. **resultaatstructuren** afgeleid van/catalogus-koppeling en **voortgang/resultaat** uit **LMS**; **niet** alle niet-keuze functionaliteit hoeft in SVS te zitten, maar **wel** duidelijke **grenzen** in koppelvlakbeschrijvingen.

@@ -1,18 +1,16 @@
 ## Leeruitkomst als verbindende sleutel
 
-Status: Voorstel
-
 Datum: 2026-08-07
 
 ### Context
 
-[ADR 0023](0023-leeruitkomsten-als-opaque-sleutels-in-koppeling-oc-p-en-r.md) legde vast dat leeruitkomst-ids binnen de koppeling OC-P&R "opaque sleutels" zijn. De werking klopt, maar de naam is voor functionele en businesslezers onbegrijpelijk jargon en onderschat de rol van het begrip: de leeruitkomst is de sleutel die specificaties, keuzeregels, aanbod, voortgang, resultaten en waardepapieren aan elkaar knoopt (zie ook [ADR 0022](0022-resultaatbegrippen-conform-rosa-koi.md)). De technische eigenschap, namelijk dat een afnemend systeem de inhoud van de leeruitkomst niet hoeft te kennen om ermee te werken, is een toelichting en geen naam. Relateert aan [meta-issue 138](https://github.com/Npuls-OKx/meta/issues/138).
+Binnen de koppeling OC-P&R heetten leeruitkomst-ids "opaque sleutels". De werking klopt, maar de naam is voor functionele en businesslezers onbegrijpelijk jargon en onderschat de rol van het begrip: de leeruitkomst is de sleutel die specificaties, keuzeregels, aanbod, voortgang, resultaten en waardepapieren aan elkaar knoopt (zie ook [ADR 0022](0022-resultaatbegrippen-conform-rosa-koi.md)). De technische eigenschap, namelijk dat een afnemend systeem de inhoud van de leeruitkomst niet hoeft te kennen om ermee te werken, is een toelichting en geen naam. Relateert aan [meta-issue 138](https://github.com/Npuls-OKx/meta/issues/138).
 
 ### Beslissing
 
 1. De term is voortaan **de leeruitkomst als verbindende sleutel**: de leeruitkomst verbindt specificatie, keuzeregel, aanbod, voortgang, resultaat en waardepapier. Systemen wisselen leeruitkomst-ids en behaald-status uit.
-2. De werking uit ADR 0023 verandert niet. Binnen de koppeling OC-P&R komen leeruitkomst-ids uitsluitend voor in regelset-voorwaarden (`voorwaardeVooraf`) voor volgordebepaling en planvalidatie; de `leeruitkomsten`-lijst wordt daar niet meegeleverd. Een afnemer gebruikt de sleutel zonder de inhoud te hoeven kennen.
-3. "Opaque sleutel" verdwijnt uit de actuele documenten; ADR 0023 blijft als historisch besluit staan met status Vervangen.
+2. De werking verandert niet. Binnen de koppeling OC-P&R komen leeruitkomst-ids uitsluitend voor in regelset-voorwaarden (`voorwaardeVooraf`) voor volgordebepaling en planvalidatie; de `leeruitkomsten`-lijst wordt daar niet meegeleverd. Een afnemer gebruikt de sleutel zonder de inhoud te hoeven kennen.
+3. "Opaque sleutel" verdwijnt uit de actuele documenten.
 
 ### Alternatieven
 
@@ -27,9 +25,5 @@ Datum: 2026-08-07
 
 ### Relaties en links
 
-- ADR's: [0022](0022-resultaatbegrippen-conform-rosa-koi.md) (resultaatbegrippen), [0023](0023-leeruitkomsten-als-opaque-sleutels-in-koppeling-oc-p-en-r.md) (vervangen door dit besluit)
+- ADR's: [0022](0022-resultaatbegrippen-conform-rosa-koi.md) (resultaatbegrippen)
 - Meta: [meta-issue 138](https://github.com/Npuls-OKx/meta/issues/138) (terminologiebesluit en doorwerking)
-
-### Vervangt (optioneel)
-
-- [ADR 0023](0023-leeruitkomsten-als-opaque-sleutels-in-koppeling-oc-p-en-r.md).

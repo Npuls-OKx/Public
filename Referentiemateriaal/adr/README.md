@@ -4,7 +4,7 @@ Een **architecture decision record** legt één besluit vast: de context waarin 
 
 Waar een [principe](../principes/) richting geeft en een [kaderscenario](../kaderscenario's/) de keten beschrijft, beantwoordt een ADR één concrete vraag waarop de keten anders was doodgelopen. De specificaties in het releasepakket halen ze aan; wie een keuze wil begrijpen of aanvechten, begint hier.
 
-Alle besluiten hebben op dit moment de status **voorstel**.
+Een besluit draagt geen status. Het geldt zodra de review van zijn pull request is afgerond, en blijft gelden tot het wordt verwijderd.
 
 ## De besluiten
 
@@ -32,15 +32,16 @@ Alle besluiten hebben op dit moment de status **voorstel**.
 | [0020](0020-curriculumontwerp-onderwijscatalogus-happy-flow-synchronisatie-en-federatie-adopt-klonen.md) | Curriculumontwerp naar catalogus: notify-then-pull, adopt tegenover klonen |
 | [0021](0021-koppeling-versus-koppelvlak-terminologie.md) | Koppeling tegenover koppelvlak; de mapindeling die daaruit volgt |
 | [0022](0022-resultaatbegrippen-conform-rosa-koi.md) | Resultaatbegrippen conform het ROSA Kernmodel Onderwijsinformatie |
-| [0023](0023-leeruitkomsten-als-opaque-sleutels-in-koppeling-oc-p-en-r.md) | Leeruitkomst-ids als opaque sleutels binnen de koppeling met planning (vervangen door 0026) |
 | [0024](0024-consolidatie-architectuurprincipes.md) | Consolidatie van de architectuurprincipes en de introductie van uitgangspunten |
 | [0025](0025-requirementsboom-als-koppeling-business-techniek.md) | Requirementsboom als getoonde koppeling tussen business en techniek |
-| [0026](0026-leeruitkomst-als-verbindende-sleutel.md) | Leeruitkomst als verbindende sleutel (vervangt 0023) |
+| [0026](0026-leeruitkomst-als-verbindende-sleutel.md) | Leeruitkomst als verbindende sleutel |
 | [0027](0027-eisen-voor-techniekkeuze.md) | Eisen vóór de techniekkeuze; een standaard-mismatch is een signalering, geen afwijzing |
 
 ## Een besluit toevoegen
 
-Kopieer [`template.md`](template.md) en noem het bestand `NNNN-korte-titel.md`, met het eerstvolgende vrije nummer. Een ADR beschrijft de context, de overwogen alternatieven met hun afweging, het besluit en de gevolgen. Benoem ook wat het besluit **vervangt** of verfijnt, en welke impact het heeft op het ArchiMate-model in de meta-repository.
+Kopieer [`template.md`](template.md) en noem het bestand `NNNN-korte-titel.md`, met het eerstvolgende vrije nummer. Een ADR beschrijft de context, de overwogen alternatieven met hun afweging, het besluit en de gevolgen. Benoem ook wat het besluit **vervangt** of verfijnt, en welke impact het heeft op het ArchiMate-model in de meta-repository. Vervangt het een besluit, verwijder dat dan in dezelfde pull request; de git-historie bewaart het. Een nummer wordt niet opnieuw uitgegeven, dus een ontbrekend nummer hoort bij een verwijderd besluit.
+
+Elke pull request wordt aan de besluiten getoetst door [`scripts/check-adr.py`](../../scripts/check-adr.py). Een nieuw besluit krijgt daar in dezelfde pull request een plek in het register: de regels die nagaan wat het besluit vastlegt, de reden waarom er niets na te gaan is, of een open punt als het toetsbaar is maar de repository het nog niet volgt. Een verwijderd besluit gaat er ook uit. Zonder die plek faalt de controle.
 
 ## Nummering: let op 0024
 

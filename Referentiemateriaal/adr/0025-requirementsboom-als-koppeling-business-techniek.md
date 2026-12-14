@@ -1,7 +1,5 @@
 ## Requirementsboom als koppeling tussen business en techniek
 
-Status: Voorstel
-
 Datum: 2026-08-06
 
 ### Context

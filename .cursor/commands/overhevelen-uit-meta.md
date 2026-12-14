@@ -57,6 +57,7 @@ Wat de issueverwijzing impliciet droeg is de **aanleiding**. Schrijf die uit: we
 python3 scripts/check-links.py
 python3 scripts/check-conventies.py
 python3 scripts/json-tree.py --check <document>.md    # payload-documenten
+python3 scripts/check-adr.py                          # architectuurbesluiten
 ```
 
 Controleer daarnaast met de hand:

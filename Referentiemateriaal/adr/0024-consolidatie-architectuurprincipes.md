@@ -1,7 +1,5 @@
 ## Consolidatie en review architectuurprincipes OKx (AP01–AP17 → AP01–AP13)
 
-Status: Voorstel
-
 Datum: 2026-04-09
 
 ### Context

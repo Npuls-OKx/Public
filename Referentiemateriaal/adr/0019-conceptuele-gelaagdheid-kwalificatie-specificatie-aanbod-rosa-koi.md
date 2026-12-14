@@ -1,7 +1,5 @@
 ## Conceptuele gelaagdheid: kwalificatiekader, onderwijsspecificatie en onderwijsaanbod (uitlijning ROSA/KOOI)
 
-Status: Voorstel
-
 Datum: 2026-05-01
 
 ### Context
@@ -15,7 +13,7 @@ In het overleg **NDE/NVD — informatiestromen en hoofdplaat** (1 mei 2026) is h
 
 In het eerdere overleg **OKx NDE/NVD — SKS, examens en resultaatstructuren** (28 april 2026) speelt dezelfde spanning: **examen als abstracte container**, **exameninstrument**, **resultaatstructuur** en de verwarring tussen **opleidingsonderdeel, onderwijseenheid, leeronderdeel en leeractiviteit** (alignment MORA/HORA). Dat overleg benadrukt bovendien dat **leeruitkomsten** en **onderwijsspecificaties** inhoudelijk verschillende rollen hebben (“wat” vs “hoe”), met **ECTS/SBU** als brug — wat dit ADR niet herdefinieert maar wel **plaatst** in de gelaagdheid.
 
-### Beslissing (concept)
+### Beslissing
 
 1. OKx hanteert in domein- en koppelvlakbeschrijvingen **drie hoofdlagen** tussen kwalificatie en uitvoering: **kwalificatiekader** → **onderwijsspecificatie** → **onderwijsaanbod** (inclusief verbintenissen en resultaten op de in ROSA/KOOI passende granulariteit).
 2. **Leeruitkomsten** worden **niet** primair op dossier-/kwalificatieniveau “opgeplakt”; aggregatie loopt **van werkproces naar kerntaak**; lesniveau gebruikt **lesdoelen / beoogde uitkomsten** als aparte semantiek.

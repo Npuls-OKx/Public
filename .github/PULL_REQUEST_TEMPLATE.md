@@ -24,6 +24,7 @@ Gedraaid vanuit de repo-root:
 
 - [ ] `python3 scripts/check-links.py` — schoon
 - [ ] `python3 scripts/check-conventies.py` — schoon
+- [ ] `python3 scripts/check-adr.py` — schoon; een nieuw of gewijzigd besluit heeft zijn regels, of de reden waarom het niet toetsbaar is, in het register
 - [ ] `python3 scripts/json-tree.py --check <document>.md` — schoon, voor elk gewijzigd payload-document
 
 ## Conventies

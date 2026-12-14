@@ -1,7 +1,5 @@
 ## Student kiest op leeractiviteitniveau; leervormen als aanbodkenmerk
 
-Status: Voorstel
-
 Datum: 2026-04-13
 
 ### Context
@@ -12,7 +10,7 @@ In het kernteamoverleg **inhoud uitwerken StudentKiest** (13 april 2026) is door
 
 Tegelijkertijd is vastgesteld dat **leervormen geen apart keuzemoment** zijn in het proces, maar **kenmerken van het aanbod** in de onderwijscatalogus. De student kiest uit het beschikbare aanbod; als dat aanbod verschillende leervormen kent, zijn die zichtbaar als **queryparameters op de aanbodquery** (trechterparameters conform [0007](0007-student-keuze-criteria-als-query-parameters-onderwijs-aanbod.md)), niet als een afzonderlijke processtap.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Keuzeniveau:** de student kiest in het StudentKiest-proces op het niveau van de **leeractiviteit** — een collectie van leeropdrachten en bijbehorende lesuitkomsten. Dit is het laagste niveau waarop het SKS keuze-articulatie ondersteunt; fijnere granulariteit (individuele lesopdrachten, differentiatie binnen leeractiviteiten) valt onder **LMS/uitvoeringsdomein**.
 2. **Leervormen als kenmerk:** leervormen (WPV, fysiek, online, etc.) worden in de **onderwijscatalogus** opgenomen als **metadata van het aanbod**, niet als apart keuzemoment in het StudentKiest-proces. De student filtert op leervormen als **queryparameter op de koppelvlakken** naar de onderwijscatalogus, net als op andere trechterparameters ([0007](0007-student-keuze-criteria-als-query-parameters-onderwijs-aanbod.md)).

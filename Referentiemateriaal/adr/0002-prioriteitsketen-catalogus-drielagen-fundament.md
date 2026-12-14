@@ -1,7 +1,5 @@
 ## Prioriteitsketen curriculumontwerp–onderwijscatalogus en drieledig architectuurfundament
 
-Status: Voorstel
-
 Datum: 2026-03-25
 
 ### Context
@@ -12,7 +10,7 @@ In de SI-afstemming (maart 2024) is benadrukt dat de **eerste technische focus**
 
 **Samenhang:** [0001](0001-publieke-repo-en-samenwerkingsmodel.md) beschrijft **waar en hoe** dit wordt vastgelegd. [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) beschrijft **domeinprincipes** (student kiest, leeruitkomsten) die deze keten inrichten.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Prioriteitsketen:** De **eerste diepgaande technische uitwerking** richt zich op het **formeel uitgewerkte aanbod tussen curriculumontwerp en onderwijscatalogus** — omdat zonder dit zicht geen **valide** koppelvlakken richting de rest van het landschap zijn te specificeren.
 2. **Drielagen-fundament** (minimaal pakket zolang sectorbrede streeflevering ontbreekt): parallel aan MORA/MOKA-kaders werkt OKx aan **(a)** verdieping op het **MORA-procesbeeld**, **(b)** **MOKA-koppelvlakspecificatie-views**, en **(c)** het **MOKA-koppelvlak-informatiemodel** — als **gedeeld referentiekader** voor technische werkgroep en leveranciers, **niet** als vervanging van de sectorarchitectuur.

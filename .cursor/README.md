@@ -30,6 +30,7 @@ De regels die machinaal te controleren zijn, staan in [`../scripts/`](../scripts
 python3 scripts/check-links.py        # dode links, ontsnappingen buiten de repo, dode anchors
 python3 scripts/check-conventies.py   # issueverwijzingen, metadatakoppen, branchlinks, inleiding
 python3 scripts/json-tree.py --check  # schema en bomen van een payload-document
+python3 scripts/check-adr.py          # de architectuurbesluiten: per besluit wat een script kan nagaan
 ```
 
 Een rule beschrijft de bedoeling; een script dwingt af wat afdwingbaar is. Loopt een van beide achter op de praktijk, werk dan allebei bij.

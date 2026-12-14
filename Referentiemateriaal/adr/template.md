@@ -1,7 +1,5 @@
 ## Titel
 
-Status: Voorstel | Geaccepteerd | Afgewezen | Vervangen
-
 Datum: YYYY-MM-DD
 
 ### Context
@@ -32,5 +30,5 @@ Wat besluiten we en waarom?
 
 ### Vervangt (optioneel)
 
-- Vervangt ADR: NNNN-...
+- Vervangt ADR: NNNN-... (verwijder dat besluit in dezelfde pull request)
 

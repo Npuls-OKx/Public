@@ -10,4 +10,4 @@ Voorwaardelijke instructies (`*.mdc`) die een AI-agent automatisch meekrijgt bij
 | [`verwijzingen.mdc`](verwijzingen.mdc) | `**/*.md` | Relatief intern, gepind naar meta, anchors volgens GitHub |
 | [`docs-style.mdc`](docs-style.mdc) | `**/*.md` | Schrijfstijl, diagrammen, schema's en bomen |
 
-De regels die met een script te controleren zijn, staan in [`scripts/`](../../scripts/): `check-links.py` en `check-conventies.py`. Wat een script kan vangen, hoort niet alleen in een rule te staan.
+De regels die met een script te controleren zijn, staan in [`scripts/`](../../scripts/): `check-links.py`, `check-conventies.py` en `check-adr.py`. Wat een script kan vangen, hoort niet alleen in een rule te staan.

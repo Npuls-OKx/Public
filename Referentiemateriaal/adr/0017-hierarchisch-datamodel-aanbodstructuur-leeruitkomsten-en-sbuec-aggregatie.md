@@ -1,7 +1,5 @@
 ## Hierarchisch datamodel onderwijsaanbod: structuur, leeruitkomsten en SBU/EC-aggregatie
 
-Status: Voorstel
-
 Datum: 2026-04-20
 
 ### Context

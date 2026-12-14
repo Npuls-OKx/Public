@@ -1,7 +1,5 @@
 ## Resultaatbegrippen conform ROSA Kernmodel Onderwijsinformatie (KOI)
 
-Status: Voorstel
-
 Datum: 2026-07-23
 
 ### Context

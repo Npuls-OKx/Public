@@ -1,7 +1,5 @@
 ## Scope: eerst planning en keten binnen één instelling; sector-orchestratie gefaseerd
 
-Status: Voorstel
-
 Datum: 2026-03-31
 
 ### Context
@@ -10,7 +8,7 @@ OKx moet **haalbare** koppelvlakken en processen opleveren. In het overleg **kad
 
 Dit raakt de **volgorde van uitwerking** en de **grenzen van MVP’s**: [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md) kiest al voor een **eerste diepgaande keten** rond curriculum–catalogus; deze ADR **verankert** de bredere strategische lijn dat **intra-institutionele** logistieke haalbaarheid **voorrang** heeft op **federatieve** schaal over meerdere aanbieders.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Fasering:** OKx prioriteert **uitwerking en validatie** van **planning en onderwijslogistiek binnen één instelling** (één organisatorische context) vóór het normeren van **ketenoverschrijdende** scenario’s waarbij aanbod van **meerdere** instellingen tegelijk wordt gecombineerd.
 2. **Sector-artefacten** (aggregators, broker-concepten, landelijke wallets) worden **niet** als vervanging van deze basis gezien; ze worden **gefaseerd** aangesloten zodra **data- en procesfundament** (o.a. leeruitkomsten, catalogusmetadata, trechters — [0006](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0006-studentorientatie-trechter-ketenfase.md), [0007](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0007-student-keuze-criteria-als-query-parameters-onderwijs-aanbod.md)) voldoende zijn.

@@ -1,7 +1,5 @@
 ## Publieke repository als single source of truth en samenwerkingsmodel
 
-Status: Voorstel
-
 Datum: 2026-03-25
 
 ### Context
@@ -12,7 +10,7 @@ In de SI-afstemming met Jos van den Arend (maart 2024) is de **centrale GitHub-r
 
 **Samenhang:** Deze beslissing gaat over **hoe** we vastleggen en wijzigen. **Wat** we eerst inhoudelijk uitwerken staat in [0002-prioriteitsketen-catalogus-drielagen-fundament.md](0002-prioriteitsketen-catalogus-drielagen-fundament.md); **domeinprincipes** (student kiest, leeruitkomsten) in [0003-student-kiest-leeruitkomsten-domeinprincipes.md](0003-student-kiest-leeruitkomsten-domeinprincipes.md).
 
-### Beslissing (concept)
+### Beslissing
 
 1. De **publieke GitHub-repository** is de **primaire bron** (“single source of truth”) voor OKx-kennis die onder versiebeheer hoort: o.a. ArchiMate-model, koppelvlakrichting, proces- en informatie-inzichten, ADR’s en relevante documentatie.
 2. **Wijzigingen** aan die artefacten verlopen via **pull requests** en worden beoordeeld door het **kernteam** (en waar afgesproken: kerngroep techniek), conform [`CONTRIBUTING.md`](../../README.md#bijdragen).

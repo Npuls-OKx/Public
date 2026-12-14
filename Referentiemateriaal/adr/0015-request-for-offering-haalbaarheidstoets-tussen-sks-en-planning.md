@@ -1,7 +1,5 @@
 ## Request for Offering (RFO): haalbaarheidstoets tussen studentkeuze (SKS) en planning/roostering
 
-Status: Voorstel
-
 Datum: 2026-04-20
 
 ### Context

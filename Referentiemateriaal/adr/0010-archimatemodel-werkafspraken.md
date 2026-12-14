@@ -1,7 +1,5 @@
 ## Werkafspraken: ArchiMate-model en MOKA-koppelvlakspecificatie (concurrent editing en sync)
 
-Status: Voorstel
-
 Datum: 2026-03-31
 
 ### Context
@@ -10,7 +8,7 @@ Het bestand `architecture/model/model.archimate` is de **centrale** architectuur
 
 Dit ADR is **primair proces-/workflow** en staat naast inhoudelijke ADR’s [0001](0001-publieke-repo-en-samenwerkingsmodel.md) (PR’s) en [0006](0006-studentorientatie-trechter-ketenfase.md)–[0009](0009-sks-svs-rollenverdeling-keuze-vs-resultaat-voortgang.md) (inhoud keten).
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Geen gelijktijdige** ongecoördineerde edits op `model.archimate` in **dezelfde of verschillende** feature branches zonder voorafgaande **afstemming** tussen de model-eigenaren (zoals besproken: Niek/Niels-kern).
 2. **Wijzigingen** lopen via **pull request** met **review** en bij voorkeur **kleine, reviewbare** commits (consistent met [0001](0001-publieke-repo-en-samenwerkingsmodel.md)).

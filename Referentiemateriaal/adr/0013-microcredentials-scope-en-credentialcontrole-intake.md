@@ -1,7 +1,5 @@
 ## Microcredentials buiten scope OKx-definitie; credentialcontrole bij intake
 
-Status: Voorstel
-
 Datum: 2026-04-13
 
 ### Context
@@ -12,7 +10,7 @@ In het kernteamoverleg **inhoud uitwerken StudentKiest** (13 april 2026) kwam de
 
 In de meeting was consensus: OKx hoeft **niet** te bepalen wat precies een leeruitkomst of microcredential is — dat is aan de **sector** en de **instellingen**. Wat OKx wél moet faciliteren is dat credentials **uitgewisseld** kunnen worden en dat ze bij de **intake** worden **gecontroleerd** als toelatingsvoorwaarde. Alda en Niek bevestigden: de **instelling** is de issuer; **Edubadges.nl** is het register. Mark en Niek concludeerden dat microcredentials in de **huidige fase** (keuzemoment, vóór toetsing) nog niet relevant zijn — behalve bij intake, waar eerder behaalde credentials bepalen of een student **mag** inschrijven.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Definitie microcredential buiten scope OKx:** OKx neemt **geen** positie in over de precieze definitie van een microcredential of leeruitkomst (bijv. of aanwezigheid volstaat, of een summatieve toets vereist is). Dit is een **sectorale** en **instellingsbeslissing**. OKx gaat uit van het bestaan van leeruitkomsten als **feit** en beschrijft de **interfaces** waarmee ze worden uitgewisseld.
 2. **Issuer = instelling:** in het OKx-ketenmodel is de **instelling** de issuer van microcredentials. Het register is **Edubadges.nl** (of equivalent). OKx-koppelvlakken moeten **issuer** en **registratie** als attributen kunnen dragen, maar schrijven niet voor welk platform wordt gebruikt.

@@ -1,7 +1,5 @@
 ## Leeruitkomsten en SBU/EC als maatstaf voor logistieke containergrootte van programma-onderdelen
 
-Status: Voorstel
-
 Datum: 2026-03-27
 
 ### Context
@@ -12,7 +10,7 @@ In de voorbereiding op de **leverancierssessie** (27 maart 2026) is benadrukt da
 
 **Probleem zonder expliciete keuze:** leveranciers en instellingen **mapperen** leeruitkomsten en flexibele routes **ongelijk** op hun eigen module-/vakstructuur, waardoor **planning**, **voortgang** en **aggregatie** in koppelvlakken **niet vergelijkbaar** zijn. Omgekeerd leidt **alleen studielast zonder leeruitkomst** tot verlies van **onderwijskundige** betekenis (strijdig met [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md)).
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Leeruitkomsten** blijven de **primaire inhoudelijke categorisering** van wat een onderwijsprogramma-onderdeel **betekent** in de keten (wat de student moet kunnen aantonen).
 2. **SBU (mbo)** en **EC (hbo)** worden gehanteerd als de **genormeerde maatstaf voor de logistieke containergrootte** van dat onderdeel: de **studielast** (in de voor de sector geldende eenheid) is het **verplichte attribuut** om onderwijsprogramma-onderdelen **onderling vergelijkbaar** te maken voor **logistiek** (planning, bundeling, voortgang op aggregatieniveau, interfaces naar catalogus/SVS/planning), **naast** de leeruitkomstidentiteit.

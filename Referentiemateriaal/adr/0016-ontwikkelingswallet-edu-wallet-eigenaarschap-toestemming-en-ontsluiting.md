@@ -1,7 +1,5 @@
 ## Ontwikkelingswallet (EDU-wallet): eigenaarschap individu, toestemming en ontsluiting via EduID
 
-Status: Voorstel
-
 Datum: 2026-04-20
 
 ### Context

@@ -1,7 +1,5 @@
 ## Studentoriëntatie als expliciete ketenfase met trechter naar leeruitkomsten
 
-Status: Voorstel
-
 Datum: 2026-03-31
 
 ### Context
@@ -12,7 +10,7 @@ In het kernteamoverleg **kaderstelling studentkeuze en criteria** (31 maart 2026
 
 **Samenhang:** [0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) positioneert het **SKS**; deze ADR beschrijft het **procespatroon** (oriëntatie → keuze → inschrijving/planning) dat in het model en in koppelvlakken **herkenbaar** moet zijn.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **Studentoriëntatie** wordt in OKx als **expliciete ketenfase** vastgehouden: vóór inschrijving en vóór brede **aanbodquery** op de onderwijscatalogus wordt de **leervraag** vertaald naar **gestandaardiseerde leeruitkomsten** en **randvoorwaarden** (o.a. geografische reikwijdte, tijd/planningshorizon, beschikbaarheid, instroom/kwalificatie). Deze vertaling levert **queryparameters** op die als trechter fungeren op de koppelvlakken naar de catalogus ([0007](0007-student-keuze-criteria-als-query-parameters-onderwijs-aanbod.md)).
 2. De student laat **geen eigen ad-hoc leeruitkomsten** als enige bron gelden: het systeem/keten helpt met **mapping** naar het **gedeelde begrippenkader** van instellingen (aansluiting bij [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) voor omvang/SBU/EC waar van toepassing).

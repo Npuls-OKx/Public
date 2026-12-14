@@ -1,7 +1,5 @@
 ## Student Keuze Systeem (SKS) als zelfstandige referentiecomponent
 
-Status: Voorstel
-
 Datum: 2026-03-27
 
 ### Context
@@ -12,7 +10,7 @@ In het kernteamoverleg ter **voorbereiding leverancierssessie** (27 maart 2026) 
 
 **Risico zonder expliciete keuze:** leveranciers en instellingen implementeren **keuze** in **willekeurige** producten zonder gedeelde **componentgrens**, waardoor **ketenstromen** (catalogus, wallet/intake, inschrijving, voortgang) **niet interoperabel** zijn en [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) niet afdwingbaar blijft.
 
-### Beslissing (concept)
+### Beslissing
 
 1. **SKS** (**Student Keuze Systeem**) wordt in OKx-architectuur (hoofdplaat, ArchiMate-model, koppelvlakbeschrijvingen) gehanteerd als **zelfstandige referentiecomponent**: de plek waar **studentkeuze** (articulatie, selectie, meta-data rond gevraagd/aangeboden aanbod) **primair** als **ketenzichtbare** bouwsteen wordt gemodelleerd — **niet** stilzwijgend **samengevoegd** met alleen **onderwijscatalogus**, **LMS**, **studieportaal** of **SVS** zonder expliciete latere ADR.
 2. De **koppeling SKS ↔ SVS** (en andere buren zoals catalogus, KRS, wallet/intake waar van toepassing) blijft een **bewuste relatie tussen afzonderlijke componenten** in model en specs, conform de overleglijn dat **SVS aan SKS gekoppeld** wordt.

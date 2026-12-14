@@ -13,7 +13,7 @@ Dit repository draagt **releaseartefacten**. Het verschil met een kennisbasis be
 
 **De inleiding is zelfdragend.** Aanleiding, context, doel en scope. De scope sluit af met wat er buiten valt, zodat een lezer niet hoeft te raden of iets vergeten of bewust weggelaten is.
 
-**Geen metadatakop.** Geen status, datum of auteur bovenaan; die komen uit de git-historie. Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron, want een ADR hoort een status te dragen.
+**Geen metadatakop.** Geen status, datum of auteur bovenaan; die komen uit de git-historie. Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron, zoals de datum van een ADR. Een status draagt een ADR niet: het geldt zodra de review van zijn pull request is afgerond, en blijft gelden tot het wordt verwijderd.
 
 **Verwijzingen naar meta zijn gepind** op een commit-SHA, nooit op een branch. Een gereleased document mag niet meebewegen met zijn onderbouwing.
 
@@ -45,6 +45,7 @@ Een **koppeling** is één of meer endpoint-interacties met één doel, tussen �
 python3 scripts/check-links.py <pad>
 python3 scripts/check-conventies.py <pad>
 python3 scripts/json-tree.py --check <document>.md
+python3 scripts/check-adr.py              # hele repository, tegen de architectuurbesluiten
 ```
 
 Wat een script niet vangt: of de aanleiding echt een aanleiding is, of een diagram iets toevoegt boven de tekst, en of de scope werkelijk afsluit. Loop dat met de hand na, of gebruik `/controleer-document`.

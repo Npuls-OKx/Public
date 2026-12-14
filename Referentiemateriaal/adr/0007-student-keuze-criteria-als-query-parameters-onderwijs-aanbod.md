@@ -1,7 +1,5 @@
 ## Studentkeuzecriteria als queryparameters: SKS vertaalt leervraag naar OC-interpreteerbare queries
 
-Status: Voorstel
-
 Datum: 2026-03-31
 
 ### Context
@@ -12,7 +10,7 @@ In hetzelfde overleg zijn **trechters** expliciet benoemd, o.a.: **geografische*
 
 **Randvoorwaarde:** uniforme **leeruitkomstdefinities** over instellingen heen blijft een **kritische** factor voor automatisering (samenvatting meeting); dit ADR gaat uit van voortschrijdende **standaardisatie** en verwijst naar [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) voor **studielast** als logistieke maat.
 
-### Beslissing (concept)
+### Beslissing
 
 1. OKx-specificaties en het informatiemodel **moeten** de genoemde **categorieën keuzecriteria** kunnen dragen als **gestructureerde parameters** op de **aanbodquery** (niet alleen vrije tekst), met **minimumset** die in MVP’s afsprakelijk wordt.
 2. **Trechters** zijn **componerbaar**: meerdere queryparameters tegelijk (bijv. geo **en** horizon **en** instroom) — exacte cardinaliteit en defaults in technische uitwerking van koppelvlakken.

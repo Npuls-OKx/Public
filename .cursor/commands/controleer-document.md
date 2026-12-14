@@ -10,6 +10,7 @@ Draai vanuit de repo-root en los op wat eruit komt:
 python3 scripts/check-links.py <pad>
 python3 scripts/check-conventies.py <pad>
 python3 scripts/json-tree.py --check <pad>    # alleen payload-documenten
+python3 scripts/check-adr.py                  # hele repository, tegen de architectuurbesluiten
 ```
 
 Repareer, draai opnieuw, en meld het resultaat feitelijk. Een melding wegpoetsen door de controle te versoepelen is geen oplossing.
