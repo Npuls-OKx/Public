@@ -6,6 +6,7 @@ Het studentkeuzesysteem kent de geplande leergelegenheden met hun capaciteit, zo
 |---|---|
 | Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Richting | Eén richting, van planningssysteem naar studentkeuzesysteem: het planningssysteem is de bron van de geplande leergelegenheden; het studentkeuzesysteem neemt ze alleen over. |
 | Afgeleid van | *Periode planning*, applicatiedienst van het planningssysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

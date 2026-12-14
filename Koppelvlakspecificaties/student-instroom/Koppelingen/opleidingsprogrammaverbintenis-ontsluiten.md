@@ -6,6 +6,7 @@ Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn opl
 |---|---|
 | Aanbieder | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
 | Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md), [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
+| Richting | Eén richting, van studentinformatiesysteem (KRS) naar de afnemers: het kernregistratiesysteem is de bron van de verbintenis; de afnemers werken er alleen hun eigen beeld mee bij. |
 | Afgeleid van | *Inschrijving op opleidingsprogramma*, applicatiedienst van het kernregistratiesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

@@ -6,6 +6,7 @@ Het studentvolgsysteem kent de opleidingsprogramma- en onderwijseenheidverbinten
 |---|---|
 | Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
+| Richting | Eén richting, van studentkeuzesysteem naar studentinformatiesysteem (SVS): het studentvolgsysteem neemt de verbintenissen over in de individuele structuur en meldt er niets op terug. |
 | Afgeleid van | *Verwerken van definitieve keuzes*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

@@ -6,6 +6,7 @@ Het kernregistratiesysteem kent de planninggroepen met de studenten die erin zij
 |---|---|
 | Aanbieder | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
 | Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
+| Richting | Eén richting, van roostersysteem naar studentinformatiesysteem (KRS): het roostersysteem is de bron van de plaatsing in planninggroepen; het kernregistratiesysteem neemt haar alleen over. |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

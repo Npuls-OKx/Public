@@ -6,6 +6,7 @@ De onderwijscatalogus kent de planningselementen die het planningssysteem hantee
 |---|---|
 | Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Richting | Eén richting, van planningssysteem naar onderwijscatalogus: het planningssysteem is de bron van de planningselementen; de onderwijscatalogus neemt ze alleen over. |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

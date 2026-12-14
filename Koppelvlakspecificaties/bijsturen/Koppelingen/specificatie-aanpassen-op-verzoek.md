@@ -6,6 +6,7 @@ Het planningssysteem vraagt een aanpassing aan van een specificatie die niet pla
 |---|---|
 | Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Richting | Twee richtingen: het planningssysteem levert het aanpassingsverzoek aan, de onderwijscatalogus meldt de uitkomst van dat verzoek terug. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

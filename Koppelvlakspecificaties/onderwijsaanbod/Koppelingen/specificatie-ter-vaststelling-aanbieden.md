@@ -6,6 +6,7 @@ Een in de curriculum-ontwerptool uitgewerkte meerjarige nominale route wordt in 
 |---|---|
 | Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afnemer | [Curriculum-ontwerptool](../../../Algemeen/Applicatiecomponenten/curriculum-ontwerptool.md) |
+| Richting | Twee richtingen: de curriculum-ontwerptool levert de specificatie aan, de onderwijscatalogus meldt de bevestiging of de afkeuring terug. |
 | Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

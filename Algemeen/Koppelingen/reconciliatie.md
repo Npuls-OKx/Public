@@ -6,6 +6,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 |---|---|
 | Aanbieder | Het component dat de gemiste melding verstuurde |
 | Afnemer | Het component dat de melding miste |
+| Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |

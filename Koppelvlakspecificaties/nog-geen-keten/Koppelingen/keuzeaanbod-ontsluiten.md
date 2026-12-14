@@ -6,6 +6,7 @@ Het studentkeuzesysteem kent het onderwijsprogramma-aanbod waaruit een student k
 |---|---|
 | Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Richting | Eén richting, van onderwijscatalogus naar studentkeuzesysteem: de onderwijscatalogus is de bron van het keuzeaanbod en de regelsets; het studentkeuzesysteem neemt ze alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
 | Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

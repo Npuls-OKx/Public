@@ -6,6 +6,7 @@ Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingspro
 |---|---|
 | Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS), EduHub, Voorziening Centraal Aanmelden (CAMBO) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van het inschrijfbare aanbod; de afnemers nemen het alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

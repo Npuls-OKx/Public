@@ -17,7 +17,7 @@ Vraag de gebruiker welke applicatiedienst de koppeling uitwerkt, wie aanbieder e
 
 Er is geen template; neem een bestaande koppeling als model. De bestandsnaam is de naam van de koppeling, gelijk aan haar OEAPI-profiel zonder `okx-`. De koppeling komt in `Koppelingen/` van de keten die haar als eerste gebruikt; een latere keten verwijst ernaar. Een koppeling die elke keten nodig heeft, zoals een afleverabonnement, staat in het gedeelde `Algemeen/Koppelingen/`. Hetzelfde geldt voor een nieuwe koppelvlakdienst.
 
-Een koppeling draagt een kenmerkentabel (Aanbieder, Afnemer, Afgeleid van, Versie, Vereist, OEAPI-profiel), de plaat op de hoofdplaat, de stories die zij invult, en per berichtstroom het doel, de trigger en de initiator, de interactiepatronen en koppelvlakdiensten, de endpoints en het sequentiediagram. De versie blijft `—` tot elke stroom endpoints heeft.
+Een koppeling draagt een kenmerkentabel (Aanbieder, Afnemer, Richting, Afgeleid van, Versie, Vereist, OEAPI-profiel), de plaat op de hoofdplaat, de stories die zij invult, en per berichtstroom het doel, de trigger en de initiator, de interactiepatronen en koppelvlakdiensten, de endpoints en het sequentiediagram. De versie blijft `—` tot elke stroom endpoints heeft.
 
 Daarbuiten werk je bij:
 

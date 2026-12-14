@@ -12,6 +12,8 @@ Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactie
 
 **Velden vereisen, niet verbieden.** Verschillende koppelingen zetten dezelfde koppelvlakdienst in, en daarmee hetzelfde endpoint. Een koppeling mag velden van dat endpoint verplicht stellen, maar niet verbieden: twee profielen met tegengestelde eisen aan hetzelfde endpoint kan één implementatie niet allebei halen. Verschil per afnemer loopt via een parameter van het endpoint.
 
+**Richting benoemd.** Een koppeling noemt onder *Richting* of de gegevens één kant op gaan of twee kanten op, en waarom. Twee richtingen betekent dat beide partijen gegevens aanleveren over dezelfde koppeling, zoals een verzoek met een uitkomst terug. Een opvraag die alleen zegt wat de afnemer wil hebben, maakt een koppeling niet tweerichtings. Een terugmelding op gegevens die via een andere koppeling binnenkwamen, is zelf een koppeling in de omgekeerde richting.
+
 **Beveiliging.** Voor elk endpoint van elke koppeling geldt de [auth-standaard](../auth-standaard.md).
 
 ## Overzicht

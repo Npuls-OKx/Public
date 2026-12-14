@@ -6,6 +6,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 |---|---|
 | Aanbieder | Het component dat de meldingen verstuurt |
 | Afnemer | Het component dat de meldingen ontvangt |
+| Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |

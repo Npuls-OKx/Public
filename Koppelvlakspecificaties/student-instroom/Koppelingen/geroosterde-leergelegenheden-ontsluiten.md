@@ -6,6 +6,7 @@ Het studentkeuzesysteem kent de geroosterde leergelegenheden met hun details en 
 |---|---|
 | Aanbieder | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
 | Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Richting | Eén richting, van roostersysteem naar studentkeuzesysteem: het roostersysteem is de bron van het rooster; het studentkeuzesysteem neemt het alleen over. |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

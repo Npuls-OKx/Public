@@ -6,6 +6,7 @@ Een student wordt op een geroosterde lesgelegenheid geplaatst; het studentkeuzes
 |---|---|
 | Aanbieder | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
 | Afnemer | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Richting | Twee richtingen: het studentkeuzesysteem levert het plaatsingsverzoek aan, het roostersysteem meldt de verbintenis met de planninggroep terug. |
 | Afgeleid van | *Verwerken van definitieve keuzes*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

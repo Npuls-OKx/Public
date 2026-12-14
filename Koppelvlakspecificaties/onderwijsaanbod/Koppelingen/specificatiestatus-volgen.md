@@ -6,6 +6,7 @@ Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status 
 |---|---|
 | Aanbieder | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md), [Leermanagementsysteem](../../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de melding draagt de nieuwe status zelf; de afnemer werkt er alleen zijn afgeleide status mee bij. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

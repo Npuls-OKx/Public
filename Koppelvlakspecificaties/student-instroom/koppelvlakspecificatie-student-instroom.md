@@ -797,6 +797,8 @@ Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactie
 
 **Velden vereisen, niet verbieden.** Verschillende koppelingen zetten dezelfde koppelvlakdienst in, en daarmee hetzelfde endpoint. Een koppeling mag velden van dat endpoint verplicht stellen, maar niet verbieden: twee profielen met tegengestelde eisen aan hetzelfde endpoint kan één implementatie niet allebei halen. Verschil per afnemer loopt via een parameter van het endpoint.
 
+**Richting benoemd.** Een koppeling noemt onder *Richting* of de gegevens één kant op gaan of twee kanten op, en waarom. Twee richtingen betekent dat beide partijen gegevens aanleveren over dezelfde koppeling, zoals een verzoek met een uitkomst terug. Een opvraag die alleen zegt wat de afnemer wil hebben, maakt een koppeling niet tweerichtings. Een terugmelding op gegevens die via een andere koppeling binnenkwamen, is zelf een koppeling in de omgekeerde richting.
+
 **Beveiliging.** Voor elk endpoint van elke koppeling geldt de [auth-standaard](#8-auth-standaard-voor-koppelvlakken).
 
 ### 5.2 Overzicht
@@ -827,6 +829,7 @@ Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn opl
 |---|---|
 | Aanbieder | [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (KRS) |
 | Afnemer | [Studentkeuzesysteem](#43-studentkeuzesysteem-sks), [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
+| Richting | Eén richting, van studentinformatiesysteem (KRS) naar de afnemers: het kernregistratiesysteem is de bron van de verbintenis; de afnemers werken er alleen hun eigen beeld mee bij. |
 | Afgeleid van | *Inschrijving op opleidingsprogramma*, applicatiedienst van het kernregistratiesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -855,6 +858,7 @@ Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plan
 |---|---|
 | Aanbieder | [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (KRS) |
 | Afnemer | [Planningssysteem](#44-planningssysteem-p) |
+| Richting | Eén richting, van studentinformatiesysteem (KRS) naar planningssysteem: het kernregistratiesysteem is de bron van de plaatsingsgroepen; het planningssysteem neemt ze alleen over. |
 | Afgeleid van | *Inschrijving op opleidingsprogramma*, applicatiedienst van het kernregistratiesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -883,6 +887,7 @@ Het roostersysteem kent de planninggroepen bij de leergelegenheden die het roost
 |---|---|
 | Aanbieder | [Planningssysteem](#44-planningssysteem-p) |
 | Afnemer | [Roostersysteem](#45-roostersysteem-r) |
+| Richting | Eén richting, van planningssysteem naar roostersysteem: het planningssysteem is de bron van de planninggroepen; het roostersysteem neemt ze alleen over. |
 | Afgeleid van | *Periode planning*, applicatiedienst van het planningssysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -911,6 +916,7 @@ Het roostersysteem plaatst de geplande leergelegenheden in tijd en ruimte en mel
 |---|---|
 | Aanbieder | [Roostersysteem](#45-roostersysteem-r) |
 | Afnemer | [Planningssysteem](#44-planningssysteem-p) |
+| Richting | Twee richtingen: het planningssysteem levert de te roosteren leergelegenheden aan, het roostersysteem meldt het rooster terug. |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
 | Vereist | [Planninggroepen ontsluiten](#55-planninggroepen-ontsluiten), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -939,6 +945,7 @@ Het studentkeuzesysteem kent de geroosterde leergelegenheden met hun details en 
 |---|---|
 | Aanbieder | [Roostersysteem](#45-roostersysteem-r) |
 | Afnemer | [Studentkeuzesysteem](#43-studentkeuzesysteem-sks) |
+| Richting | Eén richting, van roostersysteem naar studentkeuzesysteem: het roostersysteem is de bron van het rooster; het studentkeuzesysteem neemt het alleen over. |
 | Afgeleid van | Geen: het roostersysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -967,6 +974,7 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#47-onderwijscatalogus-oc) |
 | Afnemer | [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (SVS) |
+| Richting | Eén richting, van onderwijscatalogus naar studentinformatiesysteem (SVS): de onderwijscatalogus is de bron van de resultaatstructuur; het studentinformatiesysteem neemt haar alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -1014,6 +1022,7 @@ Het studentinformatiesysteem richt met een gepubliceerde specificatie en resulta
 |---|---|
 | Aanbieder | [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (SVS) |
 | Afnemer | [Onderwijscatalogus](#47-onderwijscatalogus-oc) |
+| Richting | Eén richting, van studentinformatiesysteem (SVS) naar onderwijscatalogus: alleen de uitkomst van de inrichting gaat over deze koppeling. De specificatie en de resultaatstructuur waarop zij volgt, komen binnen via [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) en [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen). |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
 | Vereist | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen), [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -1053,6 +1062,7 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#47-onderwijscatalogus-oc) |
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (SVS), [Leermanagementsysteem](#46-leermanagementsysteem-lms), [Studentkeuzesysteem](#43-studentkeuzesysteem-sks) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van de vastgestelde specificatie. Wat een afnemer ermee deed, meldt hij via een eigen koppeling, zoals [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md). |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
@@ -1108,6 +1118,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 |---|---|
 | Aanbieder | Het component dat de meldingen verstuurt |
 | Afnemer | Het component dat de meldingen ontvangt |
+| Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |
@@ -1144,6 +1155,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 |---|---|
 | Aanbieder | Het component dat de gemiste melding verstuurde |
 | Afnemer | Het component dat de melding miste |
+| Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |

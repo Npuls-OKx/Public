@@ -797,6 +797,8 @@ Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactie
 
 **Velden vereisen, niet verbieden.** Verschillende koppelingen zetten dezelfde koppelvlakdienst in, en daarmee hetzelfde endpoint. Een koppeling mag velden van dat endpoint verplicht stellen, maar niet verbieden: twee profielen met tegengestelde eisen aan hetzelfde endpoint kan één implementatie niet allebei halen. Verschil per afnemer loopt via een parameter van het endpoint.
 
+**Richting benoemd.** Een koppeling noemt onder *Richting* of de gegevens één kant op gaan of twee kanten op, en waarom. Twee richtingen betekent dat beide partijen gegevens aanleveren over dezelfde koppeling, zoals een verzoek met een uitkomst terug. Een opvraag die alleen zegt wat de afnemer wil hebben, maakt een koppeling niet tweerichtings. Een terugmelding op gegevens die via een andere koppeling binnenkwamen, is zelf een koppeling in de omgekeerde richting.
+
 **Beveiliging.** Voor elk endpoint van elke koppeling geldt de [auth-standaard](#8-auth-standaard-voor-koppelvlakken).
 
 ### 5.2 Overzicht
@@ -828,6 +830,7 @@ Een in de curriculum-ontwerptool uitgewerkte meerjarige nominale route wordt in 
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afnemer | [Curriculum-ontwerptool](#42-curriculum-ontwerptool-co) |
+| Richting | Twee richtingen: de curriculum-ontwerptool levert de specificatie aan, de onderwijscatalogus meldt de bevestiging of de afkeuring terug. |
 | Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -864,6 +867,7 @@ De onderwijscatalogus neemt de uitvoeringskenmerken van een ontwerp over uit de 
 |---|---|
 | Aanbieder | [Curriculum-ontwerptool](#42-curriculum-ontwerptool-co) |
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Richting | Eén richting, van curriculum-ontwerptool naar onderwijscatalogus: de curriculum-ontwerptool is de bron van de uitvoeringskenmerken; de onderwijscatalogus neemt ze alleen over. |
 | Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren) |
@@ -900,6 +904,7 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Studentinformatiesysteem](#45-studentinformatiesysteem-sis) (SVS), [Leermanagementsysteem](#46-leermanagementsysteem-lms), [Studentkeuzesysteem](../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van de vastgestelde specificatie. Wat een afnemer ermee deed, meldt hij via een eigen koppeling, zoals [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken). |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -955,6 +960,7 @@ Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status 
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de melding draagt de nieuwe status zelf; de afnemer werkt er alleen zijn afgeleide status mee bij. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | `1.0` |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -993,6 +999,7 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 |---|---|
 | Aanbieder | [Planningssysteem](#44-planningssysteem-p) |
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de planuitkomst en de referentie naar het aanbod gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | `1.0` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -1047,6 +1054,7 @@ De onderwijscatalogus kent de planningselementen die het planningssysteem hantee
 |---|---|
 | Aanbieder | [Planningssysteem](#44-planningssysteem-p) |
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Richting | Eén richting, van planningssysteem naar onderwijscatalogus: het planningssysteem is de bron van de planningselementen; de onderwijscatalogus neemt ze alleen over. |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -1075,6 +1083,7 @@ Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingspro
 |---|---|
 | Aanbieder | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Afnemer | [Studentinformatiesysteem](#45-studentinformatiesysteem-sis) (KRS), EduHub, Voorziening Centraal Aanmelden (CAMBO) |
+| Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van het inschrijfbare aanbod; de afnemers nemen het alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -1110,6 +1119,7 @@ Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specific
 |---|---|
 | Aanbieder | [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Richting | Eén richting, van leermanagementsysteem naar onderwijscatalogus: alleen de uitkomst van de inrichting en de leermiddelkoppeling gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -1151,6 +1161,7 @@ Het leermanagementsysteem laat een bestaande inrichting volgen op een nieuwe spe
 |---|---|
 | Aanbieder | [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
+| Richting | Eén richting, van leermanagementsysteem naar onderwijscatalogus: alleen de uitkomst van het bijwerken gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
 | Versie | `1.0` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
@@ -1189,6 +1200,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 |---|---|
 | Aanbieder | Het component dat de meldingen verstuurt |
 | Afnemer | Het component dat de meldingen ontvangt |
+| Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |
@@ -1225,6 +1237,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 |---|---|
 | Aanbieder | Het component dat de gemiste melding verstuurde |
 | Afnemer | Het component dat de melding miste |
+| Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
 | Versie | `1.0` |
 | Vereist | — |

@@ -6,6 +6,7 @@ Het kernregistratiesysteem legt de opleidingsprogrammaverbintenis vast die uit e
 |---|---|
 | Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (KRS) |
+| Richting | Eén richting, van studentkeuzesysteem naar studentinformatiesysteem (KRS): het kernregistratiesysteem legt de verbintenis vast op grond van de keuze en meldt er niets op terug. |
 | Afgeleid van | *Verwerken van definitieve keuzes*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

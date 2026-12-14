@@ -6,6 +6,7 @@ Het planningssysteem kent de belangstelling van studenten voor opleidingsprogram
 |---|---|
 | Aanbieder | [Studentkeuzesysteem](../../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Afnemer | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
+| Richting | Eén richting, van studentkeuzesysteem naar planningssysteem: het planningssysteem neemt de intekeningen over als invoer voor zijn planning en meldt er niets op terug. |
 | Afgeleid van | *Keuze aanvraag beheer*, applicatiedienst van het studentkeuzesysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |

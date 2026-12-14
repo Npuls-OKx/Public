@@ -6,6 +6,7 @@ De onderwijscatalogus neemt de uitvoeringskenmerken van een ontwerp over uit de 
 |---|---|
 | Aanbieder | [Curriculum-ontwerptool](../../../Algemeen/Applicatiecomponenten/curriculum-ontwerptool.md) |
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
+| Richting | Eén richting, van curriculum-ontwerptool naar onderwijscatalogus: de curriculum-ontwerptool is de bron van de uitvoeringskenmerken; de onderwijscatalogus neemt ze alleen over. |
 | Afgeleid van | *Nominale route meerjaar uitwerking*, applicatiedienst van de curriculum-ontwerptool |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md) |

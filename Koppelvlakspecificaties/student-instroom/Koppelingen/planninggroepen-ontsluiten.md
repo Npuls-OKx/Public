@@ -6,6 +6,7 @@ Het roostersysteem kent de planninggroepen bij de leergelegenheden die het roost
 |---|---|
 | Aanbieder | [Planningssysteem](../../../Algemeen/Applicatiecomponenten/planningssysteem.md) |
 | Afnemer | [Roostersysteem](../../../Algemeen/Applicatiecomponenten/roostersysteem.md) |
+| Richting | Eén richting, van planningssysteem naar roostersysteem: het planningssysteem is de bron van de planninggroepen; het roostersysteem neemt ze alleen over. |
 | Afgeleid van | *Periode planning*, applicatiedienst van het planningssysteem |
 | Versie | — |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
