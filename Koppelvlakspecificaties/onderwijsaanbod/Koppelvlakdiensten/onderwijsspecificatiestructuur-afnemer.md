@@ -27,6 +27,21 @@ Daarnaast haalt het component op bij [onderwijsspecificatiestructuur-aanbieder](
 
 Alleen de onderwijscatalogus, die het ontwerp ophaalt bij de curriculum-ontwerptool, neemt `ontwerp-gereed` aan.
 
+## Operaties
+
+Wat voor elke melding geldt, staat in [Hoe een operatie beschreven staat](../../../Algemeen/Koppelvlakdiensten/README.md#hoe-een-operatie-beschreven-staat): de bevestiging met `200 OK`, het herhalen bij uitblijven en het herkennen van een herhaling.
+
+| Melding | Wanneer de aanbieder haar doet | Wat zij draagt | Wat de afnemer daarna doet |
+|---|---|---|---|
+| `specificatie-beschikbaar` | een specificatie krijgt de status `gepubliceerd` | het id van de specificatie en haar versie | haalt de structuur op met `GET /onderwijsspecificaties/{id}` |
+| `specificatie-gewijzigd` | er is een nieuwe versie van een gepubliceerde specificatie | het id, de oude en de nieuwe versie, en de wijzigingsklasse | haalt de delta tussen die twee versies op, of de volledige structuur |
+| `specificatie-status-gewijzigd` | de status van een specificatie wijzigt zonder nieuwe versie | het id, de oude en de nieuwe status | stelt zijn eigen beeld bij; er is niets op te halen |
+| `ontwerp-gereed` | het ontwerp van een specificatie is gereed in de curriculum-ontwerptool | het id, de oude en de nieuwe versie, en de wijzigingsklasse | haalt het ontwerp op bij de curriculum-ontwerptool |
+
+Geen van deze meldingen draagt de structuur zelf, en geen ervan legt een termijn op. De schema's dragen geen `eventId`: een herhaling herkent de afnemer aan hetzelfde id met dezelfde versie, of dezelfde overgang.
+
+De wijzigingsklasse zegt hoe zwaar een wijziging is: `fundamenteel`, `examenplan`, `onderdeel`, `niet-brekend` of `na-planning-of-roostering`. Wat een afnemer per klasse doet, staat in de [regels](../../../Informatie-en-gegevensmodellen/regels.md).
+
 ## Gebruikt in
 
 - [Onderwijsspecificatie ophalen](../Koppelingen/onderwijsspecificatie-ophalen.md)

@@ -28,6 +28,27 @@ Een dienst staat in de map van de interactieketen die hem als eerste nodig heeft
 | [Nog geen keten](../../Koppelvlakspecificaties/nog-geen-keten/README.md) | [kiesbaarheidsbepaling](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-aanbieder.md) | [kiesbaarheidsbepaling](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/kiesbaarheidsbepaling-afnemer.md) | Wat een student op elk niveau mag kiezen |
 | [Nog geen keten](../../Koppelvlakspecificaties/nog-geen-keten/README.md) | [behaalde-leeruitkomst](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-aanbieder.md) | [behaalde-leeruitkomst](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/behaalde-leeruitkomst-afnemer.md) | Wat een student heeft behaald, met bewijsvoering |
 
+## Hoe een operatie beschreven staat
+
+Een operatie is een pad met een methode erop, of een melding: `GET /onderwijsspecificaties/{id}` is er een, `specificatie-beschikbaar` een andere. Een dienstpagina beschrijft onder **Operaties** per operatie de parameters, de lading en wat elke statuscode betekent. Het contract staat bij de dienst die het endpoint bouwt; de tegenhanger verwijst ernaar.
+
+Wie het endpoint bouwt verschilt per patroon. Bij een melding is dat omgekeerd aan wat de naam doet verwachten.
+
+| Patroon | Wie levert het gegeven | Wie bouwt het endpoint | Wie roept aan |
+|---|---|---|---|
+| Ophalen | de aanbieder | de aanbieder | de afnemer |
+| Aanleveren | de afnemer | de aanbieder | de afnemer |
+| Melden | de aanbieder | de afnemer, op zijn afleveradres | de aanbieder |
+
+Wat voor elke operatie geldt, staat hier en niet op elke pagina opnieuw.
+
+- **Een opvraag is alleen-lezen.** Een `GET` heeft geen neveneffect, en herhalen levert hetzelfde resultaat. Een parameter verandert het endpoint niet: het pad blijft gelijk en de parameters staan in de query string.
+- **Een melding is een `POST` naar het afleveradres van de afnemer.** Dat adres is de `callbackUrl` die de afnemer heeft vastgelegd met [Afleverabonnement registreren](../Koppelingen/afleverabonnement-registreren.md).
+- **`200 OK` op een melding bevestigt de ontvangst, niet het oordeel.** Het antwoord draagt geen lading. Wat de ontvanger van de inhoud vindt, meldt hij waar de koppeling daarin voorziet met [verwerkingsuitkomst](verwerkingsuitkomst-aanbieder.md).
+- **Blijft de bevestiging uit, dan herhaalt de verzender.** Hij doet dat met oplopende tussenpozen (exponential backoff) en zet de melding daarna apart (dead letter queue). De afnemer haalt wat hij miste alsnog op met [Reconciliatie](../Koppelingen/reconciliatie.md).
+- **Een herhaalde melding heeft geen extra effect.** Draagt het schema van de melding een `eventId`, dan herkent de ontvanger de herhaling daaraan. Draagt het dat niet, dan herkent hij haar aan de inhoud: dezelfde verwijzing met dezelfde versie of dezelfde overgang.
+- **Een fout op een opvraag draagt nog geen lading.** `400` zegt dat een parameter niet klopt, `404` dat het gevraagde niet bestaat; de aanroeper corrigeert en bepaalt zelf of hij het opnieuw probeert. Een foutmodel voor deze antwoorden volgt. Waar een operatie wel een foutlading draagt, staat dat bij de operatie.
+
 ## Wat op elke dienst drukt
 
 Deze eisen gelden voor elke dienst in de tabel:

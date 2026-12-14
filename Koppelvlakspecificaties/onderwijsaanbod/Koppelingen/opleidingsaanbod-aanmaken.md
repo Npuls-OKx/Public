@@ -13,8 +13,6 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 
 ![Opleidingsaanbod aanmaken op de hoofdplaat, met de aanbieder, de afnemer en de applicatiedienst waarvan zij is afgeleid](../../../Algemeen/src/diagrammen/hoofdplaat/opleidingsaanbod-aanmaken.png)
 
-De uitwerking op berichtniveau staat in [IS-OA-04 Gepland aanbod naar de catalogus](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-04.md).
-
 ## Stories
 
 | Story | Ingevuld door |

@@ -24,7 +24,45 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Het bekendmaken vraagt geen endpoint van de aanbieder: de melding landt op het endpoint van de afnemer.
 
-De endpoints volgen de uitwerking in [IS-OA-05 Aanmeldbaar aanbod naar de kernregistratie](https://github.com/Npuls-OKx/meta/blob/0dd496c8f559b905061bcd93ce57e07ff52d47a2/architecture/docs/specificatie/interactieketen-onderwijsaanbod/is-oa-05.md) en zijn nog niet vastgesteld.
+De endpoints zijn nog niet vastgesteld.
+
+## Operaties
+
+Wat voor elke operatie geldt, staat in [Hoe een operatie beschreven staat](../../../Algemeen/Koppelvlakdiensten/README.md#hoe-een-operatie-beschreven-staat).
+
+### `GET /aanmeldbaar-aanbod/{id}`
+
+| | |
+|---|---|
+| Parameters | `versie`, optioneel. Zonder de parameter levert de aanbieder de laatst gepubliceerde versie |
+| `200 OK` | `application/json`: het aanmeldbare aanbod volgens [offering-open-for-application.json](../../../Informatie-en-gegevensmodellen/schemas/offering-open-for-application.json), met de locaties en de organisatie-eenheden als eigen arrays ernaast |
+| `404 Not Found` | een onbekend `id` of een onbekende versie |
+| Voorbeeld | `GET /aanmeldbaar-aanbod/8c494250-b67a-4666-a762-6f9ec1e70aff?versie=0.1.0` |
+
+De lading draagt het opleidingsaanbod en het opleidingsprogramma-aanbod, met per instantie de status `aanmeldbaar` of `geannuleerd`. Bij `aanmeldbaar` is het aanmeldvenster gevuld. De herkomst uit het kwalificatiekader, zoals het crebonummer, staat in `bron` op het opleidingsaanbod; het programma-aanbod bereikt haar via `bovenliggendAanbodId`. Uitgeschreven staat de lading in het [voorbeeld aanmeldbaar aanbod](../../../Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-aanmeldbaar-aanbod).
+
+### `GET /aanmeldbaar-aanbod/{id}/delta`
+
+| | |
+|---|---|
+| Parameters | `van` en `naar`, beide een versie en beide verplicht |
+| `200 OK` | `application/json-patch+json` (RFC 6902): de wijziging tussen de twee versies, volgens [education-offering-delta.json](../../../Informatie-en-gegevensmodellen/schemas/education-offering-delta.json). De paden wijzen in de lading die `GET /aanmeldbaar-aanbod/{id}` levert |
+| `400 Bad Request` | een versiepaar dat de aanbieder niet kan samenstellen |
+| `404 Not Found` | een onbekend `id` |
+| Voorbeeld | `GET /aanmeldbaar-aanbod/8c494250-b67a-4666-a762-6f9ec1e70aff/delta?van=0.1.0&naar=0.2.0` |
+
+Uitgeschreven staat een delta in het [voorbeeld onderwijsaanbod-delta](../../../Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-onderwijsaanbod-delta), waarin het aanmeldvenster eerder sluit.
+
+### `GET /aanmeldbaar-aanbod`
+
+| | |
+|---|---|
+| Parameters | `cohort`, optioneel. `status`, optioneel, standaard `aanmeldbaar`. `gewijzigdSinds`, optioneel, een tijdstempel |
+| `200 OK` | `application/json`: per aanbodinstantie een verwijzing volgens [offering-reference.json](../../../Informatie-en-gegevensmodellen/schemas/offering-reference.json), het id met de laatste versie |
+| `400 Bad Request` | een parameterwaarde die de aanbieder niet kent |
+| Voorbeeld | `GET /aanmeldbaar-aanbod?cohort=2026` |
+
+De afnemer haalt daarna per verwijzing het aanbod op.
 
 ## Gebruikt in
 

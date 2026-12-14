@@ -18,6 +18,20 @@ De endpoints die het component implementeert om deze dienst te leveren.
 |---|---|---|---|---|---|
 | `/leermiddelkoppelingen/{id}` | GET | — | — | Leermiddelkoppeling-instantie: leermiddelgroepen per specificatie. Payloadschema nog niet uitgewerkt | 200, 400, 404 |
 
+## Operaties
+
+Wat voor elke operatie geldt, staat in [Hoe een operatie beschreven staat](../../../Algemeen/Koppelvlakdiensten/README.md#hoe-een-operatie-beschreven-staat).
+
+### `GET /leermiddelkoppelingen/{id}`
+
+| | |
+|---|---|
+| Parameters | geen |
+| `200 OK` | `application/json`: de leermiddelgroepen per specificatie |
+| `404 Not Found` | een onbekend `id` |
+
+Het schema van deze lading is nog niet vastgesteld. Een leermiddelgroep heeft al wel een vorm, [learning-resource-group.json](../../../Informatie-en-gegevensmodellen/schemas/learning-resource-group.json), met per groep een verwijzing naar de specificatie waarbij zij hoort.
+
 ## Gebruikt in
 
 - [Leeromgeving inrichten](../Koppelingen/leeromgeving-inrichten.md)

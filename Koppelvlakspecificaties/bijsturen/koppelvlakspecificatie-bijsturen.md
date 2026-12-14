@@ -152,31 +152,34 @@ Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvl
     - [5.11.1 Stories](#5111-stories)
     - [5.11.2 Reconciliatie na gemist event](#5112-reconciliatie-na-gemist-event)
 - [6 Koppelvlakdiensten](#6-koppelvlakdiensten)
-  - [6.1 Wat op elke dienst drukt](#61-wat-op-elke-dienst-drukt)
-  - [6.2 Verbintenistoestand-aanbieder](#62-verbintenistoestand-aanbieder)
-    - [6.2.1 Verplichtingen](#621-verplichtingen)
-    - [6.2.2 Gebruikt in](#622-gebruikt-in)
-  - [6.3 Verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer)
+  - [6.1 Hoe een operatie beschreven staat](#61-hoe-een-operatie-beschreven-staat)
+  - [6.2 Wat op elke dienst drukt](#62-wat-op-elke-dienst-drukt)
+  - [6.3 Verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder)
     - [6.3.1 Verplichtingen](#631-verplichtingen)
     - [6.3.2 Gebruikt in](#632-gebruikt-in)
-  - [6.4 Geroosterd-onderwijsaanbod-aanbieder](#64-geroosterd-onderwijsaanbod-aanbieder)
+  - [6.4 Verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer)
     - [6.4.1 Verplichtingen](#641-verplichtingen)
     - [6.4.2 Gebruikt in](#642-gebruikt-in)
-  - [6.5 Geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer)
+  - [6.5 Geroosterd-onderwijsaanbod-aanbieder](#65-geroosterd-onderwijsaanbod-aanbieder)
     - [6.5.1 Verplichtingen](#651-verplichtingen)
     - [6.5.2 Gebruikt in](#652-gebruikt-in)
-  - [6.6 Afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
+  - [6.6 Geroosterd-onderwijsaanbod-afnemer](#66-geroosterd-onderwijsaanbod-afnemer)
     - [6.6.1 Verplichtingen](#661-verplichtingen)
     - [6.6.2 Gebruikt in](#662-gebruikt-in)
-  - [6.7 Afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
+  - [6.7 Afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
     - [6.7.1 Verplichtingen](#671-verplichtingen)
-    - [6.7.2 Gebruikt in](#672-gebruikt-in)
-  - [6.8 Verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
+    - [6.7.2 Operaties](#672-operaties)
+    - [6.7.3 Gebruikt in](#673-gebruikt-in)
+  - [6.8 Afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
     - [6.8.1 Verplichtingen](#681-verplichtingen)
     - [6.8.2 Gebruikt in](#682-gebruikt-in)
-  - [6.9 Verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer)
+  - [6.9 Verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder)
     - [6.9.1 Verplichtingen](#691-verplichtingen)
-    - [6.9.2 Gebruikt in](#692-gebruikt-in)
+    - [6.9.2 De uitkomsten](#692-de-uitkomsten)
+    - [6.9.3 Gebruikt in](#693-gebruikt-in)
+  - [6.10 Verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer)
+    - [6.10.1 Verplichtingen](#6101-verplichtingen)
+    - [6.10.2 Gebruikt in](#6102-gebruikt-in)
 - [7 Interactiepatronen](#7-interactiepatronen)
   - [7.1 Event Notification](#71-event-notification)
     - [7.1.1 Wanneer](#711-wanneer)
@@ -249,7 +252,7 @@ De kernregistratie annuleert de oude verbintenis en geeft de nieuwe groep door a
 
 ### 2.3 Koppelvlakdiensten
 
-Deze keten heeft geen eigen koppelvlakdiensten. Zij gebruikt [verbintenistoestand](#62-verbintenistoestand-aanbieder) en [geroosterd-onderwijsaanbod](#64-geroosterd-onderwijsaanbod-aanbieder) uit de keten student-instroom. Net als elke keten gebruikt zij [afleverabonnement](#66-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#68-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#510-afleverabonnement-registreren) en [Reconciliatie](#511-reconciliatie).
+Deze keten heeft geen eigen koppelvlakdiensten. Zij gebruikt [verbintenistoestand](#63-verbintenistoestand-aanbieder) en [geroosterd-onderwijsaanbod](#65-geroosterd-onderwijsaanbod-aanbieder) uit de keten student-instroom. Net als elke keten gebruikt zij [afleverabonnement](#67-afleverabonnement-aanbieder) en [verwerkingsuitkomst](#69-verwerkingsuitkomst-aanbieder), met de koppelingen [Afleverabonnement registreren](#510-afleverabonnement-registreren) en [Reconciliatie](#511-reconciliatie).
 
 ### 2.4 Applicatiecomponenten
 
@@ -560,10 +563,10 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesys
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [verbintenistoestand-aanbieder](#62-verbintenistoestand-aanbieder)
-- [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder)
+- [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder)
 
 #### 4.2.3 Koppelingen
 
@@ -591,10 +594,10 @@ Het studentvolgsysteem meldt het studentkeuzesysteem welk opleidingsprogramma of
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer)
-- [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [geroosterd-onderwijsaanbod-afnemer](#66-geroosterd-onderwijsaanbod-afnemer)
+- [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer)
 
 #### 4.3.3 Koppelingen
 
@@ -623,10 +626,10 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het leermanagementsystee
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer)
-- [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer)
+- [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder)
 
 #### 4.4.3 Koppelingen
 
@@ -655,10 +658,10 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het planningssysteem imp
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer)
-- [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [geroosterd-onderwijsaanbod-afnemer](#66-geroosterd-onderwijsaanbod-afnemer)
+- [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder)
 
 #### 4.5.3 Koppelingen
 
@@ -692,10 +695,10 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die de catalogus implementee
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder)
-- [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder)
+- [verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer)
 
 #### 4.6.3 Koppelingen
 
@@ -722,9 +725,9 @@ De view toont planning en roostering samen, zoals de informatiestromen-hoofdplaa
 
 Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdiensten):
 
-- [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder)
-- [afleverabonnement-afnemer](#67-afleverabonnement-afnemer)
-- [geroosterd-onderwijsaanbod-aanbieder](#64-geroosterd-onderwijsaanbod-aanbieder)
+- [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder)
+- [afleverabonnement-afnemer](#68-afleverabonnement-afnemer)
+- [geroosterd-onderwijsaanbod-aanbieder](#65-geroosterd-onderwijsaanbod-aanbieder)
 
 #### 4.7.3 Koppelingen
 
@@ -820,11 +823,11 @@ Doel: een lopende planning laten volgen op een nieuwe specificatieversie, met de
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#69-verwerkingsuitkomst-afnemer)
+- [webhook `verwerkingsuitkomst`](#610-verwerkingsuitkomst-afnemer)
 
 ![Herplanuitkomst melden: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/herplanuitkomst-melden.png)
 
@@ -858,11 +861,11 @@ Doel: een afgeronde planning beschermen tegen een wijziging die er ongecontrolee
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
-- [webhook `verwerkingsuitkomst`](#69-verwerkingsuitkomst-afnemer)
+- [webhook `verwerkingsuitkomst`](#610-verwerkingsuitkomst-afnemer)
 
 ![Acceptatietoets bij late wijziging: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/acceptatietoets-bij-late-wijziging.png)
 
@@ -890,7 +893,7 @@ Doel: afnemers werken hun beeld van de verbintenis bij zonder op te halen. Trigg
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Event-Carried State Transfer](#72-event-carried-state-transfer) | [verbintenistoestand-aanbieder](#62-verbintenistoestand-aanbieder), [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer) |
+| [Event-Carried State Transfer](#72-event-carried-state-transfer) | [verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder), [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer) |
 
 Endpoints: nog niet vastgelegd.
 
@@ -974,7 +977,7 @@ Doel: geplande leergelegenheden een plek in tijd en ruimte geven, met het rooste
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [geroosterd-onderwijsaanbod-aanbieder](#64-geroosterd-onderwijsaanbod-aanbieder), [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer) |
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [geroosterd-onderwijsaanbod-aanbieder](#65-geroosterd-onderwijsaanbod-aanbieder), [geroosterd-onderwijsaanbod-afnemer](#66-geroosterd-onderwijsaanbod-afnemer) |
 
 Endpoints: nog niet vastgelegd.
 
@@ -1006,11 +1009,11 @@ Doel: een afnemer een callback-URL laten vastleggen voor de meldingen die hij va
 
 | Interactiepatronen | Koppelvlakdiensten |
 |---|---|
-| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder), [afleverabonnement-afnemer](#67-afleverabonnement-afnemer) |
+| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder), [afleverabonnement-afnemer](#68-afleverabonnement-afnemer) |
 
 Endpoints:
 
-- [`POST /abonnementen`](#66-afleverabonnement-aanbieder)
+- [`POST /abonnementen`](#67-afleverabonnement-aanbieder)
 
 ![Abonnement registreren: volgorde van de interacties](../../Algemeen/src/diagrammen/koppelingen/abonnement-registreren.png)
 
@@ -1070,12 +1073,33 @@ Een dienst staat in de map van de interactieketen die hem als eerste nodig heeft
 
 | Interactieketen | Aanbieder | Afnemer | Waarover |
 |---|---|---|---|
-| [Student-instroom](../student-instroom/README.md) | [geroosterd-onderwijsaanbod](#64-geroosterd-onderwijsaanbod-aanbieder) | [geroosterd-onderwijsaanbod](#65-geroosterd-onderwijsaanbod-afnemer) | Aanbod in het laatste stadium, per periode |
-| [Student-instroom](../student-instroom/README.md) | [verbintenistoestand](#62-verbintenistoestand-aanbieder) | [verbintenistoestand](#63-verbintenistoestand-afnemer) | De toestand van de onderwijsverbintenis per niveau |
-| Gedeeld | [verwerkingsuitkomst](#68-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst](#69-verwerkingsuitkomst-afnemer) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
-| Gedeeld | [afleverabonnement](#66-afleverabonnement-aanbieder) | [afleverabonnement](#67-afleverabonnement-afnemer) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
+| [Student-instroom](../student-instroom/README.md) | [geroosterd-onderwijsaanbod](#65-geroosterd-onderwijsaanbod-aanbieder) | [geroosterd-onderwijsaanbod](#66-geroosterd-onderwijsaanbod-afnemer) | Aanbod in het laatste stadium, per periode |
+| [Student-instroom](../student-instroom/README.md) | [verbintenistoestand](#63-verbintenistoestand-aanbieder) | [verbintenistoestand](#64-verbintenistoestand-afnemer) | De toestand van de onderwijsverbintenis per niveau |
+| Gedeeld | [verwerkingsuitkomst](#69-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst](#610-verwerkingsuitkomst-afnemer) | Wat een verwerking heeft opgeleverd, met referentie naar het aangemaakte |
+| Gedeeld | [afleverabonnement](#67-afleverabonnement-aanbieder) | [afleverabonnement](#68-afleverabonnement-afnemer) | Vastleggen waar en waarvoor een partij meldingen wil ontvangen |
 
-### 6.1 Wat op elke dienst drukt
+### 6.1 Hoe een operatie beschreven staat
+
+Een operatie is een pad met een methode erop, of een melding: `GET /onderwijsspecificaties/{id}` is er een, `specificatie-beschikbaar` een andere. Een dienstpagina beschrijft onder **Operaties** per operatie de parameters, de lading en wat elke statuscode betekent. Het contract staat bij de dienst die het endpoint bouwt; de tegenhanger verwijst ernaar.
+
+Wie het endpoint bouwt verschilt per patroon. Bij een melding is dat omgekeerd aan wat de naam doet verwachten.
+
+| Patroon | Wie levert het gegeven | Wie bouwt het endpoint | Wie roept aan |
+|---|---|---|---|
+| Ophalen | de aanbieder | de aanbieder | de afnemer |
+| Aanleveren | de afnemer | de aanbieder | de afnemer |
+| Melden | de aanbieder | de afnemer, op zijn afleveradres | de aanbieder |
+
+Wat voor elke operatie geldt, staat hier en niet op elke pagina opnieuw.
+
+- **Een opvraag is alleen-lezen.** Een `GET` heeft geen neveneffect, en herhalen levert hetzelfde resultaat. Een parameter verandert het endpoint niet: het pad blijft gelijk en de parameters staan in de query string.
+- **Een melding is een `POST` naar het afleveradres van de afnemer.** Dat adres is de `callbackUrl` die de afnemer heeft vastgelegd met [Afleverabonnement registreren](#510-afleverabonnement-registreren).
+- **`200 OK` op een melding bevestigt de ontvangst, niet het oordeel.** Het antwoord draagt geen lading. Wat de ontvanger van de inhoud vindt, meldt hij waar de koppeling daarin voorziet met [verwerkingsuitkomst](#69-verwerkingsuitkomst-aanbieder).
+- **Blijft de bevestiging uit, dan herhaalt de verzender.** Hij doet dat met oplopende tussenpozen (exponential backoff) en zet de melding daarna apart (dead letter queue). De afnemer haalt wat hij miste alsnog op met [Reconciliatie](#511-reconciliatie).
+- **Een herhaalde melding heeft geen extra effect.** Draagt het schema van de melding een `eventId`, dan herkent de ontvanger de herhaling daaraan. Draagt het dat niet, dan herkent hij haar aan de inhoud: dezelfde verwijzing met dezelfde versie of dezelfde overgang.
+- **Een fout op een opvraag draagt nog geen lading.** `400` zegt dat een parameter niet klopt, `404` dat het gevraagde niet bestaat; de aanroeper corrigeert en bepaalt zelf of hij het opnieuw probeert. Een foutmodel voor deze antwoorden volgt. Waar een operatie wel een foutlading draagt, staat dat bij de operatie.
+
+### 6.2 Wat op elke dienst drukt
 
 Deze eisen gelden voor elke dienst in de tabel:
 
@@ -1087,11 +1111,11 @@ Deze eisen gelden voor elke dienst in de tabel:
 
 <!-- pagina-einde -->
 
-### 6.2 Verbintenistoestand-aanbieder
+### 6.3 Verbintenistoestand-aanbieder
 
-Het implementerende component houdt de toestand van de onderwijsverbintenis bij, per niveau van programma tot toets, en meldt de overgangen. Aan de andere kant staat een component dat [verbintenistoestand-afnemer](#63-verbintenistoestand-afnemer) implementeert.
+Het implementerende component houdt de toestand van de onderwijsverbintenis bij, per niveau van programma tot toets, en meldt de overgangen. Aan de andere kant staat een component dat [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer) implementeert.
 
-#### 6.2.1 Verplichtingen
+#### 6.3.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1099,30 +1123,6 @@ Een component dat deze dienst implementeert:
 - meldt een toestandsovergang met de oude en de nieuwe waarde, zodat de afnemer zijn afgeleide beeld bijwerkt zonder op te halen.
 - ondersteunt onderbreken en hervatten als geldige overgangen.
 - houdt keuze, inschrijving en resultaat gescheiden: deze dienst draagt de verbintenis, niet de keuze en niet het resultaat.
-
-##### 6.2.1.1 Endpoints
-
-De endpoints die het component implementeert om deze dienst te leveren.
-
-Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke endpoints hem dragen ligt nog niet vast.
-
-#### 6.2.2 Gebruikt in
-
-- [Opleidingsprogrammaverbintenis ontsluiten](#56-opleidingsprogrammaverbintenis-ontsluiten)
-
-
-<!-- pagina-einde -->
-
-### 6.3 Verbintenistoestand-afnemer
-
-Het implementerende component volgt de toestandsovergangen van een verbintenis en werkt zijn eigen afgeleide beeld daarop bij. Aan de andere kant staat een component dat [verbintenistoestand-aanbieder](#62-verbintenistoestand-aanbieder) implementeert.
-
-#### 6.3.1 Verplichtingen
-
-Een component dat deze dienst implementeert:
-
-- ontvangt de overgang met oude en nieuwe waarde en werkt het afgeleide beeld bij zonder op te halen.
-- verwerkt de overgangen in volgorde per verbintenis; een verloren of omgedraaide overgang is hier niet met een opvraag te herstellen.
 
 ##### 6.3.1.1 Endpoints
 
@@ -1137,17 +1137,16 @@ Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke 
 
 <!-- pagina-einde -->
 
-### 6.4 Geroosterd-onderwijsaanbod-aanbieder
+### 6.4 Verbintenistoestand-afnemer
 
-Het implementerende component publiceert geroosterd onderwijsaanbod per periode: het derde en laatste stadium van aanbod. Aan de andere kant staat een component dat [geroosterd-onderwijsaanbod-afnemer](#65-geroosterd-onderwijsaanbod-afnemer) implementeert.
+Het implementerende component volgt de toestandsovergangen van een verbintenis en werkt zijn eigen afgeleide beeld daarop bij. Aan de andere kant staat een component dat [verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder) implementeert.
 
 #### 6.4.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
-- serveert het geroosterde aanbod per periode, met een referentie naar het planbare aanbod waaruit het volgt.
-- meldt dat het rooster voor een periode bekend is.
-- houdt de referentie naar aanbod en specificatie intact, zodat de keten van rooster tot specificatie herleidbaar blijft.
+- ontvangt de overgang met oude en nieuwe waarde en werkt het afgeleide beeld bij zonder op te halen.
+- verwerkt de overgangen in volgorde per verbintenis; een verloren of omgedraaide overgang is hier niet met een opvraag te herstellen.
 
 ##### 6.4.1.1 Endpoints
 
@@ -1157,21 +1156,22 @@ Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke 
 
 #### 6.4.2 Gebruikt in
 
-- [Leergelegenheden roosteren](#59-leergelegenheden-roosteren)
+- [Opleidingsprogrammaverbintenis ontsluiten](#56-opleidingsprogrammaverbintenis-ontsluiten)
 
 
 <!-- pagina-einde -->
 
-### 6.5 Geroosterd-onderwijsaanbod-afnemer
+### 6.5 Geroosterd-onderwijsaanbod-aanbieder
 
-Het implementerende component volgt het geroosterde aanbod en haalt het op om het aan student of docent te tonen, of om er zijn eigen planning op af te stemmen. Aan de andere kant staat een component dat [geroosterd-onderwijsaanbod-aanbieder](#64-geroosterd-onderwijsaanbod-aanbieder) implementeert.
+Het implementerende component publiceert geroosterd onderwijsaanbod per periode: het derde en laatste stadium van aanbod. Aan de andere kant staat een component dat [geroosterd-onderwijsaanbod-afnemer](#66-geroosterd-onderwijsaanbod-afnemer) implementeert.
 
 #### 6.5.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
-- ontvangt de melding dat het rooster voor een periode bekend is.
-- haalt het rooster op via de referentie uit die melding.
+- serveert het geroosterde aanbod per periode, met een referentie naar het planbare aanbod waaruit het volgt.
+- meldt dat het rooster voor een periode bekend is.
+- houdt de referentie naar aanbod en specificatie intact, zodat de keten van rooster tot specificatie herleidbaar blijft.
 
 ##### 6.5.1.1 Endpoints
 
@@ -1186,11 +1186,35 @@ Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke 
 
 <!-- pagina-einde -->
 
-### 6.6 Afleverabonnement-aanbieder
+### 6.6 Geroosterd-onderwijsaanbod-afnemer
 
-Het implementerende component stelt de mogelijkheid beschikbaar om vast te leggen waar en waarvoor een ander component meldingen wil ontvangen. Elk component dat meldingen doet kan deze dienst implementeren; aan de andere kant staat een component dat [afleverabonnement-afnemer](#67-afleverabonnement-afnemer) implementeert.
+Het implementerende component volgt het geroosterde aanbod en haalt het op om het aan student of docent te tonen, of om er zijn eigen planning op af te stemmen. Aan de andere kant staat een component dat [geroosterd-onderwijsaanbod-aanbieder](#65-geroosterd-onderwijsaanbod-aanbieder) implementeert.
 
 #### 6.6.1 Verplichtingen
+
+Een component dat deze dienst implementeert:
+
+- ontvangt de melding dat het rooster voor een periode bekend is.
+- haalt het rooster op via de referentie uit die melding.
+
+##### 6.6.1.1 Endpoints
+
+De endpoints die het component implementeert om deze dienst te leveren.
+
+Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke endpoints hem dragen ligt nog niet vast.
+
+#### 6.6.2 Gebruikt in
+
+- [Leergelegenheden roosteren](#59-leergelegenheden-roosteren)
+
+
+<!-- pagina-einde -->
+
+### 6.7 Afleverabonnement-aanbieder
+
+Het implementerende component stelt de mogelijkheid beschikbaar om vast te leggen waar en waarvoor een ander component meldingen wil ontvangen. Elk component dat meldingen doet kan deze dienst implementeren; aan de andere kant staat een component dat [afleverabonnement-afnemer](#68-afleverabonnement-afnemer) implementeert.
+
+#### 6.7.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1198,7 +1222,7 @@ Een component dat deze dienst implementeert:
 - maakt herregistratie idempotent op de combinatie van adres en soort: de vorige wordt overschreven, er ontstaat geen dubbele aflevering.
 - bevestigt met een identiteit waarmee de registratie later te wijzigen of in te trekken is.
 
-##### 6.6.1.1 Endpoints
+##### 6.7.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
@@ -1206,18 +1230,33 @@ De endpoints die het component implementeert om deze dienst te leveren.
 |---|---|---|---|---|---|
 | `/abonnementen` | POST | — | [subscription.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/subscription.json): `callbackUrl` en de soorten meldingen | Abonnement-id | 201, 400 |
 
-#### 6.6.2 Gebruikt in
+#### 6.7.2 Operaties
+
+Wat voor elke operatie geldt, staat in [Hoe een operatie beschreven staat](#61-hoe-een-operatie-beschreven-staat).
+
+##### 6.7.2.1 `POST /abonnementen`
+
+| | |
+|---|---|
+| Lading | [subscription.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/subscription.json): de `callbackUrl` en de `events`, de soorten meldingen waarop het abonnement slaat |
+| `201 Created` | het abonnement met zijn `id` |
+| `400 Bad Request` | een onbekende soort melding, of een `callbackUrl` die de aanbieder niet kan gebruiken |
+| Herhaling | een registratie met dezelfde `callbackUrl` en dezelfde soort overschrijft de vorige |
+
+De soorten meldingen zijn een gesloten lijst, de enum `events` in het schema. Een abonnement richt het kanaal in en zegt niets over de inhoud van een melding. Loopt de aflevering over een bus of een broker, dan vervalt deze operatie ([U5](#95-u5-bericht-versus-kanaal)).
+
+#### 6.7.3 Gebruikt in
 
 - [Afleverabonnement registreren](#510-afleverabonnement-registreren)
 
 
 <!-- pagina-einde -->
 
-### 6.7 Afleverabonnement-afnemer
+### 6.8 Afleverabonnement-afnemer
 
-Het implementerende component legt zijn afleveradres vast bij het component waarvan het meldingen wil ontvangen. Dat andere component implementeert [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder).
+Het implementerende component legt zijn afleveradres vast bij het component waarvan het meldingen wil ontvangen. Dat andere component implementeert [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder).
 
-#### 6.7.1 Verplichtingen
+#### 6.8.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1225,24 +1264,24 @@ Een component dat deze dienst implementeert:
 - verwerkt een herregistratie als vervanging van de vorige, niet als een extra.
 - houdt de bevestigde identiteit vast, zodat de registratie te wijzigen of in te trekken is.
 
-##### 6.7.1.1 Endpoints
+##### 6.8.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint: het component verstuurt alleen, met `POST /abonnementen` bij [afleverabonnement-aanbieder](#66-afleverabonnement-aanbieder). De meldingen zelf neemt het aan op de endpoints van de afnemerdienst waarop het abonnement slaat, zoals `specificatie-beschikbaar` bij [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md); de `callbackUrl` wijst naar zo'n endpoint.
+Geen eigen endpoint: het component verstuurt alleen, met `POST /abonnementen` bij [afleverabonnement-aanbieder](#67-afleverabonnement-aanbieder). De meldingen zelf neemt het aan op de endpoints van de afnemerdienst waarop het abonnement slaat, zoals `specificatie-beschikbaar` bij [onderwijsspecificatiestructuur-afnemer](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md); de `callbackUrl` wijst naar zo'n endpoint.
 
-#### 6.7.2 Gebruikt in
+#### 6.8.2 Gebruikt in
 
 - [Afleverabonnement registreren](#510-afleverabonnement-registreren)
 
 
 <!-- pagina-einde -->
 
-### 6.8 Verwerkingsuitkomst-aanbieder
+### 6.9 Verwerkingsuitkomst-aanbieder
 
-Het implementerende component maakt bekend wat zijn verwerking van een aangeleverde structuur heeft opgeleverd, met een referentie naar wat daarbij is aangemaakt. Aan de andere kant staat een component dat [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer) implementeert.
+Het implementerende component maakt bekend wat zijn verwerking van een aangeleverde structuur heeft opgeleverd, met een referentie naar wat daarbij is aangemaakt. Aan de andere kant staat een component dat [verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer) implementeert.
 
-#### 6.8.1 Verplichtingen
+#### 6.9.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1252,13 +1291,29 @@ Een component dat deze dienst implementeert:
 - draagt bij afkeuring of falen de reden, in een vorm die de afnemer kan verwerken.
 - behandelt afkeuring als geldige uitkomst: niet kunnen of niet willen verwerken is een antwoord, geen fout.
 
-##### 6.8.1.1 Endpoints
+##### 6.9.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](#69-verwerkingsuitkomst-afnemer).
+Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](#610-verwerkingsuitkomst-afnemer).
 
-#### 6.8.2 Gebruikt in
+#### 6.9.2 De uitkomsten
+
+| Status | Sluit de verwerking af | Wat de aanbieder meldt | Wat de afnemer daarop doet |
+|---|---|---|---|
+| `ontvangen` | nee | wat is aangeleverd of opgehaald, is aangenomen | wacht de uitkomst af |
+| `gestart` | nee | de verwerking loopt | wacht de uitkomst af |
+| `gelukt` | ja | de verwerking is geslaagd, met de verwijzing naar wat is aangemaakt | gebruikt de verwijzing, en haalt het aangemaakte op wanneer hij de inhoud nodig heeft |
+| `nietGelukt` | ja | de verwerking liep vast, met de reden of de verwijzing naar waar die te lezen is | leest de reden en biedt zo nodig opnieuw aan |
+| `afgekeurd` | ja | wat is aangeboden, is afgekeurd, met de reden | herstelt en biedt opnieuw aan; wat hij aanbood blijft beschikbaar |
+
+Welke verwijzing de uitkomst draagt, hangt af van de koppeling.
+
+*Geen in deze specificatie.*
+
+Draagt het schema een `eventId`, dan herkent de afnemer een herhaalde melding daaraan ([Hoe een operatie beschreven staat](#61-hoe-een-operatie-beschreven-staat)).
+
+#### 6.9.3 Gebruikt in
 
 - [Opleidingsaanbod herplannen](#54-opleidingsaanbod-herplannen)
 - [Late wijziging toetsen](#55-late-wijziging-toetsen)
@@ -1266,11 +1321,11 @@ Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint da
 
 <!-- pagina-einde -->
 
-### 6.9 Verwerkingsuitkomst-afnemer
+### 6.10 Verwerkingsuitkomst-afnemer
 
-Het implementerende component neemt de uitkomst van een verwerking af en stelt zijn eigen beeld daarop bij. Aan de andere kant staat een component dat [verwerkingsuitkomst-aanbieder](#68-verwerkingsuitkomst-aanbieder) implementeert.
+Het implementerende component neemt de uitkomst van een verwerking af en stelt zijn eigen beeld daarop bij. Aan de andere kant staat een component dat [verwerkingsuitkomst-aanbieder](#69-verwerkingsuitkomst-aanbieder) implementeert.
 
-#### 6.9.1 Verplichtingen
+#### 6.10.1 Verplichtingen
 
 Een component dat deze dienst implementeert:
 
@@ -1279,7 +1334,7 @@ Een component dat deze dienst implementeert:
 - behandelt afkeuring als geldige uitkomst en niet als fout van het kanaal.
 - haalt het aangemaakte op via de meegeleverde referentie wanneer hij het wil inzien.
 
-##### 6.9.1.1 Endpoints
+##### 6.10.1.1 Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
@@ -1289,7 +1344,9 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Bij [Specificatie ter vaststelling aanbieden](../onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) draagt de uitkomst daarnaast het leverings-id en de bevindingen, in de vorm van [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json). Een uitkomst met een specificatieverwijzing valideert ook tegen processing-status.json.
 
-#### 6.9.2 Gebruikt in
+Wat elke status betekent en welke lading de uitkomst per koppeling draagt, staat bij [verwerkingsuitkomst-aanbieder](#692-de-uitkomsten).
+
+#### 6.10.2 Gebruikt in
 
 - [Opleidingsaanbod herplannen](#54-opleidingsaanbod-herplannen)
 - [Late wijziging toetsen](#55-late-wijziging-toetsen)

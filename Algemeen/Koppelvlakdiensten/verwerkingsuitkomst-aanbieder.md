@@ -18,6 +18,26 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](verwerkingsuitkomst-afnemer.md).
 
+## De uitkomsten
+
+| Status | Sluit de verwerking af | Wat de aanbieder meldt | Wat de afnemer daarop doet |
+|---|---|---|---|
+| `ontvangen` | nee | wat is aangeleverd of opgehaald, is aangenomen | wacht de uitkomst af |
+| `gestart` | nee | de verwerking loopt | wacht de uitkomst af |
+| `gelukt` | ja | de verwerking is geslaagd, met de verwijzing naar wat is aangemaakt | gebruikt de verwijzing, en haalt het aangemaakte op wanneer hij de inhoud nodig heeft |
+| `nietGelukt` | ja | de verwerking liep vast, met de reden of de verwijzing naar waar die te lezen is | leest de reden en biedt zo nodig opnieuw aan |
+| `afgekeurd` | ja | wat is aangeboden, is afgekeurd, met de reden | herstelt en biedt opnieuw aan; wat hij aanbood blijft beschikbaar |
+
+Welke verwijzing de uitkomst draagt, hangt af van de koppeling.
+
+| Koppeling | Lading | Wat de uitkomst draagt |
+|---|---|---|
+| [Specificatie ter vaststelling aanbieden](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) | [intake-outcome.json](../../Informatie-en-gegevensmodellen/schemas/intake-outcome.json) | het `leveringId`; bij `gelukt` de toegekende identiteit en versie, bij `afgekeurd` en `nietGelukt` de bevindingen. Zie [de toestanden van een levering](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatie-inname-aanbieder.md#de-toestanden-van-een-levering) |
+| [Opleidingsaanbod aanmaken](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md) | [processing-status.json](../../Informatie-en-gegevensmodellen/schemas/processing-status.json) | de verwijzing naar de specificatie; bij `gelukt` en `nietGelukt` het `opleidingsaanbodId`. De knelpunten staan niet in de melding maar per laag in het aanbod, dat de afnemer ophaalt bij [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) |
+| [Leeromgeving inrichten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/leeromgeving-inrichten.md) | [arrangement-status.json](../../Informatie-en-gegevensmodellen/schemas/arrangement-status.json) | de verwijzing naar de specificatie; in plaats van `gelukt` en `nietGelukt` de statussen `ingericht`, met de verwijzing naar de inrichting, en `nietIngericht`, met de reden in leesbare tekst |
+
+Draagt het schema een `eventId`, dan herkent de afnemer een herhaalde melding daaraan ([Hoe een operatie beschreven staat](README.md#hoe-een-operatie-beschreven-staat)).
+
 ## Gebruikt in
 
 - [Specificatie ter vaststelling aanbieden](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md)
