@@ -976,7 +976,7 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 | Afnemer | [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (SVS) |
 | Richting | Eén richting, van onderwijscatalogus naar studentinformatiesysteem (SVS): de onderwijscatalogus is de bron van de resultaatstructuur; het studentinformatiesysteem neemt haar alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-resultaatstructuur-ophalen` |
 
@@ -1024,7 +1024,7 @@ Het studentinformatiesysteem richt met een gepubliceerde specificatie en resulta
 | Afnemer | [Onderwijscatalogus](#47-onderwijscatalogus-oc) |
 | Richting | Eén richting, van studentinformatiesysteem (SVS) naar onderwijscatalogus: alleen de uitkomst van de inrichting gaat over deze koppeling. De specificatie en de resultaatstructuur waarop zij volgt, komen binnen via [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen) en [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen). |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](#510-onderwijsspecificatie-ophalen), [Resultaatstructuur ophalen](#58-resultaatstructuur-ophalen), [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-nominaal-template-inrichten` |
 
@@ -1064,7 +1064,7 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Studentinformatiesysteem](#42-studentinformatiesysteem-sis) (SVS), [Leermanagementsysteem](#46-leermanagementsysteem-lms), [Studentkeuzesysteem](#43-studentkeuzesysteem-sks) |
 | Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van de vastgestelde specificatie. Wat een afnemer ermee deed, meldt hij via een eigen koppeling, zoals [Opleidingsaanbod aanmaken](../onderwijsaanbod/Koppelingen/opleidingsaanbod-aanmaken.md). |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Afleverabonnement registreren](#511-afleverabonnement-registreren), [Reconciliatie](#512-reconciliatie) |
 | OEAPI-profiel | `okx-onderwijsspecificatie-ophalen` |
 
@@ -1120,7 +1120,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 | Afnemer | Het component dat de meldingen ontvangt |
 | Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-afleverabonnement-registreren` |
 
@@ -1157,7 +1157,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 | Afnemer | Het component dat de melding miste |
 | Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-reconciliatie` |
 
@@ -1919,7 +1919,7 @@ Herkomst: de [OKx-architectuurprincipes](../../Referentiemateriaal/principes/pri
 
 ### 9.1 U1. Bouwblokken liggen vast, de keuze van koppelingen is vrij
 
-De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze.
+De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze. Vast liggen de bouwblokken vanaf versie `1.0.0` van hun pakket; daaronder is een pakket alfa en kan een bouwblok nog wijzigen ([release management, §3](../../Algemeen/release-management/Release-management-algemeen.md#3-versienummering)).
 
 De **keuze van koppelingen** is vrij. Een partij implementeert de koppelingen die zij nodig heeft; OKx verplicht niemand tot een koppeling en legt niet op wie met wie koppelt. Binnen een koppeling is niets vrij: wie haar implementeert, implementeert in zijn rol elke berichtstroom ervan. Voor twee partijen die dezelfde koppeling implementeren, staat daarmee vast welke stromen er tussen hen lopen.
 

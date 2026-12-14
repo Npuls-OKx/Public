@@ -8,7 +8,7 @@ Een specificatiewijziging na een afgeronde planning komt alleen in de planning t
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de uitkomst van de toets gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-late-wijziging-toetsen` |
 

@@ -906,7 +906,7 @@ Een afnemer haalt de vastgestelde structuur van een gepubliceerde onderwijsspeci
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Studentinformatiesysteem](#45-studentinformatiesysteem-sis) (SVS), [Leermanagementsysteem](#46-leermanagementsysteem-lms), [Studentkeuzesysteem](../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md) |
 | Richting | Eén richting, van onderwijscatalogus naar de afnemers: de onderwijscatalogus is de bron van de vastgestelde specificatie. Wat een afnemer ermee deed, meldt hij via een eigen koppeling, zoals [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken). |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-onderwijsspecificatie-ophalen` |
 
@@ -962,7 +962,7 @@ Een afnemer werkt zijn afgeleide status bij wanneer een specificatie van status 
 | Afnemer | [Planningssysteem](#44-planningssysteem-p), [Leermanagementsysteem](#46-leermanagementsysteem-lms) |
 | Richting | Eén richting, van onderwijscatalogus naar de afnemers: de melding draagt de nieuwe status zelf; de afnemer werkt er alleen zijn afgeleide status mee bij. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-specificatiestatus-volgen` |
 
@@ -1001,7 +1001,7 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de planuitkomst en de referentie naar het aanbod gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-opleidingsaanbod-aanmaken` |
 
@@ -1121,7 +1121,7 @@ Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specific
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Richting | Eén richting, van leermanagementsysteem naar onderwijscatalogus: alleen de uitkomst van de inrichting en de leermiddelkoppeling gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-leeromgeving-inrichten` |
 
@@ -1163,7 +1163,7 @@ Het leermanagementsysteem laat een bestaande inrichting volgen op een nieuwe spe
 | Afnemer | [Onderwijscatalogus](#43-onderwijscatalogus-oc) |
 | Richting | Eén richting, van leermanagementsysteem naar onderwijscatalogus: alleen de uitkomst van het bijwerken gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen). |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](#55-onderwijsspecificatie-ophalen), [Afleverabonnement registreren](#512-afleverabonnement-registreren), [Reconciliatie](#513-reconciliatie) |
 | OEAPI-profiel | `okx-leeromgeving-bijwerken` |
 
@@ -1202,7 +1202,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 | Afnemer | Het component dat de meldingen ontvangt |
 | Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-afleverabonnement-registreren` |
 
@@ -1239,7 +1239,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 | Afnemer | Het component dat de melding miste |
 | Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-reconciliatie` |
 
@@ -2311,7 +2311,7 @@ Herkomst: de [OKx-architectuurprincipes](../../Referentiemateriaal/principes/pri
 
 ### 9.1 U1. Bouwblokken liggen vast, de keuze van koppelingen is vrij
 
-De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze.
+De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze. Vast liggen de bouwblokken vanaf versie `1.0.0` van hun pakket; daaronder is een pakket alfa en kan een bouwblok nog wijzigen ([release management, §3](../../Algemeen/release-management/Release-management-algemeen.md#3-versienummering)).
 
 De **keuze van koppelingen** is vrij. Een partij implementeert de koppelingen die zij nodig heeft; OKx verplicht niemand tot een koppeling en legt niet op wie met wie koppelt. Binnen een koppeling is niets vrij: wie haar implementeert, implementeert in zijn rol elke berichtstroom ervan. Voor twee partijen die dezelfde koppeling implementeren, staat daarmee vast welke stromen er tussen hen lopen.
 

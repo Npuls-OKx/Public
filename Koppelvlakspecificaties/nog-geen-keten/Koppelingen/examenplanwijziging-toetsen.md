@@ -8,7 +8,7 @@ Een examenplanwijziging raakt lopende verbintenissen alleen als het studentinfor
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Richting | Eén richting, van studentinformatiesysteem (SVS) naar onderwijscatalogus: alleen de uitkomst van de toets gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Resultaatstructuur ophalen](../../student-instroom/Koppelingen/resultaatstructuur-ophalen.md). |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Resultaatstructuur ophalen](../../student-instroom/Koppelingen/resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-examenplanwijziging-toetsen` |
 

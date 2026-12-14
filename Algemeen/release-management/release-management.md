@@ -64,7 +64,7 @@ Elke koppeling draagt een versie in de vorm `MAJOR.MINOR`, gelijk aan de `profil
 | **MAJOR** | Wat de koppeling vraagt van wie haar implementeert, verandert: een stroom komt erbij of valt af, een stroom verloopt anders, of een endpoint of payload van een stroom breekt |
 | **MINOR** | De koppeling wijzigt zonder iets nieuws te vragen van wie haar implementeert: een verduidelijking, een endpoint dat er een modelversie bij draagt ([§4.6](#46-verhouding-tot-de-informatie--en-gegevensmodellen)), of een extra OEAPI-basisversie |
 
-Een gepubliceerde versie van een koppeling wijzigt niet; een nieuwe major komt naast de vorige te staan ([§4.3](#43-toevoegen-is-de-hoofdregel)). Een tekstcorrectie zonder betekenisverschil laat de versie ongemoeid. Een koppeling krijgt haar eerste versie, `1.0`, zodra elke stroom ervan endpoints heeft; tot die tijd is zij niet te implementeren.
+Een gepubliceerde versie van een koppeling wijzigt niet; een nieuwe major komt naast de vorige te staan ([§4.3](#43-toevoegen-is-de-hoofdregel)). Een tekstcorrectie zonder betekenisverschil laat de versie ongemoeid. Een koppeling krijgt haar eerste versie, `0.1`, zodra elke stroom ervan endpoints heeft; tot die tijd is zij niet te implementeren. Zolang haar pakket onder `1.0.0` staat, blijft haar versie onder `1.0` en kan zij nog brekend wijzigen ([algemene regels, §3](Release-management-algemeen.md#3-versienummering)).
 
 **Vereiste koppelingen.** Een koppeling die een andere vereist, vereist die op een reeks majors, zoals een endpoint een reeks modelversies draagt. Krijgt de vereiste koppeling een nieuwe major die de afhankelijke koppeling ook aankan, dan krijgt de afhankelijke koppeling een minor waarin zij beide accepteert. Kan zij dat niet, dan krijgt ook zij een nieuwe major.
 

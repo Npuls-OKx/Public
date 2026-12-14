@@ -8,7 +8,7 @@ Het studentinformatiesysteem richt met een gepubliceerde specificatie en resulta
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Richting | Eén richting, van studentinformatiesysteem (SVS) naar onderwijscatalogus: alleen de uitkomst van de inrichting gaat over deze koppeling. De specificatie en de resultaatstructuur waarop zij volgt, komen binnen via [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) en [Resultaatstructuur ophalen](resultaatstructuur-ophalen.md). |
 | Afgeleid van | Geen: het studentvolgsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](../../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Resultaatstructuur ophalen](resultaatstructuur-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-nominaal-template-inrichten` |
 

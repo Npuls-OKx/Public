@@ -8,7 +8,7 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 | Afnemer | [Studentinformatiesysteem](../../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) (SVS) |
 | Richting | Eén richting, van onderwijscatalogus naar studentinformatiesysteem (SVS): de onderwijscatalogus is de bron van de resultaatstructuur; het studentinformatiesysteem neemt haar alleen over. |
 | Afgeleid van | *Onderwijsspecificatie uitwerking*, applicatiedienst van de onderwijscatalogus |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-resultaatstructuur-ophalen` |
 

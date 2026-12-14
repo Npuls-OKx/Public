@@ -8,7 +8,7 @@ Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specific
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Richting | Eén richting, van leermanagementsysteem naar onderwijscatalogus: alleen de uitkomst van de inrichting en de leermiddelkoppeling gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md). |
 | Afgeleid van | Geen: het leermanagementsysteem heeft op de hoofdplaat nog geen applicatiedienst |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-leeromgeving-inrichten` |
 

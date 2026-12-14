@@ -8,7 +8,7 @@ Het planningssysteem maakt van een gepubliceerde opleidingsprogramma- of onderwi
 | Afnemer | [Onderwijscatalogus](../../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md) |
 | Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de planuitkomst en de referentie naar het aanbod gaan over deze koppeling. De specificatie waarop zij volgen, komt binnen via [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](../../../Algemeen/Koppelingen/afleverabonnement-registreren.md), [Reconciliatie](../../../Algemeen/Koppelingen/reconciliatie.md) |
 | OEAPI-profiel | `okx-opleidingsaanbod-aanmaken` |
 

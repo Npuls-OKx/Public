@@ -815,7 +815,7 @@ Het planningssysteem laat lopend opleidingsaanbod volgen op een nieuwe specifica
 | Afnemer | [Onderwijscatalogus](#46-onderwijscatalogus-oc) |
 | Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de herplanuitkomst gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](#510-afleverabonnement-registreren), [Reconciliatie](#511-reconciliatie) |
 | OEAPI-profiel | `okx-opleidingsaanbod-herplannen` |
 
@@ -848,7 +848,7 @@ Een specificatiewijziging na een afgeronde planning komt alleen in de planning t
 | Afnemer | [Onderwijscatalogus](#46-onderwijscatalogus-oc) |
 | Richting | Eén richting, van planningssysteem naar onderwijscatalogus: alleen de uitkomst van de toets gaat over deze koppeling. De wijziging waarop zij antwoordt, komt binnen via [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md). |
 | Afgeleid van | *(Meer)jaar capaciteitsplanning*, applicatiedienst van het planningssysteem |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | [Onderwijsspecificatie ophalen](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md), [Afleverabonnement registreren](#510-afleverabonnement-registreren), [Reconciliatie](#511-reconciliatie) |
 | OEAPI-profiel | `okx-late-wijziging-toetsen` |
 
@@ -1003,7 +1003,7 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 | Afnemer | Het component dat de meldingen ontvangt |
 | Richting | Eén richting, van afnemer naar aanbieder: de afnemer levert zijn callback-adres en de gewenste meldingen aan; het antwoord bevestigt alleen die registratie. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-afleverabonnement-registreren` |
 
@@ -1040,7 +1040,7 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 | Afnemer | Het component dat de melding miste |
 | Richting | Eén richting, van aanbieder naar afnemer: de afnemer vraagt op wat hij miste; de opvraag zelf draagt geen gegevens. |
 | Afgeleid van | Geen: elke koppeling met meldingen steunt erop |
-| Versie | `1.0` |
+| Versie | `0.1` |
 | Vereist | — |
 | OEAPI-profiel | `okx-reconciliatie` |
 
@@ -1599,7 +1599,7 @@ Herkomst: de [OKx-architectuurprincipes](../../Referentiemateriaal/principes/pri
 
 ### 9.1 U1. Bouwblokken liggen vast, de keuze van koppelingen is vrij
 
-De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze.
+De **bouwblokken** zijn normatief: de koppelvlakdiensten met hun endpoints en payloads, en de interactiepatronen. Wie een bouwblok implementeert, implementeert het zoals het beschreven staat. Daardoor sluiten twee partijen die dezelfde berichtstroom implementeren op elkaar aan zonder aanvullende afspraak. Hoe een partij een bouwblok intern realiseert, blijft haar eigen keuze. Vast liggen de bouwblokken vanaf versie `1.0.0` van hun pakket; daaronder is een pakket alfa en kan een bouwblok nog wijzigen ([release management, §3](../../Algemeen/release-management/Release-management-algemeen.md#3-versienummering)).
 
 De **keuze van koppelingen** is vrij. Een partij implementeert de koppelingen die zij nodig heeft; OKx verplicht niemand tot een koppeling en legt niet op wie met wie koppelt. Binnen een koppeling is niets vrij: wie haar implementeert, implementeert in zijn rol elke berichtstroom ervan. Voor twee partijen die dezelfde koppeling implementeren, staat daarmee vast welke stromen er tussen hen lopen.
 

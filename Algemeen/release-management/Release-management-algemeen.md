@@ -37,6 +37,7 @@ Elk OKx-artifact gebruikt **Semantic Versioning** (SemVer): een release-label he
 - **MINOR: nieuwe, niet-breaking functionaliteit.** Nieuw concept, nieuw optioneel veld, nieuwe enum-waarde, nieuw scenario, nieuw optioneel koppelvlak, zonder bestaande afnemers te breken.
 - **PATCH: correctie zonder semantische wijziging.** Tekstcorrecties, verduidelijkingen, voorbeeldfixes en bugfixes die het contract en de betekenis niet veranderen.
 - **Eén release, één bumptype.** De zwaarste wijziging in een release bepaalt de bump (één breaking change maakt de hele release major).
+- **Onder `1.0.0` is een pakket alfa.** Zolang de MAJOR `0` is, kan de inhoud in elke release wijzigen, ook brekend, zonder dat de MAJOR ophoogt. De regels over ophogen en compatibiliteit gelden vanaf `1.0.0`.
 ---
 
 ## 4. Compatibiliteit tussen afhankelijke artifacts
