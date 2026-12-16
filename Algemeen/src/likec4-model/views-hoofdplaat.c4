@@ -373,14 +373,15 @@ views {
     include legenda.koppeling -> legenda.*
   }
 
-  view hp_planninggroepen_ontsluiten {
-    title 'Hoofdplaat / Planninggroepen ontsluiten'
-    description 'Waar de koppeling Planninggroepen ontsluiten op de hoofdplaat ligt, en van welke applicatiedienst zij is afgeleid.'
+  view hp_aanmelding_aanleveren {
+    title 'Hoofdplaat / Aanmelding aanleveren'
+    description 'Waar de koppeling Aanmelding aanleveren op de hoofdplaat ligt, en van welke applicatiedienst zij is afgeleid.'
 
     autoLayout TopBottom 50 50
 
     include instelling, instelling.co, instelling.oc, instelling.p, instelling.rooster, instelling.sks, instelling.sis, instelling.lms
     include instelling.co.ad_nominale_route_meerjaar, instelling.oc.ad_onderwijsspecificatie_uitwerking, instelling.p.ad_capaciteitsplanning, instelling.p.ad_jaarplanning, instelling.p.ad_nominale_route_schooljaar, instelling.p.ad_periode_planning, instelling.sis.ad_inschrijving, instelling.sks.ad_keuze_opleidingseenheid, instelling.sks.ad_keuze_leergelegenheid, instelling.sks.ad_keuze_lesgelegenheid, instelling.sks.ad_accorderen, instelling.sks.ad_keuze_aanvraag_beheer, instelling.sks.ad_verwerken_definitieve_keuzes
+    include extern, extern.cambo
     include legenda, legenda.*
     include instelling.rooster with {
       description ''
@@ -388,16 +389,17 @@ views {
     include instelling.lms with {
       description ''
     }
-    include spec.koppelingen.k_planninggroepen_ontsluiten with {
+    include spec.koppelingen.k_aanmelding_aanleveren with {
       color markering
       description ''
     }
-    include instelling.p.ad_periode_planning with {
+    include instelling.sis.ad_inschrijving with {
       color markering
     }
     exclude spec
     exclude * -> *
-    include spec.koppelingen.k_planninggroepen_ontsluiten -> instelling.** where tag is #hoofdplaat
+    include spec.koppelingen.k_aanmelding_aanleveren -> instelling.** where tag is #hoofdplaat
+    include spec.koppelingen.k_aanmelding_aanleveren -> extern.** where tag is #hoofdplaat
     include legenda.koppeling -> legenda.*
   }
 

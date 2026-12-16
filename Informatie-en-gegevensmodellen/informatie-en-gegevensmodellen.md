@@ -76,97 +76,134 @@ De [koppelvlakspecificatie](../Algemeen/inleiding.md) beschrijft welke koppeling
   - [4.7 Regels bij de schema's](#47-regels-bij-de-schemas)
 - [5 Technisch gegevensmodel](#5-technisch-gegevensmodel)
   - [5.1 address.json](#51-addressjson)
-  - [5.2 arrangement-status.json](#52-arrangement-statusjson)
-  - [5.3 bottleneck.json](#53-bottleneckjson)
-  - [5.4 code.json](#54-codejson)
-  - [5.5 education-design.json](#55-education-designjson)
-  - [5.6 education-offering-delta.json](#56-education-offering-deltajson)
-  - [5.7 education-offering.json](#57-education-offeringjson)
-  - [5.8 education-specification-delta.json](#58-education-specification-deltajson)
-  - [5.9 education-specification.json](#59-education-specificationjson)
-  - [5.10 expertise-profile.json](#510-expertise-profilejson)
-  - [5.11 geolocation.json](#511-geolocationjson)
-  - [5.12 group.json](#512-groupjson)
-  - [5.13 intake-finding.json](#513-intake-findingjson)
-  - [5.14 intake-outcome.json](#514-intake-outcomejson)
-  - [5.15 intake-rejection.json](#515-intake-rejectionjson)
-  - [5.16 learning-outcome-designation.json](#516-learning-outcome-designationjson)
-  - [5.17 learning-outcome.json](#517-learning-outcomejson)
-  - [5.18 learning-resource-group.json](#518-learning-resource-groupjson)
-  - [5.19 location.json](#519-locationjson)
-  - [5.20 manifest-item.json](#520-manifest-itemjson)
-  - [5.21 offering-open-for-application.json](#521-offering-open-for-applicationjson)
-  - [5.22 offering-processing-status.json](#522-offering-processing-statusjson)
-  - [5.23 offering-reference.json](#523-offering-referencejson)
-  - [5.24 offering-request.json](#524-offering-requestjson)
-  - [5.25 offering-status-changed.json](#525-offering-status-changedjson)
-  - [5.26 organisation-unit.json](#526-organisation-unitjson)
-  - [5.27 period.json](#527-periodjson)
-  - [5.28 processing-status.json](#528-processing-statusjson)
-  - [5.29 result-model.json](#529-result-modeljson)
-  - [5.30 result-structure.json](#530-result-structurejson)
-  - [5.31 room-type.json](#531-room-typejson)
-  - [5.32 rule-set.json](#532-rule-setjson)
-  - [5.33 source.json](#533-sourcejson)
-  - [5.34 specification-changed.json](#534-specification-changedjson)
-  - [5.35 specification-reference.json](#535-specification-referencejson)
-  - [5.36 specification-status-changed.json](#536-specification-status-changedjson)
-  - [5.37 student-choice-rule.json](#537-student-choice-rulejson)
-  - [5.38 subscription.json](#538-subscriptionjson)
-  - [5.39 volume.json](#539-volumejson)
-  - [5.40 Voorbeeldpayloads](#540-voorbeeldpayloads)
-    - [5.40.1 Voorbeeld onderwijsspecificatie](#5401-voorbeeld-onderwijsspecificatie)
-    - [5.40.2 Voorbeeld onderwijsaanbod](#5402-voorbeeld-onderwijsaanbod)
-    - [5.40.3 Voorbeeld resultaatstructuur en examenplan](#5403-voorbeeld-resultaatstructuur-en-examenplan)
-    - [5.40.4 Voorbeeld innameuitkomst](#5404-voorbeeld-innameuitkomst)
-    - [5.40.5 Voorbeeld innameafkeuring](#5405-voorbeeld-innameafkeuring)
-    - [5.40.6 Voorbeeld onderwijsontwerp](#5406-voorbeeld-onderwijsontwerp)
-    - [5.40.7 Voorbeeld verzoek tot aanbod](#5407-voorbeeld-verzoek-tot-aanbod)
-    - [5.40.8 Voorbeeld aanmeldbaar aanbod](#5408-voorbeeld-aanmeldbaar-aanbod)
-    - [5.40.9 Voorbeeld aanbod-status-gewijzigd](#5409-voorbeeld-aanbod-status-gewijzigd)
-    - [5.40.10 Voorbeeld onderwijsaanbod-delta](#54010-voorbeeld-onderwijsaanbod-delta)
-    - [5.40.11 Voorbeeld inrichtingsstatus](#54011-voorbeeld-inrichtingsstatus)
-    - [5.40.12 Voorbeeld verwerkingsstatus van aanbod](#54012-voorbeeld-verwerkingsstatus-van-aanbod)
-  - [5.41 Mapping veldnamen](#541-mapping-veldnamen)
-    - [5.41.1 Aanbod-referentie — Offering reference](#5411-aanbod-referentie--offering-reference)
-    - [5.41.2 Aanbod-status-gewijzigd — Offering status changed](#5412-aanbod-status-gewijzigd--offering-status-changed)
-    - [5.41.3 Aanmeldbaar aanbod voor centraal aanmelden — Offering open for application](#5413-aanmeldbaar-aanbod-voor-centraal-aanmelden--offering-open-for-application)
-    - [5.41.4 Abonnement — Subscription](#5414-abonnement--subscription)
-    - [5.41.5 Adres — Address](#5415-adres--address)
-    - [5.41.6 Bron — Source](#5416-bron--source)
-    - [5.41.7 Code — Code](#5417-code--code)
-    - [5.41.8 Expertise- of functieprofiel — Expertise profile](#5418-expertise--of-functieprofiel--expertise-profile)
-    - [5.41.9 Geolocatie — Geolocation](#5419-geolocatie--geolocation)
-    - [5.41.10 Groep — Group](#54110-groep--group)
-    - [5.41.11 Innameafkeuring — Intake rejection](#54111-innameafkeuring--intake-rejection)
-    - [5.41.12 Innamebevinding — Intake finding](#54112-innamebevinding--intake-finding)
-    - [5.41.13 Innameuitkomst — Intake outcome](#54113-innameuitkomst--intake-outcome)
-    - [5.41.14 Inrichtingsstatus — Arrangement status](#54114-inrichtingsstatus--arrangement-status)
-    - [5.41.15 Knelpunt — Bottleneck](#54115-knelpunt--bottleneck)
-    - [5.41.16 Leermiddelgroep — Learning resource group](#54116-leermiddelgroep--learning-resource-group)
-    - [5.41.17 Leeruitkomst-aanduiding — Learning outcome designation](#54117-leeruitkomst-aanduiding--learning-outcome-designation)
-    - [5.41.18 Leeruitkomst — Learning outcome](#54118-leeruitkomst--learning-outcome)
-    - [5.41.19 Locatie — Location](#54119-locatie--location)
-    - [5.41.20 Manifest-item — Manifest item](#54120-manifest-item--manifest-item)
-    - [5.41.21 Omvang — Volume](#54121-omvang--volume)
-    - [5.41.22 Onderwijsaanbod — Education offering](#54122-onderwijsaanbod--education-offering)
-    - [5.41.23 Onderwijsaanbod-delta — Education offering delta](#54123-onderwijsaanbod-delta--education-offering-delta)
-    - [5.41.24 Onderwijslocatie type — Room type](#54124-onderwijslocatie-type--room-type)
-    - [5.41.25 Onderwijsontwerp — Education design](#54125-onderwijsontwerp--education-design)
-    - [5.41.26 Onderwijsspecificatie-delta — Education specification delta](#54126-onderwijsspecificatie-delta--education-specification-delta)
-    - [5.41.27 Onderwijsspecificatie — Education specification](#54127-onderwijsspecificatie--education-specification)
-    - [5.41.28 OrganisatieEenheid — Organisation unit](#54128-organisatieeenheid--organisation-unit)
-    - [5.41.29 Periode — Period](#54129-periode--period)
-    - [5.41.30 Regelset — Rule set](#54130-regelset--rule-set)
-    - [5.41.31 Resultaatmodel — Result model](#54131-resultaatmodel--result-model)
-    - [5.41.32 Resultaatstructuur en examenplan — Result structure and exam plan](#54132-resultaatstructuur-en-examenplan--result-structure-and-exam-plan)
-    - [5.41.33 Specificatie-gewijzigd — Specification changed](#54133-specificatie-gewijzigd--specification-changed)
-    - [5.41.34 Specificatie-referentie — Specification reference](#54134-specificatie-referentie--specification-reference)
-    - [5.41.35 Specificatie-status-gewijzigd — Specification status changed](#54135-specificatie-status-gewijzigd--specification-status-changed)
-    - [5.41.36 Student keuze regel — Student choice rule](#54136-student-keuze-regel--student-choice-rule)
-    - [5.41.37 Verwerkingsstatus — Processing status](#54137-verwerkingsstatus--processing-status)
-    - [5.41.38 Verwerkingsstatus van aanbod — Offering processing status](#54138-verwerkingsstatus-van-aanbod--offering-processing-status)
-    - [5.41.39 Verzoek tot aanbod — Offering request](#54139-verzoek-tot-aanbod--offering-request)
+  - [5.2 application.json](#52-applicationjson)
+  - [5.3 arrangement-status.json](#53-arrangement-statusjson)
+  - [5.4 assessment-scale.json](#54-assessment-scalejson)
+  - [5.5 bottleneck.json](#55-bottleneckjson)
+  - [5.6 code.json](#56-codejson)
+  - [5.7 education-design.json](#57-education-designjson)
+  - [5.8 education-offering-delta.json](#58-education-offering-deltajson)
+  - [5.9 education-offering.json](#59-education-offeringjson)
+  - [5.10 education-specification-delta.json](#510-education-specification-deltajson)
+  - [5.11 education-specification.json](#511-education-specificationjson)
+  - [5.12 expertise-profile.json](#512-expertise-profilejson)
+  - [5.13 geolocation.json](#513-geolocationjson)
+  - [5.14 group.json](#514-groupjson)
+  - [5.15 intake-finding.json](#515-intake-findingjson)
+  - [5.16 intake-outcome.json](#516-intake-outcomejson)
+  - [5.17 intake-rejection.json](#517-intake-rejectionjson)
+  - [5.18 learning-outcome-designation.json](#518-learning-outcome-designationjson)
+  - [5.19 learning-outcome.json](#519-learning-outcomejson)
+  - [5.20 learning-resource-group.json](#520-learning-resource-groupjson)
+  - [5.21 location.json](#521-locationjson)
+  - [5.22 manifest-item.json](#522-manifest-itemjson)
+  - [5.23 offering-association-changed.json](#523-offering-association-changedjson)
+  - [5.24 offering-association.json](#524-offering-associationjson)
+  - [5.25 offering-open-for-application.json](#525-offering-open-for-applicationjson)
+  - [5.26 offering-processing-status.json](#526-offering-processing-statusjson)
+  - [5.27 offering-reference.json](#527-offering-referencejson)
+  - [5.28 offering-request.json](#528-offering-requestjson)
+  - [5.29 offering-status-changed.json](#529-offering-status-changedjson)
+  - [5.30 organisation-unit.json](#530-organisation-unitjson)
+  - [5.31 period.json](#531-periodjson)
+  - [5.32 placement-group-changed.json](#532-placement-group-changedjson)
+  - [5.33 placement-group-collection.json](#533-placement-group-collectionjson)
+  - [5.34 placement-group.json](#534-placement-groupjson)
+  - [5.35 processing-status.json](#535-processing-statusjson)
+  - [5.36 result-model.json](#536-result-modeljson)
+  - [5.37 result-structure.json](#537-result-structurejson)
+  - [5.38 room-type.json](#538-room-typejson)
+  - [5.39 rule-set.json](#539-rule-setjson)
+  - [5.40 schedule-notification.json](#540-schedule-notificationjson)
+  - [5.41 scheduled-enrolment.json](#541-scheduled-enrolmentjson)
+  - [5.42 scheduled-offering.json](#542-scheduled-offeringjson)
+  - [5.43 scheduling-request.json](#543-scheduling-requestjson)
+  - [5.44 scheduling-result.json](#544-scheduling-resultjson)
+  - [5.45 source.json](#545-sourcejson)
+  - [5.46 specification-changed.json](#546-specification-changedjson)
+  - [5.47 specification-reference.json](#547-specification-referencejson)
+  - [5.48 specification-status-changed.json](#548-specification-status-changedjson)
+  - [5.49 student-choice-rule.json](#549-student-choice-rulejson)
+  - [5.50 subscription.json](#550-subscriptionjson)
+  - [5.51 timetable.json](#551-timetablejson)
+  - [5.52 volume.json](#552-volumejson)
+  - [5.53 Voorbeeldpayloads](#553-voorbeeldpayloads)
+    - [5.53.1 Voorbeeld onderwijsspecificatie](#5531-voorbeeld-onderwijsspecificatie)
+    - [5.53.2 Voorbeeld onderwijsaanbod](#5532-voorbeeld-onderwijsaanbod)
+    - [5.53.3 Voorbeeld resultaatstructuur en examenplan](#5533-voorbeeld-resultaatstructuur-en-examenplan)
+    - [5.53.4 Voorbeeld innameuitkomst](#5534-voorbeeld-innameuitkomst)
+    - [5.53.5 Voorbeeld innameafkeuring](#5535-voorbeeld-innameafkeuring)
+    - [5.53.6 Voorbeeld onderwijsontwerp](#5536-voorbeeld-onderwijsontwerp)
+    - [5.53.7 Voorbeeld verzoek tot aanbod](#5537-voorbeeld-verzoek-tot-aanbod)
+    - [5.53.8 Voorbeeld aanmeldbaar aanbod](#5538-voorbeeld-aanmeldbaar-aanbod)
+    - [5.53.9 Voorbeeld aanbod-status-gewijzigd](#5539-voorbeeld-aanbod-status-gewijzigd)
+    - [5.53.10 Voorbeeld onderwijsaanbod-delta](#55310-voorbeeld-onderwijsaanbod-delta)
+    - [5.53.11 Voorbeeld inrichtingsstatus](#55311-voorbeeld-inrichtingsstatus)
+    - [5.53.12 Voorbeeld verwerkingsstatus van aanbod](#55312-voorbeeld-verwerkingsstatus-van-aanbod)
+    - [5.53.13 Voorbeeld aanmelding](#55313-voorbeeld-aanmelding)
+    - [5.53.14 Voorbeeld verbintenissen](#55314-voorbeeld-verbintenissen)
+    - [5.53.15 Voorbeeld verbintenistoestand-gewijzigd](#55315-voorbeeld-verbintenistoestand-gewijzigd)
+    - [5.53.16 Voorbeeld plaatsingsgroepen](#55316-voorbeeld-plaatsingsgroepen)
+    - [5.53.17 Voorbeeld plaatsingsgroep-gewijzigd](#55317-voorbeeld-plaatsingsgroep-gewijzigd)
+    - [5.53.18 Voorbeeld roosteropdracht](#55318-voorbeeld-roosteropdracht)
+    - [5.53.19 Voorbeeld roosteruitkomst](#55319-voorbeeld-roosteruitkomst)
+    - [5.53.20 Voorbeeld rooster](#55320-voorbeeld-rooster)
+    - [5.53.21 Voorbeeld geroosterde verbintenis](#55321-voorbeeld-geroosterde-verbintenis)
+    - [5.53.22 Voorbeeld rooster-vastgesteld](#55322-voorbeeld-rooster-vastgesteld)
+    - [5.53.23 Voorbeeld resultaatstructuur met beoordelingsschalen](#55323-voorbeeld-resultaatstructuur-met-beoordelingsschalen)
+  - [5.54 Mapping veldnamen](#554-mapping-veldnamen)
+    - [5.54.1 Aanbod-referentie — Offering reference](#5541-aanbod-referentie--offering-reference)
+    - [5.54.2 Aanbod-status-gewijzigd — Offering status changed](#5542-aanbod-status-gewijzigd--offering-status-changed)
+    - [5.54.3 Aanbodverbintenis — Offering association](#5543-aanbodverbintenis--offering-association)
+    - [5.54.4 Aanmeldbaar aanbod voor centraal aanmelden — Offering open for application](#5544-aanmeldbaar-aanbod-voor-centraal-aanmelden--offering-open-for-application)
+    - [5.54.5 Aanmelding — Application](#5545-aanmelding--application)
+    - [5.54.6 Abonnement — Subscription](#5546-abonnement--subscription)
+    - [5.54.7 Adres — Address](#5547-adres--address)
+    - [5.54.8 Beoordelingsschaal — Assessment scale](#5548-beoordelingsschaal--assessment-scale)
+    - [5.54.9 Bron — Source](#5549-bron--source)
+    - [5.54.10 Code — Code](#55410-code--code)
+    - [5.54.11 Expertise- of functieprofiel — Expertise profile](#55411-expertise--of-functieprofiel--expertise-profile)
+    - [5.54.12 Geolocatie — Geolocation](#55412-geolocatie--geolocation)
+    - [5.54.13 Geroosterd onderwijsaanbod — Scheduled offering](#55413-geroosterd-onderwijsaanbod--scheduled-offering)
+    - [5.54.14 Geroosterde verbintenis — Scheduled enrolment](#55414-geroosterde-verbintenis--scheduled-enrolment)
+    - [5.54.15 Groep — Group](#55415-groep--group)
+    - [5.54.16 Innameafkeuring — Intake rejection](#55416-innameafkeuring--intake-rejection)
+    - [5.54.17 Innamebevinding — Intake finding](#55417-innamebevinding--intake-finding)
+    - [5.54.18 Innameuitkomst — Intake outcome](#55418-innameuitkomst--intake-outcome)
+    - [5.54.19 Inrichtingsstatus — Arrangement status](#55419-inrichtingsstatus--arrangement-status)
+    - [5.54.20 Knelpunt — Bottleneck](#55420-knelpunt--bottleneck)
+    - [5.54.21 Leermiddelgroep — Learning resource group](#55421-leermiddelgroep--learning-resource-group)
+    - [5.54.22 Leeruitkomst-aanduiding — Learning outcome designation](#55422-leeruitkomst-aanduiding--learning-outcome-designation)
+    - [5.54.23 Leeruitkomst — Learning outcome](#55423-leeruitkomst--learning-outcome)
+    - [5.54.24 Locatie — Location](#55424-locatie--location)
+    - [5.54.25 Manifest-item — Manifest item](#55425-manifest-item--manifest-item)
+    - [5.54.26 Omvang — Volume](#55426-omvang--volume)
+    - [5.54.27 Onderwijsaanbod — Education offering](#55427-onderwijsaanbod--education-offering)
+    - [5.54.28 Onderwijsaanbod-delta — Education offering delta](#55428-onderwijsaanbod-delta--education-offering-delta)
+    - [5.54.29 Onderwijslocatie type — Room type](#55429-onderwijslocatie-type--room-type)
+    - [5.54.30 Onderwijsontwerp — Education design](#55430-onderwijsontwerp--education-design)
+    - [5.54.31 Onderwijsspecificatie-delta — Education specification delta](#55431-onderwijsspecificatie-delta--education-specification-delta)
+    - [5.54.32 Onderwijsspecificatie — Education specification](#55432-onderwijsspecificatie--education-specification)
+    - [5.54.33 OrganisatieEenheid — Organisation unit](#55433-organisatieeenheid--organisation-unit)
+    - [5.54.34 Periode — Period](#55434-periode--period)
+    - [5.54.35 Plaatsingsgroep — Placement group](#55435-plaatsingsgroep--placement-group)
+    - [5.54.36 Plaatsingsgroep-gewijzigd — Placement group changed](#55436-plaatsingsgroep-gewijzigd--placement-group-changed)
+    - [5.54.37 Plaatsingsgroepen van een aanbod — Placement group collection](#55437-plaatsingsgroepen-van-een-aanbod--placement-group-collection)
+    - [5.54.38 Regelset — Rule set](#55438-regelset--rule-set)
+    - [5.54.39 Resultaatmodel — Result model](#55439-resultaatmodel--result-model)
+    - [5.54.40 Resultaatstructuur en examenplan — Result structure and exam plan](#55440-resultaatstructuur-en-examenplan--result-structure-and-exam-plan)
+    - [5.54.41 Rooster — Timetable](#55441-rooster--timetable)
+    - [5.54.42 Roostermelding — Schedule notification](#55442-roostermelding--schedule-notification)
+    - [5.54.43 Roosteropdracht — Scheduling request](#55443-roosteropdracht--scheduling-request)
+    - [5.54.44 Roosteruitkomst — Scheduling result](#55444-roosteruitkomst--scheduling-result)
+    - [5.54.45 Specificatie-gewijzigd — Specification changed](#55445-specificatie-gewijzigd--specification-changed)
+    - [5.54.46 Specificatie-referentie — Specification reference](#55446-specificatie-referentie--specification-reference)
+    - [5.54.47 Specificatie-status-gewijzigd — Specification status changed](#55447-specificatie-status-gewijzigd--specification-status-changed)
+    - [5.54.48 Student keuze regel — Student choice rule](#55448-student-keuze-regel--student-choice-rule)
+    - [5.54.49 Verbintenistoestand gewijzigd — Offering association changed](#55449-verbintenistoestand-gewijzigd--offering-association-changed)
+    - [5.54.50 Verwerkingsstatus — Processing status](#55450-verwerkingsstatus--processing-status)
+    - [5.54.51 Verwerkingsstatus van aanbod — Offering processing status](#55451-verwerkingsstatus-van-aanbod--offering-processing-status)
+    - [5.54.52 Verzoek tot aanbod — Offering request](#55452-verzoek-tot-aanbod--offering-request)
 - [6 Gebruiksprofielen](#6-gebruiksprofielen)
 
 <!-- pagina-einde -->
@@ -1027,7 +1064,69 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.2 arrangement-status.json
+### 5.2 application.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/application/alfa",
+  "title": "Application",
+  "DutchName": "Aanmelding",
+  "$comment": "Alfa en indicatief. De voorziening voor centraal aanmelden levert dit bericht aan bij de kernregistratie; de verbintenissen die eruit ontstaan komen terug op de melding aanmelding-verwerkt.",
+  "type": "object",
+  "required": ["externalId", "submittedAt", "person", "offeringId", "offeringVersion"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "aanmeldingId",
+      "$comment": "Toegekend door de kernregistratie; afwezig bij aanlevering."
+    },
+    "externalId": {
+      "type": "string",
+      "DutchName": "externeAanmeldingId",
+      "$comment": "De identificatie die de voorziening voor centraal aanmelden zelf voert."
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "aangemeldOp"
+    },
+    "person": {
+      "type": "object",
+      "DutchName": "persoon",
+      "required": ["identifier", "givenName", "familyName", "dateOfBirth"],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "DutchName": "persoonsidentificatie",
+          "$comment": "Welke identificatie de voorziening en de instelling delen, staat open."
+        },
+        "givenName": { "type": "string", "DutchName": "voornaam" },
+        "familyName": { "type": "string", "DutchName": "achternaam" },
+        "dateOfBirth": { "type": "string", "format": "date", "DutchName": "geboortedatum" }
+      }
+    },
+    "offeringId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId"
+    },
+    "offeringVersion": {
+      "type": "string",
+      "DutchName": "opleidingsprogrammaAanbodVersie"
+    },
+    "state": {
+      "type": "string",
+      "DutchName": "toestand",
+      "enum": ["aangemeld", "ingeschreven", "afgewezen", "ingetrokken"],
+      "$comment": "Toegekend door de kernregistratie; aangemeld bij aanname."
+    }
+  }
+}
+```
+
+### 5.3 arrangement-status.json
 
 ```json
 {
@@ -1132,7 +1231,51 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.3 bottleneck.json
+### 5.4 assessment-scale.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/assessment-scale/alfa",
+  "title": "Assessment scale",
+  "DutchName": "Beoordelingsschaal",
+  "$comment": "Alfa en indicatief. Een overlay op result-structure.json die de schaal per examenonderdeel toevoegt. Zonder de schaal kan een studentvolgsysteem een resultaat niet lezen; de afnamevorm draagt result-structure.json al als assessmentForm. Dit schema beschrijft de plek waar de schaal hangt en laat de rest van de lading aan result-structure.json over. Een payload valideert tegen result-structure.json en tegen deze overlay.",
+  "type": "object",
+  "properties": {
+    "educationSpecifications": {
+      "type": "array",
+      "DutchName": "onderwijsspecificaties",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scale": {
+            "type": "object",
+            "DutchName": "schaal",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "DutchName": "schaalsoort",
+                "enum": ["cijfer", "voldoendeOnvoldoende", "behaaldNietBehaald", "rubric"],
+                "$comment": "De reeks is indicatief; welke waarden de sector voert, staat open."
+              },
+              "passingValue": {
+                "type": "string",
+                "DutchName": "voldoendegrens",
+                "$comment": "Afwezig bij een schaal die geen grens kent, zoals rubric."
+              },
+              "minimum": { "type": "string", "DutchName": "ondergrens" },
+              "maximum": { "type": "string", "DutchName": "bovengrens" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### 5.5 bottleneck.json
 
 ```json
 {
@@ -1176,7 +1319,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.4 code.json
+### 5.6 code.json
 
 ```json
 {
@@ -1193,7 +1336,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.5 education-design.json
+### 5.7 education-design.json
 
 ```json
 {
@@ -1311,7 +1454,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.6 education-offering-delta.json
+### 5.8 education-offering-delta.json
 
 ```json
 {
@@ -1334,7 +1477,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.7 education-offering.json
+### 5.9 education-offering.json
 
 ```json
 {
@@ -1393,7 +1536,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.8 education-specification-delta.json
+### 5.10 education-specification-delta.json
 
 ```json
 {
@@ -1416,7 +1559,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.9 education-specification.json
+### 5.11 education-specification.json
 
 ```json
 {
@@ -1481,7 +1624,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.10 expertise-profile.json
+### 5.12 expertise-profile.json
 
 ```json
 {
@@ -1549,7 +1692,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.11 geolocation.json
+### 5.13 geolocation.json
 
 ```json
 {
@@ -1566,7 +1709,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.12 group.json
+### 5.14 group.json
 
 ```json
 {
@@ -1585,7 +1728,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.13 intake-finding.json
+### 5.15 intake-finding.json
 
 ```json
 {
@@ -1627,7 +1770,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.14 intake-outcome.json
+### 5.16 intake-outcome.json
 
 ```json
 {
@@ -1693,7 +1836,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.15 intake-rejection.json
+### 5.17 intake-rejection.json
 
 ```json
 {
@@ -1720,7 +1863,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.16 learning-outcome-designation.json
+### 5.18 learning-outcome-designation.json
 
 ```json
 {
@@ -1738,7 +1881,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.17 learning-outcome.json
+### 5.19 learning-outcome.json
 
 ```json
 {
@@ -1769,7 +1912,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.18 learning-resource-group.json
+### 5.20 learning-resource-group.json
 
 ```json
 {
@@ -1821,7 +1964,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.19 location.json
+### 5.21 location.json
 
 ```json
 {
@@ -1851,7 +1994,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.20 manifest-item.json
+### 5.22 manifest-item.json
 
 ```json
 {
@@ -1870,7 +2013,270 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.21 offering-open-for-application.json
+### 5.23 offering-association-changed.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-association-changed/alfa",
+  "title": "Offering association changed",
+  "DutchName": "Verbintenistoestand gewijzigd",
+  "$comment": "Alfa en indicatief. De kernregistratie meldt hiermee dat de toestand van een onderwijsverbintenis is verschoven. Dezelfde vorm als specification-status-changed.json, met de verbintenis als onderwerp: een dun bericht met de oude en de nieuwe toestand, waarna de afnemer de verbintenissen ophaalt die sinds dat moment veranderden. Een afnemer abonneert zich erop met de meldingssoort verbintenistoestand-gewijzigd in subscription.json.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "associationId",
+    "associationType",
+    "studentId",
+    "newState",
+    "occurredAt"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "De sleutel waarop een herhaalde delivery idempotent blijft. Uitgangspunt U5 vraagt een stabiel event-id voor herhaalbare verwerking."
+    },
+    "associationId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verbintenisId",
+      "$comment": "De verbintenis waarover deze melding gaat, het veld id uit offering-association.json. specification-status-changed.json noemt dezelfde plek objectId."
+    },
+    "associationType": {
+      "enum": [
+        "opleiding-aanbod-verbintenis",
+        "opleidingsprogramma-aanbod-verbintenis",
+        "onderwijseenheid-aanbod-verbintenis",
+        "leergelegenheid-verbintenis",
+        "lesgelegenheid-verbintenis"
+      ],
+      "DutchName": "verbintenisType",
+      "$comment": "Dezelfde reeks die offering-association.json draagt, zodat een afnemer die alleen het programmaniveau volgt de melding kan wegfilteren zonder iets op te halen."
+    },
+    "studentId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "studentId",
+      "$comment": "De student van wie de verbintenis verschoof."
+    },
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "het opleidingsprogramma-aanbod waaronder de verbintenis valt, zodat de afnemer de opvolgende opvraag kan stellen zonder eerst te zoeken."
+    },
+    "oldState": {
+      "type": "string",
+      "enum": [
+        "aangemeld",
+        "ingeschreven",
+        "afgewezen",
+        "ingetrokken"
+      ],
+      "DutchName": "oudeToestand",
+      "$comment": "leeg bij de eerste toestand die een verbintenis krijgt."
+    },
+    "newState": {
+      "type": "string",
+      "enum": [
+        "aangemeld",
+        "ingeschreven",
+        "afgewezen",
+        "ingetrokken"
+      ],
+      "DutchName": "nieuweToestand"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "gewijzigdOp"
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+### 5.24 offering-association.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-association/alfa",
+  "title": "Offering association",
+  "DutchName": "Aanbodverbintenis",
+  "$comment": "Alfa en indicatief. De kernregistratie ontsluit hiermee de bekostigde verbintenissen van een student per niveau, zodat het studentkeuzesysteem weet wie er mag kiezen en de leeromgeving weet wie zij verwacht. De verbintenissen staan plat in een array met een verwijzing naar hun bovenliggende verbintenis en naar hun student (U7); het niveau staat in een veld in plaats van in een schema per niveau, omdat de dienst verbintenistoestand de toestand per niveau draagt en de velden over de niveaus gelijk zijn. De reeks op state is dezelfde als op application.json; wat de uitvoering na ingeschreven ervan maakt, staat open.",
+  "type": "object",
+  "required": [
+    "programmeOfferingId",
+    "programmeOfferingVersion",
+    "students",
+    "associations"
+  ],
+  "properties": {
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "Het opleidingsprogramma-aanbod waarop de opvraag is gesteld en waaronder deze verbintenissen vallen."
+    },
+    "programmeOfferingVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "opleidingsprogrammaAanbodVersie"
+    },
+    "students": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "studenten",
+      "$comment": "de studenten waarnaar de verbintenissen verwijzen. Zij staan los van de verbintenissen, zodat een student met drie verbintenissen een keer in het bericht staat.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "personIdentifier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "studentId",
+            "$comment": "De student zoals de kernregistratie hem voert. Hij ontstaat bij de inschrijving en niet bij de aanmelding."
+          },
+          "personIdentifier": {
+            "type": "string",
+            "DutchName": "persoonsidentificatie",
+            "$comment": "dezelfde identificatie die de aanmelding in application.json draagt, waarmee twee partijen dezelfde persoon herkennen. Welke identificatie dat is, staat open."
+          },
+          "givenName": {
+            "type": "string",
+            "DutchName": "voornaam",
+            "$comment": "optioneel, want een afnemer die de student aan de voordeur authenticeert heeft zijn naam al."
+          },
+          "familyName": {
+            "type": "string",
+            "DutchName": "achternaam",
+            "$comment": "optioneel, op dezelfde grond als voornaam."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "associations": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "verbintenissen",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "associationType",
+          "studentId",
+          "offeringId",
+          "state",
+          "stateChangedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "verbintenisId",
+            "$comment": "de sleutel van de verbintenis, toegekend door de kernregistratie."
+          },
+          "associationType": {
+            "enum": [
+              "opleiding-aanbod-verbintenis",
+              "opleidingsprogramma-aanbod-verbintenis",
+              "onderwijseenheid-aanbod-verbintenis",
+              "leergelegenheid-verbintenis",
+              "lesgelegenheid-verbintenis"
+            ],
+            "DutchName": "verbintenisType",
+            "$comment": "de vijf verbintenissoorten die het informatiemodel draagt. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is. Elk component levert de soorten die het zelf houdt: de kernregistratie alleen de bekostigde, de opleiding, het opleidingsprogramma en een ingeschreven keuzedeel; het studentkeuzesysteem en het roostersysteem ook die op de gelegenheden."
+          },
+          "parentAssociationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "DutchName": "bovenliggendVerbintenisId",
+            "$comment": "de verbintenis een niveau hoger, leeg op het niveau van de opleiding. Een kale bovenliggendId is context-gevoelig, daarom staat het type in de naam (U7)."
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "studentId",
+            "$comment": "De student van wie deze verbintenis is, uit de array students."
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "aanbodId",
+            "$comment": "het aanbod waarop deze verbintenis staat, op het niveau dat associationType noemt."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "aangemeld",
+              "ingeschreven",
+              "afgewezen",
+              "ingetrokken"
+            ],
+            "DutchName": "toestand",
+            "$comment": "dezelfde vier waarden die application.json draagt. Een afnemer legt alleen een keuze voor aan een student wiens verbintenis op ingeschreven staat."
+          },
+          "stateChangedAt": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "toestandGewijzigdOp",
+            "$comment": "het moment waarop de toestand deze waarde kreeg. De query parameter gewijzigdSinds filtert hierop."
+          },
+          "placementGroupIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "plaatsingsgroepIds",
+            "$comment": "de groepen waarin de student op dit niveau is geplaatst. De groep zelf komt met placement-group.json, zodat deze verbintenis alleen de verwijzing draagt."
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "$comment": "een verbintenis onder het niveau van de opleiding hangt onder een verbintenis een niveau hoger",
+            "if": {
+              "properties": {
+                "associationType": {
+                  "enum": [
+                    "opleidingsprogramma-aanbod-verbintenis",
+                    "onderwijseenheid-aanbod-verbintenis",
+                    "leergelegenheid-verbintenis",
+                    "lesgelegenheid-verbintenis"
+                  ]
+                }
+              },
+              "required": [
+                "associationType"
+              ]
+            },
+            "then": {
+              "required": [
+                "parentAssociationId"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+### 5.25 offering-open-for-application.json
 
 ```json
 {
@@ -1988,7 +2394,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.22 offering-processing-status.json
+### 5.26 offering-processing-status.json
 
 ```json
 {
@@ -2039,7 +2445,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.23 offering-reference.json
+### 5.27 offering-reference.json
 
 ```json
 {
@@ -2066,7 +2472,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.24 offering-request.json
+### 5.28 offering-request.json
 
 ```json
 {
@@ -2116,7 +2522,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.25 offering-status-changed.json
+### 5.29 offering-status-changed.json
 
 ```json
 {
@@ -2166,7 +2572,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.26 organisation-unit.json
+### 5.30 organisation-unit.json
 
 ```json
 {
@@ -2187,7 +2593,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.27 period.json
+### 5.31 period.json
 
 ```json
 {
@@ -2204,7 +2610,157 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.28 processing-status.json
+### 5.32 placement-group-changed.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/placement-group-changed/alfa",
+  "title": "Placement group changed",
+  "DutchName": "Plaatsingsgroep-gewijzigd",
+  "$comment": "Alfa en indicatief. Dezelfde vorm als specification-status-changed.json, met de plaatsingsgroep als onderwerp: een dun bericht met de aanleiding en de nieuwe omvang, waarna de afnemer de groep met een opvraag ophaalt. Een afnemer abonneert zich erop met de meldingssoort plaatsingsgroep-gewijzigd in subscription.json.",
+  "type": "object",
+  "required": ["eventId", "placementGroupId", "change", "changedAt"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "De sleutel waarop een herhaalde delivery idempotent blijft. Uitgangspunt U5 vraagt een stabiel event-id voor herhaalbare verwerking."
+    },
+    "placementGroupId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "plaatsingsgroepId",
+      "$comment": "De groep waarop de wijziging slaat, het veld id uit placement-group.json. specification-status-changed.json noemt dezelfde plek objectId."
+    },
+    "change": {
+      "enum": ["studentToegevoegd", "studentVerwijderd", "groepOpgeheven"],
+      "DutchName": "wijziging",
+      "$comment": "Wat er aan de plaatsing veranderde. Bij groepOpgeheven vervalt de groep en blijft studentId leeg."
+    },
+    "studentId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "studentId",
+      "$comment": "De student die in of uit de groep ging."
+    },
+    "changedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "gewijzigdOp"
+    },
+    "memberCount": {
+      "type": "integer",
+      "minimum": 0,
+      "DutchName": "aantalLeden",
+      "$comment": "De omvang van de groep na deze wijziging, zodat een afnemer op de aantallen besluit zonder de groep op te halen."
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+### 5.33 placement-group-collection.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/placement-group-collection/alfa",
+  "title": "Placement group collection",
+  "DutchName": "Plaatsingsgroepen van een aanbod",
+  "$comment": "Alfa en indicatief. De verzameling die een opvraag op plaatsingsgroepen teruggeeft, met de groep zelf in de vorm van placement-group.json. De omhulling staat naast die welke education-offering.json met offeringInstances draagt. Het planningssysteem haalt hiermee in een opvraag alle groepen van een aanbod op.",
+  "type": "object",
+  "required": ["placementGroups"],
+  "properties": {
+    "placementGroups": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "plaatsingsgroepen",
+      "items": {
+        "$ref": "./placement-group.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+### 5.34 placement-group.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/placement-group/alfa",
+  "title": "Placement group",
+  "DutchName": "Plaatsingsgroep",
+  "$comment": "Alfa en indicatief. De kernregistratie ontsluit hiermee een plaatsingsgroep met de studenten die erin zijn geplaatst, elk met de verbintenis waarop zij is geplaatst. group.json draagt de groep binnen een aanbodinstantie, met id, name en capacity en zonder leden; dit schema zet de groep zelf aan de wortel en voegt de leden en de aanbodverwijzing toe. De capaciteit blijft erbuiten: die komt van de planningszijde zelf, en deze groep draagt de werkelijke plaatsing.",
+  "type": "object",
+  "required": ["id", "name", "offeringId", "offeringVersion", "members"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "id",
+      "$comment": "Dezelfde sleutel die group.json draagt."
+    },
+    "name": {
+      "type": "string",
+      "DutchName": "naam",
+      "$comment": "Dezelfde sleutel die group.json draagt, bijvoorbeeld APO26-1A."
+    },
+    "offeringId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "aanbodId",
+      "$comment": "De aanbodlaag waarop de groep is gevormd, bijvoorbeeld het opleidingsprogramma-aanbod Regulier BOL 2026. Het informatiemodel hangt Plaatsingsgroep aan Persoon en aan de verbintenislagen en niet aan een aanbodlaag; dat verschil staat open."
+    },
+    "offeringVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "aanbodVersie"
+    },
+    "memberCount": {
+      "type": "integer",
+      "minimum": 0,
+      "DutchName": "aantalLeden",
+      "$comment": "Het aantal studenten dat in deze groep is geplaatst, de maat waarop het planningssysteem zijn eigen groepen en lokalen schaalt."
+    },
+    "members": {
+      "type": "array",
+      "DutchName": "leden",
+      "$comment": "De studenten die in de groep zijn geplaatst. Het informatiemodel legt die plaatsing vast als de relatie van Persoon naar Plaatsingsgroep (Worden gegroepeerd via), en Student is een Persoon.",
+      "items": {
+        "type": "object",
+        "required": ["studentId"],
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "studentId"
+          },
+          "associationId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "verbintenisId",
+            "$comment": "De verbintenis waarop de student is geplaatst, bijvoorbeeld de opleidingsprogramma-aanbodverbintenis. Het model hangt Plaatsingsgroep aan negen verbintenislagen."
+          },
+          "placedOn": {
+            "type": "string",
+            "format": "date",
+            "DutchName": "geplaatstOp",
+            "$comment": "De datum waarop de student in deze groep kwam. Eigenschap van de plaatsing zelf, waarvoor het model geen plek op een relatie draagt; dat staat open."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+### 5.35 processing-status.json
 
 ```json
 {
@@ -2223,7 +2779,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.29 result-model.json
+### 5.36 result-model.json
 
 ```json
 {
@@ -2241,7 +2797,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.30 result-structure.json
+### 5.37 result-structure.json
 
 ```json
 {
@@ -2297,7 +2853,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.31 room-type.json
+### 5.38 room-type.json
 
 ```json
 {
@@ -2337,7 +2893,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.32 rule-set.json
+### 5.39 rule-set.json
 
 ```json
 {
@@ -2359,7 +2915,558 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.33 source.json
+### 5.40 schedule-notification.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/schedule-notification/alfa",
+  "title": "Schedule notification",
+  "DutchName": "Roostermelding",
+  "$comment": "Alfa en indicatief. Het roostersysteem meldt hiermee dat er iets klaarstaat en laat de inhoud bij zich (U4, melden en dan ophalen): de melding draagt de aanleiding en een verwijzing, en de afnemer haalt daarna het rooster of de verbintenissen op. Dezelfde vorm dient twee meldingen, rooster-vastgesteld en verbintenis-geroosterd; eventType zegt welke. Beide staan als meldingssoort in de enum events van subscription.json.",
+  "type": "object",
+  "required": ["eventId", "eventType", "occurredAt", "programmeOfferingId"],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "Het stabiele id waarop de ontvanger een herhaalde aflevering herkent, dat U5 vraagt."
+    },
+    "eventType": {
+      "enum": ["rooster-vastgesteld", "verbintenis-geroosterd"],
+      "DutchName": "eventType",
+      "$comment": "rooster-vastgesteld wijst naar het geroosterde aanbod; verbintenis-geroosterd wijst naar de verbintenissen daarop."
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "opgetredenOp"
+    },
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "Het opleidingsprogramma-aanbod waarover deze melding gaat; het studentkeuzesysteem filtert zijn opvraag hierop."
+    },
+    "period": {
+      "$ref": "./period.json",
+      "DutchName": "periode",
+      "$comment": "De periode waarvoor het rooster vaststaat, zodat de afnemer alleen die periode ophaalt."
+    },
+    "resourceUrl": {
+      "type": "string",
+      "format": "uri",
+      "DutchName": "bronUrl",
+      "$comment": "Het endpoint waar de afnemer de inhoud ophaalt, zodat de melding zelf geen structuur draagt."
+    }
+  }
+}
+```
+
+### 5.41 scheduled-enrolment.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/scheduled-enrolment/alfa",
+  "title": "Scheduled enrolment",
+  "DutchName": "Geroosterde verbintenis",
+  "$comment": "Alfa en indicatief. Het roostersysteem ontsluit hiermee de verbintenis die op een geroosterde gelegenheid is ontstaan. De vorm volgt offering-association.json, dat dezelfde dienst verbintenistoestand draagt: het niveau staat in een veld in plaats van in een eigen schema per niveau. Dit schema voegt de niveaus leergelegenheid en lesgelegenheid toe, de toestand geroosterd, en de vlag tijdelijk voor de lesgroep die de planner zelf vormt. De dienst verbintenistoestand draagt daarmee twee payloads, dit schema bij het roostersysteem en offering-association.json bij de kernregistratie; of dat er een wordt, staat open.",
+  "type": "object",
+  "required": ["id", "level", "state", "stateChangedAt", "studentId", "offeringId"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verbintenisId",
+      "$comment": "de sleutel van de verbintenis, toegekend door wie haar laat ontstaan"
+    },
+    "level": {
+      "enum": [
+        "opleidingsprogramma",
+        "onderwijseenheid",
+        "leergelegenheid",
+        "lesgelegenheid"
+      ],
+      "DutchName": "niveau",
+      "$comment": "het niveau waarop deze verbintenis staat, en daarmee welk objecttype uit het informatiemodel zij draagt. offering-association.json kent opleiding, opleidingsprogramma en onderwijseenheid; bij het roosteren komen leergelegenheid en lesgelegenheid erbij"
+    },
+    "parentAssociationId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "bovenliggendVerbintenisId",
+      "$comment": "de verbintenis een niveau hoger, afwezig op het hoogste niveau in de levering. Een kale bovenliggendId is context-gevoelig, daarom staat het type in de naam"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "aangemeld",
+        "ingeschreven",
+        "geroosterd",
+        "afgewezen",
+        "ingetrokken"
+      ],
+      "DutchName": "toestand",
+      "$comment": "de vier waarden van offering-association.json aangevuld met geroosterd, de toestand die het roosteren op de verbintenis zet"
+    },
+    "stateChangedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "toestandGewijzigdOp",
+      "$comment": "het moment waarop de toestand deze waarde kreeg, zodat een afnemer op gewijzigdSinds kan ophalen"
+    },
+    "studentId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "studentId",
+      "$comment": "de student die de verbintenis draagt. Het roostersysteem kent hem als sleutel; zijn persoonsgegevens gaan niet over deze koppeling, anders dan bij offering-association.json waar de kernregistratie als bron ze wel kan meesturen"
+    },
+    "offeringId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "aanbodId",
+      "$comment": "het aanbod waarop deze verbintenis staat, op het niveau dat level noemt, met de sleutel uit timetable.json"
+    },
+    "placementGroupIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "DutchName": "plaatsingsgroepIds",
+      "$comment": "de groepen waarlangs de student op deze gelegenheid terecht is gekomen. De groep zelf komt met placement-group.json, zodat deze verbintenis alleen de verwijzing draagt"
+    },
+    "temporary": {
+      "type": "boolean",
+      "DutchName": "tijdelijk",
+      "$comment": "waar zodra de planner om logistieke redenen een eigen lesgroep vormt die in deelnemers van de plaatsingsgroep afwijkt. De verbintenis vervalt met die lesgroep"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$comment": "een verbintenis onder het niveau opleidingsprogramma hangt onder een verbintenis een niveau hoger",
+      "if": {
+        "properties": {
+          "level": {
+            "enum": ["onderwijseenheid", "leergelegenheid", "lesgelegenheid"]
+          }
+        },
+        "required": ["level"]
+      },
+      "then": {
+        "required": ["parentAssociationId"]
+      }
+    }
+  ]
+}
+```
+
+### 5.42 scheduled-offering.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/scheduled-offering/alfa",
+  "title": "Scheduled offering",
+  "DutchName": "Geroosterd onderwijsaanbod",
+  "$comment": "Alfa en indicatief. Het geroosterde onderwijsaanbod: het roostersysteem levert dit bericht uit op de opdracht die het met scheduling-request.json aannam, met de lesgelegenheid, haar tijdstip, haar lokaal en haar docent. education-offering.json kent in offeringType geen lesgelegenheid en in status geen geroosterd, waardoor het geroosterde aanbod daar geen drager heeft; zolang dat open staat draagt dit schema de lesgelegenheid zelf.",
+  "type": "object",
+  "required": ["requestId", "learningOpportunities", "sessions"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verzoekId",
+      "$comment": "de roosteropdracht waarop dit rooster volgt, met dezelfde sleutel als scheduling-request.json"
+    },
+    "learningOpportunities": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "leergelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["geroosterd", "nietRealiseerbaar"],
+            "DutchName": "status",
+            "$comment": "geroosterd zodra de leergelegenheid is geroosterd; nietRealiseerbaar komt uit status van education-offering.json en draagt de knelpunten"
+          },
+          "bottlenecks": {
+            "type": "array",
+            "items": {
+              "$ref": "./bottleneck.json"
+            },
+            "DutchName": "knelpunten",
+            "$comment": "bottleneck.json kent ruimteTekort, expertiseTekort en kalenderConflict, de drie waarop een roosteropdracht vastloopt"
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "lesgelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "learningOpportunityId", "groupId", "start", "end", "locationId", "groupType"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "lesgelegenheidId"
+          },
+          "learningOpportunityId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId",
+            "$comment": "informatiemodel: Leergelegenheid aggregeert Lesgelegenheid"
+          },
+          "groupId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "groepId",
+            "$comment": "de groep die deze les afneemt; groupType zegt welke soort groep het is"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "aanvangstijdstip"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "eindtijdstip"
+          },
+          "locationId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijslocatieId",
+            "$comment": "het lokaal waarin de les valt; het gevraagde lokaaltype van de opdracht is hier een lokaal geworden"
+          },
+          "staffIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "medewerkerIds"
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "./location.json"
+      },
+      "DutchName": "locaties",
+      "$comment": "de lokalen waarnaar de lesgelegenheden verwijzen, in de vorm die education-offering.json aanhoudt"
+    },
+    "staff": {
+      "type": "array",
+      "DutchName": "medewerkers",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "medewerkerId"
+          },
+          "personnelNumber": {
+            "type": "string",
+            "DutchName": "personeelsnummer",
+            "$comment": "bijvoorbeeld 4711"
+          },
+          "expertiseProfileIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "expertiseOfFunctieprofielIds",
+            "$comment": "de expertise waarop het roostersysteem deze docent koos, terug te leggen op expertiseProfileId van de opdracht"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### 5.43 scheduling-request.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/scheduling-request/alfa",
+  "title": "Scheduling request",
+  "DutchName": "Roosteropdracht",
+  "$comment": "Alfa en indicatief. Het planningssysteem levert dit bericht aan bij het roostersysteem: de leergelegenheden van een periode met de kenmerken die roosteren nodig heeft, en de plaatsingsgroepen waaraan zij hangen. Het objecttype is Verzoek tot Aanbod / Intekening op specificatie, op zijn been Leidt tot Lesgelegenheid; of het verzoek tot aanbod in offering-request.json en deze roosteropdracht hetzelfde objecttype dragen, staat open.",
+  "type": "object",
+  "required": ["requestId", "requestedAt", "period", "learningOpportunities", "groups"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verzoekId",
+      "$comment": "het planningssysteem kent dit id toe en houdt het stabiel, zodat het geroosterde aanbod en de toestandsopvraag naar dezelfde opdracht terugwijzen; dezelfde sleutel draagt het verzoek in offering-request.json"
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "aanvraagmoment"
+    },
+    "period": {
+      "$ref": "./period.json",
+      "DutchName": "periode",
+      "$comment": "de periode waarvoor het roostersysteem roostert, bijvoorbeeld alleen periode 1 terwijl de latere perioden planbaar blijven"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["aangenomen", "inBehandeling", "geroosterd", "nietRealiseerbaar"],
+      "DutchName": "toestand",
+      "$comment": "toegekend door het roostersysteem, aangenomen bij aanname. De reeks staat naast status van education-offering.json, die geroosterd nog niet kent"
+    },
+    "learningOpportunities": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "leergelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "unitOfferingId", "roomType", "sessionCount", "sessionDuration", "groupIds", "groupType"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId"
+          },
+          "name": {
+            "type": "string",
+            "DutchName": "naam"
+          },
+          "unitOfferingId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijseenheidAanbodId",
+            "$comment": "informatiemodel: Onderwijseenheid aanbod aggregeert Leergelegenheid"
+          },
+          "roomType": {
+            "type": "string",
+            "DutchName": "onderwijslocatieTypeCode",
+            "$comment": "de code uit room-type.json, bijvoorbeeld skillslab; het concrete lokaal volgt in scheduled-offering.json"
+          },
+          "expertiseProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "expertiseOfFunctieprofielId",
+            "$comment": "het profiel uit expertise-profile.json; het informatiemodel legt geen lijn van Leergelegenheid naar Expertise of functieprofiel, en dat staat open"
+          },
+          "sessionCount": {
+            "type": "integer",
+            "minimum": 1,
+            "DutchName": "aantalLesgelegenheden"
+          },
+          "sessionDuration": {
+            "type": "integer",
+            "minimum": 1,
+            "DutchName": "lesduur",
+            "$comment": "in minuten; zonder het aantal en de duur kan het roostersysteem geen lesgelegenheid plaatsen"
+          },
+          "groupIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "groepIds",
+            "$comment": "de groepen die deze leergelegenheid afnemen, alle van de soort in groupType"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "./group.json"
+      },
+      "DutchName": "plaatsingsgroepen",
+      "$comment": "de groepen staan naast de leergelegenheden en niet erin genest, omdat dezelfde groep meer dan een leergelegenheid afneemt; group.json draagt de capaciteit, en de groep mag bij de opdracht nog leeg zijn"
+    }
+  }
+}
+```
+
+### 5.44 scheduling-result.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/scheduling-result/alfa",
+  "title": "Scheduling result",
+  "DutchName": "Roosteruitkomst",
+  "$comment": "Alfa en indicatief. Het roostersysteem meldt hiermee wat het met een roosteropdracht deed: de leergelegenheid op geroosterd met haar lesgelegenheden, het lokaal en de docent, of de knelpunten waarop zij vastliep. Dit bericht is de uitkomst op een opdracht en niet het rooster van een periode: dat laatste gaat met timetable.json naar het studentkeuzesysteem, en of een schema beide draagt staat open. Waar het eventId voor een herhaalde aflevering landt, staat ook open.",
+  "type": "object",
+  "required": ["requestId", "status", "learningOpportunities"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verzoekId",
+      "$comment": "de roosteropdracht waarop deze uitkomst volgt, met dezelfde sleutel als scheduling-request.json"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["geroosterd", "deelsGeroosterd", "nietRealiseerbaar"],
+      "DutchName": "toestand",
+      "$comment": "de toestand van de opdracht als geheel; de toestand per leergelegenheid staat eronder"
+    },
+    "scheduledAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "geroosterdOp"
+    },
+    "learningOpportunities": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "leergelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["geroosterd", "nietRealiseerbaar"],
+            "DutchName": "status",
+            "$comment": "status van education-offering.json kent de waarde geroosterd niet"
+          },
+          "bottlenecks": {
+            "type": "array",
+            "items": {
+              "$ref": "./bottleneck.json"
+            },
+            "DutchName": "knelpunten",
+            "$comment": "bottleneck.json kent ruimteTekort, expertiseTekort en kalenderConflict, de drie waarop een roosteropdracht vastloopt"
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "DutchName": "lesgelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "learningOpportunityId", "groupId", "start", "end", "locationId", "groupType"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "lesgelegenheidId"
+          },
+          "learningOpportunityId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId",
+            "$comment": "informatiemodel: Leergelegenheid aggregeert Lesgelegenheid"
+          },
+          "groupId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "groepId",
+            "$comment": "de groep die deze les afneemt; groupType zegt welke soort groep het is"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "aanvangstijdstip"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "eindtijdstip"
+          },
+          "locationId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijslocatieId",
+            "$comment": "het lokaaltype dat de opdracht vroeg is hier een lokaal geworden"
+          },
+          "staffIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "medewerkerIds"
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "./location.json"
+      },
+      "DutchName": "locaties",
+      "$comment": "de lokalen waarnaar de lesgelegenheden verwijzen, los van die lesgelegenheden zoals education-offering.json het doet"
+    },
+    "staff": {
+      "type": "array",
+      "DutchName": "medewerkers",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "medewerkerId"
+          },
+          "personnelNumber": {
+            "type": "string",
+            "DutchName": "personeelsnummer",
+            "$comment": "bijvoorbeeld 4711. Welke expertise zij meebrengt staat bij de medewerker zelf en komt niet over deze koppeling; de opdracht vroeg het profiel en deze uitkomst noemt de persoon die eraan voldoet"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### 5.45 source.json
 
 ```json
 {
@@ -2378,7 +3485,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.34 specification-changed.json
+### 5.46 specification-changed.json
 
 ```json
 {
@@ -2398,7 +3505,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.35 specification-reference.json
+### 5.47 specification-reference.json
 
 ```json
 {
@@ -2416,7 +3523,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.36 specification-status-changed.json
+### 5.48 specification-status-changed.json
 
 ```json
 {
@@ -2435,7 +3542,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.37 student-choice-rule.json
+### 5.49 student-choice-rule.json
 
 ```json
 {
@@ -2544,7 +3651,7 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 }
 ```
 
-### 5.38 subscription.json
+### 5.50 subscription.json
 
 ```json
 {
@@ -2560,14 +3667,170 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
     "callbackUrl": { "type": "string", "format": "uri", "DutchName": "callbackUrl" },
     "events": {
       "type": "array",
-      "items": { "enum": ["specificatie-beschikbaar", "specificatie-gewijzigd", "specificatie-status-gewijzigd", "resultaatstructuur-beschikbaar", "examenplanspecificatie-gewijzigd", "leermiddelkoppeling-beschikbaar", "verwerkingsuitkomst", "ontwerp-gereed", "aanbod-aanmeldbaar"] },
+      "items": { "enum": ["specificatie-beschikbaar", "specificatie-gewijzigd", "specificatie-status-gewijzigd", "resultaatstructuur-beschikbaar", "examenplanspecificatie-gewijzigd", "leermiddelkoppeling-beschikbaar", "verwerkingsuitkomst", "ontwerp-gereed", "aanbod-aanmeldbaar", "verbintenistoestand-gewijzigd", "plaatsingsgroep-gewijzigd", "rooster-vastgesteld", "verbintenis-geroosterd", "aanmelding-verwerkt", "roosteropdracht-verwerkt"] },
       "DutchName": "events"
     }
   }
 }
 ```
 
-### 5.39 volume.json
+### 5.51 timetable.json
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/timetable/alfa",
+  "title": "Timetable",
+  "DutchName": "Rooster",
+  "$comment": "Alfa en indicatief. Het roostersysteem ontsluit hiermee het vastgestelde rooster van een periode aan het studentkeuzesysteem: de leergelegenheid, haar lesgelegenheden met tijdstip, het lokaal en de docent. De veldnamen volgen scheduling-result.json, dat hetzelfde gegeven als uitkomst op een roosteropdracht naar planning terugvoert; dit schema zet de sleutel op het opleidingsprogramma-aanbod met zijn periode in plaats van op die opdracht, omdat het studentkeuzesysteem daarop filtert, en voegt de naam en het onderwijseenheid-aanbod toe waarop het de student het rooster toont. Of een schema beide draagt, staat open.",
+  "type": "object",
+  "required": ["programmeOfferingId", "period", "learningOpportunities", "sessions"],
+  "properties": {
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "het opleidingsprogramma-aanbod waaronder dit rooster valt, met dezelfde sleutel als education-offering.json"
+    },
+    "programmeOfferingVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "opleidingsprogrammaAanbodVersie"
+    },
+    "period": {
+      "$ref": "./period.json",
+      "DutchName": "periode",
+      "$comment": "de periode die is geroosterd, bijvoorbeeld alleen periode 1 terwijl latere perioden planbaar blijven"
+    },
+    "determinedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "vastgesteldOp",
+      "$comment": "het moment waarop het rooster van deze periode vaststond, zodat een afnemer op gewijzigdSinds kan ophalen"
+    },
+    "learningOpportunities": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "leergelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "courseOfferingId", "name", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId"
+          },
+          "courseOfferingId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijseenheidAanbodId",
+            "$comment": "informatiemodel: Onderwijseenheid aanbod aggregeert Leergelegenheid. Het studentkeuzesysteem groepeert het rooster hierop"
+          },
+          "name": {
+            "type": "string",
+            "DutchName": "naam",
+            "$comment": "de naam waaronder de student de gelegenheid terugziet, zoals Baliegesprekken 101"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["geroosterd", "geannuleerd"],
+            "DutchName": "status",
+            "$comment": "education-offering.json kent de waarde geroosterd nog niet"
+          }
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "lesgelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "learningOpportunityId", "start", "end"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "lesgelegenheidId"
+          },
+          "learningOpportunityId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId",
+            "$comment": "informatiemodel: Leergelegenheid aggregeert Lesgelegenheid"
+          },
+          "groupId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "groepId",
+            "$comment": "de groep die deze les afneemt; groupType zegt welke soort groep het is"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "aanvangstijdstip"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "eindtijdstip"
+          },
+          "locationId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijslocatieId",
+            "$comment": "het lokaal waarin de les valt; het lokaaltype uit de specificatie is bij het roosteren een lokaalnummer geworden"
+          },
+          "staffIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "medewerkerIds"
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "./location.json"
+      },
+      "DutchName": "locaties",
+      "$comment": "de lokalen waarnaar de lesgelegenheden verwijzen, in de vorm die education-offering.json aanhoudt"
+    },
+    "staff": {
+      "type": "array",
+      "DutchName": "medewerkers",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "medewerkerId"
+          },
+          "personnelNumber": {
+            "type": "string",
+            "DutchName": "personeelsnummer",
+            "$comment": "bijvoorbeeld 4711. Welke medewerkergegevens over deze koppeling gaan en wat uit de identiteitsvoorziening komt, staat open"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### 5.52 volume.json
 
 ```json
 {
@@ -2587,11 +3850,11 @@ Wat een JSON Schema niet kan uitdrukken, maar wel geldt. Zonder deze regels vali
 
 <!-- pagina-einde -->
 
-### 5.40 Voorbeeldpayloads
+### 5.53 Voorbeeldpayloads
 
 De waarden in deze voorbeelden zijn **indicatief**: ze illustreren de vorm en de samenhang, niet de inhoud van een bestaande opleiding.
 
-#### 5.40.1 Voorbeeld onderwijsspecificatie
+#### 5.53.1 Voorbeeld onderwijsspecificatie
 
 Leerroute 1, waarden indicatief. De `studielast` telt bottom-up op binnen onderdeel-van: de kerntaken 2000 plus 1200 plus 880 is 4080, plus de keuzeruimte van 720 komt op 4800 onder Regulier BOL. Programma-varianten tellen niet op. De inhoud hangt hier onder één doelgroep (Regulier BOL); de andere varianten zijn leeg gelaten. De voorwaarde vooraf van Wiskunde 1 voor Ruimtelijk inzicht komt uit de uitwerking van de keuzedeel-regels.
 
@@ -3540,9 +4803,9 @@ De leeruitkomstboom volgt de opbouw van het kwalificatiekader: dossier, kwalific
 
 De bottom-up-optelling sluit alleen **binnen** de kwalificatiekader-tak. Op kwalificatieniveau staat 4800 SBU terwijl de drie kerntaken optellen tot 4080; het verschil is de keuzedeelruimte van 720 SBU, die per ontwerp geen eigen leeruitkomst heeft omdat pas bij de keuze duidelijk wordt welke leeruitkomsten erin vallen.
 
-#### 5.40.2 Voorbeeld onderwijsaanbod
+#### 5.53.2 Voorbeeld onderwijsaanbod
 
-Leerroute 1. De `specificatieVerwijzing`-uuid's komen uit de [voorbeeld onderwijsspecificatie](#5401-voorbeeld-onderwijsspecificatie).
+Leerroute 1. De `specificatieVerwijzing`-uuid's komen uit de [voorbeeld onderwijsspecificatie](#5531-voorbeeld-onderwijsspecificatie).
 
 ```json
 {
@@ -3693,7 +4956,7 @@ Loopt de planning vast, dan bestaat de instantie wel maar draagt die status en k
 }
 ```
 
-#### 5.40.3 Voorbeeld resultaatstructuur en examenplan
+#### 5.53.3 Voorbeeld resultaatstructuur en examenplan
 
 ```json
 {
@@ -3888,9 +5151,9 @@ Loopt de planning vast, dan bestaat de instantie wel maar draagt die status en k
 
 De resultaateenheid Keuzedelen heeft geen toetsonderdelen onder zich: welke keuzedeelresultaten meetellen bepaalt de regelset, niet de structuur. Dat is het mechanisme waarmee een examenplan keuzes kan verwerken die nog niet bestonden toen het werd vastgesteld.
 
-#### 5.40.4 Voorbeeld innameuitkomst
+#### 5.53.4 Voorbeeld innameuitkomst
 
-De onderwijscatalogus heeft een levering in [Specificatie ter vaststelling aanbieden](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) aangenomen, rekent de studielast na en keurt af: de onderdelen van een onderwijseenheid tellen niet op naar de eenheid. De specificatie-id's komen uit de [voorbeeld onderwijsspecificatie](#5401-voorbeeld-onderwijsspecificatie). De `locatie` is een JSON Pointer in de aangeleverde lading. Schema [intake-outcome.json](schemas/intake-outcome.json); een bevinding volgt [intake-finding.json](schemas/intake-finding.json).
+De onderwijscatalogus heeft een levering in [Specificatie ter vaststelling aanbieden](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/specificatie-ter-vaststelling-aanbieden.md) aangenomen, rekent de studielast na en keurt af: de onderdelen van een onderwijseenheid tellen niet op naar de eenheid. De specificatie-id's komen uit de [voorbeeld onderwijsspecificatie](#5531-voorbeeld-onderwijsspecificatie). De `locatie` is een JSON Pointer in de aangeleverde lading. Schema [intake-outcome.json](schemas/intake-outcome.json); een bevinding volgt [intake-finding.json](schemas/intake-finding.json).
 
 ```json
 {
@@ -3919,7 +5182,7 @@ De onderwijscatalogus heeft een levering in [Specificatie ter vaststelling aanbi
 
 Bij `gelukt` vervallen de bevindingen en draagt `specificatieVerwijzing` de identiteit en de versie die de catalogus heeft toegekend.
 
-#### 5.40.5 Voorbeeld innameafkeuring
+#### 5.53.5 Voorbeeld innameafkeuring
 
 Dezelfde aanlevering, nu gehouden bij de poort: een leeruitkomst waarnaar de lading verwijst, staat niet in de lading en niet bij de catalogus. Er ontstaat geen levering, dus ook geen leverings-id. Schema [intake-rejection.json](schemas/intake-rejection.json).
 
@@ -3943,9 +5206,9 @@ Dezelfde aanlevering, nu gehouden bij de poort: een leeruitkomst waarnaar de lad
 }
 ```
 
-#### 5.40.6 Voorbeeld onderwijsontwerp
+#### 5.53.6 Voorbeeld onderwijsontwerp
 
-De uitvoeringskenmerken die de onderwijscatalogus in [Onderwijsontwerp ophalen](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsontwerp-ophalen.md) bij de curriculum-ontwerptool ophaalt, op een onderwijseenheid en een leeronderdeel uit de [voorbeeld onderwijsspecificatie](#5401-voorbeeld-onderwijsspecificatie). De payload valideert tegen [education-specification.json](schemas/education-specification.json) en tegen de overlay [education-design.json](schemas/education-design.json). Het ontwerp verhoogt de versie van de specificaties van `0.1.0` naar `0.2.0`: de identiteit blijft, de kenmerken komen erbij. Een leeronderdeel verwijst naar een ruimtetype, een expertiseprofiel en een leermiddelgroep, die naast de specificaties staan.
+De uitvoeringskenmerken die de onderwijscatalogus in [Onderwijsontwerp ophalen](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsontwerp-ophalen.md) bij de curriculum-ontwerptool ophaalt, op een onderwijseenheid en een leeronderdeel uit de [voorbeeld onderwijsspecificatie](#5531-voorbeeld-onderwijsspecificatie). De payload valideert tegen [education-specification.json](schemas/education-specification.json) en tegen de overlay [education-design.json](schemas/education-design.json). Het ontwerp verhoogt de versie van de specificaties van `0.1.0` naar `0.2.0`: de identiteit blijft, de kenmerken komen erbij. Een leeronderdeel verwijst naar een ruimtetype, een expertiseprofiel en een leermiddelgroep, die naast de specificaties staan.
 
 ```json
 {
@@ -4058,7 +5321,7 @@ De uitvoeringskenmerken die de onderwijscatalogus in [Onderwijsontwerp ophalen](
 }
 ```
 
-#### 5.40.7 Voorbeeld verzoek tot aanbod
+#### 5.53.7 Voorbeeld verzoek tot aanbod
 
 De planopgave voor een cohort, met de verwachte instroom erbij. Het verzoek draagt een eigen id, zodat de catalogus haar aanvraag kan terugvinden. Schema [offering-request.json](schemas/offering-request.json).
 
@@ -4076,9 +5339,9 @@ De planopgave voor een cohort, met de verwachte instroom erbij. Het verzoek draa
 }
 ```
 
-#### 5.40.8 Voorbeeld aanmeldbaar aanbod
+#### 5.53.8 Voorbeeld aanmeldbaar aanbod
 
-Wat de onderwijscatalogus in [Inschrijfbaar aanbod ontsluiten](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) levert: het opleidingsaanbod en het opleidingsprogramma-aanbod uit het [voorbeeld onderwijsaanbod](#5402-voorbeeld-onderwijsaanbod), met het aanmeldvenster, de capaciteit en de herkomst in het kwalificatiekader. Groepen, knelpunten en de lagen onder het opleidingsprogramma-aanbod blijven bij de catalogus. Schema [offering-open-for-application.json](schemas/offering-open-for-application.json).
+Wat de onderwijscatalogus in [Inschrijfbaar aanbod ontsluiten](../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) levert: het opleidingsaanbod en het opleidingsprogramma-aanbod uit het [voorbeeld onderwijsaanbod](#5532-voorbeeld-onderwijsaanbod), met het aanmeldvenster, de capaciteit en de herkomst in het kwalificatiekader. Groepen, knelpunten en de lagen onder het opleidingsprogramma-aanbod blijven bij de catalogus. Schema [offering-open-for-application.json](schemas/offering-open-for-application.json).
 
 ```json
 {
@@ -4171,7 +5434,7 @@ Wat de onderwijscatalogus in [Inschrijfbaar aanbod ontsluiten](../Koppelvlakspec
 }
 ```
 
-#### 5.40.9 Voorbeeld aanbod-status-gewijzigd
+#### 5.53.9 Voorbeeld aanbod-status-gewijzigd
 
 De melding die aan het ophalen voorafgaat: het opleidingsprogramma-aanbod gaat van `gepland` naar `aanmeldbaar`. Schema [offering-status-changed.json](schemas/offering-status-changed.json).
 
@@ -4190,9 +5453,9 @@ De melding die aan het ophalen voorafgaat: het opleidingsprogramma-aanbod gaat v
 }
 ```
 
-#### 5.40.10 Voorbeeld onderwijsaanbod-delta
+#### 5.53.10 Voorbeeld onderwijsaanbod-delta
 
-Het aanmeldvenster van het opleidingsprogramma-aanbod sluit eerder, en het aanbod krijgt versie `0.2.0`. De paden wijzen in het [aanmeldbare aanbod](#5408-voorbeeld-aanmeldbaar-aanbod). Schema [education-offering-delta.json](schemas/education-offering-delta.json).
+Het aanmeldvenster van het opleidingsprogramma-aanbod sluit eerder, en het aanbod krijgt versie `0.2.0`. De paden wijzen in het [aanmeldbare aanbod](#5538-voorbeeld-aanmeldbaar-aanbod). Schema [education-offering-delta.json](schemas/education-offering-delta.json).
 
 ```json
 [
@@ -4209,7 +5472,7 @@ Het aanmeldvenster van het opleidingsprogramma-aanbod sluit eerder, en het aanbo
 ]
 ```
 
-#### 5.40.11 Voorbeeld inrichtingsstatus
+#### 5.53.11 Voorbeeld inrichtingsstatus
 
 Het studentinformatiesysteem meldt dat het de inrichting op het aanmeldbare aanbod niet kon maken, met de reden erbij. Schema [arrangement-status.json](schemas/arrangement-status.json).
 
@@ -4228,7 +5491,7 @@ Het studentinformatiesysteem meldt dat het de inrichting op het aanmeldbare aanb
 }
 ```
 
-#### 5.40.12 Voorbeeld verwerkingsstatus van aanbod
+#### 5.53.12 Voorbeeld verwerkingsstatus van aanbod
 
 Een afnemer van het aanmeldbare aanbod keurt het aanbod af, met de reden erbij. Schema [offering-processing-status.json](schemas/offering-processing-status.json).
 
@@ -4243,16 +5506,501 @@ Een afnemer van het aanmeldbare aanbod keurt het aanbod af, met de reden erbij. 
 }
 ```
 
+#### 5.53.13 Voorbeeld aanmelding
+
+De voorziening voor centraal aanmelden levert de aanmelding van Jochem aan bij de kernregistratie, op het opleidingsprogramma-aanbod Regulier BOL 2026 uit het [voorbeeld aanmeldbaar aanbod](#5538-voorbeeld-aanmeldbaar-aanbod). Het id en de toestand `aangemeld` kent de kernregistratie bij aanname toe, dus die ontbreken hier. Schema [application.json](schemas/application.json).
+
+```json
+{
+  "externeAanmeldingId": "CA-2026-0041872",
+  "aangemeldOp": "2026-04-14T09:21:00Z",
+  "persoon": {
+    "persoonsidentificatie": "b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013",
+    "voornaam": "Jochem",
+    "achternaam": "de Vries",
+    "geboortedatum": "2009-02-11"
+  },
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0"
+}
+```
+
+#### 5.53.14 Voorbeeld verbintenissen
+
+Wat de kernregistratie het studentkeuzesysteem en de leeromgeving laat ophalen nadat de aanmelding een inschrijving is geworden: Jochem als student, met zijn bekostigde verbintenissen op het opleidingsaanbod en het opleidingsprogramma-aanbod, beide `ingeschreven`. De verbintenissen staan plat met een verwijzing naar hun bovenliggende verbintenis, en die op het programma noemt de groep uit het [voorbeeld plaatsingsgroepen](#55316-voorbeeld-plaatsingsgroepen). Schema [offering-association.json](schemas/offering-association.json).
+
+```json
+{
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0",
+  "studenten": [
+    {
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "persoonsidentificatie": "b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013",
+      "voornaam": "Jochem",
+      "achternaam": "de Vries"
+    }
+  ],
+  "verbintenissen": [
+    {
+      "verbintenisId": "e2c58f74-1d93-4b06-a7e5-8c4d9b31f206",
+      "verbintenisType": "opleiding-aanbod-verbintenis",
+      "bovenliggendVerbintenisId": null,
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "aanbodId": "7aa6609f-1d1b-471a-a0f8-beae490d31b5",
+      "toestand": "ingeschreven",
+      "toestandGewijzigdOp": "2026-06-08T14:02:00Z"
+    },
+    {
+      "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+      "verbintenisType": "opleidingsprogramma-aanbod-verbintenis",
+      "bovenliggendVerbintenisId": "e2c58f74-1d93-4b06-a7e5-8c4d9b31f206",
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+      "toestand": "ingeschreven",
+      "toestandGewijzigdOp": "2026-06-08T14:02:00Z",
+      "plaatsingsgroepIds": [
+        "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"
+      ]
+    }
+  ]
+}
+```
+
+#### 5.53.15 Voorbeeld verbintenistoestand-gewijzigd
+
+De melding dat Jochems verbintenis op het opleidingsprogramma-aanbod van `aangemeld` naar `ingeschreven` ging, waarna de afnemer de [verbintenissen](#55314-voorbeeld-verbintenissen) ophaalt. In deze voorbeelden draagt elke melding hetzelfde `eventId`, zodat een toets op idempotentie dezelfde aflevering kan herhalen. Schema [offering-association-changed.json](schemas/offering-association-changed.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+  "verbintenisType": "opleidingsprogramma-aanbod-verbintenis",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "oudeToestand": "aangemeld",
+  "nieuweToestand": "ingeschreven",
+  "gewijzigdOp": "2026-06-08T14:02:00Z"
+}
+```
+
+#### 5.53.16 Voorbeeld plaatsingsgroepen
+
+Wat de kernregistratie het planningssysteem laat ophalen: de plaatsingsgroep APO26-1A op het opleidingsprogramma-aanbod, met dertig geplaatste studenten. Van de dertig leden noemt het voorbeeld alleen Jochem, met de verbintenis waarop hij is geplaatst. Schema [placement-group-collection.json](schemas/placement-group-collection.json); een groep volgt [placement-group.json](schemas/placement-group.json).
+
+```json
+{
+  "plaatsingsgroepen": [
+    {
+      "id": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "naam": "APO26-1A",
+      "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+      "aanbodVersie": "0.1.0",
+      "aantalLeden": 30,
+      "leden": [
+        {
+          "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+          "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+          "geplaatstOp": "2026-06-08"
+        }
+      ]
+    }
+  ]
+}
+```
+
+#### 5.53.17 Voorbeeld plaatsingsgroep-gewijzigd
+
+De melding dat Jochem aan APO26-1A is toegevoegd, met de omvang van de groep daarna, zodat het planningssysteem op de aantallen kan besluiten zonder de groep op te halen. Schema [placement-group-changed.json](schemas/placement-group-changed.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "plaatsingsgroepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+  "wijziging": "studentToegevoegd",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "gewijzigdOp": "2026-06-08T14:05:00Z",
+  "aantalLeden": 30
+}
+```
+
+#### 5.53.18 Voorbeeld roosteropdracht
+
+Het planningssysteem levert een leergelegenheid van periode 1 aan bij het roostersysteem, met het lokaaltype en het expertiseprofiel uit het [voorbeeld onderwijsontwerp](#5536-voorbeeld-onderwijsontwerp), het aantal lessen en hun duur, en de twee plaatsingsgroepen die haar afnemen. De groepen staan naast de leergelegenheid en mogen nog leeg zijn. Schema [scheduling-request.json](schemas/scheduling-request.json).
+
+```json
+{
+  "verzoekId": "da0a666e-04d4-4da4-811b-c22064cf28a1",
+  "aanvraagmoment": "2026-06-15T10:00:00Z",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "naam": "Baliegesprekken 101, periode 1",
+      "onderwijseenheidAanbodId": "04af26e6-96be-480a-8413-87a128164681",
+      "onderwijslocatieTypeCode": "skillslab",
+      "expertiseOfFunctieprofielId": "8e1dcda7-ef4e-45d0-931a-e47c3c77ddef",
+      "aantalLesgelegenheden": 8,
+      "lesduur": 120,
+      "groepIds": [
+        "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+        "ca26d662-48fc-463d-b9d1-b1957ec3d102"
+      ],
+      "groepssoort": "plaatsingsgroep"
+    }
+  ],
+  "plaatsingsgroepen": [
+    {
+      "id": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "naam": "APO26-1A",
+      "capaciteit": 24
+    },
+    {
+      "id": "ca26d662-48fc-463d-b9d1-b1957ec3d102",
+      "naam": "APO26-1B",
+      "capaciteit": 24
+    }
+  ]
+}
+```
+
+#### 5.53.19 Voorbeeld roosteruitkomst
+
+Wat het roostersysteem op de [roosteropdracht](#55318-voorbeeld-roosteropdracht) terugmeldt: de leergelegenheid staat op `geroosterd`, met de eerste les van de reeks in Simulatieruimte 2.14 en de docent met personeelsnummer 4711. Het lokaaltype uit de opdracht is hier een lokaal geworden. Schema [scheduling-result.json](schemas/scheduling-result.json).
+
+```json
+{
+  "verzoekId": "da0a666e-04d4-4da4-811b-c22064cf28a1",
+  "toestand": "geroosterd",
+  "geroosterdOp": "2026-07-02T14:30:00Z",
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "status": "geroosterd"
+    }
+  ],
+  "lesgelegenheden": [
+    {
+      "lesgelegenheidId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "groepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "groepssoort": "plaatsingsgroep",
+      "aanvangstijdstip": "2026-09-01T09:00:00+02:00",
+      "eindtijdstip": "2026-09-01T11:00:00+02:00",
+      "onderwijslocatieId": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "medewerkerIds": [
+        "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04"
+      ]
+    }
+  ],
+  "locaties": [
+    {
+      "id": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "locatieType": "ruimte",
+      "naam": "Simulatieruimte 2.14"
+    }
+  ],
+  "medewerkers": [
+    {
+      "medewerkerId": "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04",
+      "personeelsnummer": "4711"
+    }
+  ]
+}
+```
+
+#### 5.53.20 Voorbeeld rooster
+
+Het vastgestelde rooster van periode 1 dat het studentkeuzesysteem bij het roostersysteem ophaalt, met de sleutel op het opleidingsprogramma-aanbod in plaats van op de roosteropdracht. Het draagt dezelfde les als de [roosteruitkomst](#55319-voorbeeld-roosteruitkomst), met de naam en het onderwijseenheid-aanbod waaronder de student haar terugziet. Schema [timetable.json](schemas/timetable.json).
+
+```json
+{
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "vastgesteldOp": "2026-07-03T14:05:00Z",
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "onderwijseenheidAanbodId": "04af26e6-96be-480a-8413-87a128164681",
+      "naam": "Baliegesprekken 101, periode 1",
+      "status": "geroosterd"
+    }
+  ],
+  "lesgelegenheden": [
+    {
+      "lesgelegenheidId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "groepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "groepssoort": "plaatsingsgroep",
+      "aanvangstijdstip": "2026-09-01T09:00:00+02:00",
+      "eindtijdstip": "2026-09-01T11:00:00+02:00",
+      "onderwijslocatieId": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "medewerkerIds": [
+        "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04"
+      ]
+    }
+  ],
+  "locaties": [
+    {
+      "id": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "locatieType": "ruimte",
+      "naam": "Simulatieruimte 2.14",
+      "verdieping": "2"
+    }
+  ],
+  "medewerkers": [
+    {
+      "medewerkerId": "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04",
+      "personeelsnummer": "4711"
+    }
+  ]
+}
+```
+
+#### 5.53.21 Voorbeeld geroosterde verbintenis
+
+De verbintenis die bij het roosteren ontstaat: Jochem op de les uit het [voorbeeld rooster](#55320-voorbeeld-rooster), op het niveau `lesgelegenheid` en in de toestand `geroosterd`, onder zijn verbintenis op de leergelegenheid. Hij volgt de les met zijn plaatsingsgroep, dus is de verbintenis niet tijdelijk. Schema [scheduled-enrolment.json](schemas/scheduled-enrolment.json).
+
+```json
+{
+  "verbintenisId": "7e94a26d-8c13-4f57-b021-3d75e8c4196a",
+  "niveau": "lesgelegenheid",
+  "bovenliggendVerbintenisId": "084ebac2-6ca8-44fc-b3f9-efca5b7bd1bd",
+  "toestand": "geroosterd",
+  "toestandGewijzigdOp": "2026-07-03T14:05:00Z",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "aanbodId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+  "plaatsingsgroepIds": [
+    "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"
+  ],
+  "tijdelijk": false
+}
+```
+
+#### 5.53.22 Voorbeeld rooster-vastgesteld
+
+De melding dat het rooster van periode 1 vaststaat, met de plek waar het studentkeuzesysteem het ophaalt. Met `eventType` `verbintenis-geroosterd` meldt dezelfde vorm dat de verbintenissen op het rooster klaarstaan. Schema [schedule-notification.json](schemas/schedule-notification.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "eventType": "rooster-vastgesteld",
+  "opgetredenOp": "2026-07-03T14:05:12Z",
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "bronUrl": "https://rooster.instelling.nl/geroosterd-aanbod?programmaAanbodId=8c494250-b67a-4666-a762-6f9ec1e70aff&periode=2026-09-01"
+}
+```
+
+#### 5.53.23 Voorbeeld resultaatstructuur met beoordelingsschalen
+
+De resultaatstructuur die de onderwijscatalogus het studentvolgsysteem laat ophalen, met per resultaateenheid en per toetsonderdeel de schaal waarop het resultaat wordt gegeven. Zonder die schaal kan het studentvolgsysteem een resultaat niet tegen een grens leggen. Schema [result-structure.json](schemas/result-structure.json), met de overlay [assessment-scale.json](schemas/assessment-scale.json).
+
+```json
+{
+  "onderwijsspecificaties": [
+    {
+      "id": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "specificatieType": "examenplanspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": null,
+      "geldtVoor": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+      "leeruitkomstId": "b84dc98b-6c5f-4ee8-bdfb-40b2639ca5a4",
+      "leeruitkomst": {
+        "type": "kwalificatie",
+        "code": "27141"
+      },
+      "naam": "Resultaatstructuur Apothekersassistent",
+      "omschrijving": "Alle kerntaken voldoende, de keuzedeelruimte gevuld en afgerond, en het basisdeel behaald.",
+      "aggregatie": "allenVoldoende",
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "status": "vastgesteld",
+      "geldigVanaf": "2026-09-01",
+      "geldigTot": null,
+      "manifest": [
+        {
+          "specificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "df0d3e50-c7c3-416e-b694-12fe5791eb7c",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        }
+      ]
+    },
+    {
+      "id": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "specificatieType": "resultaateenheidspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "leeruitkomstId": "12301838-92d4-4040-aea2-050bb131ceb7",
+      "leeruitkomst": {
+        "type": "kerntaak",
+        "code": "B1-K1"
+      },
+      "beoordeelt": "402c2342-d897-4df4-a667-7fc5bd930944",
+      "naam": "Resultaat kerntaak B1-K1",
+      "weging": 1,
+      "aggregatie": "gewogenGemiddelde",
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "manifest": [
+        {
+          "specificatieId": "941f180d-b0af-4933-a580-6ab654dfadda",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "6061f30c-e8fd-44b8-a553-e3078c07dc75",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "f004ba43-1e0b-4b8f-a677-0644ce29f4ea",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        }
+      ],
+      "schaal": {
+        "schaalsoort": "voldoendeOnvoldoende",
+        "voldoendegrens": "voldoende"
+      }
+    },
+    {
+      "id": "941f180d-b0af-4933-a580-6ab654dfadda",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "12301838-92d4-4040-aea2-050bb131ceb7",
+      "leeruitkomst": {
+        "type": "kerntaak",
+        "code": "B1-K1"
+      },
+      "naam": "Proeve van bekwaamheid B1-K1",
+      "aard": "summatief",
+      "toetsvorm": "proeveVanBekwaamheid",
+      "weging": 2,
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "6061f30c-e8fd-44b8-a553-e3078c07dc75",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "78f25d62-9fd4-45c4-aa04-3d22f59213f5",
+      "leeruitkomst": {
+        "type": "werkproces",
+        "code": "B1-K1-W1"
+      },
+      "naam": "Praktijktoets baliegesprek (OSCE)",
+      "aard": "summatief",
+      "toetsvorm": "praktijkopdracht",
+      "weging": 1,
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "f004ba43-1e0b-4b8f-a677-0644ce29f4ea",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "78f25d62-9fd4-45c4-aa04-3d22f59213f5",
+      "leeruitkomst": {
+        "type": "werkproces",
+        "code": "B1-K1-W1"
+      },
+      "naam": "Formatieve voortgang baliegesprek",
+      "aard": "formatief",
+      "toetsvorm": "criteriumgesprek",
+      "weging": 0,
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "verplicht": false,
+      "status": "concept",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "df0d3e50-c7c3-416e-b694-12fe5791eb7c",
+      "specificatieType": "resultaateenheidspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "beoordeelt": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+      "naam": "Resultaat keuzedelen",
+      "omschrijving": "Welke keuzedeelresultaten meetellen staat in de regelset.",
+      "weging": 1,
+      "aggregatie": "minimaalAantal",
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "voldoendeOnvoldoende",
+        "voldoendegrens": "voldoende"
+      }
+    }
+  ]
+}
+```
+
 
 <!-- pagina-einde -->
 
-### 5.41 Mapping veldnamen
+### 5.54 Mapping veldnamen
 
 De veldnamen in de [schema's](schemas) zijn vertaald van Nederlands naar Engels (UK). Dit document legt per model vast welke Engelse veldnaam bij welke oorspronkelijke Nederlandse naam hoort, zodat wie de modellen kent vanuit eerdere Nederlandstalige documentatie of werksessies de nieuwe velden kan terugvoeren op de bekende termen.
 
-Elke tabel dekt de velden van één schema. Velden in geneste objecten — de items van een array-eigenschap — staan in een aparte tabel direct daaronder, met een verwijzing naar de eigenschap waar ze bij horen. Vertaald zijn alleen de veldnamen: de sleutels onder `properties` en `required`. Enumeratiewaarden (zoals status- en typewaarden), `$id`, bestandsnamen en de `title`- en `$comment`-velden van de schema's blijven ongewijzigd Nederlands.
+Elke tabel dekt de velden van één schema. Velden in geneste objecten — de items van een array-eigenschap, of een object onder een eigenschap — staan in een aparte tabel direct daaronder, met een verwijzing naar de eigenschap waar ze bij horen. Vertaald zijn alleen de veldnamen: de sleutels onder `properties` en `required`. Enumeratiewaarden (zoals status- en typewaarden), `$id`, bestandsnamen en de `title`- en `$comment`-velden van de schema's blijven ongewijzigd Nederlands.
 
-#### 5.41.1 Aanbod-referentie — Offering reference
+#### 5.54.1 Aanbod-referentie — Offering reference
 
 [`offering-reference.json`](schemas/offering-reference.json)
 
@@ -4261,7 +6009,7 @@ Elke tabel dekt de velden van één schema. Velden in geneste objecten — de it
 | offeringId | aanbodId |
 | version | versie |
 
-#### 5.41.2 Aanbod-status-gewijzigd — Offering status changed
+#### 5.54.2 Aanbod-status-gewijzigd — Offering status changed
 
 [`offering-status-changed.json`](schemas/offering-status-changed.json)
 
@@ -4276,7 +6024,40 @@ Elke tabel dekt de velden van één schema. Velden in geneste objecten — de it
 | cohort | cohort |
 | eventId | eventId |
 
-#### 5.41.3 Aanmeldbaar aanbod voor centraal aanmelden — Offering open for application
+#### 5.54.3 Aanbodverbintenis — Offering association
+
+[`offering-association.json`](schemas/offering-association.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| programmeOfferingVersion | opleidingsprogrammaAanbodVersie |
+| students | studenten |
+| associations | verbintenissen |
+
+Velden per item in `students`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | studentId |
+| personIdentifier | persoonsidentificatie |
+| givenName | voornaam |
+| familyName | achternaam |
+
+Velden per item in `associations`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | verbintenisId |
+| associationType | verbintenisType |
+| parentAssociationId | bovenliggendVerbintenisId |
+| studentId | studentId |
+| offeringId | aanbodId |
+| state | toestand |
+| stateChangedAt | toestandGewijzigdOp |
+| placementGroupIds | plaatsingsgroepIds |
+
+#### 5.54.4 Aanmeldbaar aanbod voor centraal aanmelden — Offering open for application
 
 [`offering-open-for-application.json`](schemas/offering-open-for-application.json)
 
@@ -4310,7 +6091,30 @@ Velden per item in `offeringInstances`:
 | locationId | locatieId |
 | executingTeamId | uitvoerendTeamId |
 
-#### 5.41.4 Abonnement — Subscription
+#### 5.54.5 Aanmelding — Application
+
+[`application.json`](schemas/application.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | aanmeldingId |
+| externalId | externeAanmeldingId |
+| submittedAt | aangemeldOp |
+| person | persoon |
+| offeringId | opleidingsprogrammaAanbodId |
+| offeringVersion | opleidingsprogrammaAanbodVersie |
+| state | toestand |
+
+Velden in `person`:
+
+| English (UK) | Nederlands |
+|---|---|
+| identifier | persoonsidentificatie |
+| givenName | voornaam |
+| familyName | achternaam |
+| dateOfBirth | geboortedatum |
+
+#### 5.54.6 Abonnement — Subscription
 
 [`subscription.json`](schemas/subscription.json)
 
@@ -4320,7 +6124,7 @@ Velden per item in `offeringInstances`:
 | callbackUrl | callbackUrl |
 | events | events |
 
-#### 5.41.5 Adres — Address
+#### 5.54.7 Adres — Address
 
 [`address.json`](schemas/address.json)
 
@@ -4332,7 +6136,30 @@ Velden per item in `offeringInstances`:
 | city | plaats |
 | country | land |
 
-#### 5.41.6 Bron — Source
+#### 5.54.8 Beoordelingsschaal — Assessment scale
+
+[`assessment-scale.json`](schemas/assessment-scale.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| educationSpecifications | onderwijsspecificaties |
+
+Velden per item in `educationSpecifications`:
+
+| English (UK) | Nederlands |
+|---|---|
+| scale | schaal |
+
+Velden in `scale`:
+
+| English (UK) | Nederlands |
+|---|---|
+| type | schaalsoort |
+| passingValue | voldoendegrens |
+| minimum | ondergrens |
+| maximum | bovengrens |
+
+#### 5.54.9 Bron — Source
 
 [`source.json`](schemas/source.json)
 
@@ -4342,7 +6169,7 @@ Velden per item in `offeringInstances`:
 | type | type |
 | code | code |
 
-#### 5.41.7 Code — Code
+#### 5.54.10 Code — Code
 
 [`code.json`](schemas/code.json)
 
@@ -4351,7 +6178,7 @@ Velden per item in `offeringInstances`:
 | codeType | codeType |
 | code | code |
 
-#### 5.41.8 Expertise- of functieprofiel — Expertise profile
+#### 5.54.11 Expertise- of functieprofiel — Expertise profile
 
 [`expertise-profile.json`](schemas/expertise-profile.json)
 
@@ -4374,7 +6201,7 @@ Velden per item in `competences`:
 | code | code |
 | level | niveau |
 
-#### 5.41.9 Geolocatie — Geolocation
+#### 5.54.12 Geolocatie — Geolocation
 
 [`geolocation.json`](schemas/geolocation.json)
 
@@ -4383,7 +6210,64 @@ Velden per item in `competences`:
 | latitude | breedtegraad |
 | longitude | lengtegraad |
 
-#### 5.41.10 Groep — Group
+#### 5.54.13 Geroosterd onderwijsaanbod — Scheduled offering
+
+[`scheduled-offering.json`](schemas/scheduled-offering.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| status | status |
+| bottlenecks | knelpunten |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
+| expertiseProfileIds | expertiseOfFunctieprofielIds |
+
+#### 5.54.14 Geroosterde verbintenis — Scheduled enrolment
+
+[`scheduled-enrolment.json`](schemas/scheduled-enrolment.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | verbintenisId |
+| level | niveau |
+| parentAssociationId | bovenliggendVerbintenisId |
+| state | toestand |
+| stateChangedAt | toestandGewijzigdOp |
+| studentId | studentId |
+| offeringId | aanbodId |
+| placementGroupIds | plaatsingsgroepIds |
+| temporary | tijdelijk |
+
+#### 5.54.15 Groep — Group
 
 [`group.json`](schemas/group.json)
 
@@ -4393,7 +6277,7 @@ Velden per item in `competences`:
 | name | naam |
 | capacity | capaciteit |
 
-#### 5.41.11 Innameafkeuring — Intake rejection
+#### 5.54.16 Innameafkeuring — Intake rejection
 
 [`intake-rejection.json`](schemas/intake-rejection.json)
 
@@ -4402,7 +6286,7 @@ Velden per item in `competences`:
 | findings | bevindingen |
 | specificationReference | specificatieVerwijzing |
 
-#### 5.41.12 Innamebevinding — Intake finding
+#### 5.54.17 Innamebevinding — Intake finding
 
 [`intake-finding.json`](schemas/intake-finding.json)
 
@@ -4415,7 +6299,7 @@ Velden per item in `competences`:
 | expectedValue | verwachteWaarde |
 | foundValue | aangetroffenWaarde |
 
-#### 5.41.13 Innameuitkomst — Intake outcome
+#### 5.54.18 Innameuitkomst — Intake outcome
 
 [`intake-outcome.json`](schemas/intake-outcome.json)
 
@@ -4427,7 +6311,7 @@ Velden per item in `competences`:
 | findings | bevindingen |
 | eventId | eventId |
 
-#### 5.41.14 Inrichtingsstatus — Arrangement status
+#### 5.54.19 Inrichtingsstatus — Arrangement status
 
 [`arrangement-status.json`](schemas/arrangement-status.json)
 
@@ -4440,7 +6324,7 @@ Velden per item in `competences`:
 | arrangementReference | inrichtingReferentie |
 | reason | reden |
 
-#### 5.41.15 Knelpunt — Bottleneck
+#### 5.54.20 Knelpunt — Bottleneck
 
 [`bottleneck.json`](schemas/bottleneck.json)
 
@@ -4450,7 +6334,7 @@ Velden per item in `competences`:
 | description | omschrijving |
 | involvedSpecificationIds | betrokkenSpecificatieIds |
 
-#### 5.41.16 Leermiddelgroep — Learning resource group
+#### 5.54.21 Leermiddelgroep — Learning resource group
 
 [`learning-resource-group.json`](schemas/learning-resource-group.json)
 
@@ -4466,7 +6350,7 @@ Velden per item in `competences`:
 | partOfLearningResourceGroupId | valtBinnenLeermiddelgroepId |
 | specificationReference | specificatieVerwijzing |
 
-#### 5.41.17 Leeruitkomst-aanduiding — Learning outcome designation
+#### 5.54.22 Leeruitkomst-aanduiding — Learning outcome designation
 
 [`learning-outcome-designation.json`](schemas/learning-outcome-designation.json)
 
@@ -4475,7 +6359,7 @@ Velden per item in `competences`:
 | type | type |
 | code | code |
 
-#### 5.41.18 Leeruitkomst — Learning outcome
+#### 5.54.23 Leeruitkomst — Learning outcome
 
 [`learning-outcome.json`](schemas/learning-outcome.json)
 
@@ -4493,7 +6377,7 @@ Velden per item in `competences`:
 | result | resultaat |
 | behaviour | gedrag |
 
-#### 5.41.19 Locatie — Location
+#### 5.54.24 Locatie — Location
 
 [`location.json`](schemas/location.json)
 
@@ -4510,7 +6394,7 @@ Velden per item in `competences`:
 | url | url |
 | codes | codes |
 
-#### 5.41.20 Manifest-item — Manifest item
+#### 5.54.25 Manifest-item — Manifest item
 
 [`manifest-item.json`](schemas/manifest-item.json)
 
@@ -4520,7 +6404,7 @@ Velden per item in `competences`:
 | version | versie |
 | relation | relatie |
 
-#### 5.41.21 Omvang — Volume
+#### 5.54.26 Omvang — Volume
 
 [`volume.json`](schemas/volume.json)
 
@@ -4529,7 +6413,7 @@ Velden per item in `competences`:
 | value | waarde |
 | unit | eenheid |
 
-#### 5.41.22 Onderwijsaanbod — Education offering
+#### 5.54.27 Onderwijsaanbod — Education offering
 
 [`education-offering.json`](schemas/education-offering.json)
 
@@ -4559,7 +6443,7 @@ Velden per item in `offeringInstances`:
 | executingTeamId | uitvoerendTeamId |
 | groups | groepen |
 
-#### 5.41.23 Onderwijsaanbod-delta — Education offering delta
+#### 5.54.28 Onderwijsaanbod-delta — Education offering delta
 
 [`education-offering-delta.json`](schemas/education-offering-delta.json)
 
@@ -4570,7 +6454,7 @@ Velden per item in `offeringInstances`:
 | from | from |
 | value | value |
 
-#### 5.41.24 Onderwijslocatie type — Room type
+#### 5.54.29 Onderwijslocatie type — Room type
 
 [`room-type.json`](schemas/room-type.json)
 
@@ -4583,7 +6467,7 @@ Velden per item in `offeringInstances`:
 | features | kenmerken |
 | locationIds | locatieIds |
 
-#### 5.41.25 Onderwijsontwerp — Education design
+#### 5.54.30 Onderwijsontwerp — Education design
 
 [`education-design.json`](schemas/education-design.json)
 
@@ -4614,7 +6498,7 @@ Velden per item in `timeDistributions`:
 | timeDistribution | tijdsverdeling |
 | volume | omvang |
 
-#### 5.41.26 Onderwijsspecificatie-delta — Education specification delta
+#### 5.54.31 Onderwijsspecificatie-delta — Education specification delta
 
 [`education-specification-delta.json`](schemas/education-specification-delta.json)
 
@@ -4625,7 +6509,7 @@ Velden per item in `timeDistributions`:
 | from | from |
 | value | value |
 
-#### 5.41.27 Onderwijsspecificatie — Education specification
+#### 5.54.32 Onderwijsspecificatie — Education specification
 
 [`education-specification.json`](schemas/education-specification.json)
 
@@ -4664,7 +6548,7 @@ Velden per item in `educationSpecifications`:
 | ruleSetReferences | regelsetVerwijzingen |
 | manifest | manifest |
 
-#### 5.41.28 OrganisatieEenheid — Organisation unit
+#### 5.54.33 OrganisatieEenheid — Organisation unit
 
 [`organisation-unit.json`](schemas/organisation-unit.json)
 
@@ -4676,7 +6560,7 @@ Velden per item in `educationSpecifications`:
 | parentUnitId | bovenliggendeEenheidId |
 | professionalIds | professionalIds |
 
-#### 5.41.29 Periode — Period
+#### 5.54.34 Periode — Period
 
 [`period.json`](schemas/period.json)
 
@@ -4685,7 +6569,49 @@ Velden per item in `educationSpecifications`:
 | start | start |
 | end | eind |
 
-#### 5.41.30 Regelset — Rule set
+#### 5.54.35 Plaatsingsgroep — Placement group
+
+[`placement-group.json`](schemas/placement-group.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | id |
+| name | naam |
+| offeringId | aanbodId |
+| offeringVersion | aanbodVersie |
+| memberCount | aantalLeden |
+| members | leden |
+
+Velden per item in `members`:
+
+| English (UK) | Nederlands |
+|---|---|
+| studentId | studentId |
+| associationId | verbintenisId |
+| placedOn | geplaatstOp |
+
+#### 5.54.36 Plaatsingsgroep-gewijzigd — Placement group changed
+
+[`placement-group-changed.json`](schemas/placement-group-changed.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| placementGroupId | plaatsingsgroepId |
+| change | wijziging |
+| studentId | studentId |
+| changedAt | gewijzigdOp |
+| memberCount | aantalLeden |
+
+#### 5.54.37 Plaatsingsgroepen van een aanbod — Placement group collection
+
+[`placement-group-collection.json`](schemas/placement-group-collection.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| placementGroups | plaatsingsgroepen |
+
+#### 5.54.38 Regelset — Rule set
 
 [`rule-set.json`](schemas/rule-set.json)
 
@@ -4698,7 +6624,7 @@ Velden per item in `educationSpecifications`:
 | appliesTo | vanToepassingOp |
 | rules | regels |
 
-#### 5.41.31 Resultaatmodel — Result model
+#### 5.54.39 Resultaatmodel — Result model
 
 [`result-model.json`](schemas/result-model.json)
 
@@ -4708,7 +6634,7 @@ Velden per item in `educationSpecifications`:
 | passMark | cesuur |
 | decimalPlaces | decimalen |
 
-#### 5.41.32 Resultaatstructuur en examenplan — Result structure and exam plan
+#### 5.54.40 Resultaatstructuur en examenplan — Result structure and exam plan
 
 [`result-structure.json`](schemas/result-structure.json)
 
@@ -4743,7 +6669,133 @@ Velden per item in `educationSpecifications`:
 | ruleSetReferences | regelsetVerwijzingen |
 | manifest | manifest |
 
-#### 5.41.33 Specificatie-gewijzigd — Specification changed
+#### 5.54.41 Rooster — Timetable
+
+[`timetable.json`](schemas/timetable.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| programmeOfferingVersion | opleidingsprogrammaAanbodVersie |
+| period | periode |
+| determinedAt | vastgesteldOp |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| courseOfferingId | onderwijseenheidAanbodId |
+| name | naam |
+| status | status |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
+
+#### 5.54.42 Roostermelding — Schedule notification
+
+[`schedule-notification.json`](schemas/schedule-notification.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| eventType | eventType |
+| occurredAt | opgetredenOp |
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| period | periode |
+| resourceUrl | bronUrl |
+
+#### 5.54.43 Roosteropdracht — Scheduling request
+
+[`scheduling-request.json`](schemas/scheduling-request.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| requestedAt | aanvraagmoment |
+| period | periode |
+| status | toestand |
+| learningOpportunities | leergelegenheden |
+| groups | plaatsingsgroepen |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| name | naam |
+| unitOfferingId | onderwijseenheidAanbodId |
+| roomType | onderwijslocatieTypeCode |
+| expertiseProfileId | expertiseOfFunctieprofielId |
+| sessionCount | aantalLesgelegenheden |
+| sessionDuration | lesduur |
+| groupIds | groepIds |
+| groupType | groepssoort |
+
+#### 5.54.44 Roosteruitkomst — Scheduling result
+
+[`scheduling-result.json`](schemas/scheduling-result.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| status | toestand |
+| scheduledAt | geroosterdOp |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| status | status |
+| bottlenecks | knelpunten |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
+
+#### 5.54.45 Specificatie-gewijzigd — Specification changed
 
 [`specification-changed.json`](schemas/specification-changed.json)
 
@@ -4754,7 +6806,7 @@ Velden per item in `educationSpecifications`:
 | newVersion | nieuweVersie |
 | changeClass | wijzigingsklasse |
 
-#### 5.41.34 Specificatie-referentie — Specification reference
+#### 5.54.46 Specificatie-referentie — Specification reference
 
 [`specification-reference.json`](schemas/specification-reference.json)
 
@@ -4763,7 +6815,7 @@ Velden per item in `educationSpecifications`:
 | specificationId | specificatieId |
 | version | versie |
 
-#### 5.41.35 Specificatie-status-gewijzigd — Specification status changed
+#### 5.54.47 Specificatie-status-gewijzigd — Specification status changed
 
 [`specification-status-changed.json`](schemas/specification-status-changed.json)
 
@@ -4773,7 +6825,7 @@ Velden per item in `educationSpecifications`:
 | oldStatus | oudeStatus |
 | newStatus | nieuweStatus |
 
-#### 5.41.36 Student keuze regel — Student choice rule
+#### 5.54.48 Student keuze regel — Student choice rule
 
 [`student-choice-rule.json`](schemas/student-choice-rule.json)
 
@@ -4808,7 +6860,22 @@ Velden per item in `precondition`:
 | requiredLearningOutcomeId | vereisteLeeruitkomstId |
 | status | status |
 
-#### 5.41.37 Verwerkingsstatus — Processing status
+#### 5.54.49 Verbintenistoestand gewijzigd — Offering association changed
+
+[`offering-association-changed.json`](schemas/offering-association-changed.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| associationId | verbintenisId |
+| associationType | verbintenisType |
+| studentId | studentId |
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| oldState | oudeToestand |
+| newState | nieuweToestand |
+| occurredAt | gewijzigdOp |
+
+#### 5.54.50 Verwerkingsstatus — Processing status
 
 [`processing-status.json`](schemas/processing-status.json)
 
@@ -4818,7 +6885,7 @@ Velden per item in `precondition`:
 | programmeOfferingId | opleidingsaanbodId |
 | specificationReference | specificatieVerwijzing |
 
-#### 5.41.38 Verwerkingsstatus van aanbod — Offering processing status
+#### 5.54.51 Verwerkingsstatus van aanbod — Offering processing status
 
 [`offering-processing-status.json`](schemas/offering-processing-status.json)
 
@@ -4830,7 +6897,7 @@ Velden per item in `precondition`:
 | reason | reden |
 | eventId | eventId |
 
-#### 5.41.39 Verzoek tot aanbod — Offering request
+#### 5.54.52 Verzoek tot aanbod — Offering request
 
 [`offering-request.json`](schemas/offering-request.json)
 

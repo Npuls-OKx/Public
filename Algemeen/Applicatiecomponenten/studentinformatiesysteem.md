@@ -17,9 +17,11 @@ Dezelfde optelsom van binnen: elke koppelvlakdienst die het studentinformatiesys
 Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdiensten/README.md):
 
 - [aanmeldbaar-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-afnemer.md)
+- [aanmelding-inname-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/aanmelding-inname-aanbieder.md)
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
 - [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [plaatsingsgroep-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/plaatsingsgroep-aanbieder.md)
 - [resultaatstructuur-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/resultaatstructuur-afnemer.md)
 - [verbintenistoestand-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
@@ -31,6 +33,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 | [Onderwijsspecificatie ophalen](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md) | Afnemer (SVS) |
 | [Resultaatstructuur ophalen](../../Koppelvlakspecificaties/student-instroom/Koppelingen/resultaatstructuur-ophalen.md) | Afnemer (SVS) |
 | [Inschrijfbaar aanbod ontsluiten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/inschrijfbaar-aanbod-ontsluiten.md) | Afnemer (KRS) |
+| [Aanmelding aanleveren](../../Koppelvlakspecificaties/student-instroom/Koppelingen/aanmelding-aanleveren.md) | Aanbieder (KRS) |
 | [Plaatsingsgroepen ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Aanbieder (KRS) |
 | [Opleidingsprogrammaverbintenis ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md) | Aanbieder (KRS) |
 | [Keuzeverbintenis vastleggen](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/keuzeverbintenis-vastleggen.md) | Afnemer (KRS) |

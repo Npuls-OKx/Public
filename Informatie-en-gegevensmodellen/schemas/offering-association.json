@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-association/alfa",
+  "title": "Offering association",
+  "DutchName": "Aanbodverbintenis",
+  "$comment": "Alfa en indicatief. De kernregistratie ontsluit hiermee de bekostigde verbintenissen van een student per niveau, zodat het studentkeuzesysteem weet wie er mag kiezen en de leeromgeving weet wie zij verwacht. De verbintenissen staan plat in een array met een verwijzing naar hun bovenliggende verbintenis en naar hun student (U7); het niveau staat in een veld in plaats van in een schema per niveau, omdat de dienst verbintenistoestand de toestand per niveau draagt en de velden over de niveaus gelijk zijn. De reeks op state is dezelfde als op application.json; wat de uitvoering na ingeschreven ervan maakt, staat open.",
+  "type": "object",
+  "required": [
+    "programmeOfferingId",
+    "programmeOfferingVersion",
+    "students",
+    "associations"
+  ],
+  "properties": {
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "Het opleidingsprogramma-aanbod waarop de opvraag is gesteld en waaronder deze verbintenissen vallen."
+    },
+    "programmeOfferingVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "DutchName": "opleidingsprogrammaAanbodVersie"
+    },
+    "students": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "studenten",
+      "$comment": "de studenten waarnaar de verbintenissen verwijzen. Zij staan los van de verbintenissen, zodat een student met drie verbintenissen een keer in het bericht staat.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "personIdentifier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "studentId",
+            "$comment": "De student zoals de kernregistratie hem voert. Hij ontstaat bij de inschrijving en niet bij de aanmelding."
+          },
+          "personIdentifier": {
+            "type": "string",
+            "DutchName": "persoonsidentificatie",
+            "$comment": "dezelfde identificatie die de aanmelding in application.json draagt, waarmee twee partijen dezelfde persoon herkennen. Welke identificatie dat is, staat open."
+          },
+          "givenName": {
+            "type": "string",
+            "DutchName": "voornaam",
+            "$comment": "optioneel, want een afnemer die de student aan de voordeur authenticeert heeft zijn naam al."
+          },
+          "familyName": {
+            "type": "string",
+            "DutchName": "achternaam",
+            "$comment": "optioneel, op dezelfde grond als voornaam."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "associations": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "verbintenissen",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "associationType",
+          "studentId",
+          "offeringId",
+          "state",
+          "stateChangedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "verbintenisId",
+            "$comment": "de sleutel van de verbintenis, toegekend door de kernregistratie."
+          },
+          "associationType": {
+            "enum": [
+              "opleiding-aanbod-verbintenis",
+              "opleidingsprogramma-aanbod-verbintenis",
+              "onderwijseenheid-aanbod-verbintenis",
+              "leergelegenheid-verbintenis",
+              "lesgelegenheid-verbintenis"
+            ],
+            "DutchName": "verbintenisType",
+            "$comment": "de vijf verbintenissoorten die het informatiemodel draagt. De soort zegt op welk niveau de verbintenis hangt en welk objecttype zij is. Elk component levert de soorten die het zelf houdt: de kernregistratie alleen de bekostigde, de opleiding, het opleidingsprogramma en een ingeschreven keuzedeel; het studentkeuzesysteem en het roostersysteem ook die op de gelegenheden."
+          },
+          "parentAssociationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "DutchName": "bovenliggendVerbintenisId",
+            "$comment": "de verbintenis een niveau hoger, leeg op het niveau van de opleiding. Een kale bovenliggendId is context-gevoelig, daarom staat het type in de naam (U7)."
+          },
+          "studentId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "studentId",
+            "$comment": "De student van wie deze verbintenis is, uit de array students."
+          },
+          "offeringId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "aanbodId",
+            "$comment": "het aanbod waarop deze verbintenis staat, op het niveau dat associationType noemt."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "aangemeld",
+              "ingeschreven",
+              "afgewezen",
+              "ingetrokken"
+            ],
+            "DutchName": "toestand",
+            "$comment": "dezelfde vier waarden die application.json draagt. Een afnemer legt alleen een keuze voor aan een student wiens verbintenis op ingeschreven staat."
+          },
+          "stateChangedAt": {
+            "type": "string",
+            "format": "date-time",
+            "DutchName": "toestandGewijzigdOp",
+            "$comment": "het moment waarop de toestand deze waarde kreeg. De query parameter gewijzigdSinds filtert hierop."
+          },
+          "placementGroupIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "plaatsingsgroepIds",
+            "$comment": "de groepen waarin de student op dit niveau is geplaatst. De groep zelf komt met placement-group.json, zodat deze verbintenis alleen de verwijzing draagt."
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "$comment": "een verbintenis onder het niveau van de opleiding hangt onder een verbintenis een niveau hoger",
+            "if": {
+              "properties": {
+                "associationType": {
+                  "enum": [
+                    "opleidingsprogramma-aanbod-verbintenis",
+                    "onderwijseenheid-aanbod-verbintenis",
+                    "leergelegenheid-verbintenis",
+                    "lesgelegenheid-verbintenis"
+                  ]
+                }
+              },
+              "required": [
+                "associationType"
+              ]
+            },
+            "then": {
+              "required": [
+                "parentAssociationId"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

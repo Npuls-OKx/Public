@@ -1653,3 +1653,488 @@ Een afnemer van het aanmeldbare aanbod keurt het aanbod af, met de reden erbij. 
   "reden": "De vestigingscode UTR-01 staat niet bij deze instelling in het Register Instellingen en Opleidingen"
 }
 ```
+
+## Voorbeeld aanmelding
+
+De voorziening voor centraal aanmelden levert de aanmelding van Jochem aan bij de kernregistratie, op het opleidingsprogramma-aanbod Regulier BOL 2026 uit het [voorbeeld aanmeldbaar aanbod](#voorbeeld-aanmeldbaar-aanbod). Het id en de toestand `aangemeld` kent de kernregistratie bij aanname toe, dus die ontbreken hier. Schema [application.json](schemas/application.json).
+
+```json
+{
+  "externeAanmeldingId": "CA-2026-0041872",
+  "aangemeldOp": "2026-04-14T09:21:00Z",
+  "persoon": {
+    "persoonsidentificatie": "b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013",
+    "voornaam": "Jochem",
+    "achternaam": "de Vries",
+    "geboortedatum": "2009-02-11"
+  },
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0"
+}
+```
+
+## Voorbeeld verbintenissen
+
+Wat de kernregistratie het studentkeuzesysteem en de leeromgeving laat ophalen nadat de aanmelding een inschrijving is geworden: Jochem als student, met zijn bekostigde verbintenissen op het opleidingsaanbod en het opleidingsprogramma-aanbod, beide `ingeschreven`. De verbintenissen staan plat met een verwijzing naar hun bovenliggende verbintenis, en die op het programma noemt de groep uit het [voorbeeld plaatsingsgroepen](#voorbeeld-plaatsingsgroepen). Schema [offering-association.json](schemas/offering-association.json).
+
+```json
+{
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0",
+  "studenten": [
+    {
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "persoonsidentificatie": "b1f0c7d2-5a84-4e3b-9f61-2c7d8e45a013",
+      "voornaam": "Jochem",
+      "achternaam": "de Vries"
+    }
+  ],
+  "verbintenissen": [
+    {
+      "verbintenisId": "e2c58f74-1d93-4b06-a7e5-8c4d9b31f206",
+      "verbintenisType": "opleiding-aanbod-verbintenis",
+      "bovenliggendVerbintenisId": null,
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "aanbodId": "7aa6609f-1d1b-471a-a0f8-beae490d31b5",
+      "toestand": "ingeschreven",
+      "toestandGewijzigdOp": "2026-06-08T14:02:00Z"
+    },
+    {
+      "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+      "verbintenisType": "opleidingsprogramma-aanbod-verbintenis",
+      "bovenliggendVerbintenisId": "e2c58f74-1d93-4b06-a7e5-8c4d9b31f206",
+      "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+      "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+      "toestand": "ingeschreven",
+      "toestandGewijzigdOp": "2026-06-08T14:02:00Z",
+      "plaatsingsgroepIds": [
+        "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"
+      ]
+    }
+  ]
+}
+```
+
+## Voorbeeld verbintenistoestand-gewijzigd
+
+De melding dat Jochems verbintenis op het opleidingsprogramma-aanbod van `aangemeld` naar `ingeschreven` ging, waarna de afnemer de [verbintenissen](#voorbeeld-verbintenissen) ophaalt. In deze voorbeelden draagt elke melding hetzelfde `eventId`, zodat een toets op idempotentie dezelfde aflevering kan herhalen. Schema [offering-association-changed.json](schemas/offering-association-changed.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+  "verbintenisType": "opleidingsprogramma-aanbod-verbintenis",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "oudeToestand": "aangemeld",
+  "nieuweToestand": "ingeschreven",
+  "gewijzigdOp": "2026-06-08T14:02:00Z"
+}
+```
+
+## Voorbeeld plaatsingsgroepen
+
+Wat de kernregistratie het planningssysteem laat ophalen: de plaatsingsgroep APO26-1A op het opleidingsprogramma-aanbod, met dertig geplaatste studenten. Van de dertig leden noemt het voorbeeld alleen Jochem, met de verbintenis waarop hij is geplaatst. Schema [placement-group-collection.json](schemas/placement-group-collection.json); een groep volgt [placement-group.json](schemas/placement-group.json).
+
+```json
+{
+  "plaatsingsgroepen": [
+    {
+      "id": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "naam": "APO26-1A",
+      "aanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+      "aanbodVersie": "0.1.0",
+      "aantalLeden": 30,
+      "leden": [
+        {
+          "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+          "verbintenisId": "f9b4d1a8-6e27-4c35-9d80-5a2e7f84c139",
+          "geplaatstOp": "2026-06-08"
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Voorbeeld plaatsingsgroep-gewijzigd
+
+De melding dat Jochem aan APO26-1A is toegevoegd, met de omvang van de groep daarna, zodat het planningssysteem op de aantallen kan besluiten zonder de groep op te halen. Schema [placement-group-changed.json](schemas/placement-group-changed.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "plaatsingsgroepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+  "wijziging": "studentToegevoegd",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "gewijzigdOp": "2026-06-08T14:05:00Z",
+  "aantalLeden": 30
+}
+```
+
+## Voorbeeld roosteropdracht
+
+Het planningssysteem levert een leergelegenheid van periode 1 aan bij het roostersysteem, met het lokaaltype en het expertiseprofiel uit het [voorbeeld onderwijsontwerp](#voorbeeld-onderwijsontwerp), het aantal lessen en hun duur, en de twee plaatsingsgroepen die haar afnemen. De groepen staan naast de leergelegenheid en mogen nog leeg zijn. Schema [scheduling-request.json](schemas/scheduling-request.json).
+
+```json
+{
+  "verzoekId": "da0a666e-04d4-4da4-811b-c22064cf28a1",
+  "aanvraagmoment": "2026-06-15T10:00:00Z",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "naam": "Baliegesprekken 101, periode 1",
+      "onderwijseenheidAanbodId": "04af26e6-96be-480a-8413-87a128164681",
+      "onderwijslocatieTypeCode": "skillslab",
+      "expertiseOfFunctieprofielId": "8e1dcda7-ef4e-45d0-931a-e47c3c77ddef",
+      "aantalLesgelegenheden": 8,
+      "lesduur": 120,
+      "groepIds": [
+        "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+        "ca26d662-48fc-463d-b9d1-b1957ec3d102"
+      ],
+      "groepssoort": "plaatsingsgroep"
+    }
+  ],
+  "plaatsingsgroepen": [
+    {
+      "id": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "naam": "APO26-1A",
+      "capaciteit": 24
+    },
+    {
+      "id": "ca26d662-48fc-463d-b9d1-b1957ec3d102",
+      "naam": "APO26-1B",
+      "capaciteit": 24
+    }
+  ]
+}
+```
+
+## Voorbeeld roosteruitkomst
+
+Wat het roostersysteem op de [roosteropdracht](#voorbeeld-roosteropdracht) terugmeldt: de leergelegenheid staat op `geroosterd`, met de eerste les van de reeks in Simulatieruimte 2.14 en de docent met personeelsnummer 4711. Het lokaaltype uit de opdracht is hier een lokaal geworden. Schema [scheduling-result.json](schemas/scheduling-result.json).
+
+```json
+{
+  "verzoekId": "da0a666e-04d4-4da4-811b-c22064cf28a1",
+  "toestand": "geroosterd",
+  "geroosterdOp": "2026-07-02T14:30:00Z",
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "status": "geroosterd"
+    }
+  ],
+  "lesgelegenheden": [
+    {
+      "lesgelegenheidId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "groepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "groepssoort": "plaatsingsgroep",
+      "aanvangstijdstip": "2026-09-01T09:00:00+02:00",
+      "eindtijdstip": "2026-09-01T11:00:00+02:00",
+      "onderwijslocatieId": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "medewerkerIds": [
+        "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04"
+      ]
+    }
+  ],
+  "locaties": [
+    {
+      "id": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "locatieType": "ruimte",
+      "naam": "Simulatieruimte 2.14"
+    }
+  ],
+  "medewerkers": [
+    {
+      "medewerkerId": "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04",
+      "personeelsnummer": "4711"
+    }
+  ]
+}
+```
+
+## Voorbeeld rooster
+
+Het vastgestelde rooster van periode 1 dat het studentkeuzesysteem bij het roostersysteem ophaalt, met de sleutel op het opleidingsprogramma-aanbod in plaats van op de roosteropdracht. Het draagt dezelfde les als de [roosteruitkomst](#voorbeeld-roosteruitkomst), met de naam en het onderwijseenheid-aanbod waaronder de student haar terugziet. Schema [timetable.json](schemas/timetable.json).
+
+```json
+{
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "opleidingsprogrammaAanbodVersie": "0.1.0",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "vastgesteldOp": "2026-07-03T14:05:00Z",
+  "leergelegenheden": [
+    {
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "onderwijseenheidAanbodId": "04af26e6-96be-480a-8413-87a128164681",
+      "naam": "Baliegesprekken 101, periode 1",
+      "status": "geroosterd"
+    }
+  ],
+  "lesgelegenheden": [
+    {
+      "lesgelegenheidId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+      "leergelegenheidId": "04070a96-01e0-4958-9f7e-69b429c72eec",
+      "groepId": "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748",
+      "groepssoort": "plaatsingsgroep",
+      "aanvangstijdstip": "2026-09-01T09:00:00+02:00",
+      "eindtijdstip": "2026-09-01T11:00:00+02:00",
+      "onderwijslocatieId": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "medewerkerIds": [
+        "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04"
+      ]
+    }
+  ],
+  "locaties": [
+    {
+      "id": "3c9e1a85-6d72-4b18-8a40-9f25d8e61347",
+      "locatieType": "ruimte",
+      "naam": "Simulatieruimte 2.14",
+      "verdieping": "2"
+    }
+  ],
+  "medewerkers": [
+    {
+      "medewerkerId": "4a2d7f63-1b95-4e80-9c37-5d81a6f29e04",
+      "personeelsnummer": "4711"
+    }
+  ]
+}
+```
+
+## Voorbeeld geroosterde verbintenis
+
+De verbintenis die bij het roosteren ontstaat: Jochem op de les uit het [voorbeeld rooster](#voorbeeld-rooster), op het niveau `lesgelegenheid` en in de toestand `geroosterd`, onder zijn verbintenis op de leergelegenheid. Hij volgt de les met zijn plaatsingsgroep, dus is de verbintenis niet tijdelijk. Schema [scheduled-enrolment.json](schemas/scheduled-enrolment.json).
+
+```json
+{
+  "verbintenisId": "7e94a26d-8c13-4f57-b021-3d75e8c4196a",
+  "niveau": "lesgelegenheid",
+  "bovenliggendVerbintenisId": "084ebac2-6ca8-44fc-b3f9-efca5b7bd1bd",
+  "toestand": "geroosterd",
+  "toestandGewijzigdOp": "2026-07-03T14:05:00Z",
+  "studentId": "c4a2e918-7b36-4d50-8e29-1f6b3a97d824",
+  "aanbodId": "2b47d9e6-5c81-4f03-a95d-8e16b7c43052",
+  "plaatsingsgroepIds": [
+    "a3d9e6c5-2f18-4970-8b43-6d1c5e92a748"
+  ],
+  "tijdelijk": false
+}
+```
+
+## Voorbeeld rooster-vastgesteld
+
+De melding dat het rooster van periode 1 vaststaat, met de plek waar het studentkeuzesysteem het ophaalt. Met `eventType` `verbintenis-geroosterd` meldt dezelfde vorm dat de verbintenissen op het rooster klaarstaan. Schema [schedule-notification.json](schemas/schedule-notification.json).
+
+```json
+{
+  "eventId": "9f3c2e81-4d7a-4b56-8e30-1c6f5b29d407",
+  "eventType": "rooster-vastgesteld",
+  "opgetredenOp": "2026-07-03T14:05:12Z",
+  "opleidingsprogrammaAanbodId": "8c494250-b67a-4666-a762-6f9ec1e70aff",
+  "periode": {
+    "start": "2026-09-01",
+    "eind": "2026-11-06"
+  },
+  "bronUrl": "https://rooster.instelling.nl/geroosterd-aanbod?programmaAanbodId=8c494250-b67a-4666-a762-6f9ec1e70aff&periode=2026-09-01"
+}
+```
+
+## Voorbeeld resultaatstructuur met beoordelingsschalen
+
+De resultaatstructuur die de onderwijscatalogus het studentvolgsysteem laat ophalen, met per resultaateenheid en per toetsonderdeel de schaal waarop het resultaat wordt gegeven. Zonder die schaal kan het studentvolgsysteem een resultaat niet tegen een grens leggen. Schema [result-structure.json](schemas/result-structure.json), met de overlay [assessment-scale.json](schemas/assessment-scale.json).
+
+```json
+{
+  "onderwijsspecificaties": [
+    {
+      "id": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "specificatieType": "examenplanspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": null,
+      "geldtVoor": "7ae25c1e-ee27-43a2-a001-761ee39ea5c7",
+      "leeruitkomstId": "b84dc98b-6c5f-4ee8-bdfb-40b2639ca5a4",
+      "leeruitkomst": {
+        "type": "kwalificatie",
+        "code": "27141"
+      },
+      "naam": "Resultaatstructuur Apothekersassistent",
+      "omschrijving": "Alle kerntaken voldoende, de keuzedeelruimte gevuld en afgerond, en het basisdeel behaald.",
+      "aggregatie": "allenVoldoende",
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "status": "vastgesteld",
+      "geldigVanaf": "2026-09-01",
+      "geldigTot": null,
+      "manifest": [
+        {
+          "specificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "df0d3e50-c7c3-416e-b694-12fe5791eb7c",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        }
+      ]
+    },
+    {
+      "id": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "specificatieType": "resultaateenheidspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "leeruitkomstId": "12301838-92d4-4040-aea2-050bb131ceb7",
+      "leeruitkomst": {
+        "type": "kerntaak",
+        "code": "B1-K1"
+      },
+      "beoordeelt": "402c2342-d897-4df4-a667-7fc5bd930944",
+      "naam": "Resultaat kerntaak B1-K1",
+      "weging": 1,
+      "aggregatie": "gewogenGemiddelde",
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "manifest": [
+        {
+          "specificatieId": "941f180d-b0af-4933-a580-6ab654dfadda",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "6061f30c-e8fd-44b8-a553-e3078c07dc75",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        },
+        {
+          "specificatieId": "f004ba43-1e0b-4b8f-a677-0644ce29f4ea",
+          "versie": "0.1.0",
+          "relatie": "onderdeel"
+        }
+      ],
+      "schaal": {
+        "schaalsoort": "voldoendeOnvoldoende",
+        "voldoendegrens": "voldoende"
+      }
+    },
+    {
+      "id": "941f180d-b0af-4933-a580-6ab654dfadda",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "12301838-92d4-4040-aea2-050bb131ceb7",
+      "leeruitkomst": {
+        "type": "kerntaak",
+        "code": "B1-K1"
+      },
+      "naam": "Proeve van bekwaamheid B1-K1",
+      "aard": "summatief",
+      "toetsvorm": "proeveVanBekwaamheid",
+      "weging": 2,
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "6061f30c-e8fd-44b8-a553-e3078c07dc75",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "78f25d62-9fd4-45c4-aa04-3d22f59213f5",
+      "leeruitkomst": {
+        "type": "werkproces",
+        "code": "B1-K1-W1"
+      },
+      "naam": "Praktijktoets baliegesprek (OSCE)",
+      "aard": "summatief",
+      "toetsvorm": "praktijkopdracht",
+      "weging": 1,
+      "resultaatmodel": {
+        "schaal": "cijfer-1-10",
+        "cesuur": 5.5,
+        "decimalen": 1
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "f004ba43-1e0b-4b8f-a677-0644ce29f4ea",
+      "specificatieType": "toetsonderdeelspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "0512c773-9c1b-42c4-ae0d-9af8554f2462",
+      "leeruitkomstId": "78f25d62-9fd4-45c4-aa04-3d22f59213f5",
+      "leeruitkomst": {
+        "type": "werkproces",
+        "code": "B1-K1-W1"
+      },
+      "naam": "Formatieve voortgang baliegesprek",
+      "aard": "formatief",
+      "toetsvorm": "criteriumgesprek",
+      "weging": 0,
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "verplicht": false,
+      "status": "concept",
+      "schaal": {
+        "schaalsoort": "cijfer",
+        "voldoendegrens": "5.5",
+        "ondergrens": "1.0",
+        "bovengrens": "10.0"
+      }
+    },
+    {
+      "id": "df0d3e50-c7c3-416e-b694-12fe5791eb7c",
+      "specificatieType": "resultaateenheidspecificatie",
+      "versie": "0.1.0",
+      "bovenliggendSpecificatieId": "08b4656d-27ec-4175-8c1b-1f1d51780785",
+      "beoordeelt": "fb5be5ae-faa0-4b4b-8085-474fce9aae08",
+      "naam": "Resultaat keuzedelen",
+      "omschrijving": "Welke keuzedeelresultaten meetellen staat in de regelset.",
+      "weging": 1,
+      "aggregatie": "minimaalAantal",
+      "resultaatmodel": {
+        "schaal": "voldoende-onvoldoende"
+      },
+      "verplicht": true,
+      "status": "vastgesteld",
+      "schaal": {
+        "schaalsoort": "voldoendeOnvoldoende",
+        "voldoendegrens": "voldoende"
+      }
+    }
+  ]
+}
+```

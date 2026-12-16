@@ -19,6 +19,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 - [geroosterd-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
 - [keuzeregelset-afnemer](../../Koppelvlakspecificaties/nog-geen-keten/Koppelvlakdiensten/keuzeregelset-afnemer.md)
 - [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [plaatsingsgroep-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/plaatsingsgroep-afnemer.md)
 - [planbaar-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md)
 - [verbintenistoestand-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md)
 

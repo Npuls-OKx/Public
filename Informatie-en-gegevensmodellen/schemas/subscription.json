@@ -11,7 +11,7 @@
     "callbackUrl": { "type": "string", "format": "uri", "DutchName": "callbackUrl" },
     "events": {
       "type": "array",
-      "items": { "enum": ["specificatie-beschikbaar", "specificatie-gewijzigd", "specificatie-status-gewijzigd", "resultaatstructuur-beschikbaar", "examenplanspecificatie-gewijzigd", "leermiddelkoppeling-beschikbaar", "verwerkingsuitkomst", "ontwerp-gereed", "aanbod-aanmeldbaar"] },
+      "items": { "enum": ["specificatie-beschikbaar", "specificatie-gewijzigd", "specificatie-status-gewijzigd", "resultaatstructuur-beschikbaar", "examenplanspecificatie-gewijzigd", "leermiddelkoppeling-beschikbaar", "verwerkingsuitkomst", "ontwerp-gereed", "aanbod-aanmeldbaar", "verbintenistoestand-gewijzigd", "plaatsingsgroep-gewijzigd", "rooster-vastgesteld", "verbintenis-geroosterd", "aanmelding-verwerkt", "roosteropdracht-verwerkt"] },
       "DutchName": "events"
     }
   }

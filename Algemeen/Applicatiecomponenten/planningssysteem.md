@@ -18,10 +18,12 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
-- [geroosterd-onderwijsaanbod-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md)
 - [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [plaatsingsgroep-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/plaatsingsgroep-afnemer.md)
 - [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md)
+- [roosteropdracht-inname-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/roosteropdracht-inname-afnemer.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
+- [verwerkingsuitkomst-afnemer](../Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md)
 
 ## Koppelingen
 
@@ -35,7 +37,6 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 | [Late wijziging toetsen](../../Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md) | Aanbieder |
 | [Planningselementen ontsluiten](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/planningselementen-ontsluiten.md) | Aanbieder |
 | [Geplande leergelegenheden ontsluiten](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/geplande-leergelegenheden-ontsluiten.md) | Aanbieder |
-| [Planninggroepen ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/planninggroepen-ontsluiten.md) | Aanbieder |
 | [Plaatsingsgroepen ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md) | Afnemer |
 | [Animo doorgeven](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/animo-doorgeven.md) | Afnemer |
 | [Leergelegenheden roosteren](../../Koppelvlakspecificaties/student-instroom/Koppelingen/leergelegenheden-roosteren.md) | Afnemer |

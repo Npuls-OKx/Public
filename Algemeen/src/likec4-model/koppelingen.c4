@@ -89,19 +89,20 @@ model {
       s1 = berichtstroom 'Geplande leergelegenheden melden'
     }
 
-    k_planninggroepen_ontsluiten = koppeling 'Planninggroepen ontsluiten' {
-      description 'Het roostersysteem kent de planninggroepen bij de leergelegenheden die het roostert.'
-      s1 = berichtstroom 'Planninggroepen melden'
+    k_aanmelding_aanleveren = koppeling 'Aanmelding aanleveren' {
+      description 'Een aanmelding die bij de Voorziening Centraal Aanmelden is gedaan, komt de instelling binnen in het kernregistratiesysteem, en de voorziening krijgt terug wat de instelling ermee deed.'
+      s1 = berichtstroom 'Aanmelding aanbieden'
     }
 
     k_plaatsingsgroepen_ontsluiten = koppeling 'Plaatsingsgroepen ontsluiten' {
-      description 'Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plant op de werkelijke groepen.'
+      description 'Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plant op de werkelijke aantallen.'
       s1 = berichtstroom 'Plaatsingsgroepen melden'
     }
 
     k_opleidingsprogrammaverbintenis_ontsluiten = koppeling 'Opleidingsprogrammaverbintenis ontsluiten' {
-      description 'Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn opleidingsprogrammaverbintenis en de groepen die daarbij horen.'
+      description 'Het studentkeuzesysteem en het leermanagementsysteem kennen de student, zijn bekostigde verbintenissen en de plaatsingsgroep waarin hij is geplaatst.'
       s1 = berichtstroom 'Verbintenistoestand melden'
+      s2 = berichtstroom 'Plaatsingsgroep bij de verbintenis melden'
     }
 
     k_animo_doorgeven = koppeling 'Animo doorgeven' {
@@ -135,8 +136,9 @@ model {
     }
 
     k_geroosterde_leergelegenheden_ontsluiten = koppeling 'Geroosterde leergelegenheden ontsluiten' {
-      description 'Het studentkeuzesysteem kent de geroosterde leergelegenheden met hun details en capaciteit, zodat een student op lesgelegenheid kan kiezen.'
+      description 'Het studentkeuzesysteem kent het vastgestelde rooster met lokaal en docent, en de verbintenissen van de studenten op de geroosterde gelegenheden.'
       s1 = berichtstroom 'Geroosterde leergelegenheden melden'
+      s2 = berichtstroom 'Geroosterde verbintenissen melden'
     }
 
     k_planninggroepen_met_studenten_ontsluiten = koppeling 'Planninggroepen met studenten ontsluiten' {
@@ -237,16 +239,38 @@ model {
   spec.koppelingen.k_planningselementen_ontsluiten.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_geplande_leergelegenheden_ontsluiten.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_geplande_leergelegenheden_ontsluiten.s1 -> instelling.p.kv_p.p_aanbod_aanbieder
-  spec.koppelingen.k_planninggroepen_ontsluiten.s1 -> spec.patronen.pat_event
+  spec.koppelingen.k_aanmelding_aanleveren.s1 -> spec.patronen.pat_async
+  spec.koppelingen.k_aanmelding_aanleveren.s1 -> instelling.sis.kv_sis.sis_aanmelding_aanbieder
+  spec.koppelingen.k_aanmelding_aanleveren.s1 -> extern.cambo.kv_cambo.cambo_aanmelding_afnemer
+  spec.koppelingen.k_aanmelding_aanleveren.s1 -> instelling.sis.kv_sis.sis_uitkomst_aanbieder
+  spec.koppelingen.k_aanmelding_aanleveren.s1 -> extern.cambo.kv_cambo.cambo_uitkomst_afnemer
   spec.koppelingen.k_plaatsingsgroepen_ontsluiten.s1 -> spec.patronen.pat_event
-  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s1 -> spec.patronen.pat_ecst
+  spec.koppelingen.k_plaatsingsgroepen_ontsluiten.s1 -> instelling.sis.kv_sis.sis_plaatsing_aanbieder
+  spec.koppelingen.k_plaatsingsgroepen_ontsluiten.s1 -> instelling.p.kv_p.p_plaatsing_afnemer
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s1 -> spec.patronen.pat_event
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s1 -> instelling.sis.kv_sis.sis_verbintenis_aanbieder
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s1 -> instelling.sks.kv_sks.sks_verbintenis_afnemer
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s1 -> instelling.lms.kv_lms.lms_verbintenis_afnemer
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s2 -> spec.patronen.pat_event
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s2 -> instelling.sis.kv_sis.sis_plaatsing_aanbieder
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s2 -> instelling.sks.kv_sks.sks_plaatsing_afnemer
+  spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten.s2 -> instelling.lms.kv_lms.lms_plaatsing_afnemer
   spec.koppelingen.k_animo_doorgeven.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_plaatsing_op_lesgelegenheid_aanvragen.s1 -> spec.patronen.pat_async
   spec.koppelingen.k_keuzeverbintenis_vastleggen.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_onderwijseenheidverbintenis_doorgeven.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_verbintenis_en_planninggroep_doorgeven.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_leergelegenheden_roosteren.s1 -> spec.patronen.pat_async
+  spec.koppelingen.k_leergelegenheden_roosteren.s1 -> instelling.rooster.kv_rooster.rooster_opdracht_aanbieder
+  spec.koppelingen.k_leergelegenheden_roosteren.s1 -> instelling.p.kv_p.p_opdracht_afnemer
+  spec.koppelingen.k_leergelegenheden_roosteren.s1 -> instelling.rooster.kv_rooster.rooster_uitkomst_aanbieder
+  spec.koppelingen.k_leergelegenheden_roosteren.s1 -> instelling.p.kv_p.p_uitkomst_afnemer
   spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s1 -> spec.patronen.pat_event
+  spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s1 -> instelling.rooster.kv_rooster.rooster_aanbod_aanbieder
+  spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s1 -> instelling.sks.kv_sks.sks_rooster_afnemer
+  spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s2 -> spec.patronen.pat_event
+  spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s2 -> instelling.rooster.kv_rooster.rooster_verbintenis_aanbieder
+  spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten.s2 -> instelling.sks.kv_sks.sks_verbintenis_afnemer
   spec.koppelingen.k_planninggroepen_met_studenten_ontsluiten.s1 -> spec.patronen.pat_event
   spec.koppelingen.k_leeromgeving_inrichten.s1 -> spec.patronen.pat_async
   spec.koppelingen.k_leeromgeving_inrichten.s1 -> spec.patronen.pat_event
@@ -303,8 +327,8 @@ model {
   spec.koppelingen.k_planningselementen_ontsluiten -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_geplande_leergelegenheden_ontsluiten -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_geplande_leergelegenheden_ontsluiten -> spec.koppelingen.k_reconciliatie 'vereist'
-  spec.koppelingen.k_planninggroepen_ontsluiten -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
-  spec.koppelingen.k_planninggroepen_ontsluiten -> spec.koppelingen.k_reconciliatie 'vereist'
+  spec.koppelingen.k_aanmelding_aanleveren -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
+  spec.koppelingen.k_aanmelding_aanleveren -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_plaatsingsgroepen_ontsluiten -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_plaatsingsgroepen_ontsluiten -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
@@ -319,7 +343,6 @@ model {
   spec.koppelingen.k_onderwijseenheidverbintenis_doorgeven -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_verbintenis_en_planninggroep_doorgeven -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_verbintenis_en_planninggroep_doorgeven -> spec.koppelingen.k_reconciliatie 'vereist'
-  spec.koppelingen.k_leergelegenheden_roosteren -> spec.koppelingen.k_planninggroepen_ontsluiten 'vereist'
   spec.koppelingen.k_leergelegenheden_roosteren -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'
   spec.koppelingen.k_leergelegenheden_roosteren -> spec.koppelingen.k_reconciliatie 'vereist'
   spec.koppelingen.k_geroosterde_leergelegenheden_ontsluiten -> spec.koppelingen.k_afleverabonnement_registreren 'vereist'

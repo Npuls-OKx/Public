@@ -238,6 +238,97 @@ views {
     }
   }
 
+  dynamic view seq_aanmelding_aanleveren_1 {
+    title "Koppelingen / Aanmelding aanbieden"
+    variant sequence
+    extern.cambo -> extern.cambo "aanmelding gedaan op aanmeldbaar aanbod"
+    extern.cambo -> instelling.sis "[POST /aanmeldingen] de aanmelding met de persoon en het aanbod" { line solid }
+    alt {
+      when "vorm en verwijzingen kloppen" {
+        instelling.sis -> extern.cambo "202, de aanmelding met haar toegekende id"
+        instelling.sis -> instelling.sis "beoordeelt de aanmelding"
+        instelling.sis -> extern.cambo "[aanmelding-verwerkt] de uitkomst, met de verbintenissen of een reden" { line dotted }
+      }
+      when "vorm of verwijzing vraagt herstel" {
+        instelling.sis -> extern.cambo "400 met de bevindingen; er ontstaat geen aanmelding"
+      }
+    }
+    opt "de melding blijft uit" {
+      extern.cambo -> instelling.sis "[GET /aanmeldingen/{id}] toestand van de aanmelding" { line solid }
+      instelling.sis -> extern.cambo "de aanmelding met haar toestand"
+    }
+  }
+
+  dynamic view seq_opleidingsprogrammaverbintenis_ontsluiten_1 {
+    title "Koppelingen / Verbintenistoestand melden"
+    variant sequence
+    instelling.sis -> instelling.sis "een verbintenis gaat over naar een andere toestand"
+    instelling.sis -> rollen.afnemer "[verbintenistoestand-gewijzigd] Event: verbintenistoestand gewijzigd (verbintenis-id, student, oude en nieuwe toestand)" { line dotted }
+    rollen.afnemer -> instelling.sis "[GET /verbintenissen] verbintenissen op het aanbod, op gewijzigdSinds" { line solid }
+    instelling.sis -> rollen.afnemer "de studenten met hun verbintenis per niveau en hun groepsverwijzing"
+  }
+
+  dynamic view seq_opleidingsprogrammaverbintenis_ontsluiten_2 {
+    title "Koppelingen / Plaatsingsgroep bij de verbintenis melden"
+    variant sequence
+    instelling.sis -> instelling.sis "de groepsindeling verschuift"
+    instelling.sis -> rollen.afnemer "[plaatsingsgroep-gewijzigd] Event: plaatsingsgroep gewijzigd (groep-id, aard van de wijziging)" { line dotted }
+    rollen.afnemer -> instelling.sis "[GET /plaatsingsgroepen] de groepen van het aanbod, op gewijzigdSinds" { line solid }
+    instelling.sis -> rollen.afnemer "de plaatsingsgroepen met hun leden"
+  }
+
+  dynamic view seq_plaatsingsgroepen_ontsluiten_1 {
+    title "Koppelingen / Plaatsingsgroepen melden"
+    variant sequence
+    instelling.sis -> instelling.sis "de plaatsing in een groep verandert"
+    instelling.sis -> instelling.p "[plaatsingsgroep-gewijzigd] Event: plaatsingsgroep gewijzigd (groep-id, aard van de wijziging, nieuwe omvang)" { line dotted }
+    instelling.p -> instelling.sis "[GET /plaatsingsgroepen] de groepen van het aanbod, met hun leden" { line solid }
+    instelling.sis -> instelling.p "de plaatsingsgroepen met de studenten die erin zijn geplaatst"
+  }
+
+  dynamic view seq_leergelegenheden_roosteren_1 {
+    title "Koppelingen / Roosteren aanvragen"
+    variant sequence
+    instelling.p -> instelling.p "de leergelegenheden met hun groepen liggen vast"
+    instelling.p -> instelling.rooster "[POST /roosteropdrachten] de leergelegenheden met hun kenmerken en hun groepen" { line solid }
+    alt {
+      when "vorm en verwijzingen kloppen" {
+        instelling.rooster -> instelling.p "202, de opdracht met haar toegekende id"
+        instelling.rooster -> instelling.rooster "roostert de leergelegenheden"
+        instelling.rooster -> instelling.p "[roosteropdracht-verwerkt] de uitkomst, met de lesgelegenheden of de knelpunten" { line dotted }
+      }
+      when "vorm of verwijzing vraagt herstel" {
+        instelling.rooster -> instelling.p "400 met de bevindingen; er ontstaat geen opdracht"
+      }
+    }
+    opt "de melding blijft uit" {
+      instelling.p -> instelling.rooster "[GET /roosteropdrachten/{id}] toestand van de opdracht" { line solid }
+      instelling.rooster -> instelling.p "de opdracht met haar toestand en haar uitkomst"
+    }
+  }
+
+  dynamic view seq_geroosterde_leergelegenheden_ontsluiten_1 {
+    title "Koppelingen / Geroosterde leergelegenheden melden"
+    variant sequence
+    instelling.rooster -> instelling.rooster "het rooster van een periode staat vast"
+    instelling.rooster -> instelling.sks "[rooster-vastgesteld] Event: rooster vastgesteld (aanbod-id, periode, verwijzing)" { line dotted }
+    instelling.sks -> instelling.rooster "[GET /geroosterd-aanbod] het rooster van die periode" { line solid }
+    instelling.rooster -> instelling.sks "de leergelegenheden met lokaal en docent"
+    opt "het studentkeuzesysteem wil een gelegenheid los" {
+      instelling.sks -> instelling.rooster "[GET /geroosterd-aanbod/{id}] een leergelegenheid" { line solid }
+      instelling.rooster -> instelling.sks "de leergelegenheid met haar lesgelegenheden"
+    }
+  }
+
+  dynamic view seq_geroosterde_leergelegenheden_ontsluiten_2 {
+    title "Koppelingen / Geroosterde verbintenissen melden"
+    variant sequence
+    instelling.rooster -> instelling.rooster "de verbintenissen op de geroosterde gelegenheden staan klaar"
+    instelling.rooster -> instelling.sks "[verbintenis-geroosterd] Event: verbintenis geroosterd (aanbod-id, periode, verwijzing)" { line dotted }
+    instelling.sks -> instelling.rooster "[GET /verbintenissen] de verbintenissen op die gelegenheden" { line solid }
+    instelling.rooster -> instelling.sks "de verbintenissen met hun toestand"
+  }
+
   dynamic view seq_afleverabonnement_registreren_1 {
     title "Koppelingen / Abonnement registreren"
     variant sequence

@@ -117,8 +117,7 @@ views {
     title 'Referentie / Stromen in de keten student-instroom'
     description '
       Welke informatie in de keten student-instroom van welk systeem naar welk ander
-      gaat, met het nummer en de naam uit de tabel Stromen. De gestippelde stroom
-      heeft nog geen koppeling.
+      gaat, met het nummer en de naam uit de tabel Stromen.
     '
     order 7
 
@@ -129,9 +128,6 @@ views {
     exclude extern
     exclude * -> *
     include * -> * where tag is #student_instroom
-    include extern.cambo -> instelling.sis where tag is #student_instroom with {
-      line dotted
-    }
   }
 
   view stromen_bijsturen {

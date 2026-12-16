@@ -20,6 +20,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
 - [leermiddelkoppeling-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md)
 - [onderwijsspecificatiestructuur-afnemer](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md)
+- [plaatsingsgroep-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/plaatsingsgroep-afnemer.md)
 - [verbintenistoestand-afnemer](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md)
 - [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 

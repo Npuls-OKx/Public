@@ -179,6 +179,34 @@ model {
           }
         }
 
+        p_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          p_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          p_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        p_opdracht_afnemer = dienst 'roosteropdracht-inname-afnemer' {
+          description 'Levert de roosteropdracht aan; heeft geen eigen endpoint.'
+
+          p_opdracht_aanleveren = gedrag 'Levert de roosteropdracht aan bij de aanbieder' {
+            description 'Vraagt de toestand op wanneer de uitkomst uitblijft.'
+          }
+        }
+
+        p_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van het roosteren aan.'
+
+          p_hook_verwerkingsuitkomst = endpoint 'POST roosteropdracht-verwerkt' {
+            description 'scheduling-result.json'
+          }
+        }
+
         p_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
           description 'Meldt de uitkomst; heeft geen eigen endpoint.'
 
@@ -257,10 +285,46 @@ model {
           }
         }
 
+        sis_aanmelding_aanbieder = dienst 'aanmelding-inname-aanbieder' {
+          description 'Neemt een elders gedane aanmelding aan en houdt haar toestand opvraagbaar.'
+
+          sis_post_aanmeldingen = endpoint 'POST /aanmeldingen' {
+            description 'application.json'
+          }
+
+          sis_get_aanmelding = endpoint 'GET /aanmeldingen/{id}' {
+            description 'application.json, met de toestand'
+          }
+        }
+
+        sis_verbintenis_aanbieder = dienst 'verbintenistoestand-aanbieder' {
+          description 'Ontsluit de bekostigde verbintenissen en meldt een toestandsovergang.'
+
+          sis_get_verbintenissen = endpoint 'GET /verbintenissen' {
+            description 'offering-association.json'
+          }
+
+          sis_verbintenis_melden = gedrag 'Meldt een toestandsovergang' {
+            description 'Verstuurt verbintenistoestand-gewijzigd naar het endpoint van de afnemer.'
+          }
+        }
+
+        sis_plaatsing_aanbieder = dienst 'plaatsingsgroep-aanbieder' {
+          description 'Ontsluit de plaatsingsgroepen met hun leden en meldt een wijziging in de plaatsing.'
+
+          sis_get_plaatsingsgroepen = endpoint 'GET /plaatsingsgroepen' {
+            description 'placement-group-collection.json'
+          }
+
+          sis_plaatsing_melden = gedrag 'Meldt een wijziging in de plaatsing' {
+            description 'Verstuurt plaatsingsgroep-gewijzigd naar het endpoint van de afnemer.'
+          }
+        }
+
         sis_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
           description 'Meldt de uitkomst; heeft geen eigen endpoint.'
 
-          sis_uitkomst_melden = gedrag 'Meldt de uitkomst van de inrichting' {
+          sis_uitkomst_melden = gedrag 'Meldt de uitkomst van de inrichting of de aanmelding' {
             description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
           }
         }
@@ -314,6 +378,30 @@ model {
 
           lms_get_leermiddel = endpoint 'GET /leermiddelkoppelingen/{id}' {
             description 'payloadschema nog niet uitgewerkt'
+          }
+        }
+
+        lms_verbintenis_afnemer = dienst 'verbintenistoestand-afnemer' {
+          description 'Neemt de melding van een toestandsovergang aan en haalt de verbintenissen op.'
+
+          lms_hook_verbintenis = endpoint 'POST verbintenistoestand-gewijzigd' {
+            description 'offering-association-changed.json'
+          }
+
+          lms_verbintenis_ophalen = gedrag 'Haalt de verbintenissen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        lms_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          lms_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          lms_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
           }
         }
 
@@ -412,19 +500,175 @@ model {
     }
 
     // ─────────────────────────────────────────────────────────────────────
-    // Componenten waarvan dit pakket nog geen koppelvlakdienst met endpoints beschrijft;
-    // hun koppelvlakdiensten staan op de componentpagina's
+    // Roostersysteem
     // ─────────────────────────────────────────────────────────────────────
-
     rooster = systeem 'Roostersysteem' {
       description 'Plaatst het geplande aanbod in tijd en ruimte.'
       technology 'R'
+
+      kv_rooster = koppelvlak 'Koppelvlak roostersysteem' {
+        description 'De koppelvlakdiensten uit de keten student-instroom.'
+
+        rooster_aanbod_aanbieder = dienst 'geroosterd-onderwijsaanbod-aanbieder' {
+          description 'Ontsluit het vastgestelde rooster en meldt dat een periode vaststaat.'
+
+          rooster_get_aanbod = endpoint 'GET /geroosterd-aanbod' {
+            description 'timetable.json'
+          }
+
+          rooster_get_aanbod_id = endpoint 'GET /geroosterd-aanbod/{id}' {
+            description 'timetable.json'
+          }
+
+          rooster_aanbod_melden = gedrag 'Meldt dat het rooster vaststaat' {
+            description 'Verstuurt rooster-vastgesteld naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_verbintenis_aanbieder = dienst 'verbintenistoestand-aanbieder' {
+          description 'Ontsluit de verbintenissen op de geroosterde gelegenheden en meldt dat ze klaarstaan.'
+
+          rooster_get_verbintenissen = endpoint 'GET /verbintenissen' {
+            description 'scheduled-enrolment.json'
+          }
+
+          rooster_verbintenis_melden = gedrag 'Meldt dat de verbintenissen klaarstaan' {
+            description 'Verstuurt verbintenis-geroosterd naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_opdracht_aanbieder = dienst 'roosteropdracht-inname-aanbieder' {
+          description 'Neemt een roosteropdracht aan en houdt haar toestand opvraagbaar.'
+
+          rooster_post_opdrachten = endpoint 'POST /roosteropdrachten' {
+            description 'scheduling-request.json'
+          }
+
+          rooster_get_opdracht = endpoint 'GET /roosteropdrachten/{id}' {
+            description 'scheduling-result.json, zodra geroosterd'
+          }
+        }
+
+        rooster_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          rooster_uitkomst_melden = gedrag 'Meldt de uitkomst van het roosteren' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          rooster_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        rooster_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          rooster_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
     }
 
+    // ─────────────────────────────────────────────────────────────────────
+    // Studentkeuzesysteem. Alleen de koppelvlakdiensten uit de keten
+    // student-instroom staan hier; de andere staan op de componentpagina.
+    // ─────────────────────────────────────────────────────────────────────
     sks = systeem 'Studentkeuzesysteem' {
       description 'Ondersteunt de student bij het kiezen.'
       technology 'SKS'
+
+      kv_sks = koppelvlak 'Koppelvlak studentkeuzesysteem' {
+        description 'De koppelvlakdiensten uit de keten student-instroom; de andere staan op de componentpagina.'
+
+        sks_verbintenis_afnemer = dienst 'verbintenistoestand-afnemer' {
+          description 'Neemt de meldingen over verbintenissen aan en haalt ze op.'
+
+          sks_hook_verbintenis = endpoint 'POST verbintenistoestand-gewijzigd' {
+            description 'offering-association-changed.json'
+          }
+
+          sks_hook_geroosterd = endpoint 'POST verbintenis-geroosterd' {
+            description 'schedule-notification.json'
+          }
+
+          sks_verbintenis_ophalen = gedrag 'Haalt de verbintenissen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          sks_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          sks_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_rooster_afnemer = dienst 'geroosterd-onderwijsaanbod-afnemer' {
+          description 'Neemt de melding aan dat het rooster vaststaat en haalt het op.'
+
+          sks_hook_rooster = endpoint 'POST rooster-vastgesteld' {
+            description 'schedule-notification.json'
+          }
+
+          sks_rooster_ophalen = gedrag 'Haalt het rooster op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          sks_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
     }
+  }
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Voorziening Centraal Aanmelden, buiten de instelling. Het systeem zelf
+  // staat in applicatiediensten.c4.
+  // ───────────────────────────────────────────────────────────────────────
+  extend extern.cambo {
+      kv_cambo = koppelvlak 'Koppelvlak Voorziening Centraal Aanmelden' {
+        description 'De koppelvlakdiensten uit de keten student-instroom.'
+
+        cambo_aanmelding_afnemer = dienst 'aanmelding-inname-afnemer' {
+          description 'Levert de aanmelding aan; heeft geen eigen endpoint.'
+
+          cambo_aanmelding_aanleveren = gedrag 'Levert de aanmelding aan bij de aanbieder' {
+            description 'Vraagt de toestand op wanneer de uitkomst uitblijft.'
+          }
+        }
+
+        cambo_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van de aanmelding aan.'
+
+          cambo_hook_verwerkingsuitkomst = endpoint 'POST aanmelding-verwerkt' {
+            description 'de toestand van de aanmelding; schema nog niet vastgelegd'
+          }
+        }
+
+        cambo_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          cambo_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
   }
 
   // ───────────────────────────────────────────────────────────────────────
@@ -474,6 +718,36 @@ model {
   sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar_delta 'haalt delta op'
   sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar 'reconciliatie na gemiste melding'
 
+  extern.cambo.kv_cambo.cambo_aanmelding_afnemer.cambo_aanmelding_aanleveren -[aanroep]-> sis_post_aanmeldingen 'levert de aanmelding aan'
+  extern.cambo.kv_cambo.cambo_aanmelding_afnemer.cambo_aanmelding_aanleveren -[aanroep]-> sis_get_aanmelding 'haalt gemiste uitkomst op'
+  sis_uitkomst_melden -[melding]-> extern.cambo.kv_cambo.cambo_uitkomst_afnemer.cambo_hook_verwerkingsuitkomst 'meldt: uitkomst aanmelding'
+  extern.cambo.kv_cambo.cambo_abonnement_afnemer.cambo_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+
+  sis_verbintenis_melden -[melding]-> sks_hook_verbintenis 'meldt: verbintenistoestand gewijzigd'
+  sis_verbintenis_melden -[melding]-> lms_hook_verbintenis 'meldt: verbintenistoestand gewijzigd'
+  sks_verbintenis_ophalen -[aanroep]-> sis_get_verbintenissen 'haalt verbintenissen op'
+  lms_verbintenis_ophalen -[aanroep]-> sis_get_verbintenissen 'haalt verbintenissen op'
+  sis_plaatsing_melden -[melding]-> p_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  sis_plaatsing_melden -[melding]-> sks_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  sis_plaatsing_melden -[melding]-> lms_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  p_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  sks_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  lms_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  sks_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+  lms_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+  p_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+
+  p_opdracht_aanleveren -[aanroep]-> rooster_post_opdrachten 'levert roosteropdracht aan'
+  p_opdracht_aanleveren -[aanroep]-> rooster_get_opdracht 'haalt gemiste uitkomst op'
+  rooster_uitkomst_melden -[melding]-> p_hook_verwerkingsuitkomst 'meldt: uitkomst roosteren'
+  p_abonnement_registreren -[aanroep]-> rooster_post_abonnementen 'registreert afleveradres'
+  rooster_aanbod_melden -[melding]-> sks_hook_rooster 'meldt: rooster vastgesteld'
+  sks_rooster_ophalen -[aanroep]-> rooster_get_aanbod 'haalt rooster op'
+  sks_rooster_ophalen -[aanroep]-> rooster_get_aanbod_id 'haalt leergelegenheid op'
+  rooster_verbintenis_melden -[melding]-> sks_hook_geroosterd 'meldt: verbintenis geroosterd'
+  sks_verbintenis_ophalen -[aanroep]-> rooster_get_verbintenissen 'haalt geroosterde verbintenissen op'
+  sks_abonnement_registreren -[aanroep]-> rooster_post_abonnementen 'registreert afleveradres'
+
   // Samenvattende relaties op componentniveau, voor het ketenbeeld.
   instelling.co -> instelling.oc 'levert de ontworpen onderwijsspecificatie, meldt dat een ontwerp gereed is'
   instelling.oc -> instelling.co 'meldt de uitkomst van de inname, haalt het ontwerp op'
@@ -483,6 +757,17 @@ model {
   instelling.sis -> instelling.oc 'haalt structuur, resultaatstructuur en aanmeldbaar aanbod op, meldt de inrichting'
   instelling.oc -> instelling.lms 'meldt specificaties, haalt de leermiddelkoppeling op'
   instelling.lms -> instelling.oc 'haalt structuur op, meldt inrichting en leermiddelkoppeling'
-  instelling.p -> instelling.rooster 'meldt dat de planning beschikbaar is'
+  instelling.p -> instelling.rooster 'levert de roosteropdracht aan'
+  instelling.rooster -> instelling.p 'meldt de uitkomst van het roosteren'
+  instelling.sis -> instelling.p 'meldt en ontsluit de plaatsingsgroepen'
+  instelling.p -> instelling.sis 'haalt de plaatsingsgroepen op'
+  instelling.sis -> instelling.sks 'meldt en ontsluit verbintenissen en plaatsingsgroepen'
+  instelling.sks -> instelling.sis 'haalt verbintenissen en plaatsingsgroepen op'
+  instelling.sis -> instelling.lms 'meldt en ontsluit verbintenissen en plaatsingsgroepen'
+  instelling.lms -> instelling.sis 'haalt verbintenissen en plaatsingsgroepen op'
+  instelling.rooster -> instelling.sks 'meldt en ontsluit rooster en geroosterde verbintenissen'
+  instelling.sks -> instelling.rooster 'haalt rooster en geroosterde verbintenissen op'
+  extern.cambo -> instelling.sis 'levert de aanmelding aan'
+  instelling.sis -> extern.cambo 'meldt de uitkomst van de aanmelding'
   instelling.rooster -> instelling.oc 'meldt dat het rooster bekend is'
 }

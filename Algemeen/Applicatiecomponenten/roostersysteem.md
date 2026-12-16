@@ -15,12 +15,14 @@ Dit component implementeert de volgende [koppelvlakdiensten](../Koppelvlakdienst
 - [afleverabonnement-aanbieder](../Koppelvlakdiensten/afleverabonnement-aanbieder.md)
 - [afleverabonnement-afnemer](../Koppelvlakdiensten/afleverabonnement-afnemer.md)
 - [geroosterd-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md)
+- [roosteropdracht-inname-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md)
+- [verbintenistoestand-aanbieder](../../Koppelvlakspecificaties/student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md)
+- [verwerkingsuitkomst-aanbieder](../Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md)
 
 ## Koppelingen
 
 | Koppeling | Rol |
 |---|---|
-| [Planninggroepen ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/planninggroepen-ontsluiten.md) | Afnemer |
 | [Plaatsing op lesgelegenheid aanvragen](../../Koppelvlakspecificaties/nog-geen-keten/Koppelingen/plaatsing-op-lesgelegenheid-aanvragen.md) | Aanbieder |
 | [Leergelegenheden roosteren](../../Koppelvlakspecificaties/student-instroom/Koppelingen/leergelegenheden-roosteren.md) | Aanbieder |
 | [Geroosterde leergelegenheden ontsluiten](../../Koppelvlakspecificaties/student-instroom/Koppelingen/geroosterde-leergelegenheden-ontsluiten.md) | Aanbieder |

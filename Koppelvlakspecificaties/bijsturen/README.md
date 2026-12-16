@@ -14,7 +14,7 @@ Een stroom is informatie die van het ene systeem naar het andere gaat. Elke stro
 | IS-BS-02 | De groep achterlopers naar planning | Studentinformatiesysteem (KRS) | Planningssysteem | [Plaatsingsgroepen ontsluiten](../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md), uit student-instroom |
 | IS-BS-03 | Het verzoek tot bijwerken van de specificatie | Planningssysteem | Onderwijscatalogus | [Specificatie aanpassen op verzoek](Koppelingen/specificatie-aanpassen-op-verzoek.md) |
 | IS-BS-04 | Het bijgestuurde aanbod naar de catalogus | Planningssysteem | Onderwijscatalogus | [Opleidingsaanbod herplannen](Koppelingen/opleidingsaanbod-herplannen.md), [Late wijziging toetsen](Koppelingen/late-wijziging-toetsen.md) |
-| IS-BS-05 | De nieuwe leergelegenheden naar het rooster | Planningssysteem | Roostersysteem | [Planninggroepen ontsluiten](../student-instroom/Koppelingen/planninggroepen-ontsluiten.md) en [Leergelegenheden roosteren](../student-instroom/Koppelingen/leergelegenheden-roosteren.md), uit student-instroom |
+| IS-BS-05 | De nieuwe leergelegenheden naar het rooster | Planningssysteem | Roostersysteem | [Leergelegenheden roosteren](../student-instroom/Koppelingen/leergelegenheden-roosteren.md), uit student-instroom |
 
 ## Volgorde
 
@@ -24,7 +24,7 @@ De kernregistratie annuleert de oude verbintenis en geeft de nieuwe groep door a
 
 ## Koppelvlakdiensten
 
-Deze keten heeft geen eigen koppelvlakdiensten. Zij gebruikt [verbintenistoestand](../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md) en [geroosterd-onderwijsaanbod](../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md) uit de keten student-instroom. Net als elke keten gebruikt zij [afleverabonnement](../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md) en [verwerkingsuitkomst](../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), met de koppelingen [Afleverabonnement registreren](../../Algemeen/Koppelingen/afleverabonnement-registreren.md) en [Reconciliatie](../../Algemeen/Koppelingen/reconciliatie.md).
+Deze keten heeft geen eigen koppelvlakdiensten. Zij gebruikt [verbintenistoestand](../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md), [plaatsingsgroep](../student-instroom/Koppelvlakdiensten/plaatsingsgroep-aanbieder.md) en [roosteropdracht-inname](../student-instroom/Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md) uit de keten student-instroom. Net als elke keten gebruikt zij [afleverabonnement](../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md) en [verwerkingsuitkomst](../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), met de koppelingen [Afleverabonnement registreren](../../Algemeen/Koppelingen/afleverabonnement-registreren.md) en [Reconciliatie](../../Algemeen/Koppelingen/reconciliatie.md).
 
 ## Applicatiecomponenten
 

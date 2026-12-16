@@ -504,22 +504,22 @@ model {
     }
   }
 
-  // Planninggroepen ontsluiten
-  spec.koppelingen.k_planninggroepen_ontsluiten -> instelling.p.ad_periode_planning 'afgeleid van' {
+  // Aanmelding aanleveren
+  spec.koppelingen.k_aanmelding_aanleveren -> instelling.sis.ad_inschrijving 'afgeleid van' {
     #hoofdplaat
     style {
       line dotted
       head onormal
     }
   }
-  spec.koppelingen.k_planninggroepen_ontsluiten -> instelling.p 'aanbieder' {
+  spec.koppelingen.k_aanmelding_aanleveren -> instelling.sis 'aanbieder' {
     #hoofdplaat
     style {
       line solid
       head none
     }
   }
-  spec.koppelingen.k_planninggroepen_ontsluiten -> instelling.rooster 'afnemer' {
+  spec.koppelingen.k_aanmelding_aanleveren -> extern.cambo 'afnemer' {
     #hoofdplaat
     style {
       line solid

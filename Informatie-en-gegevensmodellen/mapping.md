@@ -2,7 +2,7 @@
 
 De veldnamen in de [schema's](schemas/) zijn vertaald van Nederlands naar Engels (UK). Dit document legt per model vast welke Engelse veldnaam bij welke oorspronkelijke Nederlandse naam hoort, zodat wie de modellen kent vanuit eerdere Nederlandstalige documentatie of werksessies de nieuwe velden kan terugvoeren op de bekende termen.
 
-Elke tabel dekt de velden van één schema. Velden in geneste objecten — de items van een array-eigenschap — staan in een aparte tabel direct daaronder, met een verwijzing naar de eigenschap waar ze bij horen. Vertaald zijn alleen de veldnamen: de sleutels onder `properties` en `required`. Enumeratiewaarden (zoals status- en typewaarden), `$id`, bestandsnamen en de `title`- en `$comment`-velden van de schema's blijven ongewijzigd Nederlands.
+Elke tabel dekt de velden van één schema. Velden in geneste objecten — de items van een array-eigenschap, of een object onder een eigenschap — staan in een aparte tabel direct daaronder, met een verwijzing naar de eigenschap waar ze bij horen. Vertaald zijn alleen de veldnamen: de sleutels onder `properties` en `required`. Enumeratiewaarden (zoals status- en typewaarden), `$id`, bestandsnamen en de `title`- en `$comment`-velden van de schema's blijven ongewijzigd Nederlands.
 
 ## Aanbod-referentie — Offering reference
 
@@ -27,6 +27,39 @@ Elke tabel dekt de velden van één schema. Velden in geneste objecten — de it
 | newStatus | nieuweStatus |
 | cohort | cohort |
 | eventId | eventId |
+
+## Aanbodverbintenis — Offering association
+
+[`offering-association.json`](schemas/offering-association.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| programmeOfferingVersion | opleidingsprogrammaAanbodVersie |
+| students | studenten |
+| associations | verbintenissen |
+
+Velden per item in `students`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | studentId |
+| personIdentifier | persoonsidentificatie |
+| givenName | voornaam |
+| familyName | achternaam |
+
+Velden per item in `associations`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | verbintenisId |
+| associationType | verbintenisType |
+| parentAssociationId | bovenliggendVerbintenisId |
+| studentId | studentId |
+| offeringId | aanbodId |
+| state | toestand |
+| stateChangedAt | toestandGewijzigdOp |
+| placementGroupIds | plaatsingsgroepIds |
 
 ## Aanmeldbaar aanbod voor centraal aanmelden — Offering open for application
 
@@ -62,6 +95,29 @@ Velden per item in `offeringInstances`:
 | locationId | locatieId |
 | executingTeamId | uitvoerendTeamId |
 
+## Aanmelding — Application
+
+[`application.json`](schemas/application.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | aanmeldingId |
+| externalId | externeAanmeldingId |
+| submittedAt | aangemeldOp |
+| person | persoon |
+| offeringId | opleidingsprogrammaAanbodId |
+| offeringVersion | opleidingsprogrammaAanbodVersie |
+| state | toestand |
+
+Velden in `person`:
+
+| English (UK) | Nederlands |
+|---|---|
+| identifier | persoonsidentificatie |
+| givenName | voornaam |
+| familyName | achternaam |
+| dateOfBirth | geboortedatum |
+
 ## Abonnement — Subscription
 
 [`subscription.json`](schemas/subscription.json)
@@ -83,6 +139,29 @@ Velden per item in `offeringInstances`:
 | postcode | postcode |
 | city | plaats |
 | country | land |
+
+## Beoordelingsschaal — Assessment scale
+
+[`assessment-scale.json`](schemas/assessment-scale.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| educationSpecifications | onderwijsspecificaties |
+
+Velden per item in `educationSpecifications`:
+
+| English (UK) | Nederlands |
+|---|---|
+| scale | schaal |
+
+Velden in `scale`:
+
+| English (UK) | Nederlands |
+|---|---|
+| type | schaalsoort |
+| passingValue | voldoendegrens |
+| minimum | ondergrens |
+| maximum | bovengrens |
 
 ## Bron — Source
 
@@ -134,6 +213,63 @@ Velden per item in `competences`:
 |---|---|
 | latitude | breedtegraad |
 | longitude | lengtegraad |
+
+## Geroosterd onderwijsaanbod — Scheduled offering
+
+[`scheduled-offering.json`](schemas/scheduled-offering.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| status | status |
+| bottlenecks | knelpunten |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
+| expertiseProfileIds | expertiseOfFunctieprofielIds |
+
+## Geroosterde verbintenis — Scheduled enrolment
+
+[`scheduled-enrolment.json`](schemas/scheduled-enrolment.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | verbintenisId |
+| level | niveau |
+| parentAssociationId | bovenliggendVerbintenisId |
+| state | toestand |
+| stateChangedAt | toestandGewijzigdOp |
+| studentId | studentId |
+| offeringId | aanbodId |
+| placementGroupIds | plaatsingsgroepIds |
+| temporary | tijdelijk |
 
 ## Groep — Group
 
@@ -437,6 +573,48 @@ Velden per item in `educationSpecifications`:
 | start | start |
 | end | eind |
 
+## Plaatsingsgroep — Placement group
+
+[`placement-group.json`](schemas/placement-group.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| id | id |
+| name | naam |
+| offeringId | aanbodId |
+| offeringVersion | aanbodVersie |
+| memberCount | aantalLeden |
+| members | leden |
+
+Velden per item in `members`:
+
+| English (UK) | Nederlands |
+|---|---|
+| studentId | studentId |
+| associationId | verbintenisId |
+| placedOn | geplaatstOp |
+
+## Plaatsingsgroep-gewijzigd — Placement group changed
+
+[`placement-group-changed.json`](schemas/placement-group-changed.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| placementGroupId | plaatsingsgroepId |
+| change | wijziging |
+| studentId | studentId |
+| changedAt | gewijzigdOp |
+| memberCount | aantalLeden |
+
+## Plaatsingsgroepen van een aanbod — Placement group collection
+
+[`placement-group-collection.json`](schemas/placement-group-collection.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| placementGroups | plaatsingsgroepen |
+
 ## Regelset — Rule set
 
 [`rule-set.json`](schemas/rule-set.json)
@@ -494,6 +672,132 @@ Velden per item in `educationSpecifications`:
 | resultModel | resultaatmodel |
 | ruleSetReferences | regelsetVerwijzingen |
 | manifest | manifest |
+
+## Rooster — Timetable
+
+[`timetable.json`](schemas/timetable.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| programmeOfferingVersion | opleidingsprogrammaAanbodVersie |
+| period | periode |
+| determinedAt | vastgesteldOp |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| courseOfferingId | onderwijseenheidAanbodId |
+| name | naam |
+| status | status |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
+
+## Roostermelding — Schedule notification
+
+[`schedule-notification.json`](schemas/schedule-notification.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| eventType | eventType |
+| occurredAt | opgetredenOp |
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| period | periode |
+| resourceUrl | bronUrl |
+
+## Roosteropdracht — Scheduling request
+
+[`scheduling-request.json`](schemas/scheduling-request.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| requestedAt | aanvraagmoment |
+| period | periode |
+| status | toestand |
+| learningOpportunities | leergelegenheden |
+| groups | plaatsingsgroepen |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| name | naam |
+| unitOfferingId | onderwijseenheidAanbodId |
+| roomType | onderwijslocatieTypeCode |
+| expertiseProfileId | expertiseOfFunctieprofielId |
+| sessionCount | aantalLesgelegenheden |
+| sessionDuration | lesduur |
+| groupIds | groepIds |
+| groupType | groepssoort |
+
+## Roosteruitkomst — Scheduling result
+
+[`scheduling-result.json`](schemas/scheduling-result.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| requestId | verzoekId |
+| status | toestand |
+| scheduledAt | geroosterdOp |
+| learningOpportunities | leergelegenheden |
+| sessions | lesgelegenheden |
+| locations | locaties |
+| staff | medewerkers |
+
+Velden per item in `learningOpportunities`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | leergelegenheidId |
+| status | status |
+| bottlenecks | knelpunten |
+
+Velden per item in `sessions`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | lesgelegenheidId |
+| learningOpportunityId | leergelegenheidId |
+| groupId | groepId |
+| groupType | groepssoort |
+| start | aanvangstijdstip |
+| end | eindtijdstip |
+| locationId | onderwijslocatieId |
+| staffIds | medewerkerIds |
+
+Velden per item in `staff`:
+
+| English (UK) | Nederlands |
+|---|---|
+| id | medewerkerId |
+| personnelNumber | personeelsnummer |
 
 ## Specificatie-gewijzigd — Specification changed
 
@@ -559,6 +863,21 @@ Velden per item in `precondition`:
 |---|---|
 | requiredLearningOutcomeId | vereisteLeeruitkomstId |
 | status | status |
+
+## Verbintenistoestand gewijzigd — Offering association changed
+
+[`offering-association-changed.json`](schemas/offering-association-changed.json)
+
+| English (UK) | Nederlands |
+|---|---|
+| eventId | eventId |
+| associationId | verbintenisId |
+| associationType | verbintenisType |
+| studentId | studentId |
+| programmeOfferingId | opleidingsprogrammaAanbodId |
+| oldState | oudeToestand |
+| newState | nieuweToestand |
+| occurredAt | gewijzigdOp |
 
 ## Verwerkingsstatus — Processing status
 

@@ -6,16 +6,21 @@ Het implementerende component volgt het geroosterde aanbod en haalt het op om he
 
 Een component dat deze dienst implementeert:
 
-- ontvangt de melding dat het rooster voor een periode bekend is.
-- haalt het rooster op via de referentie uit die melding.
+- neemt de melding aan dat het rooster voor een periode vaststaat.
+- haalt het rooster op via de verwijzing uit die melding.
+- verwerkt dezelfde melding tweemaal zonder effect.
+- stelt na een gemiste melding alsnog vast wat ontbreekt, met `gewijzigdSinds`, en haalt dat op.
 
 ### Endpoints
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Dit contract is nog niet uitgewerkt. De dienst volgt uit de requirements; welke endpoints hem dragen ligt nog niet vast.
+| Endpoint | Methode | Parameters | Request | Response | Statuscodes |
+|---|---|---|---|---|---|
+| `rooster-vastgesteld` | POST | — | [schedule-notification.json](../../../Informatie-en-gegevensmodellen/schemas/schedule-notification.json) | — | 200 |
+
+Daarnaast haalt het component op bij [geroosterd-onderwijsaanbod-aanbieder](geroosterd-onderwijsaanbod-aanbieder.md), met `GET /geroosterd-aanbod` en `GET /geroosterd-aanbod/{id}`. **Ophalen is vereist**: een melding draagt alleen een verwijzing. De melding staat beschreven bij [geroosterd-onderwijsaanbod-aanbieder](geroosterd-onderwijsaanbod-aanbieder.md#rooster-vastgesteld).
 
 ## Gebruikt in
 
-- [Leergelegenheden roosteren](../Koppelingen/leergelegenheden-roosteren.md)
 - [Geroosterde leergelegenheden ontsluiten](../Koppelingen/geroosterde-leergelegenheden-ontsluiten.md)

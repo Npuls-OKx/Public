@@ -52,7 +52,6 @@
         "Koppelingen/late-wijziging-toetsen.md",
         "../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md",
         "../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md",
-        "../student-instroom/Koppelingen/planninggroepen-ontsluiten.md",
         "../student-instroom/Koppelingen/leergelegenheden-roosteren.md",
         "../../Algemeen/Koppelingen/afleverabonnement-registreren.md",
         "../../Algemeen/Koppelingen/reconciliatie.md"
@@ -64,8 +63,10 @@
       "documenten": [
         "../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md",
         "../student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md",
-        "../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-aanbieder.md",
-        "../student-instroom/Koppelvlakdiensten/geroosterd-onderwijsaanbod-afnemer.md",
+        "../student-instroom/Koppelvlakdiensten/plaatsingsgroep-aanbieder.md",
+        "../student-instroom/Koppelvlakdiensten/plaatsingsgroep-afnemer.md",
+        "../student-instroom/Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md",
+        "../student-instroom/Koppelvlakdiensten/roosteropdracht-inname-afnemer.md",
         "../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md",
         "../../Algemeen/Koppelvlakdiensten/afleverabonnement-afnemer.md",
         "../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md",

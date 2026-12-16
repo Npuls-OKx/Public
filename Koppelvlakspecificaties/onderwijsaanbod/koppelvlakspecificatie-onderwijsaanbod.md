@@ -199,7 +199,8 @@ Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvl
     - [6.12.2 Gebruikt in](#6122-gebruikt-in)
   - [6.13 Resultaatstructuur-aanbieder](#613-resultaatstructuur-aanbieder)
     - [6.13.1 Verplichtingen](#6131-verplichtingen)
-    - [6.13.2 Gebruikt in](#6132-gebruikt-in)
+    - [6.13.2 Operaties](#6132-operaties)
+    - [6.13.3 Gebruikt in](#6133-gebruikt-in)
   - [6.14 Resultaatstructuur-afnemer](#614-resultaatstructuur-afnemer)
     - [6.14.1 Verplichtingen](#6141-verplichtingen)
     - [6.14.2 Gebruikt in](#6142-gebruikt-in)
@@ -699,6 +700,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 - [onderwijsspecificatiestructuur-afnemer](#64-onderwijsspecificatiestructuur-afnemer)
 - [planbaar-onderwijsaanbod-aanbieder](#67-planbaar-onderwijsaanbod-aanbieder)
 - [verwerkingsuitkomst-aanbieder](#617-verwerkingsuitkomst-aanbieder)
+- [verwerkingsuitkomst-afnemer](#618-verwerkingsuitkomst-afnemer)
 
 #### 4.4.3 Koppelingen
 
@@ -1877,13 +1879,40 @@ De endpoints die het component implementeert om deze dienst te leveren.
 
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
-| `/examenplanspecificaties/{id}` | GET | `versie`, optioneel, standaard laatst gepubliceerd | — | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/result-structure.json): toetsonderdelen, weging en aggregatie | 200, 400, 404 |
+| `/examenplanspecificaties/{id}` | GET | `versie`, optioneel, standaard laatst gepubliceerd | — | [result-structure.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/result-structure.json): toetsonderdelen, weging en aggregatie, met de schaal per examenonderdeel uit de overlay [assessment-scale.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/assessment-scale.json) | 200, 400, 404 |
 
 Het endpoint heet naar de resource, `examenplanspecificaties`, en levert de resultaatstructuur. Welke van de twee namen leidend is, is nog niet vastgelegd.
 
 Implementeert de curriculum-ontwerptool deze dienst, dan draagt het endpoint ook de uitvoeringskenmerken van de toetsonderdelen, in de vorm van de overlay [education-design.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/education-design.json).
 
-#### 6.13.2 Gebruikt in
+#### 6.13.2 Operaties
+
+Wat voor elke operatie geldt, staat in [Hoe een operatie beschreven staat](#61-hoe-een-operatie-beschreven-staat).
+
+##### 6.13.2.1 `GET /examenplanspecificaties/{id}`
+
+| | |
+|---|---|
+| Parameters | `versie`, optioneel. Zonder de parameter levert de aanbieder de laatst gepubliceerde versie |
+| `200 OK` | `application/json`: de resultaatstructuur volgens [result-structure.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/result-structure.json), met per examenonderdeel de schaal volgens [assessment-scale.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/assessment-scale.json) |
+| `400 Bad Request` | een onbekende versie |
+| `404 Not Found` | een onbekend `id` |
+| Delta | nog niet belegd, terwijl [U11](#912-u11-toekomstvaste-endpoints-volledige-structuur-en-delta) haar wel vraagt |
+
+De afnamevorm staat al in `assessmentForm`. De schaal komt erbij omdat een afnemer een cijfer anders niet tegen een grens kan wegen. De keuzeregels gaan niet mee: de afnemer krijgt het nominale template, de keuzeruimte hoort bij het kiezen. Uitgeschreven staat de lading in het [voorbeeld resultaatstructuur met beoordelingsschalen](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/voorbeeldpayloads.md#voorbeeld-resultaatstructuur-met-beoordelingsschalen).
+
+##### 6.13.2.2 `resultaatstructuur-beschikbaar`
+
+Deze melding verstuurt het component naar het afleveradres van de afnemer.
+
+| | |
+|---|---|
+| Lading | de verwijzing naar de resultaatstructuur, met haar `id` en haar versie. Het schema ligt nog niet vast |
+| `200 OK` | bevestigt de ontvangst |
+| Herhaling | de afnemer herkent haar aan het `eventId` |
+| Opvolging | de afnemer haalt de resultaatstructuur op met `GET /examenplanspecificaties/{id}` |
+
+#### 6.13.3 Gebruikt in
 
 - [Onderwijsontwerp ophalen](#54-onderwijsontwerp-ophalen)
 
@@ -1911,7 +1940,9 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | `resultaatstructuur-beschikbaar` | POST | — | Specificatie-id en versie, examenplan-id en versie. Payloadschema nog niet uitgewerkt | — | 200 |
 | `examenplanspecificatie-gewijzigd` | POST | — | [specification-changed.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/specification-changed.json), met wijzigingsklasse | — | 200 |
 
-Daarnaast haalt het component de resultaatstructuur op bij [resultaatstructuur-aanbieder](#613-resultaatstructuur-aanbieder), met `GET /examenplanspecificaties/{id}`. **Ophalen is vereist**: een melding draagt alleen een verwijzing.
+Daarnaast haalt het component de resultaatstructuur op bij [resultaatstructuur-aanbieder](#613-resultaatstructuur-aanbieder), met `GET /examenplanspecificaties/{id}`. **Ophalen is vereist**: een melding draagt alleen een verwijzing. De melding `resultaatstructuur-beschikbaar` staat beschreven bij [resultaatstructuur-aanbieder](#61322-resultaatstructuur-beschikbaar).
+
+Wat het component met de opgehaalde structuur doet, zoals per student een individueel examenplan maken, valt buiten deze dienst.
 
 #### 6.14.2 Gebruikt in
 
@@ -1994,7 +2025,7 @@ Het implementerende component maakt bekend wat zijn verwerking van een aangeleve
 
 Een component dat deze dienst implementeert:
 
-- meldt de uitkomst: ontvangen, gestart, gelukt, niet gelukt of afgekeurd.
+- meldt de uitkomst: ontvangen, gestart, gelukt, niet gelukt of afgekeurd, tenzij de koppeling eigen statussen vastlegt.
 - onderscheidt niet-terminale van terminale uitkomsten, zodat de afnemer weet wanneer hij zijn eigen status mag bijstellen.
 - draagt bij een geslaagde verwerking een referentie naar wat is aangemaakt, en niet de instantie zelf ([U3](#93-u3-resource-eigenaarschap)).
 - draagt bij afkeuring of falen de reden, in een vorm die de afnemer kan verwerken.
@@ -2004,7 +2035,7 @@ Een component dat deze dienst implementeert:
 
 De endpoints die het component implementeert om deze dienst te leveren.
 
-Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint dat haar aanneemt, `verwerkingsuitkomst`, staat bij [verwerkingsuitkomst-afnemer](#618-verwerkingsuitkomst-afnemer).
+Geen eigen endpoint: het component verstuurt de uitkomst alleen. De endpoints die haar aannemen staan bij [verwerkingsuitkomst-afnemer](#618-verwerkingsuitkomst-afnemer); welk endpoint een koppeling gebruikt, staat in de tabel hieronder.
 
 #### 6.17.2 De uitkomsten
 
@@ -2016,13 +2047,13 @@ Geen eigen endpoint: het component verstuurt de uitkomst alleen. Het endpoint da
 | `nietGelukt` | ja | de verwerking liep vast, met de reden of de verwijzing naar waar die te lezen is | leest de reden en biedt zo nodig opnieuw aan |
 | `afgekeurd` | ja | wat is aangeboden, is afgekeurd, met de reden | herstelt en biedt opnieuw aan; wat hij aanbood blijft beschikbaar |
 
-Welke verwijzing de uitkomst draagt, hangt af van de koppeling.
+Welk endpoint de uitkomst aanneemt en welke verwijzing zij draagt, hangt af van de koppeling.
 
-| Koppeling | Lading | Wat de uitkomst draagt |
-|---|---|---|
-| [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) | [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json) | het `leveringId`; bij `gelukt` de toegekende identiteit en versie, bij `afgekeurd` en `nietGelukt` de bevindingen. Zie [de toestanden van een levering](#6525-de-toestanden-van-een-levering) |
-| [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | de verwijzing naar de specificatie; bij `gelukt` en `nietGelukt` het `opleidingsaanbodId`. De knelpunten staan niet in de melding maar per laag in het aanbod, dat de afnemer ophaalt bij [planbaar-onderwijsaanbod-aanbieder](#67-planbaar-onderwijsaanbod-aanbieder) |
-| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | [arrangement-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/arrangement-status.json) | de verwijzing naar de specificatie; in plaats van `gelukt` en `nietGelukt` de statussen `ingericht`, met de verwijzing naar de inrichting, en `nietIngericht`, met de reden in leesbare tekst |
+| Koppeling | Endpoint | Lading | Wat de uitkomst draagt |
+|---|---|---|---|
+| [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) | `verwerkingsuitkomst` | [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json) | het `leveringId`; bij `gelukt` de toegekende identiteit en versie, bij `afgekeurd` en `nietGelukt` de bevindingen. Zie [de toestanden van een levering](#6525-de-toestanden-van-een-levering) |
+| [Opleidingsaanbod aanmaken](#57-opleidingsaanbod-aanmaken) | `verwerkingsuitkomst` | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | de verwijzing naar de specificatie; bij `gelukt` en `nietGelukt` het `opleidingsaanbodId`. De knelpunten staan niet in de melding maar per laag in het aanbod, dat de afnemer ophaalt bij [planbaar-onderwijsaanbod-aanbieder](#67-planbaar-onderwijsaanbod-aanbieder) |
+| [Leeromgeving inrichten](#510-leeromgeving-inrichten) | `verwerkingsuitkomst` | [arrangement-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/arrangement-status.json) | de verwijzing naar de specificatie; in plaats van `gelukt` en `nietGelukt` de statussen `ingericht`, met de verwijzing naar de inrichting, en `nietIngericht`, met de reden in leesbare tekst |
 
 Draagt het schema een `eventId`, dan herkent de afnemer een herhaalde melding daaraan ([Hoe een operatie beschreven staat](#61-hoe-een-operatie-beschreven-staat)).
 
@@ -2056,10 +2087,14 @@ De endpoints die het component implementeert om deze dienst te leveren.
 | Endpoint | Methode | Parameters | Request | Response | Statuscodes |
 |---|---|---|---|---|---|
 | `verwerkingsuitkomst` | POST | — | [processing-status.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/processing-status.json) | — | 200 |
+| `aanmelding-verwerkt` | POST | — | nog niet vastgelegd | — | 200 |
+| `roosteropdracht-verwerkt` | POST | — | [scheduling-result.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/scheduling-result.json) | — | 200 |
 
 Bij [Specificatie ter vaststelling aanbieden](#53-specificatie-ter-vaststelling-aanbieden) draagt de uitkomst daarnaast het leverings-id en de bevindingen, in de vorm van [intake-outcome.json](https://github.com/Npuls-OKx/Public/blob/informatie-en-gegevensmodellen-v0.1.0/Informatie-en-gegevensmodellen/schemas/intake-outcome.json). Een uitkomst met een specificatieverwijzing valideert ook tegen processing-status.json.
 
-Wat elke status betekent en welke lading de uitkomst per koppeling draagt, staat bij [verwerkingsuitkomst-aanbieder](#6172-de-uitkomsten).
+Een component implementeert alleen het endpoint van de koppelingen waarin het afnemer is. [Aanmelding aanleveren](../student-instroom/Koppelingen/aanmelding-aanleveren.md) gebruikt `aanmelding-verwerkt` en [Leergelegenheden roosteren](../student-instroom/Koppelingen/leergelegenheden-roosteren.md) `roosteropdracht-verwerkt`; de andere koppelingen gebruiken `verwerkingsuitkomst`.
+
+Wat elke status betekent, welk endpoint een koppeling gebruikt en welke lading de uitkomst per koppeling draagt, staat bij [verwerkingsuitkomst-aanbieder](#6172-de-uitkomsten).
 
 #### 6.18.2 Gebruikt in
 

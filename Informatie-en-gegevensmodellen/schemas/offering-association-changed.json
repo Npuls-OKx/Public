@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-association-changed/alfa",
+  "title": "Offering association changed",
+  "DutchName": "Verbintenistoestand gewijzigd",
+  "$comment": "Alfa en indicatief. De kernregistratie meldt hiermee dat de toestand van een onderwijsverbintenis is verschoven. Dezelfde vorm als specification-status-changed.json, met de verbintenis als onderwerp: een dun bericht met de oude en de nieuwe toestand, waarna de afnemer de verbintenissen ophaalt die sinds dat moment veranderden. Een afnemer abonneert zich erop met de meldingssoort verbintenistoestand-gewijzigd in subscription.json.",
+  "type": "object",
+  "required": [
+    "eventId",
+    "associationId",
+    "associationType",
+    "studentId",
+    "newState",
+    "occurredAt"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "De sleutel waarop een herhaalde delivery idempotent blijft. Uitgangspunt U5 vraagt een stabiel event-id voor herhaalbare verwerking."
+    },
+    "associationId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verbintenisId",
+      "$comment": "De verbintenis waarover deze melding gaat, het veld id uit offering-association.json. specification-status-changed.json noemt dezelfde plek objectId."
+    },
+    "associationType": {
+      "enum": [
+        "opleiding-aanbod-verbintenis",
+        "opleidingsprogramma-aanbod-verbintenis",
+        "onderwijseenheid-aanbod-verbintenis",
+        "leergelegenheid-verbintenis",
+        "lesgelegenheid-verbintenis"
+      ],
+      "DutchName": "verbintenisType",
+      "$comment": "Dezelfde reeks die offering-association.json draagt, zodat een afnemer die alleen het programmaniveau volgt de melding kan wegfilteren zonder iets op te halen."
+    },
+    "studentId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "studentId",
+      "$comment": "De student van wie de verbintenis verschoof."
+    },
+    "programmeOfferingId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "opleidingsprogrammaAanbodId",
+      "$comment": "het opleidingsprogramma-aanbod waaronder de verbintenis valt, zodat de afnemer de opvolgende opvraag kan stellen zonder eerst te zoeken."
+    },
+    "oldState": {
+      "type": "string",
+      "enum": [
+        "aangemeld",
+        "ingeschreven",
+        "afgewezen",
+        "ingetrokken"
+      ],
+      "DutchName": "oudeToestand",
+      "$comment": "leeg bij de eerste toestand die een verbintenis krijgt."
+    },
+    "newState": {
+      "type": "string",
+      "enum": [
+        "aangemeld",
+        "ingeschreven",
+        "afgewezen",
+        "ingetrokken"
+      ],
+      "DutchName": "nieuweToestand"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "gewijzigdOp"
+    }
+  },
+  "additionalProperties": false
+}
