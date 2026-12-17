@@ -13,7 +13,7 @@ Dit repository draagt **releaseartefacten**. Het verschil met een kennisbasis be
 
 **De inleiding is zelfdragend.** Aanleiding, context, doel en scope. De scope sluit af met wat er buiten valt, zodat een lezer niet hoeft te raden of iets vergeten of bewust weggelaten is.
 
-**Geen metadatakop.** Geen status, datum of auteur bovenaan; die komen uit de git-historie. Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron, zoals de datum van een ADR. Een status draagt een ADR niet: het geldt zodra de review van zijn pull request is afgerond, en blijft gelden tot het wordt verwijderd.
+**Geen metadatakop.** Geen status, datum of auteur bovenaan; die komen uit de git-historie. Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron, Een ADR draagt een datum en een status: `actief`, of `vervallen — <reden>`, bijvoorbeeld welk besluit het vervangt. Een ADR legt één besluit vast, met de delen Context, Overwogen opties, Besluit en Impact; zie de [template](../../../Referentiemateriaal/adr/template.md).
 
 **Verwijzingen naar meta zijn gepind** op een commit-SHA, nooit op een branch. Een gereleased document mag niet meebewegen met zijn onderbouwing.
 

@@ -1,52 +1,33 @@
-## Domeinprincipes: student kiest, leeruitkomsten en onderwijskundige laag
+# Domeinprincipes: student kiest, leeruitkomsten als sleutel, en de onderwijskundige laag
 
 Datum: 2026-03-25
 
-### Context
+Status: vervallen — geen architectuurbesluit maar een set domeinprincipes en een werkwijze. De toetsbare gevolgen staan in [ADR 0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) en [ADR 0026](0026-leeruitkomst-als-verbindende-sleutel.md); het doel dat de student kiest staat als [doel-0003](../requirementsboom/opdracht.md#doel-0003) in de requirementsboom.
 
-Flexibilisering en **“student kiest”** vereisen dat **onderwijskundige** en **logistieke** informatie **samen** worden ontworpen: alleen “stromen tussen systemen” volstaat niet voor **keuze-articulatie**, **LLO**, en **examen-/resultaatketens**. In het kernteamoverleg (maart 2026) wordt dit onder meer gekoppeld aan een **Student Ontwikkelingswallet (EDU-wallet)** (eigendom, toestemming, EduID), de noodzaak van een **Student Kiest Systeem (SKS)** en een **modulaire onderwijsovereenkomst**, aan **enterprise messaging-patronen** (o.a. guaranteed delivery, dead letter, idempotentie, berichtvolgorde), en aan **student journeys** bij pilotinstellingen en **mockups** om draagvlak te creëren.
+## Context
 
-**Samenhang:** [0001](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0001-publieke-repo-en-samenwerkingsmodel.md) beschrijft **waar** we dit vastleggen. [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md) beschrijft de **eerste technische keten en fundamenten** waarin deze principes **inhoudelijk** landen. [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) verankert **leeruitkomsten + SBU/EC** als maatstaf voor **logistieke containergrootte** in koppelvlakken.[0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) verankert het **Student Keuze Systeem (SKS)** als **zelfstandige referentiecomponent** in plaat en model.
+Flexibilisering en "student kiest" vragen dat onderwijskundige en logistieke informatie samen worden ontworpen. Alleen stromen tussen systemen volstaan niet om keuzes te articuleren, voor een leven lang ontwikkelen (LLO), en voor de examen- en resultaatketen. In het [kernteamoverleg van 25 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/summary.md) is dit gekoppeld aan een ontwikkelingswallet voor de student (eigendom, toestemming, eduID), aan een studentkeuzesysteem (SKS) en een modulaire onderwijsovereenkomst, aan enterprise messaging-patronen (onder meer guaranteed delivery, dead letter, idempotentie en berichtvolgorde), en aan student journeys bij pilotinstellingen en mockups om draagvlak te creëren.
 
-### Beslissing
+[ADR 0001](0001-publieke-repo-en-samenwerkingsmodel.md) beschreef waar dit wordt vastgelegd, [ADR 0002](0002-prioriteitsketen-catalogus-drielagen-fundament.md) de eerste technische keten waarin deze principes landen. De drie kwamen voort uit één eerder gecombineerd voorstel.
 
-1. **Student kiest** is een **leidend uitgangspunt** voor OKx-uitwerking in het flexibele onderwijslandschap: architectuur en koppelvlakken moeten **keuze**, **personaliseren** en **ketenoverstijgende** routes **ondersteunen**, binnen wettelijke en kwaliteitskaders (niet: “alles vrij zonder onderwijskundige structuur”).
-2. **Leeruitkomsten** worden als **sleutel** gebruikt om flexibel onderwijs **inhoudelijk** te ordenen en te koppelen aan **logistiek** (o.a. wat staat in de catalogus, wat wordt gepland, wat wordt getoetst) — consistent met de verdieping op curriculum en catalogus in [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md).
-3. **Onderwijskundige** aspecten worden **expliciet** meegenomen naast **pure logistiek**; abstracte architectuur alleen is **onvoldoende** voor draagvlak bij instellingen en docent/planner-rollen.
-4. **Tastbare communicatie** (o.a. **student journeys**, mockups, scenario’s in verschillende volwassenheidsgraden) is **bewust onderdeel** van de aanpak om **businesscase** en **begrip** te versterken — **parallel** aan technische specificatie, niet pas als “laatste stap”.
-5. Randvoorwaarden (wallet, SKS, overeenkomst, berichtenpatronen) worden in specificaties en het model **herkenbaar** gemaakt waar ze de keten raken; **detail-uitwerking** kan in afzonderlijke documenten of latere ADR’s.
+## Overwogen opties
 
-### Alternatieven
+- **Alleen logistieke koppelvlakken, zoals rooster, inschrijving en cijfers.** Sneller te bouwen en minder discussie, maar het past niet bij flexibilisering en LLO, en keuze en kwaliteit blijven onderbelicht.
+- **Alleen onderwijskundige visiedocumenten, zonder technische binding.** In het begin breed draagvlak, maar geen afdwingbare interoperabiliteit.
+- **Onderwijskundige en logistieke uitwerking samen, met leeruitkomsten als sleutel (gekozen).** Samenhang tussen beleid, onderwijs en ICT, tegen een hoge complexiteit en de noodzaak van afstemming met de examen- en kwaliteitsketen.
 
-| Optie | Voordeel | Nadeel / risico |
-|-------|----------|------------------|
-| **A. Alleen logistieke koppelvlakken** (rooster, inschrijving, cijfers) | Sneller te bouwen, minder discussie | **Mismatch** met flexibilisering en **LLO**; **keuze** en **kwaliteit** blijven onderbelicht |
-| **B. Alleen onderwijskundige visiedocumenten** zonder technische binding | Breed draagvlak in het begin | **Geen** afdwingbare **interoperabiliteit** |
-| **C. (Gekozen richting)** Gekoppelde onderwijskundige + logistische uitwerking met leeruitkomsten als sleutel | **Samenhang** tussen beleid, onderwijs en ICT | **Hoge complexiteit**; **afstemming** met examen-/kwaliteitsketen nodig |
+## Besluit
 
-### Consequenties
+1. "Student kiest" is een leidend uitgangspunt voor de OKx-uitwerking: architectuur en koppelvlakken ondersteunen keuze, personalisering en ketenoverstijgende routes, binnen wettelijke en kwaliteitskaders. Het betekent niet dat alles vrij is zonder onderwijskundige structuur.
+2. Leeruitkomsten zijn de sleutel om flexibel onderwijs inhoudelijk te ordenen en te koppelen aan de logistiek: wat in de catalogus staat, wat wordt gepland, wat wordt getoetst.
+3. Onderwijskundige aspecten worden expliciet meegenomen naast de logistiek; abstracte architectuur alleen geeft onvoldoende draagvlak bij instellingen, docenten en planners.
+4. Tastbare communicatie, zoals student journeys, mockups en scenario's in verschillende volwassenheidsgraden, is bewust deel van de aanpak, parallel aan de technische specificatie.
+5. De randvoorwaarden (wallet, SKS, overeenkomst, berichtpatronen) worden in specificaties en model herkenbaar waar ze de keten raken; de uitwerking volgt in eigen documenten of latere ADR's.
 
-- **Stakeholders:** **Instellingen** moeten zowel **onderwijs** als **ICT** aan tafel hebben; **leveranciers** krijgen **duidelijkere** functionele kaders dan “alleen API’s”.
-- **Werk:** Extra **scenario- en journey-werk**; **integratie** met bestaande kwalificatie- en examenstructuur (evolutionair, niet alles in één ADR).
-- **Risico’s:** **Scope creep** door breedte “student kiest”; mitigatie via **mijlpalen** (pilots, journeys) en **backlog** in GitHub ([0001](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0001-publieke-repo-en-samenwerkingsmodel.md)).
+## Impact
 
-### Impact op `architecture/model/model.archimate`
-
-- **Concepten:** Leeruitkomsten, keuze-momenten, en **rollen** (student, planner, docent, enz.) moeten in relevante views **herkenbaar** zijn of **traceerbaar** naar documentatie — niet alleen als technische interfaces.
-- **Koppelvlakken:** Berichten- en integratiepatronen moeten **consistent** zijn met **foutafhandeling** en **procesvolgorde** (zoals in notulen genoemd); detail per koppelvlak volgt uit specifieke uitwerkingen.
-- **Samenhang met [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md):** het **informatiemodel** rond catalogus en curriculum moet **leeruitkomsten** en onderwijsstructuur **kunnen** dragen, conform dit ADR.
-
-### Relaties en links
-
-- **Gerelateerde ADR’s:** [0001](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0001-publieke-repo-en-samenwerkingsmodel.md) (repo en workflow), [0002](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0002-prioriteitsketen-catalogus-drielagen-fundament.md) (keten en fundament), [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) (SBU/EC als logistieke grootte bij leeruitkomsten), [0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) (SKS als referentiecomponent)
-- PR: #(te vullen)
-- Meetings:
-  - `architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/summary.md`
-  - `architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/transcript.md`
-  - `architecture/meetings/20260324_okx_si_team_afstemming_josvdarend/okx_si_team_afstemming_josvdarend_aanhaken_voortgang_okx_240326_summary.md` (context bredere OKx-aanpak)
-- ArchiMate: `architecture/model/model.archimate`
-- Docs: [`doc/OKx_Projectoverzicht.md`](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md), [OKx-architectuurprincipes](../principes/principes.md)
-
-### Vervangt (optioneel)
-
-- Vervangt het eerdere gecombineerde voorstel `0001-centrale-repo-keten-catalogus-en-drielagen-fundament.md` (opgesplitst in 0001–0003).
+- Instellingen brengen zowel onderwijs als ICT aan tafel; leveranciers krijgen duidelijker functionele kaders dan alleen API's.
+- Er is extra scenario- en journeywerk nodig, en een evolutionaire aansluiting op de bestaande kwalificatie- en examenstructuur.
+- De breedte van "student kiest" kan de scope laten uitdijen. Mijlpalen zoals pilots en journeys, en de backlog in GitHub, houden dat beheersbaar.
+- In het ArchiMate-model zijn leeruitkomsten, keuzemomenten en rollen (student, planner, docent) herkenbaar in de relevante views, of herleidbaar naar documentatie. Berichten- en integratiepatronen zijn consistent met foutafhandeling en procesvolgorde. Het informatiemodel rond catalogus en curriculum kan leeruitkomsten en onderwijsstructuur dragen.
+- Wat uit deze principes volgde, landde in eigen besluiten: [ADR 0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) (studielast bij leeruitkomsten), [ADR 0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) (het SKS), [ADR 0016](0016-ontwikkelingswallet-eigenaarschap-en-toestemming.md) (de wallet), [ADR 0018](0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md) (berichtpatronen) en [ADR 0026](0026-leeruitkomst-als-verbindende-sleutel.md) (de leeruitkomst als sleutel).

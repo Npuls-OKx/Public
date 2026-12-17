@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Toetst de repository aan de architectuurbesluiten in Referentiemateriaal/adr/.
 
-Een besluit geldt zodra de review van zijn pull request is afgerond, en blijft
-gelden tot het wordt verwijderd. Een pull request die er ongemerkt tegenin gaat,
-holt het besluit uit. Dit script legt daarom per besluit vast wat een script aan
-de gevolgen ervan kan nagaan, en draait dat op elke pull request.
+Een besluit draagt een status: actief of vervallen. Een actief besluit geldt; een
+pull request die er ongemerkt tegenin gaat, holt het uit. Dit script legt daarom
+per actief besluit vast wat een script aan de gevolgen ervan kan nagaan, en
+draait dat op elke pull request. Een vervallen besluit geldt niet meer; het
+blijft staan als geschiedenis en wordt niet getoetst.
 
-Elk besluit staat in het register onderaan, op een van drie manieren:
+Elk actief besluit staat in het register onderaan, op een van drie manieren:
 
 - **regels**: controles op wat het besluit in deze repository vastlegt (termen,
   schemavelden, structuur). Een overtreding geeft exitcode 1.
@@ -18,12 +19,17 @@ Elk besluit staat in het register onderaan, op een van drie manieren:
 
 Daarnaast vier regels over de besluiten zelf:
 
-1. Elk besluit staat in het register, en het register noemt geen verwijderd
-   besluit. Een nieuw besluit vraagt dus altijd een keuze: regels, niet
-   toetsbaar of open.
-2. De tabel in adr/README.md noemt precies de besluiten die er zijn.
+1. Elk actief besluit staat in het register, en het register noemt geen
+   vervallen of onbekend besluit. Een nieuw besluit vraagt dus altijd een
+   keuze: regels, niet toetsbaar of open.
+2. De tabellen in adr/README.md noemen precies de besluiten die er zijn: de
+   actieve in de eerste tabel, de vervallen onder "Vervallen besluiten", elk
+   met de datum die het besluit zelf draagt.
 3. Een vermelding "ADR NNNN" verwijst naar een besluit dat er is.
-4. Elk besluit volgt de opbouw van de template.
+4. Elk besluit volgt de opbouw van de template: één titel, een datum die
+   bestaat, een status (actief, of vervallen met een reden) en de delen
+   Context, Overwogen opties, Besluit en Impact, in die volgorde, niet leeg en
+   zonder andere delen ernaast. Een subkop '### ' binnen een deel mag.
 
 Gebruik:
     python3 scripts/check-adr.py              # toetsen; exitcode 1 bij een overtreding
@@ -36,6 +42,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Callable
 
@@ -45,9 +52,14 @@ ADR_VERMELDING = re.compile(r"\bADR[ -](\d{4})\b")
 OVERSLAAN = {".git", "node_modules", "dist", "__pycache__", ".likec4"}
 # Waar een vermelding of term in kan staan: documenten, schema's en het model.
 TEKSTBESTANDEN = ("*.md", "*.json", "*.c4", "*.mdc")
-# De opbouw uit de template. De beslissingskop draagt geen toevoeging zoals
-# "(concept)": een besluit heeft geen status.
-VERPLICHTE_KOPPEN = ("Context", "Beslissing", "Alternatieven", "Consequenties", "Relaties en links")
+# De opbouw uit de template, in deze volgorde. Een kop draagt geen toevoeging
+# zoals "(concept)": de status staat in de statusregel.
+VERPLICHTE_KOPPEN = ("Context", "Overwogen opties", "Besluit", "Impact")
+DATUMREGEL = re.compile(r"^Datum: (\d{4}-\d{2}-\d{2})\s*$", re.M)
+STATUSREGEL = re.compile(r"^Status:(.*)$", re.M)
+# Actief, of vervallen met een reden na een gedachtestreepje.
+GELDIGE_STATUS = re.compile(r"^\s*(actief|vervallen\s+—\s+\S.*)\s*$")
+VERVALLEN_KOP = re.compile(r"^##\s+Vervallen besluiten\s*$", re.M)
 
 Regel = Callable[[Path], "list[str]"]
 
@@ -81,6 +93,25 @@ def adr_bestanden(root: Path) -> dict[str, Path]:
     }
 
 
+def status(pad: Path) -> str | None:
+    """'actief', 'vervallen', of None als de statusregel ontbreekt of ongeldig is."""
+    treffer = STATUSREGEL.search(pad.read_text(encoding="utf-8"))
+    if not treffer or not GELDIGE_STATUS.match(treffer.group(1)):
+        return None
+    return treffer.group(1).split()[0]
+
+
+def vervallen_besluiten(root: Path) -> set[str]:
+    return {nr for nr, pad in adr_bestanden(root).items() if status(pad) == "vervallen"}
+
+
+def is_vervallen_besluit(root: Path, pad: Path) -> bool:
+    """Een vervallen besluit is geschiedenis: oude termen en nummers mogen erin blijven staan."""
+    if pad.parent != root / ADR_MAP or not ADR_BESTAND.match(pad.name):
+        return False
+    return status(pad) == "vervallen"
+
+
 def lees_json(root: Path, pad: str):
     return json.loads((root / pad).read_text(encoding="utf-8"))
 
@@ -92,7 +123,7 @@ def term_ontbreekt(term: re.Pattern, behalve: set[str]) -> Regel:
         meldingen = []
         for pad in tekstbestanden(root):
             hier = pad.relative_to(root).as_posix()
-            if hier in behalve:
+            if hier in behalve or is_vervallen_besluit(root, pad):
                 continue
             for nr, lijn in enumerate(pad.read_text(encoding="utf-8").splitlines(), 1):
                 if treffer := term.search(lijn):
@@ -114,7 +145,7 @@ def json_blokken(tekst: str):
 
 
 def studielast_in_sbu_of_ec(root: Path) -> list[str]:
-    """0004, punt 2: studielast in SBU (mbo) of EC (hbo) is een verplicht attribuut."""
+    """0004: studielast in SBU (mbo) of EC (hbo) is een verplicht attribuut."""
     meldingen = []
     volume = lees_json(root, "Informatie-en-gegevensmodellen/schemas/volume.json")
     eenheden = set(volume.get("properties", {}).get("unit", {}).get("enum", []))
@@ -154,7 +185,7 @@ def sks_en_sis_gescheiden(root: Path) -> list[str]:
 
 
 def aggregatie_invariant(root: Path) -> list[str]:
-    """0017, punt 4: de studielast van de onderdelen telt op tot die van de ouder.
+    """0037: de studielast van de onderdelen telt op tot die van de ouder.
 
     Alleen binnen onderdeel-van; varianten zijn alternatieven en tellen niet op.
     Welke relatie geldt staat in het manifest van de ouder (regels.md).
@@ -197,7 +228,7 @@ def aggregatie_invariant(root: Path) -> list[str]:
 
 
 def koppelingpagina_heet_geen_koppelvlak(root: Path) -> list[str]:
-    """0021, punten 1 en 2: een pagina over één koppeling is een koppelingspecificatie."""
+    """0021: een pagina over één koppeling is een koppelingspecificatie."""
     meldingen = []
     for pad in sorted(root.glob("Koppelvlakspecificaties/*/Koppelingen/*.md")):
         hier = pad.relative_to(root).as_posix()
@@ -208,7 +239,7 @@ def koppelingpagina_heet_geen_koppelvlak(root: Path) -> list[str]:
 
 
 def verbintenis_bij_aanbod(root: Path) -> list[str]:
-    """0022, punt 4: een verbintenis gaat over deelname aan aanbod, niet over een specificatie."""
+    """0043: een verbintenis gaat over deelname aan aanbod, niet over een specificatie."""
     meldingen = []
     model = lees_json(root, "Informatie-en-gegevensmodellen/informatiemodel.json")
     namen = {o["naam"] for o in model["objecttypen"]}
@@ -233,7 +264,7 @@ AP_VERMELDING = re.compile(r"\b(?:OKx-)?AP(\d{2})\b")
 
 
 def principes_genummerd(root: Path) -> list[str]:
-    """0024 en 0027: de reeks is OKx-AP01 tot en met AP13, plus AP14 uit 0027."""
+    """0027: de reeks loopt van OKx-AP01 tot en met AP14, de laatste uit dit besluit."""
     tekst = (root / PRINCIPES).read_text(encoding="utf-8")
     nummers = sorted({int(n) for n in re.findall(r"^#{2,4}\s+OKx-AP(\d{2})\b", tekst, re.M)})
     verwacht = list(range(1, 15))
@@ -243,16 +274,16 @@ def principes_genummerd(root: Path) -> list[str]:
 
 
 def ap_vermeldingen_bestaan(root: Path) -> list[str]:
-    """0024: na de consolidatie verwijst AP-nummer naar de nieuwe reeks.
+    """0027: een AP-nummer verwijst naar een principe in de huidige reeks.
 
-    ADR 0024 zelf beschrijft de oude nummering en valt erbuiten.
+    Vervallen besluiten, zoals ADR 0024 over de oude nummering, vallen erbuiten.
     """
     tekst = (root / PRINCIPES).read_text(encoding="utf-8")
     bestaand = {int(n) for n in re.findall(r"^#{2,4}\s+OKx-AP(\d{2})\b", tekst, re.M)}
     meldingen = []
     for pad in tekstbestanden(root):
         hier = pad.relative_to(root).as_posix()
-        if hier.startswith(f"{ADR_MAP.as_posix()}/0024-"):
+        if is_vervallen_besluit(root, pad):
             continue
         for nr, lijn in enumerate(pad.read_text(encoding="utf-8").splitlines(), 1):
             for treffer in AP_VERMELDING.finditer(lijn):
@@ -265,7 +296,7 @@ REQUIREMENTSBOOM = "Referentiemateriaal/requirementsboom"
 
 
 def requirementsboom_gelaagd_met_bron(root: Path) -> list[str]:
-    """0025, punten 1 en 2: één document per laag plus een index, elke rij met een bron."""
+    """0025: één document per laag plus een index, elke rij met een bron."""
     meldingen = []
     for naam in ("README.md", "opdracht.md", "epics.md", "features.md", "stories.md"):
         if not (root / REQUIREMENTSBOOM / naam).is_file():
@@ -299,7 +330,7 @@ def requirementsboom_gelaagd_met_bron(root: Path) -> list[str]:
 
 
 def navigatiecontrole_in_ci(root: Path) -> list[str]:
-    """0025, consequenties: de navigatiecontrole bewaakt de boom in de CI."""
+    """0025, impact: de navigatiecontrole bewaakt de boom in de CI."""
     script = "scripts/validate-requirementsboom-navigatie.py"
     workflow = root / ".github/workflows/validatie.yml"
     if not (root / script).is_file():
@@ -311,66 +342,44 @@ def navigatiecontrole_in_ci(root: Path) -> list[str]:
 
 # --- register -----------------------------------------------------------------
 #
-# Elk besluit staat hier. Wie een besluit toevoegt, kiest: regels, niet toetsbaar
-# (met de reden) of open (met wat er nog te kiezen is). Wie een besluit
-# verwijdert, haalt het hier ook weg.
+# Elk actief besluit staat hier. Wie een besluit toevoegt, kiest: regels, niet
+# toetsbaar (met de reden) of open (met wat er nog te kiezen is). Wie een besluit
+# laat vervallen, haalt het hier weg; een vervallen besluit wordt niet getoetst.
 
 REGISTER: dict[str, Registratie] = {
-    "0001": Registratie(niet_toetsbaar="werkafspraak over repository en samenwerking; GitHub-instellingen vallen buiten de inhoud"),
-    "0002": Registratie(niet_toetsbaar="prioritering van ketens en een architectuurfundament; geen vastgelegde vorm in deze repository"),
-    "0003": Registratie(niet_toetsbaar="domeinprincipes; de toetsbare gevolgen landen in 0004, 0017 en 0026"),
     "0004": Registratie(regels=[("studielast in SBU of EC, verplicht op de specificatie", studielast_in_sbu_of_ec)]),
     "0005": Registratie(regels=[("SKS als eigen referentiecomponent naast het SIS", sks_en_sis_gescheiden)]),
     "0006": Registratie(niet_toetsbaar="oriëntatie als ketenfase met een trechter; een proceskeuze zonder vaste vorm in schema's, model of documentindeling"),
     "0007": Registratie(niet_toetsbaar="queryparameters richting de catalogus; de koppeling Keuzeaanbod ontsluiten legt nog geen queryparameters vast"),
     "0008": Registratie(niet_toetsbaar="scopekeuze (eerst intra-instelling); geen vorm die een script kan nagaan"),
     "0009": Registratie(niet_toetsbaar="rolverdeling SKS en SVS; het SVS is geen eigen systeem in het model maar een rol van het studentinformatiesysteem"),
-    "0010": Registratie(niet_toetsbaar="werkafspraken over het ArchiMate-model, dat in de meta-repository staat"),
-    "0011": Registratie(open=(
-        "punt 3 vraagt de hiërarchie programma, leertaak, leeractiviteit, lesopdracht herkenbaar in het "
-        "informatiemodel; informatiemodel.json kent geen leertaak, leeractiviteit of lesopdracht. "
-        "Te kiezen: opnemen in het model, of het besluit herzien"
+    "0011": Registratie(niet_toetsbaar=(
+        "het keuzeniveau is een proceskeuze voor het SKS; welk objecttype de leeractiviteit draagt, "
+        "hangt af van 0032, dat open staat"
     )),
     "0012": Registratie(open=(
-        "punt 4 vraagt leerroute (globaal) en leertraject (binnen instelling) consistent in specificaties en "
+        "vraagt leerroute (globaal) en leertraject (binnen instelling) consistent in specificaties en "
         "model; informatiemodel.json kent alleen 'Nominale Leerroute', en leertraject staat alleen in ADR's "
         "en een persona. Te kiezen: opnemen in het model, of het besluit herzien"
     )),
-    "0013": Registratie(open=(
-        "punt 2 vraagt dat koppelvlakken issuer en registratie van een microcredential kunnen dragen; geen "
-        "schema of objecttype draagt ze, en de credentialketen is nog niet uitgewerkt. Te kiezen: wanneer "
-        "die keten landt, en dan als regel"
-    )),
+    "0013": Registratie(niet_toetsbaar="scopekeuze: OKx definieert microcredentials niet; geen vorm die een script kan nagaan"),
     "0014": Registratie(regels=[("inschrijving (SIS) en studentkeuze (SKS) als aparte componenten", sks_en_sis_gescheiden)]),
     "0015": Registratie(niet_toetsbaar="interactiepatroon tussen SKS en planning; het verzoek tot aanbod (offering-request.json) is nog alfa en indicatief"),
     "0016": Registratie(niet_toetsbaar="eigenaarschap en toestemming rond de wallet; geen vastgelegde vorm in deze repository"),
-    "0017": Registratie(regels=[("aggregatie-invariant van de studielast binnen onderdeel-van", aggregatie_invariant)]),
+    "0017": Registratie(niet_toetsbaar="de hiërarchie zelf; de toetsbare gevolgen landen in 0004 (studielast per specificatie) en 0037 (optelling)"),
     "0018": Registratie(open=(
         "vraagt per relevante stroom aantoonbaar idempotente verwerking en volgorde; geen koppeling noemt "
         "haar idempotentiesleutel of volgordegarantie, en niet elk interactiepatroon behandelt "
         "idempotentie. Te kiezen: waar dat wordt vastgelegd (per koppeling of per patroon), dan als regel"
     )),
-    "0019": Registratie(niet_toetsbaar="conceptuele gelaagdheid; de toetsbare gevolgen landen in 0017 en 0022"),
-    "0020": Registratie(niet_toetsbaar="happy flow, synchronisatie en de keuze adopteren of klonen; procesafspraken zonder vaste vorm in schema's of model"),
-    "0021": Registratie(
-        regels=[("een pagina over één koppeling heet geen koppelvlak", koppelingpagina_heet_geen_koppelvlak)],
-        open=(
-            "punt 3 legt de mapindeling koppelingspecificaties/<koppeling>/ en een centrale map gedeeld/ vast; "
-            "de repository deelt in per keten (Koppelvlakspecificaties/<keten>/Koppelingen/) met de schema's in "
-            "Informatie-en-gegevensmodellen/, en bundelt per keten een koppelvlakspecificatie. "
-            "Te kiezen: de indeling aanpassen, of punt 3 herzien"
-        ),
-    ),
+    "0019": Registratie(niet_toetsbaar="conceptuele gelaagdheid; de toetsbare gevolgen landen in 0037 en 0043"),
+    "0020": Registratie(niet_toetsbaar="happy flow tussen curriculumontwerp en catalogus; een procesafspraak zonder vaste vorm in schema's of model"),
+    "0021": Registratie(regels=[("een pagina over één koppeling heet geen koppelvlak", koppelingpagina_heet_geen_koppelvlak)]),
     "0022": Registratie(regels=[
         ("de term resultaatregistratie vervalt", term_ontbreekt(
             re.compile(r"resultaatregistratie", re.I),
             {f"{ADR_MAP.as_posix()}/0022-resultaatbegrippen-conform-rosa-koi.md"},
         )),
-        ("een verbintenis hangt aan aanbod, niet aan een specificatie", verbintenis_bij_aanbod),
-    ]),
-    "0024": Registratie(regels=[
-        ("de principes zijn doorlopend genummerd", principes_genummerd),
-        ("een AP-nummer verwijst naar een bestaand principe", ap_vermeldingen_bestaan),
     ]),
     "0025": Registratie(regels=[
         ("de requirementsboom per laag, elke rij met een bron", requirementsboom_gelaagd_met_bron),
@@ -379,10 +388,54 @@ REGISTER: dict[str, Registratie] = {
     "0026": Registratie(regels=[
         ("de term opaque sleutel verdwijnt", term_ontbreekt(
             re.compile(r"opaque[\s-]+sleutel", re.I),
-            {f"{ADR_MAP.as_posix()}/0026-leeruitkomst-als-verbindende-sleutel.md"},
+            # De index noemt het vervallen besluit 0023 bij naam.
+            {f"{ADR_MAP.as_posix()}/0026-leeruitkomst-als-verbindende-sleutel.md", f"{ADR_MAP.as_posix()}/README.md"},
         )),
     ]),
-    "0027": Registratie(regels=[("het principe eisen vóór techniekkeuze staat als OKx-AP14", principes_genummerd)]),
+    "0027": Registratie(regels=[
+        ("het principe eisen vóór techniekkeuze staat als OKx-AP14, de reeks loopt door", principes_genummerd),
+        ("een AP-nummer verwijst naar een bestaand principe", ap_vermeldingen_bestaan),
+    ]),
+    "0028": Registratie(niet_toetsbaar="privacyscheiding in de oriëntatie; de uitwerking hoort in de specificaties van de betrokken koppelingen"),
+    "0029": Registratie(niet_toetsbaar="rol van het SKS bij de vertaling van de leervraag; de koppeling Keuzeaanbod ontsluiten legt nog geen queryparameters vast"),
+    "0030": Registratie(niet_toetsbaar="scheiding van rollen in de interfaces; een implementatie die rollen combineert, is in deze repository niet zichtbaar"),
+    "0031": Registratie(niet_toetsbaar="leervorm als kenmerk van het aanbod; de koppeling Keuzeaanbod ontsluiten legt nog geen queryparameters vast"),
+    "0032": Registratie(open=(
+        "vraagt de hiërarchie programma, leertaak, leeractiviteit, lesopdracht herkenbaar in het "
+        "informatiemodel; informatiemodel.json kent geen leertaak, leeractiviteit of lesopdracht, en 0017 "
+        "en 0019 noemen andere niveaus. Te kiezen: welke indeling geldt, dan opnemen in het model"
+    )),
+    "0033": Registratie(niet_toetsbaar="omkeerbare keuzegate; gedrag van het SKS zonder vaste vorm in schema's of model"),
+    "0034": Registratie(open=(
+        "vraagt dat koppelvlakken issuer en registratie van een microcredential kunnen dragen; geen "
+        "schema of objecttype draagt ze, en de credentialketen is nog niet uitgewerkt. Te kiezen: wanneer "
+        "die keten landt, en dan als regel"
+    )),
+    "0035": Registratie(open=(
+        "vraagt een processtap die bij de intake behaalde credentials uit de wallet controleert; geen "
+        "koppeling noemt die controle. Te kiezen: in welke keten de stap landt, dan als regel"
+    )),
+    "0036": Registratie(niet_toetsbaar="ontsluiting via eduID; geen vastgelegde vorm in deze repository"),
+    "0037": Registratie(regels=[("aggregatie-invariant van de studielast binnen onderdeel-van", aggregatie_invariant)]),
+    "0038": Registratie(niet_toetsbaar=(
+        "plaatsing van leeruitkomsten in het kwalificatiekader; staat op gespannen voet met 0045, "
+        "en geen schema legt het niveau van een leeruitkomst vast"
+    )),
+    "0039": Registratie(niet_toetsbaar="naamgeving volgens ROSA en KOI, met gedocumenteerde afwijkingen; of een afwijking terecht is, kan een script niet beoordelen"),
+    "0040": Registratie(niet_toetsbaar="doelpatroon voor de synchronisatie van specificaties; geen vaste vorm in schema's of model"),
+    "0041": Registratie(niet_toetsbaar="adopteren of klonen van extern aanbod; federatie is in deze repository nog niet uitgewerkt"),
+    "0043": Registratie(regels=[("een verbintenis hangt aan aanbod, niet aan een specificatie", verbintenis_bij_aanbod)]),
+    "0044": Registratie(niet_toetsbaar="verhouding tussen nominaal template en individuele structuur; gedrag van SIS en SKS zonder vaste vorm die een script kan nagaan"),
+    "0045": Registratie(niet_toetsbaar=(
+        "korrelgrootte van leeruitkomsten voor nu; staat op gespannen voet met 0038, en geen schema "
+        "legt het niveau van een leeruitkomst vast"
+    )),
+    "0046": Registratie(open=(
+        "vraagt dat een story de interactie noemt en het systeem dat eigenaar wordt van de endpoints; "
+        "niet elke story vult de kolom Ingevuld door in. Te kiezen: de stories aanvullen of de eis voor "
+        "stories zonder koppeling bijstellen, dan als regel"
+    )),
+    "0047": Registratie(niet_toetsbaar="fasering van identificatienummers en uitvoerbare scenario's; de proef is nog niet gestart"),
 }
 
 
@@ -391,16 +444,22 @@ REGISTER: dict[str, Registratie] = {
 
 def register_volledig(root: Path, register: dict[str, Registratie]) -> list[str]:
     besluiten = adr_bestanden(root)
+    vervallen = vervallen_besluiten(root)
     meldingen = [
         f"{pad.relative_to(root).as_posix()}  staat niet in het register van scripts/check-adr.py; "
         "kies regels, niet toetsbaar of open"
         for nr, pad in besluiten.items()
-        if nr not in register
+        if nr not in register and nr not in vervallen
     ]
     meldingen += [
         f"register noemt ADR {nr}, maar dat besluit bestaat niet meer; haal het uit het register"
         for nr in sorted(register)
         if nr not in besluiten
+    ]
+    meldingen += [
+        f"register noemt ADR {nr}, maar dat besluit is vervallen; haal het uit het register"
+        for nr in sorted(register)
+        if nr in vervallen
     ]
     for nr, registratie in sorted(register.items()):
         if not (registratie.regels or registratie.niet_toetsbaar or registratie.open):
@@ -412,16 +471,33 @@ def register_volledig(root: Path, register: dict[str, Registratie]) -> list[str]
 
 def readme_tabel_klopt(root: Path) -> list[str]:
     besluiten = adr_bestanden(root)
+    vervallen = vervallen_besluiten(root)
     readme = root / ADR_MAP / "README.md"
     if not readme.is_file():
         return [f"{ADR_MAP.as_posix()}/README.md ontbreekt"]
-    in_tabel = dict(re.findall(r"^\|\s*\[(\d{4})\]\(([^)]+)\)", readme.read_text(encoding="utf-8"), re.M))
+    tekst = readme.read_text(encoding="utf-8")
+    grens = m.start() if (m := VERVALLEN_KOP.search(tekst)) else len(tekst)
+    # Een rij opent met het nummer als link, gevolgd door de datum van het besluit.
+    rij = re.compile(r"^\|\s*\[(\d{4})\]\(([^)]+)\)\s*\|([^|\n]*)", re.M)
+    in_tabel = {t.group(1): (t.group(2), t.start() >= grens, t.group(3).strip()) for t in rij.finditer(tekst)}
     meldingen = []
     for nr, pad in besluiten.items():
         if nr not in in_tabel:
             meldingen.append(f"{ADR_MAP.as_posix()}/README.md  ADR {nr} ontbreekt in de tabel")
-        elif in_tabel[nr] != pad.name:
-            meldingen.append(f"{ADR_MAP.as_posix()}/README.md  ADR {nr} wijst naar {in_tabel[nr]}, het bestand heet {pad.name}")
+            continue
+        bestand, onder_vervallen, datumcel = in_tabel[nr]
+        if bestand != pad.name:
+            meldingen.append(f"{ADR_MAP.as_posix()}/README.md  ADR {nr} wijst naar {bestand}, het bestand heet {pad.name}")
+        # Zonder geldige datumregel meldt opbouw_volgt_template het al; hier dan niets te vergelijken.
+        if (datum := DATUMREGEL.search(pad.read_text(encoding="utf-8"))) and datumcel != datum.group(1):
+            meldingen.append(
+                f"{ADR_MAP.as_posix()}/README.md  ADR {nr} draagt de datum {datum.group(1)}, "
+                f"de tabel noemt '{datumcel or 'geen datum'}' in de tweede kolom"
+            )
+        if onder_vervallen and nr not in vervallen:
+            meldingen.append(f"{ADR_MAP.as_posix()}/README.md  ADR {nr} staat onder de vervallen besluiten, maar is actief")
+        elif not onder_vervallen and nr in vervallen:
+            meldingen.append(f"{ADR_MAP.as_posix()}/README.md  ADR {nr} is vervallen; zet het in de tabel met vervallen besluiten")
     meldingen += [
         f"{ADR_MAP.as_posix()}/README.md  de tabel noemt ADR {nr}, dat niet bestaat"
         for nr in sorted(in_tabel)
@@ -442,13 +518,53 @@ def vermeldingen_bestaan(root: Path) -> list[str]:
     return meldingen
 
 
+def zonder_codeblokken(tekst: str) -> str:
+    """Laat de regels in een codeblok weg: een '# ' daarin is commentaar, geen kop."""
+    return re.sub(r"^(```|~~~).*?^\1[^\n]*$", "", tekst, flags=re.M | re.S)
+
+
 def opbouw_volgt_template(root: Path) -> list[str]:
     meldingen = []
     for nr, pad in adr_bestanden(root).items():
-        koppen = re.findall(r"^###\s+(.+?)\s*$", pad.read_text(encoding="utf-8"), re.M)
+        hier = pad.relative_to(root).as_posix()
+        tekst = pad.read_text(encoding="utf-8")
+        if not tekst.startswith("# "):
+            meldingen.append(f"{hier}  begint niet met een titel '# ...'")
+        if len(re.findall(r"^#\s", zonder_codeblokken(tekst), re.M)) > 1:
+            meldingen.append(f"{hier}  heeft meer dan één titel '# ...'; een ADR legt één besluit vast")
+        if not (datum := DATUMREGEL.search(tekst)):
+            meldingen.append(f"{hier}  mist de regel 'Datum: JJJJ-MM-DD'")
+        else:
+            try:
+                date.fromisoformat(datum.group(1))
+            except ValueError:
+                meldingen.append(f"{hier}  datum {datum.group(1)} bestaat niet")
+        if not (treffer := STATUSREGEL.search(tekst)):
+            meldingen.append(f"{hier}  mist de regel 'Status: actief' of 'Status: vervallen — <reden>'")
+        elif not GELDIGE_STATUS.match(treffer.group(1)):
+            meldingen.append(
+                f"{hier}  status '{treffer.group(1).strip()[:40]}' is ongeldig; "
+                "gebruik 'actief' of 'vervallen — <reden>'"
+            )
+        romp = zonder_codeblokken(tekst)
+        # Een deel loopt van zijn kop tot de volgende kop van hetzelfde niveau; een
+        # subkop '### ' binnen een deel mag.
+        delen = re.findall(r"^##\s+(.+?)\s*$\n(.*?)(?=^##\s|\Z)", romp, re.M | re.S)
+        koppen = [kop for kop, _ in delen]
         for kop in VERPLICHTE_KOPPEN:
             if kop not in koppen:
-                meldingen.append(f"{pad.relative_to(root).as_posix()}  mist de kop '### {kop}'")
+                meldingen.append(f"{hier}  mist de kop '## {kop}'")
+        for kop, inhoud in delen:
+            if kop not in VERPLICHTE_KOPPEN:
+                meldingen.append(
+                    f"{hier}  de kop '## {kop}' hoort niet in een besluit; "
+                    f"de delen zijn {', '.join(VERPLICHTE_KOPPEN)}"
+                )
+            elif not inhoud.strip():
+                meldingen.append(f"{hier}  het deel '## {kop}' is leeg")
+        gevonden = [k for k in koppen if k in VERPLICHTE_KOPPEN]
+        if len(gevonden) == len(VERPLICHTE_KOPPEN) and tuple(gevonden) != VERPLICHTE_KOPPEN:
+            meldingen.append(f"{hier}  koppen in de volgorde {', '.join(gevonden)}; verwacht {', '.join(VERPLICHTE_KOPPEN)}")
     return meldingen
 
 

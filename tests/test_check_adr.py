@@ -13,6 +13,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import shutil
 import sys
 import tempfile
@@ -27,9 +28,10 @@ sys.modules[spec.name] = check_adr
 spec.loader.exec_module(check_adr)
 
 ADR_TEKST = (
-    "## Besluit\n\nDatum: 2026-01-01\n\n### Context\n\nx\n\n### Beslissing\n\nx\n\n"
-    "### Alternatieven\n\nx\n\n### Consequenties\n\nx\n\n### Relaties en links\n\nx\n"
+    "# Besluit\n\nDatum: 2026-01-01\n\nStatus: actief\n\n## Context\n\nx\n\n"
+    "## Overwogen opties\n\nx\n\n## Besluit\n\nx\n\n## Impact\n\nx\n"
 )
+VERVALLEN_TEKST = ADR_TEKST.replace("Status: actief", "Status: vervallen — vervangen door een later besluit")
 
 
 class Repo:
@@ -47,14 +49,33 @@ class Repo:
     def json(self, pad: str, inhoud) -> None:
         self.schrijf(pad, json.dumps(inhoud, ensure_ascii=False))
 
-    def adr(self, nr: str, inhoud: str = ADR_TEKST, in_tabel: bool = True) -> None:
+    def adr(self, nr: str, inhoud: str = ADR_TEKST, in_tabel: bool = True, onder_vervallen: bool | None = None) -> None:
+        """Schrijft een besluit en zet het in de README, standaard in de tabel die bij zijn status hoort."""
         naam = f"{nr}-besluit.md"
         self.schrijf(f"Referentiemateriaal/adr/{naam}", inhoud)
         readme = self.wortel / "Referentiemateriaal/adr/README.md"
-        tekst = readme.read_text(encoding="utf-8") if readme.exists() else "| Nr | Onderwerp |\n| --- | --- |\n"
+        actief, vervallen = [], []
+        if readme.exists():
+            tekst = readme.read_text(encoding="utf-8")
+            boven, _, onder = tekst.partition("## Vervallen besluiten\n")
+            actief = [r for r in boven.splitlines() if r.startswith("| [")]
+            vervallen = [r for r in onder.splitlines() if r.startswith("| [")]
+        if onder_vervallen is None:
+            onder_vervallen = "Status: vervallen" in inhoud
+        datum = m.group(1) if (m := re.search(r"^Datum: (\S+)", inhoud, re.M)) else ""
         if in_tabel:
-            tekst += f"| [{nr}]({naam}) | Besluit |\n"
-        readme.write_text(tekst, encoding="utf-8")
+            (vervallen if onder_vervallen else actief).append(f"| [{nr}]({naam}) | {datum} | Besluit |")
+        readme.write_text(
+            "| Nr | Datum | Besluit |\n| --- | --- | --- |\n" + "".join(r + "\n" for r in actief)
+            + "\n## Vervallen besluiten\n\n| Nr | Datum | Besluit |\n| --- | --- | --- |\n"
+            + "".join(r + "\n" for r in vervallen),
+            encoding="utf-8",
+        )
+
+    def readme(self, oud: str, nieuw: str) -> None:
+        """Past de README van de besluiten aan."""
+        pad = self.wortel / "Referentiemateriaal/adr/README.md"
+        pad.write_text(pad.read_text(encoding="utf-8").replace(oud, nieuw), encoding="utf-8")
 
     def opruimen(self):
         shutil.rmtree(self.wortel, ignore_errors=True)
@@ -109,6 +130,32 @@ class GegevenDeBesluitenZelf(unittest.TestCase):
         self.assertEqual(1, len(overtredingen))
         self.assertIn("de tabel noemt ADR 0002, dat niet bestaat", overtredingen[0])
 
+    def test_wanneer_de_readme_een_andere_datum_noemt_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001")
+        self.repo.readme("| 2026-01-01 |", "| 2026-02-02 |")
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("ADR 0001 draagt de datum 2026-01-01, de tabel noemt '2026-02-02'", overtredingen[0])
+
+    def test_wanneer_de_readme_geen_datumkolom_heeft_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001")
+        self.repo.readme("| 2026-01-01 |", "|")
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("draagt de datum 2026-01-01, de tabel noemt 'Besluit'", overtredingen[0])
+
+    def test_wanneer_de_datumcel_leeg_is_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001")
+        self.repo.readme("| 2026-01-01 |", "|  |")
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("de tabel noemt 'geen datum'", overtredingen[0])
+
+    def test_wanneer_een_vervallen_besluit_de_juiste_datum_draagt_dan_volgt_geen_overtreding(self):
+        self.repo.adr("0001", VERVALLEN_TEKST)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {})
+        self.assertEqual([], overtredingen)
+
     def test_wanneer_een_document_een_verwijderd_besluit_noemt_dan_volgt_een_overtreding(self):
         self.repo.adr("0001")
         self.repo.schrijf("Algemeen/tekst.md", "Zie ADR 0001 en ADR 0023.\n")
@@ -117,16 +164,112 @@ class GegevenDeBesluitenZelf(unittest.TestCase):
         self.assertIn("Algemeen/tekst.md:1  ADR 0023 bestaat niet", overtredingen[0])
 
     def test_wanneer_een_besluit_een_kop_van_de_template_mist_dan_volgt_een_overtreding(self):
-        self.repo.adr("0001", ADR_TEKST.replace("### Alternatieven", "### Opties"))
+        self.repo.adr("0001", ADR_TEKST.replace("## Overwogen opties", "## Alternatieven"))
         overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
-        self.assertEqual(1, len(overtredingen))
-        self.assertIn("mist de kop '### Alternatieven'", overtredingen[0])
+        self.assertEqual(2, len(overtredingen))
+        self.assertIn("mist de kop '## Overwogen opties'", overtredingen[0])
+        self.assertIn("de kop '## Alternatieven' hoort niet in een besluit", overtredingen[1])
 
-    def test_wanneer_de_beslissingskop_een_status_draagt_dan_telt_hij_niet_als_beslissing(self):
-        self.repo.adr("0001", ADR_TEKST.replace("### Beslissing", "### Beslissing (concept)"))
+    def test_wanneer_de_besluitkop_een_status_draagt_dan_telt_hij_niet_als_besluit(self):
+        self.repo.adr("0001", ADR_TEKST.replace("## Besluit", "## Besluit (concept)"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(2, len(overtredingen))
+        self.assertIn("mist de kop '## Besluit'", overtredingen[0])
+        self.assertIn("de kop '## Besluit (concept)' hoort niet in een besluit", overtredingen[1])
+
+    def test_wanneer_naast_impact_een_deel_consequenties_staat_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST + "\n## Consequenties\n\nx\n")
         overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
         self.assertEqual(1, len(overtredingen))
-        self.assertIn("mist de kop '### Beslissing'", overtredingen[0])
+        self.assertIn("de kop '## Consequenties' hoort niet in een besluit", overtredingen[0])
+
+    def test_wanneer_een_deel_een_subkop_heeft_dan_volgt_geen_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("## Impact\n\nx\n", "## Impact\n\nx\n\n### Mergeprocedure\n\ny\n"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual([], overtredingen)
+
+    def test_wanneer_een_deel_leeg_is_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("## Overwogen opties\n\nx\n\n", "## Overwogen opties\n\n"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("het deel '## Overwogen opties' is leeg", overtredingen[0])
+
+    def test_wanneer_het_laatste_deel_leeg_is_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("## Impact\n\nx\n", "## Impact\n"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("het deel '## Impact' is leeg", overtredingen[0])
+
+    def test_wanneer_een_besluit_twee_titels_heeft_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST + "\n# Tweede besluit\n\nx\n")
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("meer dan één titel", overtredingen[0])
+
+    def test_wanneer_een_kop_in_een_codeblok_staat_dan_telt_hij_niet(self):
+        codeblok = "```bash\n# commentaar\n## ook commentaar\n```\n"
+        self.repo.adr("0001", ADR_TEKST.replace("## Impact\n\nx\n", f"## Impact\n\nx\n\n{codeblok}"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual([], overtredingen)
+
+    def test_wanneer_de_datum_niet_bestaat_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("2026-01-01", "2026-02-30"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("datum 2026-02-30 bestaat niet", overtredingen[0])
+
+    def test_wanneer_de_koppen_in_een_andere_volgorde_staan_dan_volgt_een_overtreding(self):
+        tekst = ADR_TEKST.replace("## Besluit\n\nx\n\n## Impact", "## Impact\n\nx\n\n## Besluit")
+        self.repo.adr("0001", tekst)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("koppen in de volgorde", overtredingen[0])
+
+    def test_wanneer_de_datum_ontbreekt_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("Datum: 2026-01-01\n\n", ""))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("mist de regel 'Datum: JJJJ-MM-DD'", overtredingen[0])
+
+    def test_wanneer_de_status_ontbreekt_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("Status: actief\n\n", ""))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("mist de regel 'Status: actief'", overtredingen[0])
+
+    def test_wanneer_de_status_geen_actief_of_vervallen_is_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("Status: actief", "Status: voorstel"))
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertTrue(any("status 'voorstel' is ongeldig" in o for o in overtredingen))
+
+    def test_wanneer_een_besluit_vervalt_zonder_reden_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", ADR_TEKST.replace("Status: actief", "Status: vervallen"), onder_vervallen=False)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertTrue(any("status 'vervallen' is ongeldig" in o for o in overtredingen))
+
+    def test_wanneer_een_vervallen_besluit_niet_in_het_register_staat_dan_volgt_geen_overtreding(self):
+        self.repo.adr("0001")
+        self.repo.adr("0002", VERVALLEN_TEKST)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual([], overtredingen)
+
+    def test_wanneer_het_register_een_vervallen_besluit_noemt_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", VERVALLEN_TEKST)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("ADR 0001, maar dat besluit is vervallen", overtredingen[0])
+
+    def test_wanneer_een_vervallen_besluit_in_de_tabel_met_actieve_staat_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", VERVALLEN_TEKST, onder_vervallen=False)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("ADR 0001 is vervallen; zet het in de tabel met vervallen besluiten", overtredingen[0])
+
+    def test_wanneer_een_actief_besluit_onder_de_vervallen_staat_dan_volgt_een_overtreding(self):
+        self.repo.adr("0001", onder_vervallen=True)
+        overtredingen, _ = check_adr.toets(self.repo.wortel, {"0001": registratie()})
+        self.assertEqual(1, len(overtredingen))
+        self.assertIn("ADR 0001 staat onder de vervallen besluiten, maar is actief", overtredingen[0])
 
     def test_wanneer_een_besluit_open_staat_dan_wordt_het_genoemd_zonder_te_falen(self):
         self.repo.adr("0001")
@@ -161,13 +304,23 @@ class GegevenEenVervallenTerm(unittest.TestCase):
         self.repo.schrijf("Referentiemateriaal/adr/0026-besluit.md", "\"Opaque sleutel\" verdwijnt.\n")
         self.assertEqual([], self.regel(self.repo.wortel))
 
+    def test_wanneer_de_term_in_een_vervallen_besluit_staat_dan_volgt_geen_melding(self):
+        self.repo.schrijf("Referentiemateriaal/adr/0023-besluit.md",
+                          VERVALLEN_TEKST.replace("## Besluit\n\nx", "## Besluit\n\nOpaque sleutels."))
+        self.assertEqual([], self.regel(self.repo.wortel))
+
+    def test_wanneer_de_term_in_een_actief_besluit_staat_dan_volgt_een_melding(self):
+        self.repo.schrijf("Referentiemateriaal/adr/0023-besluit.md",
+                          ADR_TEKST.replace("## Besluit\n\nx", "## Besluit\n\nOpaque sleutels."))
+        self.assertEqual(1, len(self.regel(self.repo.wortel)))
+
     def test_wanneer_de_term_in_node_modules_staat_dan_volgt_geen_melding(self):
         self.repo.schrijf("node_modules/pakket/README.md", "opaque sleutel\n")
         self.assertEqual([], self.regel(self.repo.wortel))
 
 
 class GegevenDeStudielast(unittest.TestCase):
-    """ADR 0004 en 0017."""
+    """ADR 0004 en 0037."""
 
     SCHEMAS = "Informatie-en-gegevensmodellen/schemas"
 
@@ -235,7 +388,7 @@ class GegevenDeStudielast(unittest.TestCase):
 
 
 class GegevenHetInformatiemodel(unittest.TestCase):
-    """ADR 0022, punt 4."""
+    """ADR 0043."""
 
     def setUp(self):
         self.repo = Repo()
@@ -264,7 +417,7 @@ class GegevenHetInformatiemodel(unittest.TestCase):
 
 
 class GegevenDePrincipes(unittest.TestCase):
-    """ADR 0024 en 0027."""
+    """ADR 0027."""
 
     def setUp(self):
         self.repo = Repo()
@@ -286,9 +439,15 @@ class GegevenDePrincipes(unittest.TestCase):
         self.assertEqual(1, len(meldingen))
         self.assertIn("AP17", meldingen[0])
 
-    def test_wanneer_de_consolidatie_zelf_oude_nummers_noemt_dan_volgt_geen_melding(self):
-        self.repo.schrijf("Referentiemateriaal/adr/0024-consolidatie.md", "AP17 gaat op in AP13.\n")
+    def test_wanneer_een_vervallen_besluit_oude_nummers_noemt_dan_volgt_geen_melding(self):
+        self.repo.schrijf("Referentiemateriaal/adr/0024-consolidatie.md",
+                          VERVALLEN_TEKST.replace("## Besluit\n\nx", "## Besluit\n\nAP17 gaat op in AP13."))
         self.assertEqual([], check_adr.ap_vermeldingen_bestaan(self.repo.wortel))
+
+    def test_wanneer_een_actief_besluit_oude_nummers_noemt_dan_volgt_een_melding(self):
+        self.repo.schrijf("Referentiemateriaal/adr/0024-consolidatie.md",
+                          ADR_TEKST.replace("## Besluit\n\nx", "## Besluit\n\nAP17 gaat op in AP13."))
+        self.assertEqual(1, len(check_adr.ap_vermeldingen_bestaan(self.repo.wortel)))
 
 
 class GegevenDeRequirementsboom(unittest.TestCase):
@@ -361,7 +520,7 @@ class GegevenDeComponentenEnKoppelingen(unittest.TestCase):
 
 
 class GegevenDeRepositoryZelf(unittest.TestCase):
-    """Het register dekt precies de besluiten die er zijn."""
+    """Het register dekt precies de actieve besluiten die er zijn."""
 
     def test_wanneer_het_register_wordt_gelezen_dan_dekt_het_elk_besluit(self):
         root = pathlib.Path(SCRIPTS).parent

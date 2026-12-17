@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Testgevallen voor de regel dat een ADR geen status draagt.
+"""Testgevallen voor de datum en status van een ADR in check-conventies.py.
 
-Een ADR geldt zodra de review van zijn pull request is afgerond, en blijft gelden
-tot het wordt verwijderd. Een statusregel zou dus alleen kunnen afwijken van wat
-de repository al zegt. De datum mag blijven: die hoort bij het ADR-format. Ander
+Een gereleased document draagt geen metadatakop: auteur, datum en status komen
+uit de git-historie. Een ADR is de uitzondering: het draagt een datum en een
+status (actief, of vervallen met een reden), en scripts/check-adr.py bewaakt die
+opbouw. check-conventies.py mag een ADR daar dus niet op afkeuren. Ander
 overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron.
 
 Volgt de given-when-then-conventie.
@@ -35,34 +36,32 @@ class GegevenHetReferentiemateriaal(unittest.TestCase):
     def setUp(self):
         self.wortel = pathlib.Path(tempfile.mkdtemp(prefix="okx-test-"))
 
-    def test_wanneer_een_adr_een_status_draagt_dan_volgt_een_melding(self):
+    def test_wanneer_een_adr_actief_is_dan_volgt_geen_melding(self):
         adr = schrijf(self.wortel, "Referentiemateriaal/adr/0001-besluit.md",
-                      "## Besluit\n\nStatus: Voorstel\n\nDatum: 2026-01-01\n")
-        meldingen = check_conventies.controleer(adr, self.wortel)
-        self.assertEqual(1, len(meldingen))
-        self.assertTrue(meldingen[0].startswith("ADRSTATUS"))
-
-    def test_wanneer_de_beslissingskop_een_status_draagt_dan_volgt_een_melding(self):
-        adr = schrijf(self.wortel, "Referentiemateriaal/adr/0001-besluit.md",
-                      "## Besluit\n\nDatum: 2026-01-01\n\n### Beslissing (concept)\n\nTekst.\n")
-        meldingen = check_conventies.controleer(adr, self.wortel)
-        self.assertEqual(1, len(meldingen))
-        self.assertTrue(meldingen[0].startswith("ADRSTATUS"))
-
-    def test_wanneer_de_beslissingskop_kaal_is_dan_volgt_geen_melding(self):
-        adr = schrijf(self.wortel, "Referentiemateriaal/adr/0001-besluit.md",
-                      "## Besluit\n\nDatum: 2026-01-01\n\n### Beslissing\n\nTekst.\n")
+                      "# Besluit\n\nDatum: 2026-01-01\n\nStatus: actief\n")
         self.assertEqual([], check_conventies.controleer(adr, self.wortel))
 
-    def test_wanneer_een_adr_alleen_een_datum_draagt_dan_volgt_geen_melding(self):
+    def test_wanneer_een_adr_vervallen_is_dan_volgt_geen_melding(self):
         adr = schrijf(self.wortel, "Referentiemateriaal/adr/0001-besluit.md",
-                      "## Besluit\n\nDatum: 2026-01-01\n")
+                      "# Besluit\n\nDatum: 2026-01-01\n\nStatus: vervallen — vervangen door ADR 0002\n")
         self.assertEqual([], check_conventies.controleer(adr, self.wortel))
 
     def test_wanneer_ander_bronmateriaal_een_status_draagt_dan_volgt_geen_melding(self):
         principes = schrijf(self.wortel, "Referentiemateriaal/principes/principes.md",
                             "# Principes\n\n**Status:** Voorstel\n")
         self.assertEqual([], check_conventies.controleer(principes, self.wortel))
+
+
+class GegevenEenGereleasdDocument(unittest.TestCase):
+
+    def setUp(self):
+        self.wortel = pathlib.Path(tempfile.mkdtemp(prefix="okx-test-"))
+
+    def test_wanneer_het_een_status_draagt_dan_volgt_een_melding(self):
+        document = schrijf(self.wortel, "Algemeen/document.md", "# Document\n\nStatus: Voorstel\n")
+        meldingen = check_conventies.controleer(document, self.wortel)
+        self.assertEqual(1, len(meldingen))
+        self.assertTrue(meldingen[0].startswith("METADATAKOP"))
 
 
 if __name__ == "__main__":

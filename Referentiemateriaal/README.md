@@ -25,8 +25,8 @@ De persona die als rode draad door een scenario loopt, staat als eigen document 
 
 ## Architectuurbesluiten (ADR's)
 
-Een **architecture decision record** legt één besluit vast: de context, de afweging, het besluit en de gevolgen. Samen vormen ze het geheugen van de architectuur: waarom staat er in de specificaties wat er staat.
+Een **architecture decision record** legt één besluit vast: de context, de overwogen opties, het besluit en de impact. Samen vormen ze het geheugen van de architectuur: waarom staat er in de specificaties wat er staat.
 
-De volledige reeks en de toelichting staan in [`adr/`](adr/). Een besluit draagt geen status. Het geldt zodra de review van zijn pull request is afgerond, en blijft gelden tot het wordt verwijderd.
+De volledige reeks en de toelichting staan in [`adr/`](adr/). Een besluit draagt een status: actief, of vervallen met de reden, zoals het besluit dat het vervangt.
 
 Al het overige bronmateriaal (ArchiMate-model, meeting-notulen, het OEAPI consumer-profiel, projectdocumentatie) blijft in de meta-repository en valt buiten deze map.

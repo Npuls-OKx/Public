@@ -1,58 +1,34 @@
-## Student Keuze Systeem (SKS) als zelfstandige referentiecomponent
+# Het studentkeuzesysteem (SKS) is een zelfstandige referentiecomponent
 
 Datum: 2026-03-27
 
-### Context
+Status: actief
 
-[0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) benoemt **Student Kiest** als leidend uitgangspunt en het **Student Keuze Systeem (SKS)** als randvoorwaarde die in specificaties en model **herkenbaar** moet zijn. De **hoofdplaat OKx** en de interpretatietabel hanteren **Student Kiest (nog niet in MORA)** als **eigen** referentiecomponent met stromen o.a. naar **onderwijscatalogus**, **SVS**, **KRS** en **student** (zie `[doc/OKx_Projectoverzicht.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)`).
+## Context
 
-In het kernteamoverleg ter **voorbereiding leverancierssessie** (27 maart 2026) is vastgehouden dat er **formeel** richting wordt gegeven aan een **SKS** en dat o.a. een **SVS daaraan gekoppeld** wordt. De **belangrijke conclusie** in datzelfde overleg is dat **student kiest** nu **echt een losse referentiecomponent** moet worden — zodat er **meer expliciete koppelinteractie** ontstaat dan wanneer keuze-implementatie **verspreid** of **verborgen** zit in andere bouwstenen (portaal, catalogus-only, LMS). Tegelijkertijd is afgesproken dat OKx **niet** verantwoordelijk is om het SKS **volledig** uit te schrijven, maar wél **voldoende informatie** moet leveren voor een **MVP** voor leveranciers: het **fundament** en **minimuminformatie**, vergelijkbaar met een **snelweg zonder volledige routebeschrijving** (zie transcript).
+De hoofdplaat van OKx en de interpretatietabel in het [projectoverzicht](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md) behandelen "Student Kiest" (nog niet in MORA) als eigen referentiecomponent, met stromen naar onder meer de onderwijscatalogus, het studentvolgsysteem (SVS), het KRS en de student.
 
-**Risico zonder expliciete keuze:** leveranciers en instellingen implementeren **keuze** in **willekeurige** producten zonder gedeelde **componentgrens**, waardoor **ketenstromen** (catalogus, wallet/intake, inschrijving, voortgang) **niet interoperabel** zijn en [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) niet afdwingbaar blijft.
+In het [kernteamoverleg ter voorbereiding van de leverancierssessie van 27 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260327_OKx_kernteam_inhoud_voorbereidingleveranciersessie/summary.md) is vastgehouden dat OKx formeel richting geeft aan een SKS, met een SVS dat daaraan gekoppeld wordt. De belangrijkste conclusie in dat overleg ([transcript](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260327_OKx_kernteam_inhoud_voorbereidingleveranciersessie/transcript.md)): "student kiest" moet een losse referentiecomponent worden, zodat de koppelinteractie explicieter wordt dan wanneer de keuze verspreid of verborgen zit in andere bouwstenen, zoals een portaal, alleen de catalogus of het leermanagementsysteem. OKx hoeft het SKS niet volledig uit te schrijven, maar levert wel genoeg informatie voor een MVP voor leveranciers: het fundament en de minimale informatie, "een snelweg zonder volledige routebeschrijving".
 
-### Beslissing
+Zonder deze keuze implementeren leveranciers en instellingen de keuze in willekeurige producten, zonder gedeelde componentgrens. De ketenstromen rond catalogus, wallet en intake, inschrijving en voortgang zijn dan niet interoperabel.
 
-1. **SKS** (**Student Keuze Systeem**) wordt in OKx-architectuur (hoofdplaat, ArchiMate-model, koppelvlakbeschrijvingen) gehanteerd als **zelfstandige referentiecomponent**: de plek waar **studentkeuze** (articulatie, selectie, meta-data rond gevraagd/aangeboden aanbod) **primair** als **ketenzichtbare** bouwsteen wordt gemodelleerd — **niet** stilzwijgend **samengevoegd** met alleen **onderwijscatalogus**, **LMS**, **studieportaal** of **SVS** zonder expliciete latere ADR.
-2. De **koppeling SKS ↔ SVS** (en andere buren zoals catalogus, KRS, wallet/intake waar van toepassing) blijft een **bewuste relatie tussen afzonderlijke componenten** in model en specs, conform de overleglijn dat **SVS aan SKS gekoppeld** wordt.
-3. **OKx-scope:** dit ADR legt de **architectuurgrens** vast; **volledige functionele of technische specificatie** van het SKS valt **buiten** de volledige verantwoordelijkheid van OKx, maar **minimuminformatie**, **interfaces** en **ketenhooks** worden **wel** in backlog/specs uitgewerkt zodat leveranciers een **MVP** kunnen invullen.
-4. Wijzigingen aan de **hoofdplaat** die **Student Kiest** raken, worden **getoetst** op deze componentafbakening (zoals in het overleg benoemd: effect op plaat expliciet meenemen).
+## Overwogen opties
 
-### Alternatieven
+- **Geen aparte component: keuze alleen als gebruikersinterface boven de catalogus.** Een eenvoudigere tekening, maar geen gedeelde betekenis voor het articuleren van keuzes en de meta-informatie daarover, en haaks op de conclusie dat het een losse referentiecomponent moet worden.
+- **SKS samenvoegen met het SVS.** In sommige instellingen denkbaar als één product, maar de verschillende verantwoordelijkheden (kiezen tegenover volgen en voortgang) vervagen, in strijd met de uitgesproken koppeling tussen twee onderdelen.
+- **SKS alleen als proces in MORA, zonder eigen systeemcomponent.** Sluit aan op de procesarchitectuur, maar is onvoldoende voor de API- en data-afspraken in OKx-koppelvlakken.
+- **SKS als eigen referentiecomponent met expliciete koppelvlakken (gekozen).** Herleidbare stromen, een MVP-fundament voor leveranciers en consistent met de hoofdplaat. Daar staat tegenover dat er meer koppelvlakken te beschrijven zijn, en dat het ontbreken in MORA een signalering blijft tot de sector het borgt.
 
+## Besluit
 
-| Optie                                                                                        | Voordeel                                                                                                                                                | Nadeel / risico                                                                                                                                             |
-| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. Geen aparte component** — keuze alleen als UI boven catalogus                           | Minder complexe tekening                                                                                                                                | **Geen** gedeelde **semantiek** voor keuze-articulatie en **meta-informatie** (o.a. BI/journey); haaks op conclusie **losse referentiecomponent**           |
-| **B. SKS samenvoegen met SVS**                                                               | Eén leveranciersproduct denkbaar in sommige instellingen                                                                                                | **Verschillende verantwoordelijkheden** (kiezen vs. volgen/voortgang) **vervagen**; strijdig met uitgesproken **koppeling** SKS–SVS als **twee** onderdelen |
-| **C. SKS alleen als proces in MORA zonder eigen systeemcomponent**                           | Aansluiting op procesarchitectuur                                                                                                                       | **Onvoldoende** voor **API- en data-afspraken** in OKx-koppelvlakken                                                                                        |
-| **D. (Gekozen richting)** **SKS als eigen referentiecomponent** met expliciete koppelvlakken | **Traceerbare** stromen; **MVP-fundament** voor leveranciers; consistent met hoofdplaat en [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) | **Meer** koppelvlakken te beschrijven; **MORA-gap** (“nog niet in MORA”) blijft **signalering** tot sectorale borging                                       |
+Het SKS is in de OKx-architectuur (hoofdplaat, ArchiMate-model, koppelvlakbeschrijvingen) een zelfstandige referentiecomponent: de plek waar de keuze van de student (articuleren, selecteren, en de meta-informatie over gevraagd en aangeboden aanbod) als zichtbare bouwsteen in de keten wordt gemodelleerd. Het wordt niet stilzwijgend samengevoegd met de onderwijscatalogus, het leermanagementsysteem, een studieportaal of het SVS. De koppelingen met het SVS en met andere buren, zoals catalogus, KRS en wallet of intake, blijven bewuste relaties tussen afzonderlijke componenten.
 
+Dit besluit legt de architectuurgrens vast. De volledige functionele en technische specificatie van het SKS valt buiten de verantwoordelijkheid van OKx; de minimale informatie, de interfaces en de aanhaakpunten in de keten werkt OKx wel uit, zodat leveranciers een MVP kunnen invullen.
 
-### Consequenties
+## Impact
 
-- **Stakeholders:** **Leveranciers** weten dat **keuze** een **eigen** integratiepunt is; **instellingen** kunnen **eisen** formuleren op **grenzen** tussen SKS en naburige systemen.
-- **Werk:** Issues/specs voor stromen met **Student Kiest** in de tabel (o.a. richting **SVS**, **KRS**, **student**, en interactie met **catalogus**/aanbod) worden **expliciet** onder **SKS**-component gemodelleerd waar dat semantisch klopt.
-- **Risico’s:** **Overlap** met bestaande portals; mitigatie door **rol van de referentiecomponent** (wat **moet** over de keten) vs. **implementatie** (één product kan delen combineren **mits** interfaces kloppen).
-
-### Impact op `architecture/model/model.archimate`
-
-- **Referentiecomponent:** **SKS** moet als **onderscheiden** applicatie-/systeemelement (conform gekozen ArchiMate-conventie in het model) **zichtbaar** zijn waar **studentkeuze** centraal staat — **gescheiden** van **Onderwijscatalogus**, **SVS**, **LMS** en **KRS**, tenzij een **later** ADR een herindeling vastlegt met migratiepad.
-- **Views / relaties:** Stromen uit `[doc/OKx_Projectoverzicht.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)` die **Student Kiest** als bron of doel hebben, moeten in relevante views **terug te vinden** zijn als relaties naar/van het **SKS**-element.
-- **Niet in dit ADR:** volledige berichtdefinities of OEAPI-consumerprofielen — die volgen uit technische uitwerking onder deze grens.
-
-### Relaties en links
-
-- **Gerelateerde ADR’s:** [0002](0002-prioriteitsketen-catalogus-drielagen-fundament.md) (keten naar downstream componenten), [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) (domeinprincipes student kiest, SKS genoemd als randvoorwaarde)
-- Issues: #(te koppelen)
-- PR: #(te vullen)
-- Meetings:
-  - `architecture/meetings/20260327_OKx_kernteam_inhoud_voorbereidingleveranciersessie/transcript.md` (o.a. SKS formeel; SVS gekoppeld; student kiest als **losse referentiecomponent**; MVP/fundament SKS)
-  - `architecture/meetings/20260327_OKx_kernteam_inhoud_voorbereidingleveranciersessie/summary.md`
-  - `architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/summary.md` (context student kiest / keten)
-- ArchiMate: `architecture/model/model.archimate`
-- Docs: `[doc/OKx_Projectoverzicht.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)`, `[doc/OKx_Informatiesstromen.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Informatiesstromen.md)`
-
-### Vervangt (optioneel)
-
-- —
-
+- Leveranciers weten dat keuze een eigen integratiepunt is; instellingen kunnen eisen stellen aan de grenzen tussen het SKS en de systemen eromheen.
+- Stromen met "Student Kiest" in de interpretatietabel, onder meer naar SVS, KRS en student en in interactie met catalogus en aanbod, worden onder het SKS gemodelleerd waar dat inhoudelijk klopt.
+- Overlap met bestaande portalen blijft een risico. Daartegen helpt het onderscheid tussen de rol van de referentiecomponent (wat over de keten moet) en de implementatie: één product mag delen combineren, mits de interfaces kloppen; zie [ADR 0030](0030-rollen-gescheiden-in-interfaces-ook-in-een-product.md).
+- Wijzigingen aan de hoofdplaat die Student Kiest raken, worden getoetst aan deze afbakening.
+- In het ArchiMate-model in de meta-repository is het SKS een onderscheiden applicatie- of systeemelement waar de keuze van de student centraal staat, gescheiden van onderwijscatalogus, SVS, leermanagementsysteem en KRS, tenzij een later besluit een herindeling met migratiepad vastlegt. Stromen uit het projectoverzicht met Student Kiest als bron of doel zijn terug te vinden als relaties van en naar het SKS-element. Berichtdefinities en OEAPI-consumerprofielen volgen uit de technische uitwerking binnen deze grens.

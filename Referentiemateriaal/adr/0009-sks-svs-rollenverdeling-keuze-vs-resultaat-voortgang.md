@@ -1,48 +1,28 @@
-## Rollenverdeling SKS en SVS: keuze-interactie versus resultaatstructuren en LMS-voortgang
+# Het studentkeuzesysteem draagt de keuze, het studentvolgsysteem de resultaatstructuur en de voortgang
 
 Datum: 2026-03-31
 
-### Context
+Status: actief
 
-[0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) benoemt het **Student Keuze Systeem (SKS)** als **eigen referentiecomponent** en de bewuste relatie met **SVS**. In het overleg **kaderstelling studentkeuze en criteria** (31 maart 2026) is een **nadere functionele splitsing** besproken (o.a. Niels en Niek): **SKS** richting **alle student-keuze-interacties**; **SVS** gebruikt de **catalogus** vooral om te bepalen **welke resultaatstructuren** nodig zijn en haalt **resultaten en voortgang** uit het **LMS** — terwijl overige “student kiest”-interacties **niet** in het SVS hoeven te landen.
+## Context
 
-Dit ADR **verfijnt** de architectuurgrens **zonder** [0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) te vervangen: het vult **gedrag** en **datastromen** aan waar het kernteam technische **corruptie van verantwoordelijkheden** wil vermijden (keuze-flexibiliteit versus volg-/resultaatlogica).
+[ADR 0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) maakt het studentkeuzesysteem (SKS) een eigen referentiecomponent, met een bewuste relatie met het studentvolgsysteem (SVS). In het [kernteamoverleg over de kaderstelling van studentkeuze en criteria van 31 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260331_okx_kernteam_inhoud_uitwerken_kaderstelling_student_keuze_criteria/summary.md) is een nadere splitsing besproken: het SKS voor alle keuze-interacties van de student; het SVS gebruikt de catalogus vooral om te bepalen welke resultaatstructuren nodig zijn, en haalt resultaten en voortgang uit het leermanagementsysteem. De overige interacties rond "student kiest" hoeven niet in het SVS te landen.
 
-### Beslissing
+Dit besluit verfijnt ADR 0005 zonder het te vervangen. Het vult gedrag en datastromen aan, waar het kernteam wil voorkomen dat verantwoordelijkheden door elkaar gaan lopen: de flexibiliteit van de keuze tegenover de logica van volgen en resultaten.
 
-1. **SKS** is het **primaire** component voor **keuzemomenten** en **articulatie** van de leervraag richting **aanbod** (inclusief iteratieve keuze na inschrijving waar het proces dat vraagt — zoals in de samenvatting: recursief aanbod ophalen).
-2. **SVS** focust op **volgsysteemkern**: o.a. **resultaatstructuren** afgeleid van/catalogus-koppeling en **voortgang/resultaat** uit **LMS**; **niet** alle niet-keuze functionaliteit hoeft in SVS te zitten, maar **wel** duidelijke **grenzen** in koppelvlakbeschrijvingen.
-3. **Overlap vermijden:** waar leveranciers één product voor beide gebruiken, blijven **externe interfaces** (API/bericht) **scheiden** volgens deze rollen — implementatie mag gecombineerd zijn, **referentiecomponenten** niet door elkaar halen in specificaties.
+## Overwogen opties
 
-### Alternatieven
+- **Het SVS doet alles voor de student, inclusief alle keuze-interfaces.** Eén systeem voor een kleine instelling, maar wrijving met flexibele keuze en met de keten naar catalogus en SKS.
+- **Geen onderscheid in de specificaties.** Minder tekst, maar integratiefouten en twee bronnen van waarheid.
+- **Heldere rollen voor SKS en SVS (gekozen).** Sluit aan op het overleg van 31 maart. Afstemming met bestaande installaties en migratiepaden per instelling blijven nodig.
 
+## Besluit
 
-| Optie                                                                   | Voordeel                          | Nadeel / risico                                                         |
-| ----------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------- |
-| **A. SVS als alles-voor-student** inclusief alle keuze-UI               | Eén systeem bij kleine instelling | **Wrijving** met flexibele keuze en keten naar catalogus/SKS            |
-| **B. Geen onderscheid in specs**                                        | Minder tekst                      | **Integratiefouten** en dubbele bron van waarheid                       |
-| **C. (Gekozen richting)** **Heldere rollen** SKS vs SVS zoals hierboven | Sluit aan op discussie 31 maart   | **Afstemming** met bestaande installaties; migratiepaden per instelling |
+Het SKS is het primaire component voor keuzemomenten en voor het articuleren van de leervraag richting aanbod, ook voor iteratieve keuzes na inschrijving waar het proces daarom vraagt, zoals het herhaald ophalen van aanbod. Het SVS richt zich op de kern van het volgen: resultaatstructuren die volgen uit de koppeling met de catalogus, en voortgang en resultaten uit het leermanagementsysteem. Niet alle functionaliteit buiten de keuze hoeft in het SVS te zitten, maar de koppelvlakbeschrijvingen trekken de grens wel duidelijk.
 
+## Impact
 
-### Consequenties
-
-- **Specificaties** voor stromen **catalogus–SVS**, **SKS–SVS**, **SVS–LMS** worden **reviewed** op consistentie met deze verdeling.
-- **Stakeholders:** leveranciers van SVS en SKS krijgen **duidelijker** welke **events** en **data** waar thuishoren.
-
-### Impact op `architecture/model/model.archimate`
-
-- **Applicatie-/serviceschets:** relaties **SKS** ↔ **Onderwijscatalogus**, **SKS** ↔ **SVS**, **SVS** ↔ **LMS** expliciet; **geen** impliciete “alles gaat via SVS” zonder relatie-label.
-- **Herziening bestaande views** waar SKS en SVS nog **samengevallen** zijn — via PR met verwijzing naar dit ADR.
-
-### Relaties en links
-
-- **Gerelateerde ADR’s:** [0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) (SKS als component); projectoverzicht voor **SVS**-stromen: `[doc/OKx_Projectoverzicht.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)`
-- PR: #(te vullen)
-- Meetings: `architecture/meetings/20260331_okx_kernteam_inhoud_uitwerken_kaderstelling_student_keuze_criteria/summary.md`, `.../transcript.md`
-- ArchiMate: `architecture/model/model.archimate`
-- Docs: `[doc/OKx_Informatiesstromen.md](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Informatiesstromen.md)`
-
-### Vervangt (optioneel)
-
-- — *(verfijnt [0005](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/dr/0005-student-keuze-systeem-zelfstandige-referentiecomponent.md), vervangt niet)*
-
+- Specificaties voor de stromen catalogus naar SVS, SKS naar SVS en SVS naar leermanagementsysteem worden op consistentie met deze verdeling gereviewd.
+- Leveranciers van SVS en SKS zien duidelijker welke gebeurtenissen en gegevens waar thuishoren.
+- Wat geldt als één product beide rollen vervult, staat in [ADR 0030](0030-rollen-gescheiden-in-interfaces-ook-in-een-product.md).
+- In het ArchiMate-model in de meta-repository zijn de relaties SKS naar onderwijscatalogus, SKS naar SVS en SVS naar leermanagementsysteem expliciet, zonder impliciet "alles gaat via het SVS". Views waarin SKS en SVS nog samenvallen worden via een pull request herzien, met een verwijzing naar dit besluit.

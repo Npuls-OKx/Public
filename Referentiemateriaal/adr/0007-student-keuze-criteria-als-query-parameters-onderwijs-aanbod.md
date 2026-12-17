@@ -1,49 +1,30 @@
-## Studentkeuzecriteria als queryparameters: SKS vertaalt leervraag naar OC-interpreteerbare queries
+# Keuzecriteria van de student zijn gestructureerde queryparameters op de vraag naar aanbod
 
 Datum: 2026-03-31
 
-### Context
+Status: actief
 
-Zonder **afbakening** van queryparameters op de aanbodquery raken studenten en systemen **overweldigd** door schaal van modulair aanbod; tegelijk moet de keten **voldoende structuur** bieden om aanbod te matchen op **leeruitkomsten**, **planning** en **kwalificatie/instroom** (transcript 31 maart 2026).
+## Context
 
-In hetzelfde overleg zijn **trechters** expliciet benoemd, o.a.: **geografische** reikwijdte (bijv. regio), **bekostiging/budget**, **tijd en planningshorizon** (beschikbaarheid, doorlooptijd), **kwalificatie/instroomeisen** en **uitstroomniveau** / type leeruitkomsten. Optioneel kwam **contenttype** (bijv. fysiek vs. digitale vorm) aan bod. Deze criteria vormen de **brug** tussen de in [0006](0006-studentorientatie-trechter-ketenfase.md) beschreven **oriëntatie** en de **onderwijscatalogus** als bron.
+Zonder afbakening van de queryparameters op de vraag naar aanbod raken studenten en systemen overweldigd door de schaal van modulair aanbod. Tegelijk moet de keten genoeg structuur bieden om aanbod te matchen op leeruitkomsten, planning en kwalificatie of instroom.
 
-**Randvoorwaarde:** uniforme **leeruitkomstdefinities** over instellingen heen blijft een **kritische** factor voor automatisering (samenvatting meeting); dit ADR gaat uit van voortschrijdende **standaardisatie** en verwijst naar [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md) voor **studielast** als logistieke maat.
+In het [kernteamoverleg over de kaderstelling van studentkeuze en criteria van 31 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260331_okx_kernteam_inhoud_uitwerken_kaderstelling_student_keuze_criteria/summary.md) zijn trechters genoemd: geografische reikwijdte (bijvoorbeeld een regio), bekostiging en budget, tijd en planningshorizon (beschikbaarheid, doorlooptijd), kwalificatie- en instroomeisen, en uitstroomniveau of type leeruitkomst. Ook contenttype, zoals fysiek of digitaal, kwam aan bod. Deze criteria vormen de brug tussen de oriëntatie uit [ADR 0006](0006-studentorientatie-trechter-ketenfase.md) en de onderwijscatalogus als bron.
 
-### Beslissing
+Uniforme definities van leeruitkomsten over instellingen heen blijven kritisch voor automatisering, zo staat in het verslag. Dit besluit gaat uit van voortschrijdende standaardisatie, en van studielast als logistieke maat ([ADR 0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md)).
 
-1. OKx-specificaties en het informatiemodel **moeten** de genoemde **categorieën keuzecriteria** kunnen dragen als **gestructureerde parameters** op de **aanbodquery** (niet alleen vrije tekst), met **minimumset** die in MVP’s afsprakelijk wordt.
-2. **Trechters** zijn **componerbaar**: meerdere queryparameters tegelijk (bijv. geo **en** horizon **en** instroom) — exacte cardinaliteit en defaults in technische uitwerking van koppelvlakken.
-3. **Mapping naar onderwijsbeschrijving:** criteria worden **traceerbaar** gemaakt naar wat in **catalogusmetadata** en **leeruitkomst-uitwerking** beschikbaar moet zijn ([0002](0002-prioriteitsketen-catalogus-drielagen-fundament.md)).
-4. **Rol van SKS:** het **Student Keuze Systeem (SKS)** is de primaire ketenbouwsteen die de (vaak vage) **leervraag** uit studentoriëntatie **vertaalt** naar **OC-interpreteerbare queryparameters** op de aanbodquery. Het SKS orkestreert daarmee de trechter(s) richting de onderwijscatalogus, zonder de onderwijscatalogus zelf te belasten met keuze-interactie of niet-gestandaardiseerde leervraaginterpretatie (zie ook [0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md) en [0006](0006-studentorientatie-trechter-ketenfase.md)).
+## Overwogen opties
 
-### Alternatieven
+- **Alleen vrije tekst zoeken in de catalogus.** Eenvoudig te bouwen, maar zonder betrouwbare logistiek en planning, en zonder borging van instroomeisen.
+- **Vaste menu's per instelling, zonder sectorale afspraak.** Snel lokaal, maar niet uitwisselbaar tussen ketenpartijen.
+- **Gestandaardiseerde trechterparameters als queryparameters op koppelvlakken, gekoppeld aan de catalogus (gekozen).** Ondersteunt de oriëntatie en aggregatie over de sector, zoals besproken rond Edubroker. De kwaliteit van de data en ontbrekende metadata bij het aanbod blijven een risico.
 
-| Optie | Voordeel | Nadeel / risico |
-|-------|----------|------------------|
-| **A. Alleen full-text zoeken in catalogus** | Eenvoudig te bouwen | **Geen** betrouwbare logistiek/planning; geen instroomborging |
-| **B. Vaste vaste menu’s per instelling zonder sectorale afspraak** | Snel lokaal | **Geen uitwisselbaarheid** tussen ketenpartijen |
-| **C. (Gekozen richting)** **Gestandaardiseerde trechterparameters als queryparameters op koppelvlakken** + koppeling catalogus | Ondersteunt [0006](0006-studentorientatie-trechter-ketenfase.md) en sectoraggregatie (o.a. Edibroker-discussie in meeting) | **Datakwaliteit** en **ontbrekende metadata** bij aanbod blijven risico |
+## Besluit
 
-### Consequenties
+OKx-specificaties en het informatiemodel kunnen de genoemde categorieën keuzecriteria dragen als gestructureerde queryparameters op de vraag naar aanbod, niet alleen als vrije tekst. Een minimumset wordt in MVP's afgesproken. De parameters zijn samen te stellen, bijvoorbeeld regio en horizon en instroom tegelijk; cardinaliteit en standaardwaarden volgen in de technische uitwerking van de koppelvlakken. Elk criterium is herleidbaar naar wat in de metadata van de catalogus en in de uitwerking van de leeruitkomsten beschikbaar moet zijn.
 
-- **Catalogusbeheerders** moeten **metadata** leveren die de queryparameters op koppelvlakken ondersteunen; **OKx** beschrijft de **minimumset** queryparameters in koppelvlakspecificaties.
-- **Stakeholders:** werkgevers-/UWV-koppeling (in meeting genoemd) blijft **optioneel** en **buiten scope** van dit ADR behalve waar het leeruitkomsten-sets raakt.
+## Impact
 
-### Impact op `architecture/model/model.archimate`
-
-- **Data-objecten / informatie-elementen** voor **queryparameters**, **aanbodquery**, en relatie met **aanbod** / **curriculum-onderdeel** / **leeruitkomst** (namen volgens jullie modelleerconventie).
-- **Services/API’s** in applicatielaag waar **SKS** / catalogus-query’s spelen: relaties expliciet maken ([0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md)).
-
-### Relaties en links
-
-- **Gerelateerde ADR’s:** [0002](0002-prioriteitsketen-catalogus-drielagen-fundament.md), [0004](0004-leeruitkomsten-sbu-ec-logistieke-containergrootte.md), [0005](0005-student-keuze-systeem-zelfstandige-referentiecomponent.md), [0006](0006-studentorientatie-trechter-ketenfase.md), [0008](0008-scope-planning-eerst-intra-instelling.md)
-- Issues: #(te koppelen)
-- PR: #(te vullen)
-- Meetings: `architecture/meetings/20260331_okx_kernteam_inhoud_uitwerken_kaderstelling_student_keuze_criteria/summary.md`, `.../transcript.md`
-- ArchiMate: `architecture/model/model.archimate`
-- Docs: [`doc/OKx_Projectoverzicht.md`](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)
-
-### Vervangt (optioneel)
-
-- —
+- Beheerders van catalogi leveren de metadata die deze queryparameters ondersteunen; OKx beschrijft de minimumset in de koppelvlakspecificaties.
+- Een koppeling met werkgevers of UWV, genoemd in het overleg, blijft optioneel en valt buiten dit besluit, behalve waar die sets van leeruitkomsten raakt.
+- Welk systeem de leervraag naar deze parameters vertaalt, staat in [ADR 0029](0029-sks-vertaalt-leervraag-naar-queryparameters.md).
+- In het ArchiMate-model in de meta-repository komen informatie-elementen voor queryparameters en de vraag naar aanbod, met hun relatie tot aanbod, curriculumonderdeel en leeruitkomst. In de applicatielaag worden de relaties expliciet waar SKS en catalogus elkaar bevragen.

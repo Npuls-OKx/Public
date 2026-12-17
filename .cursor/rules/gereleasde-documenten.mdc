@@ -33,7 +33,7 @@ De scope **sluit af**: benoem positief wat erin zit, noem de afbakeningen die an
 
 Geen `Status:`, `Datum:`, `Auteur:` of `Versie:` bovenaan een document. Auteurschap en datum komen uit de git-historie; de status van het werk staat in de pull request.
 
-Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron. Een ADR draagt wel een datum maar **geen status**: het geldt zodra de review van zijn pull request is afgerond, en blijft gelden tot het wordt verwijderd.
+Uitzondering: overgenomen bronmateriaal in `Referentiemateriaal/` behoudt de vorm van de bron. Een ADR draagt een datum en een **status**: `actief`, of `vervallen — <reden>`, bijvoorbeeld welk besluit het vervangt. Een vervallen ADR blijft staan; `scripts/check-adr.py` bewaakt de opbouw.
 
 ## Geen statusaanduiding in de inhoud
 

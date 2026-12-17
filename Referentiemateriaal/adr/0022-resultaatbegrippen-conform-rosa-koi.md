@@ -1,38 +1,27 @@
-## Resultaatbegrippen conform ROSA Kernmodel Onderwijsinformatie (KOI)
+# Een onderwijsresultaat wordt behaald op leeruitkomsten, conform het ROSA Kernmodel Onderwijsinformatie
 
 Datum: 2026-07-23
 
-### Context
+Status: actief
 
-Bij het uitwerken van de koppelingspecificatie onderwijscatalogus naar studentinformatiesysteem ontstond een informatiemodel waarin een verbintenis direct aan een onderwijsspecificatie hing en waarin een verzonnen term ("resultaatregistratie") werd gebruikt. Dat wijkt af van het [ROSA Kernmodel Onderwijsinformatie (KOI)](https://rosa.wikixl.nl/index.php/Kernmodel_Onderwijsinformatie) en van de ankertabel (specificatie, aanbod, verbintenis, resultaat). ADR 0019 legt de conceptuele gelaagdheid (kwalificatiekader, specificatie, aanbod) al langs ROSA/KOI; dit ADR doet hetzelfde voor de resultaatkant.
+## Context
 
-### Beslissing
+Bij het uitwerken van de koppelingspecificatie van onderwijscatalogus naar studentinformatiesysteem in de meta-repository ([ontwerpdocumenten](https://github.com/Npuls-OKx/meta/tree/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/agent-artifacts/design-docs/koppelingspecificaties/oc-sis-krs-svs)) ontstond een informatiemodel waarin een verbintenis direct aan een onderwijsspecificatie hing, en waarin een verzonnen term werd gebruikt: "resultaatregistratie". Dat wijkt af van het [ROSA Kernmodel Onderwijsinformatie (KOI)](https://rosa.wikixl.nl/index.php/Kernmodel_Onderwijsinformatie) en van de ankertabel met de kolommen specificatie, aanbod, verbintenis en resultaat. [ADR 0019](0019-gelaagdheid-kwalificatie-specificatie-aanbod.md) legt de lagen kwalificatiekader, specificatie en aanbod al langs ROSA en KOI; dit besluit doet hetzelfde voor de resultaatkant.
 
-1. **Onderwijsresultaat op leeruitkomsten.** Een onderwijsresultaat wordt behaald op leeruitkomsten, conform KOI. Niet op een onderwijsspecificatie als zodanig.
-2. **Toetsonderdeelresultaten aggregeren naar onderwijsresultaat.** Om een leeruitkomst af te dichten zijn soms meerdere toetsonderdelen nodig. De toetsonderdeelresultaten leiden samen, gewogen volgens het examenplan, tot een onderwijsresultaat. De mapping welke toetsonderdeelresultaten welke leeruitkomst afdichten is expliciet onderdeel van de resultaatstructuur.
-3. **Examenplan mapt via leeruitkomsten.** Het examenplan verbindt de resultaatstructuur via leeruitkomsten aan onderwijsspecificaties (weging en indeling van toetsonderdelen richting kwalificatie).
-4. **Verbintenis hoort bij het aanbod.** Conform de ankertabel (kolom verbintenis) gaat een verbintenis over deelname aan aanbod, niet over een specificatie.
-5. **Nominaal template en individuele structuur.** Het SIS hanteert de gepubliceerde onderwijsspecificatiestructuur als nominaal template per student. De student vult via het SKS de keuzedeelruimte in; de individuele structuur van de student is het template plus de ingevulde keuzedelen. In LR1-3 wijken nominaal en feitelijk gevolgd uitsluitend daarin af; ook bij versnellen of vertragen (LR2, LR3) blijft het programma en de wijze van afdichten gelijk.
-6. **Nominaal en individueel examenplan.** Dezelfde symmetrie geldt voor het examenplan. Een keuzedeel kent een eigen examenplandeel met eigen toetsonderdelen die naar een eigen onderwijsresultaat mappen. Het individuele examenplan van de student is de samenstelling van het nominale examenplan plus de examenplandelen van de gekozen keuzedelen.
-7. **Korrelgrootte leeruitkomsten.** Voor nu zijn leeruitkomsten de eenheden uit het SBB-kwalificatiekader (kwalificatiedossier, kerntaak, werkproces, keuzedeel). Fijnmazigere leeruitkomsten volgen later; het model moet die verfijning aankunnen.
+## Overwogen opties
 
-### Alternatieven
+- **Eigen resultaatbegrippen per koppeling.** Afgewezen: herkenbaarheid in de hele sector vraagt conformiteit met KOI.
+- **Resultaatbegrippen conform KOI (gekozen).**
 
-- Optie A: eigen resultaatbegrippen per koppeling. Afgewezen: sectorbrede herkenbaarheid vereist KOI-conformiteit.
-- Optie B: verbintenis op de specificatie. Afgewezen: strijdig met KOI en de ankertabel; een specificatie is een ontwerp, geen deelname.
+## Besluit
 
-### Consequenties
+Een onderwijsresultaat wordt behaald op leeruitkomsten, conform KOI, en niet op een onderwijsspecificatie als zodanig.
 
-- Het informatiemodel van de koppelingspecificatie onderwijscatalogus naar studentinformatiesysteem volgt deze begrippen (onderwijsresultaat, toetsonderdeelresultaat, individuele onderwijsspecificatiestructuur).
-- De resultaatstructuur-payload wordt langs deze lijn omgebouwd (toetsonderdeelresultaat-mapping naar leeruitkomsten).
-- De term "resultaatregistratie" vervalt.
+Om een leeruitkomst af te dekken zijn soms meerdere toetsonderdelen nodig. De toetsonderdeelresultaten leiden samen, gewogen volgens het examenplan, tot een onderwijsresultaat. Welke toetsonderdeelresultaten welke leeruitkomst afdekken, is expliciet onderdeel van de resultaatstructuur. Het examenplan verbindt de resultaatstructuur via de leeruitkomsten met de onderwijsspecificaties: de weging en de indeling van toetsonderdelen richting kwalificatie.
 
-### Relaties en links
+## Impact
 
-- ROSA KOI: `https://rosa.wikixl.nl/index.php/Kernmodel_Onderwijsinformatie`
-- ADR's: 0019 (conceptuele gelaagdheid ROSA/KOI), 0009 (SKS/SVS-rollen), 0021 (koppeling versus koppelvlak)
-- Docs: `architecture/agent-artifacts/design-docs/koppelingspecificaties/oc-sis-krs-svs/`
-
-### Vervangt (optioneel)
-
-- Geen; werkt ADR 0019 uit voor de resultaatkant.
+- Het informatiemodel van de koppeling van onderwijscatalogus naar studentinformatiesysteem volgt deze begrippen: onderwijsresultaat, toetsonderdeelresultaat en de individuele structuur van de onderwijsspecificatie.
+- De payload voor de resultaatstructuur volgt deze lijn: toetsonderdeelresultaten zijn gemapt naar leeruitkomsten.
+- De term "resultaatregistratie" vervalt. `scripts/check-adr.py` toetst dat.
+- Bij welk object een verbintenis hoort, staat in [ADR 0043](0043-verbintenis-hoort-bij-het-aanbod.md). Hoe het nominale template zich verhoudt tot de individuele structuur van de student, ook voor het examenplan, staat in [ADR 0044](0044-nominaal-template-en-individuele-structuur.md). Welke eenheden voor nu als leeruitkomst gelden, staat in [ADR 0045](0045-korrelgrootte-van-leeruitkomsten.md).
