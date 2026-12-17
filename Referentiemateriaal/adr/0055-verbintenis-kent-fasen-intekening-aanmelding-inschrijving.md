@@ -20,10 +20,10 @@ Intekening (verzoek tot aanbod), aanmelding en inschrijving zijn fasen van de on
 | Fase | Maker | Beheerder |
 |---|---|---|
 | intekening | studentkeuzesysteem | studentkeuzesysteem |
-| aanmelding | voorziening voor centraal aanmelden, of het aanmeldsysteem van de instelling | kernregistratie (KRS) |
+| aanmelding | voorziening voor centraal aanmelden, of het aanmeldsysteem van de instelling | dezelfde als de maker |
 | inschrijving | KRS | KRS |
 
-Welk systeem de aanmelding maakt, hangt af van hoe de instelling is aangesloten.
+Welk systeem de aanmelding maakt, hangt af van hoe de instelling is aangesloten. De KRS maakt uit de aanmelding een inschrijving, en beheert vanaf dan de verbintenis ([ADR 0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md)).
 
 ## Impact
 

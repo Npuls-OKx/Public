@@ -583,7 +583,7 @@ REGISTER: dict[str, Registratie] = {
         "onderwijsaanbod", ("stap", "maker"), [("grofmazig", "OC"), ("gepland", "PLAN"), ("geroosterd", "ROOSTER")]))]),
     "0055": Registratie(regels=[("intekening, aanmelding en inschrijving zijn fasen van de verbintenis", volgorde_is(
         "onderwijsverbintenis", ("fase", "maker", "beheerder"),
-        [("intekening", "SKS", "SKS"), ("aanmelding", "AANMELD", "KRS"), ("inschrijving", "KRS", "KRS")]))]),
+        [("intekening", "SKS", "SKS"), ("aanmelding", "AANMELD", "AANMELD"), ("inschrijving", "KRS", "KRS")]))]),
     "0056": Registratie(regels=[
         ("de KRS beheert inschrijvingen tot en met onderwijseenheid en examen", rol_is((
             "Opleiding aanbod verbintenis", "Opleidingsprogramma aanbod verbintenis",

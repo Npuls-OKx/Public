@@ -6,7 +6,7 @@ Status: actief
 
 ## Context
 
-[U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) kent een bezitter per resource: de enige bron, die een wijziging meldt en de resource levert. De vraag komt uit afstemming met leveranciers, die hier anoniem blijft. Een object ontstaat vaak in een andere component dan waar het daarna wordt bijgehouden. Een aanmelding ontstaat in de voorziening voor centraal aanmelden en wordt bijgehouden in de kernregistratie; een resultaat ontstaat bij het toetsen en wordt bijgehouden in het studentvolgsysteem. Een term dekt die twee niet.
+[U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) kent een bezitter per resource: de enige bron, die een wijziging meldt en de resource levert. De vraag komt uit afstemming met leveranciers, die hier anoniem blijft. Een object ontstaat vaak in een andere component dan waar het daarna wordt bijgehouden. Een toetsresultaat kan ontstaan in het leermanagementsysteem of een toetsapplicatie, en wordt bijgehouden in het studentvolgsysteem. Een term dekt die twee niet.
 
 ## Overwogen opties
 
@@ -21,6 +21,8 @@ Elk object heeft een maker en een beheerder.
 |---|---|
 | maker | de component waar het object ontstaat |
 | beheerder | de component die het object bijhoudt en als enige wijzigt; de bron uit U3 |
+
+Maakt een component uit een object een nieuw object, dan is zij maker van het nieuwe object; het eerste blijft bij zijn beheerder. De kernregistratie maakt uit een aanmelding een inschrijving; de aanmelding blijft bij het systeem dat haar maakte.
 
 Maker en beheerder zijn vaak dezelfde component. Wie een object wil laten wijzigen en geen beheerder is, vraagt de wijziging aan bij de beheerder. Aanbieder en afnemer blijven de rollen per koppelvlakdienst: een beheerder biedt zijn objecten aan, een afnemer haalt ze op.
 

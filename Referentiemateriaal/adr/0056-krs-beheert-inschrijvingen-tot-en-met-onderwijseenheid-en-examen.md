@@ -14,7 +14,7 @@ De bron legt geen alternatieven vast. Ter vergelijking de stand in U3: een bron 
 
 ## Besluit
 
-De KRS beheert de inschrijvingen op opleiding, opleidingsprogramma, onderwijseenheid, keuzedeel, minor en examengelegenheid. De verbintenissen daaronder beheren planning en rooster ([ADR 0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md)).
+De KRS maakt uit een aanmelding de inschrijving, en beheert de verbintenissen op opleiding, opleidingsprogramma, onderwijseenheid, keuzedeel, minor en examengelegenheid. De verbintenissen daaronder beheren planning en rooster ([ADR 0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md)).
 
 ## Impact
 
