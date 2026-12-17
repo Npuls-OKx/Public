@@ -2,7 +2,7 @@
 
 Datum: 2026-05-01
 
-Status: actief
+Status: vervallen — vervangen door [ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md) en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md): de curriculum-ontwerptool maakt en beheert het ontwerp, de catalogus verspreidt het en vraagt een wijziging aan.
 
 ## Context
 

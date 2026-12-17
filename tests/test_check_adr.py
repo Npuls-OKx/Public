@@ -416,6 +416,152 @@ class GegevenHetInformatiemodel(unittest.TestCase):
         self.assertEqual(1, len(check_adr.verbintenis_bij_aanbod(self.repo.wortel)))
 
 
+class GegevenHetEigenaarschap(unittest.TestCase):
+    """ADR 0048 tot en met 0061, meta#635. BE-1: maker en beheerder per objecttype; BE-2: een afwijking valt op."""
+
+    def setUp(self):
+        self.repo = Repo()
+        self.addCleanup(self.repo.opruimen)
+        # Given: een informatiemodel met een specificatie, resultaten en een resultaatstructuur
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", {
+            "objecttypen": [
+                {"naam": "Leeronderdeel specificatie", "kolom": "Onderwijsspecificatie"},
+                {"naam": "Les specificatie", "kolom": "Onderwijsspecificatie"},
+                {"naam": "Opleiding resultaat", "kolom": "Onderwijsresultaat"},
+                {"naam": "Onderwijseenheid resultaat", "kolom": "Onderwijsresultaat"},
+                {"naam": "Aanwezigheid", "kolom": "Onderwijsresultaat"},
+                {"naam": "Summatieve resultaat structuur", "kolom": "Resultaatstructuur"},
+                {"naam": "Aanmelding", "kolom": None},
+            ],
+            "relaties": [{"soort": "Aggregation", "van": "Leeronderdeel specificatie", "naar": "Les specificatie", "label": None}],
+        })
+
+    def eigenaarschap(self, objecttypen, **rest):
+        self.repo.json("Informatie-en-gegevensmodellen/eigenaarschap.json", {
+            "componenten": {"CO": "", "OC": "", "SVS": "", "KRS": "", "LMS": ""}, "objecttypen": objecttypen, **rest,
+        })
+
+    def test_be1_given_known_maker_and_manager_when_checked_then_no_finding(self):
+        # Given
+        self.eigenaarschap({"Les specificatie": {"maker": "LMS", "beheerder": "LMS", "besluit": "0051"}})
+        # When
+        meldingen = check_adr.rollen_geldig(self.repo.wortel)
+        # Then
+        self.assertEqual([], meldingen)
+
+    def test_be1_given_the_old_term_owner_when_checked_then_findings_name_it(self):
+        self.eigenaarschap({"Les specificatie": {"bezitter": "LMS"}})
+        meldingen = check_adr.rollen_geldig(self.repo.wortel)
+        self.assertTrue(any("bezitter" in m for m in meldingen))
+        self.assertTrue(any("geen beheerder" in m for m in meldingen))
+
+    def test_be1_given_an_unknown_component_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Les specificatie": {"maker": "XYZ", "beheerder": "LMS"}})
+        self.assertEqual(1, len(check_adr.rollen_geldig(self.repo.wortel)))
+
+    def test_be2_given_another_manager_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Leeronderdeel specificatie": {"maker": "CO", "beheerder": "OC"}})
+        meldingen = check_adr.rol_is(("Leeronderdeel specificatie",), maker="CO", beheerder="CO")(self.repo.wortel)
+        self.assertEqual(1, len(meldingen))
+        self.assertIn("beheerder OC", meldingen[0])
+
+    def test_be2_given_an_unknown_objecttype_when_checked_then_a_finding_names_it(self):
+        self.eigenaarschap({})
+        meldingen = check_adr.rol_is(("Onbekend",), beheerder="CO")(self.repo.wortel)
+        self.assertTrue(any("bestaat niet" in m for m in meldingen))
+
+    def test_be2_given_svs_manages_results_except_attendance_when_checked_then_no_finding(self):
+        self.eigenaarschap({
+            "Opleiding resultaat": {"maker": None, "beheerder": "SVS"},
+            "Onderwijseenheid resultaat": {"maker": None, "beheerder": "SVS"},
+        })
+        self.assertEqual([], check_adr.svs_beheert_resultaten(self.repo.wortel))
+
+    def test_be2_given_svs_makes_a_result_structure_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Summatieve resultaat structuur": {"maker": "SVS", "beheerder": "CO"}})
+        regel = check_adr.niet_in_familie("SVS", {"Resultaatstructuur"}, "0053")
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_be2_given_the_catalogue_manages_a_specification_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Leeronderdeel specificatie": {"maker": "CO", "beheerder": "OC"}})
+        regel = check_adr.niet_in_familie("OC", {"Onderwijsspecificatie", "Resultaatstructuur"}, "0059")
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_be2_given_no_relation_from_learning_component_to_lesson_when_checked_then_one_finding(self):
+        model = json.loads((self.repo.wortel / "Informatie-en-gegevensmodellen/informatiemodel.json").read_text())
+        model["relaties"] = []
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", model)
+        self.assertEqual(1, len(check_adr.les_aan_leeronderdeel(self.repo.wortel)))
+
+    def test_be2_given_krs_manages_a_lesson_enrolment_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Lesgelegenheid verbintenis": {"maker": "KRS", "beheerder": "KRS"}})
+        self.assertEqual(1, len(check_adr.krs_niet_onder_onderwijseenheid(self.repo.wortel)))
+
+    def test_be2_given_the_steps_out_of_order_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, onderwijsaanbod=[{"stap": "gepland", "maker": "PLAN"}, {"stap": "grofmazig", "maker": "OC"}])
+        regel = check_adr.volgorde_is("onderwijsaanbod", ("stap", "maker"), [("grofmazig", "OC"), ("gepland", "PLAN")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_be2_given_a_phase_on_an_unknown_objecttype_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, onderwijsverbintenis=[
+            {"stap": "aanmelding", "objecttype": "Aanmeldingen", "maker": "AANMELD", "beheerder": "KRS"}])
+        regel = check_adr.volgorde_is("onderwijsverbintenis", ("stap", "maker", "beheerder"), [("aanmelding", "AANMELD", "KRS")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_be1_given_svs_manages_an_assessment_when_checked_then_it_is_not_required(self):
+        # Given: een beoordeling bij het LMS en een vastgesteld resultaat bij het SVS
+        model = json.loads((self.repo.wortel / "Informatie-en-gegevensmodellen/informatiemodel.json").read_text())
+        model["objecttypen"].append({"naam": "Formatieve beoordeling", "kolom": "Onderwijsresultaat"})
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", model)
+        self.eigenaarschap({
+            "Opleiding resultaat": {"maker": None, "beheerder": "SVS"},
+            "Onderwijseenheid resultaat": {"maker": None, "beheerder": "SVS"},
+            "Formatieve beoordeling": {"maker": "LMS", "beheerder": "LMS"},
+        })
+        # When
+        meldingen = check_adr.svs_beheert_resultaten(self.repo.wortel)
+        # Then
+        self.assertEqual([], meldingen)
+
+    def test_be2_given_an_assessment_fixed_in_the_lms_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, formatief_resultaat=[
+            {"stap": "beoordeling", "maker": "LMS", "beheerder": "LMS"},
+            {"stap": "vastgesteld", "maker": "LMS", "beheerder": "LMS"}])
+        regel = check_adr.volgorde_is("formatief_resultaat", ("stap", "maker", "beheerder"),
+                                      [("beoordeling", "LMS", "LMS"), ("vastgesteld", "SVS", "SVS")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_be2_given_both_completion_flows_when_checked_then_no_finding(self):
+        stroom = {"van": "SVS", "naar": "KRS", "doel": "diplomering en certificering"}
+        self.eigenaarschap({}, stromen=[{**stroom, "objecttype": n} for n in check_adr.AFRONDING])
+        self.assertEqual([], check_adr.afronding_naar_krs(self.repo.wortel))
+
+    def test_be2_given_only_the_programme_completion_flow_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, stromen=[{"van": "SVS", "naar": "KRS", "objecttype": "Opleiding resultaat",
+                                         "doel": "diplomering en certificering"}])
+        self.assertEqual(1, len(check_adr.afronding_naar_krs(self.repo.wortel)))
+
+    def test_be2_given_another_manager_for_a_result_when_checked_then_one_finding(self):
+        # Given: een vastgesteld resultaat met het LMS als beheerder
+        self.eigenaarschap({
+            "Opleiding resultaat": {"maker": None, "beheerder": "LMS"},
+            "Onderwijseenheid resultaat": {"maker": None, "beheerder": "SVS"},
+        })
+        # When
+        meldingen = check_adr.svs_beheert_resultaten(self.repo.wortel)
+        # Then
+        self.assertEqual(1, len(meldingen))
+        self.assertIn("Opleiding resultaat", meldingen[0])
+
+    def test_be2_given_the_catalogue_manages_an_exam_plan_without_family_when_checked_then_one_finding(self):
+        # Given: een objecttype zonder familie, uit besluit 0050, met de catalogus als beheerder
+        self.eigenaarschap({"Examenplan": {"maker": "CO", "beheerder": "OC", "besluit": "0050"}})
+        # When
+        regel = check_adr.niet_in_familie("OC", {"Onderwijsspecificatie"}, "0059", frozenset({"0050"}))
+        # Then
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+
 class GegevenDePrincipes(unittest.TestCase):
     """ADR 0027."""
 

@@ -15,10 +15,13 @@ In het [overleg over informatiestromen en de hoofdplaat van 1 mei 2026](https://
 
 ## Besluit
 
-Voor wijzigingen in onderwijsspecificaties, en vergelijkbare kernobjecten van de OC, is het doelpatroon gebeurtenisgedreven synchronisatie via publish-subscribe op een bus, niet uitsluitend ophalen. Het patroon sluit aan op de messagingeisen voor de hele keten in ADR 0018.
+Voor wijzigingen in onderwijsspecificaties en vergelijkbare objecten uit het ontwerp is het doelpatroon gebeurtenisgedreven synchronisatie via publish-subscribe op een bus, niet uitsluitend ophalen. Het patroon sluit aan op de messagingeisen voor de hele keten in ADR 0018.
+
+De CO publiceert de wijzigingen in het ontwerp, en de OC is abonnee die het ontwerp verder verspreidt ([ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md)). Wijzigingen in wat de OC zelf beheert, zoals de publicatiestatus, publiceert de OC.
 
 ## Impact
 
+- Bijgesteld op 2026-12-17: de richting volgt [ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md) en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md).
 - Dit besluit past de patronen van ADR 0018 toe op de synchronisatie tussen CO en OC.
 - Publish-subscribe binnen één ecosysteem sluit aan bij de gefaseerde scope van [ADR 0008](0008-scope-planning-eerst-intra-instelling.md).
 - Een melding draagt de aanleiding en een verwijzing; de afnemer haalt de resource zelf op. Dat staat als [U4 Event notification](../../Algemeen/uitgangspunten.md#u4-event-notification) in de uitgangspunten.

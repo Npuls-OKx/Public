@@ -1,0 +1,289 @@
+{
+  "toelichting": "Maker en beheerder per objecttype, per stap van het onderwijsaanbod en per fase van de onderwijsverbintenis, volgens de besluiten in Referentiemateriaal/adr (ADR 0048). De maker is de component waar een object ontstaat; de beheerder houdt het bij en wijzigt het als enige. Een lege maker is nog niet besloten. scripts/check-adr.py toetst de besluiten aan dit bestand.",
+  "componenten": {
+    "CO": "curriculum-ontwerptool",
+    "OC": "onderwijscatalogus",
+    "PLAN": "planningssysteem",
+    "ROOSTER": "roostersysteem",
+    "LMS": "leermanagementsysteem",
+    "SKS": "studentkeuzesysteem",
+    "AANMELD": "Voorziening Centraal Aanmelden (CAMBO), of het aanmeldsysteem van de instelling",
+    "KRS": "studentinformatiesysteem, rol kernregistratie",
+    "SVS": "studentinformatiesysteem, rol studentvolgsysteem",
+    "OKE": "de keten examinering (OKE), zoals op de hoofdplaat"
+  },
+  "objecttypen": {
+    "Examengelegenheid resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Examengelegenheid verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Examenonderdeel weging": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0050"
+    },
+    "Examenonderdeelspecificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Examenplan": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0050"
+    },
+    "Formatief resultaat": {
+      "maker": "LMS",
+      "beheerder": "SVS",
+      "besluit": "0061"
+    },
+    "Formatieve beoordeling": {
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0061"
+    },
+    "Formatieve resultaat structuur": {
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0052"
+    },
+    "Keuzedeel aanbod verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Keuzedeel resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Keuzedeel specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Leergelegenheid resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Leergelegenheid verbintenis": {
+      "maker": "PLAN",
+      "beheerder": "PLAN",
+      "besluit": "0057"
+    },
+    "Leeronderdeel specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Les specificatie": {
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0051"
+    },
+    "Lesgelegenheid resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Lesgelegenheid verbintenis": {
+      "maker": "ROOSTER",
+      "beheerder": "ROOSTER",
+      "besluit": "0057"
+    },
+    "Minor aanbod verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Minor resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Minor specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Onderwijseenheid aanbod verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Onderwijseenheid resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Onderwijseenheid specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Opleiding aanbod verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Opleiding resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Opleiding specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Opleidingsprogramma aanbod verbintenis": {
+      "maker": null,
+      "beheerder": "KRS",
+      "besluit": "0056"
+    },
+    "Opleidingsprogramma resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Opleidingsprogramma specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Summatief Afrondingscriterium": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0050"
+    },
+    "Summatief resultaat": {
+      "maker": "SVS",
+      "beheerder": "SVS",
+      "besluit": "0061"
+    },
+    "Summatieve beoordeling": {
+      "maker": "OKE",
+      "beheerder": "OKE",
+      "besluit": "0061"
+    },
+    "Summatieve resultaat structuur": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0050"
+    },
+    "Toetsgelegenheid resultaat": {
+      "maker": null,
+      "beheerder": "SVS",
+      "besluit": "0053"
+    },
+    "Toetsgelegenheid verbintenis": {
+      "maker": "ROOSTER",
+      "beheerder": "ROOSTER",
+      "besluit": "0057"
+    },
+    "Toetsonderdeel specificatie": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0049"
+    },
+    "Toetsonderdeel weging": {
+      "maker": "CO",
+      "beheerder": "CO",
+      "besluit": "0050"
+    }
+  },
+  "onderwijsaanbod": [
+    {
+      "stap": "grofmazig",
+      "maker": "OC",
+      "beheerder": "OC",
+      "besluit": "0054"
+    },
+    {
+      "stap": "gepland",
+      "maker": "PLAN",
+      "beheerder": "PLAN",
+      "besluit": "0054"
+    },
+    {
+      "stap": "geroosterd",
+      "maker": "ROOSTER",
+      "beheerder": "ROOSTER",
+      "besluit": "0054"
+    }
+  ],
+  "onderwijsverbintenis": [
+    {
+      "stap": "intekening",
+      "objecttype": "Verzoek tot Aanbod / Intekening op specificatie",
+      "maker": "SKS",
+      "beheerder": "SKS",
+      "besluit": "0055"
+    },
+    {
+      "stap": "aanmelding",
+      "objecttype": "Aanmelding",
+      "maker": "AANMELD",
+      "beheerder": "AANMELD",
+      "besluit": "0055"
+    },
+    {
+      "stap": "inschrijving",
+      "objecttype": "Inschrijving",
+      "maker": "KRS",
+      "beheerder": "KRS",
+      "besluit": "0055"
+    }
+  ],
+  "formatief_resultaat": [
+    {
+      "stap": "beoordeling",
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0061"
+    },
+    {
+      "stap": "vastgesteld",
+      "maker": "LMS",
+      "beheerder": "SVS",
+      "besluit": "0061"
+    }
+  ],
+  "summatief_resultaat": [
+    {
+      "stap": "beoordeling",
+      "maker": "OKE",
+      "beheerder": "OKE",
+      "besluit": "0061"
+    },
+    {
+      "stap": "vastgesteld",
+      "maker": "SVS",
+      "beheerder": "SVS",
+      "besluit": "0061"
+    }
+  ],
+  "stromen": [
+    {
+      "van": "SVS",
+      "naar": "KRS",
+      "objecttype": "Opleiding resultaat",
+      "doel": "diplomering en certificering",
+      "besluit": "0058"
+    },
+    {
+      "van": "SVS",
+      "naar": "KRS",
+      "objecttype": "Onderwijseenheid resultaat",
+      "doel": "diplomering en certificering",
+      "besluit": "0058"
+    }
+  ]
+}
