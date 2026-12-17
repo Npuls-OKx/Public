@@ -2,7 +2,7 @@
 """Testgevallen voor scripts/validate-requirementsboom-navigatie.py.
 
 Elk testgeval volgt de given-when-then-conventie:
-- Given: een verse kopie van de requirementsboom plus de interactiepatronen,
+- Given: een verse kopie van de requirementsboom plus de koppelingen,
   al dan niet met precies een geinjecteerde breuk;
 - When: het validatiescript draait tegen die kopie;
 - Then: exitcode en melding zijn zoals verwacht.
@@ -19,7 +19,9 @@ import unittest
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(REPO_ROOT, "scripts", "validate-requirementsboom-navigatie.py")
 TREE_DIR = os.path.join(REPO_ROOT, "Referentiemateriaal", "requirementsboom")
-IP_DIR = os.path.join(REPO_ROOT, "Koppelvlakspecificaties", "Interactiepatronen")
+# De koppelingen staan per keten onder Koppelvlakspecificaties, en wat elke
+# keten gebruikt onder Algemeen.
+KOPPELING_MAPPEN = ("Koppelvlakspecificaties", "Algemeen")
 
 
 def run_validator(tree_dir: str) -> tuple[int, str]:
@@ -30,10 +32,16 @@ def run_validator(tree_dir: str) -> tuple[int, str]:
 
 
 def copy_tree(tmp: str) -> str:
-    """Kopieer boom en interactiepatronen in de echte mappenstructuur."""
+    """Kopieer boom en koppelingen in de echte mappenstructuur.
+
+    De koppelingen staan in een map per interactieketen en in Algemeen/;
+    de platen in src/ doen voor de controle niet mee en blijven achter.
+    """
     boom = os.path.join(tmp, "Referentiemateriaal", "requirementsboom")
     shutil.copytree(TREE_DIR, boom)
-    shutil.copytree(IP_DIR, os.path.join(tmp, "Koppelvlakspecificaties", "Interactiepatronen"))
+    for map_ in KOPPELING_MAPPEN:
+        shutil.copytree(os.path.join(REPO_ROOT, map_), os.path.join(tmp, map_),
+                        ignore=shutil.ignore_patterns("src"))
     return boom
 
 
@@ -74,7 +82,7 @@ class BrokenTreeTest(unittest.TestCase):
 
     def assert_break_detected(self, rel_file: str, old: str, new: str,
                               expected_fragment: str) -> None:
-        # Given: een verse kopie van boom en interactiepatronen met precies
+        # Given: een verse kopie van boom en koppelingen met precies
         # een geinjecteerde breuk (rel_file is relatief aan de kopie-root)
         with tempfile.TemporaryDirectory() as tmp:
             boom = copy_tree(tmp)
@@ -91,7 +99,7 @@ class BrokenTreeTest(unittest.TestCase):
             self.assertIn(expected_fragment, output)
 
     BOOM = "Referentiemateriaal/requirementsboom/"
-    IP = "Koppelvlakspecificaties/Interactiepatronen/"
+    IP = "Koppelvlakspecificaties/bijsturen/Koppelingen/"
 
     def test_given_removed_anchor_when_validated_then_dead_link_reported(self):
         self.assert_break_detected(
@@ -135,8 +143,8 @@ class BrokenTreeTest(unittest.TestCase):
     def test_given_dead_requirement_link_when_validated_then_missing_anchor_reported(self):
         self.assert_break_detected(
             self.BOOM + "stories.md",
-            "planning-en-roostering.md#functionele-eis-0004",
-            "planning-en-roostering.md#functionele-eis-9999", "zonder rij-anker")
+            "late-wijziging-toetsen.md#acceptatietoets-bij-late-wijziging",
+            "late-wijziging-toetsen.md#bestaat-niet", "geen kop in")
 
     def test_given_anchor_violating_id_convention_when_validated_then_reported(self):
         self.assert_break_detected(
@@ -144,28 +152,48 @@ class BrokenTreeTest(unittest.TestCase):
             '<a id="feature-99"></a>feature-99', "volgt de id-conventie niet")
 
     def test_given_story_removed_from_backlink_cell_when_validated_then_mismatch(self):
-        # Terugleiding: de Story-cel van de eis noemt de story niet meer.
+        # Terugleiding: de Stories-tabel noemt de story niet meer.
         self.assert_break_detected(
-            self.IP + "onderwijscatalogus-planning-en-roostering.md",
-            "[story-0002](../../Referentiemateriaal/requirementsboom/stories.md#story-0002)",
-            "geen", "terugleiding")
+            self.IP + "late-wijziging-toetsen.md",
+            "| [story-0002](../../../Referentiemateriaal/requirementsboom/stories.md#story-0002) |",
+            "| geen |", "terugleiding")
 
     def test_given_backlink_to_unrelated_story_when_validated_then_mismatch(self):
-        # Terugleiding: de Story-cel noemt een story die de eis niet linkt.
+        # Terugleiding: de Stories-tabel noemt een story die niet terugwijst.
         self.assert_break_detected(
-            self.IP + "onderwijscatalogus-planning-en-roostering.md",
-            "[story-0002](../../Referentiemateriaal/requirementsboom/stories.md#story-0002)",
-            "[story-0009](../../Referentiemateriaal/requirementsboom/stories.md#story-0009)",
+            self.IP + "late-wijziging-toetsen.md",
+            "[story-0002](../../../Referentiemateriaal/requirementsboom/stories.md#story-0002)",
+            "[story-0009](../../../Referentiemateriaal/requirementsboom/stories.md#story-0009)",
             "terugleiding")
 
-    def test_given_requirement_link_removed_from_story_when_validated_then_orphan_backlink(self):
-        # Terugleiding, omgekeerde tak: stories.md linkt de eis helemaal niet
-        # meer, terwijl de Story-cel in het interactiepatroon blijft staan.
+    def test_given_requirement_link_into_other_keten_folder_when_validated_then_unknown(self):
+        # Een koppeling staat in de map van haar interactieketen. Wijst een story
+        # naar dezelfde bestandsnaam in de map van een andere keten, dan bestaat
+        # die koppeling daar niet.
         self.assert_break_detected(
             self.BOOM + "stories.md",
-            "[functionele-eis-0004](../../Koppelvlakspecificaties/Interactiepatronen/"
-            "onderwijscatalogus-planning-en-roostering.md#functionele-eis-0004)",
-            "geen", "maar stories.md linkt die eis niet")
+            "Koppelvlakspecificaties/bijsturen/Koppelingen/late-wijziging-toetsen.md#",
+            "Koppelvlakspecificaties/onderwijsaanbod/Koppelingen/late-wijziging-toetsen.md#",
+            "wijst naar onbekende")
+
+    def test_given_shared_koppeling_linked_under_keten_root_when_validated_then_unknown(self):
+        # Een koppeling die elke keten gebruikt, staat in Algemeen/Koppelingen/.
+        # Wijst een story naar dezelfde naam onder Koppelvlakspecificaties/, dan
+        # bestaat die koppeling daar niet.
+        self.assert_break_detected(
+            self.BOOM + "stories.md",
+            "../../Algemeen/Koppelingen/reconciliatie.md#",
+            "../../Koppelvlakspecificaties/Koppelingen/reconciliatie.md#",
+            "wijst naar onbekende")
+
+    def test_given_requirement_link_removed_from_story_when_validated_then_orphan_backlink(self):
+        # Terugleiding, omgekeerde tak: stories.md wijst de berichtstroom niet
+        # meer aan, terwijl de Stories-tabel de story blijft noemen.
+        self.assert_break_detected(
+            self.BOOM + "stories.md",
+            "[Acceptatietoets bij late wijziging](../../Koppelvlakspecificaties/bijsturen/Koppelingen/"
+            "late-wijziging-toetsen.md#acceptatietoets-bij-late-wijziging)",
+            "geen", "terugleiding")
 
 
 class EdgeCaseTest(unittest.TestCase):

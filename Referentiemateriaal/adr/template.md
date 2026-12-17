@@ -1,36 +1,26 @@
-## Titel
-
-Status: Voorstel | Geaccepteerd | Afgewezen | Vervangen
+# Titel: het besluit in een zin
 
 Datum: YYYY-MM-DD
 
-### Context
+Status: actief
 
-Beschrijf de aanleiding en het probleem. Link naar issue(s) en eventueel meeting-notulen.
+Vervalt het besluit later, dan wordt de status `vervallen — <reden>`, bijvoorbeeld `vervallen — vervangen door ADR NNNN`, met een link naar dat besluit.
 
-### Beslissing
+## Context
 
-Wat besluiten we en waarom?
+Welke vraag lag er, en waarom moest die beantwoord worden? Noem de bronnen als link: een meetingverslag of document in de meta-repository gepind op een commit, een ander besluit met een relatieve link. Komt dit besluit uit een ander besluit, of verfijnt het er een, zeg dat hier.
 
-### Alternatieven
+## Overwogen opties
 
-- Optie A: ...
-- Optie B: ...
+- **Optie A.** Wat het is, wat ervoor pleit en wat ertegen pleit.
+- **Optie B.** ...
 
-### Consequenties
+Legt de bron geen alternatieven vast, schrijf dat dan op in plaats van ze achteraf te verzinnen.
 
-- Wat verandert er?
-- Wat is de impact op stakeholders?
+## Besluit
 
-### Relaties en links
+Eén besluit: wat geldt er vanaf nu, en waarom deze optie. Bevat dit meer dan één besluit, splits het dan in meer ADR's.
 
-- Issues: #...
-- PR: ...
-- Meetings: `architecture/meetings/...`
-- ArchiMate model: `architecture/model/model.archimate` (noem relevante views/elementen)
-- OKx/OKE docs: `doc/...` / `OKE/...`
+## Impact
 
-### Vervangt (optioneel)
-
-- Vervangt ADR: NNNN-...
-
+Wat het besluit verandert: voor instellingen, leveranciers en de specificaties in deze repository, en voor het ArchiMate-model in de meta-repository. Noem ook wat nog open staat.

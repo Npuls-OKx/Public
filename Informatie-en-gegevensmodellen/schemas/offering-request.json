@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-request/alfa",
+  "title": "Offering request",
+  "DutchName": "Verzoek tot aanbod",
+  "$comment": "Alfa en indicatief. Het verzoek tot aanbod, objecttype Verzoek tot Aanbod / Intekening op specificatie: de planopgave die de onderwijscatalogus bij het planningssysteem neerlegt, met een eigen identiteit zodat de catalogus haar aanvraag kan terugvinden. specification-reference.json verwijst naar de planbare specificatie, met het verzoek-id, het aangevraagde cohort, het aanvraagmoment en de verwachte instroom eromheen. Een document dat tegen dit schema valideert draagt dezelfde verwijzing als de melding dat een specificatie beschikbaar is, dus blijft die melding leesbaar voor een ontvanger die alleen specification-reference.json kent.",
+  "type": "object",
+  "required": ["requestId", "specificationReference", "cohort"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "$comment": "de onderwijscatalogus kent dit id toe bij het verzoek en houdt het stabiel, zodat de verwerkingsstatus en het geplande aanbod naar dezelfde planopgave terugwijzen",
+      "DutchName": "verzoekId"
+    },
+    "specificationReference": {
+      "$ref": "./specification-reference.json",
+      "$comment": "de planbare specificatie met haar versie, de lading die de melding specificatie-planbaar vandaag draagt",
+      "DutchName": "specificatieVerwijzing"
+    },
+    "name": {
+      "type": "string",
+      "$comment": "de naam van de planopgave, beeld F2-02: Planopgave Apothekersassistent, cohort 2026",
+      "DutchName": "naam"
+    },
+    "cohort": {
+      "type": "string",
+      "$comment": "het cohort waarvoor het aanbod wordt gevraagd; dezelfde sleutel draagt het cohort in education-specification.json en education-offering.json",
+      "DutchName": "cohort"
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date",
+      "$comment": "het moment waarop de catalogus het verzoek aanbiedt, in de datumvorm die de andere schema's aanhouden",
+      "DutchName": "aanvraagmoment"
+    },
+    "expectedIntake": {
+      "type": "integer",
+      "minimum": 0,
+      "$comment": "de instroom die de catalogus verwacht, waartegen planning haar capaciteit zet in minStudentCount en maxStudentCount van education-offering.json",
+      "DutchName": "verwachteInstroom"
+    }
+  },
+  "additionalProperties": false
+}

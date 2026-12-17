@@ -1,0 +1,88 @@
+// De stromen per interactieketen: welke informatie van welk systeem naar welk
+// ander gaat. Een stroom draagt het nummer en de naam uit de tabel Stromen in de
+// README van haar keten; welke koppelingen haar realiseren staat daar. De tag
+// zegt in welke keten de stroom valt, en de view van die keten neemt alleen haar
+// eigen stromen op.
+//
+// Het studentinformatiesysteem staat er als één systeem, ook waar de keten de
+// kernregistratie (KRS) en het studentvolgsysteem (SVS) apart noemt.
+
+model {
+
+  // ── Onderwijsaanbod ────────────────────────────────────────────────────
+  instelling.co -[stroom]-> instelling.oc 'IS-OA-01 Ontwerp naar de catalogus' {
+    #onderwijsaanbod
+  }
+  instelling.co -[stroom]-> instelling.oc 'IS-OA-02 Onderwijsontwerp naar de catalogus' {
+    #onderwijsaanbod
+  }
+  instelling.oc -[stroom]-> instelling.p 'IS-OA-03 Verzoek om aanbod naar planning' {
+    #onderwijsaanbod
+  }
+  instelling.p -[stroom]-> instelling.oc 'IS-OA-04 Gepland aanbod naar de catalogus' {
+    #onderwijsaanbod
+  }
+  instelling.oc -[stroom]-> instelling.sis 'IS-OA-05 Aanmeldbaar aanbod naar de kernregistratie' {
+    #onderwijsaanbod
+  }
+  instelling.oc -[stroom]-> extern.cambo 'IS-OA-06 Aanmeldbaar aanbod naar centraal aanmelden' {
+    #onderwijsaanbod
+  }
+  instelling.oc -[stroom]-> instelling.lms 'IS-OA-07 Specificaties naar het leermanagementsysteem' {
+    #onderwijsaanbod
+  }
+
+  // ── Student-instroom ───────────────────────────────────────────────────
+  extern.cambo -[stroom]-> instelling.sis 'IS-SI-01 De aanmelding de instelling in' {
+    #student_instroom
+  }
+  instelling.sis -[stroom]-> instelling.sks 'IS-SI-02 De verbintenis naar het studentkeuzesysteem' {
+    #student_instroom
+  }
+  instelling.sis -[stroom]-> instelling.p 'IS-SI-03 Plaatsingsgroepen naar planning' {
+    #student_instroom
+  }
+  instelling.p -[stroom]-> instelling.rooster 'IS-SI-04 Roosteren van de leergelegenheden' {
+    #student_instroom
+  }
+  instelling.rooster -[stroom]-> instelling.sks 'IS-SI-05 Het rooster naar het studentkeuzesysteem' {
+    #student_instroom
+  }
+  instelling.sis -[stroom]-> instelling.lms 'IS-SI-06 De verbintenis naar de leeromgeving' {
+    #student_instroom
+  }
+  instelling.oc -[stroom]-> instelling.sis 'IS-SI-07 De resultaatstructuur naar het studentvolgsysteem' {
+    #student_instroom
+  }
+
+  // ── Bijsturen ──────────────────────────────────────────────────────────
+  // IS-BS-01 gaat naar twee systemen en staat er daarom twee keer.
+  instelling.sis -[stroom]-> instelling.sks 'IS-BS-01 De annulering van een verbintenis' {
+    #bijsturen
+  }
+  instelling.sis -[stroom]-> instelling.lms 'IS-BS-01 De annulering van een verbintenis' {
+    #bijsturen
+  }
+  instelling.sis -[stroom]-> instelling.p 'IS-BS-02 De groep achterlopers naar planning' {
+    #bijsturen
+  }
+  instelling.p -[stroom]-> instelling.oc 'IS-BS-03 Het verzoek tot bijwerken van de specificatie' {
+    #bijsturen
+  }
+  instelling.p -[stroom]-> instelling.oc 'IS-BS-04 Het bijgestuurde aanbod naar de catalogus' {
+    #bijsturen
+  }
+  instelling.p -[stroom]-> instelling.rooster 'IS-BS-05 De nieuwe leergelegenheden naar het rooster' {
+    #bijsturen
+  }
+}
+
+views {
+
+  // LikeC4 maakt zelf een landschapsview `index` met het hele model erin. De
+  // stromen horen daar niet op: ze staan per keten op een eigen plaat.
+  view index {
+    include *
+    exclude * -> * where kind is stroom
+  }
+}

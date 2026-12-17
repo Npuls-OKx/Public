@@ -1,0 +1,773 @@
+// De applicatiecomponenten uit de keten, met per component het koppelvlak: de
+// koppelvlakdiensten die het implementeert en de endpoints waarmee het die levert.
+//
+// De bron is Applicatiecomponenten/ voor de diensten per component en
+// Koppelvlakdiensten/ voor de endpoints per dienst. Wijzigt daar iets, dan
+// wijzigt het hier mee; het model verzint niets.
+//
+// Een dienst is altijd een container. Levert hij geen eigen endpoint, dan draagt
+// hij een blok van de soort `gedrag` dat benoemt wat hij dan wél doet.
+
+model {
+
+  instelling = organisatie 'Instelling' {
+    description 'De koppelingen zijn uitgewerkt binnen één instelling.'
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Onderwijscatalogus
+    // ─────────────────────────────────────────────────────────────────────
+    oc = systeem 'Onderwijscatalogus' {
+      description 'Distributiepunt voor onderwijsspecificaties. Bezit ze en meldt elke wijziging.'
+      technology 'OC'
+
+      kv_oc = koppelvlak 'Koppelvlak onderwijscatalogus' {
+
+        oc_spec_aanbieder = dienst 'onderwijsspecificatiestructuur-aanbieder' {
+          description 'Stelt de vastgestelde structuur beschikbaar en maakt bekend wanneer die verandert.'
+
+          oc_get_spec = endpoint 'GET /onderwijsspecificaties/{id}' {
+            description 'education-specification.json'
+          }
+          oc_get_delta = endpoint 'GET /onderwijsspecificaties/{id}/delta' {
+            description 'JSON Patch, RFC 6902'
+          }
+          oc_get_speclijst = endpoint 'GET /onderwijsspecificaties' {
+            description 'specification-reference.json'
+          }
+          oc_spec_melden = gedrag 'Maakt bekend dat een specificatie beschikbaar of gewijzigd is' {
+            description 'Verstuurt de melding naar het endpoint van de afnemer.'
+          }
+        }
+
+        oc_inname_aanbieder = dienst 'onderwijsspecificatie-inname-aanbieder' {
+          description 'Neemt een elders ontworpen specificatie aan, stelt haar vast en houdt de uitkomst opvraagbaar.'
+
+          oc_post_spec = endpoint 'POST /onderwijsspecificaties' {
+            description 'education-specification.json'
+          }
+          oc_post_examenplan = endpoint 'POST /examenplanspecificaties' {
+            description 'result-structure.json'
+          }
+          oc_get_levering = endpoint 'GET /leveringen/{leveringId}' {
+            description 'intake-outcome.json'
+          }
+        }
+
+        oc_spec_afnemer = dienst 'onderwijsspecificatiestructuur-afnemer' {
+          description 'Neemt de melding aan dat een ontwerp gereed is en haalt het op bij de curriculum-ontwerptool.'
+
+          oc_hook_ontwerp = endpoint 'POST ontwerp-gereed' {
+            description 'specification-changed.json'
+          }
+          oc_ontwerp_ophalen = gedrag 'Haalt het ontwerp op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        oc_aanmeldbaar_aanbieder = dienst 'aanmeldbaar-onderwijsaanbod-aanbieder' {
+          description 'Stelt het aanbod beschikbaar waarvoor aanmelding openstaat, in de snede die aanmelden vraagt.'
+
+          oc_get_aanmeldbaar_id = endpoint 'GET /aanmeldbaar-aanbod/{id}' {
+            description 'offering-open-for-application.json'
+          }
+          oc_get_aanmeldbaar_delta = endpoint 'GET /aanmeldbaar-aanbod/{id}/delta' {
+            description 'JSON Patch, RFC 6902'
+          }
+          oc_get_aanmeldbaar = endpoint 'GET /aanmeldbaar-aanbod' {
+            description 'offering-reference.json, als lijst'
+          }
+          oc_aanmeldbaar_melden = gedrag 'Maakt bekend dat aanbod aanmeldbaar is' {
+            description 'Verstuurt de melding naar het endpoint van de afnemer.'
+          }
+        }
+
+        oc_resultaat_aanbieder = dienst 'resultaatstructuur-aanbieder' {
+          description 'Toetsonderdelen, weging en aggregatie.'
+
+          oc_get_examenplan = endpoint 'GET /examenplanspecificaties/{id}' {
+            description 'result-structure.json'
+          }
+        }
+
+        oc_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van een verwerking aan.'
+
+          oc_hook_verwerkingsuitkomst = endpoint 'POST verwerkingsuitkomst' {
+            description 'processing-status.json; van planning, het SIS en het LMS'
+          }
+        }
+
+        oc_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          oc_uitkomst_melden = gedrag 'Meldt de uitkomst van de inname' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        oc_aanbod_afnemer = dienst 'planbaar-onderwijsaanbod-afnemer' {
+          description 'Haalt het aanbod op bij de aanbieder; heeft geen eigen endpoint.'
+
+          oc_aanbod_ophalen = gedrag 'Haalt het opleidingsaanbod op bij de aanbieder' {
+            description 'Ophalen is vereist: de melding van de uitkomst draagt alleen een verwijzing.'
+          }
+        }
+
+        oc_leermiddel_afnemer = dienst 'leermiddelkoppeling-afnemer' {
+          description 'Neemt de melding aan dat het leermanagementsysteem een leermiddelkoppeling heeft gelegd.'
+
+          oc_hook_leermiddel = endpoint 'POST leermiddelkoppeling-beschikbaar' {
+            description 'payloadschema nog niet uitgewerkt'
+          }
+          oc_leermiddel_ophalen = gedrag 'Haalt de koppeling op bij de aanbieder' {
+            description 'Ophalen is vereist om de koppeling te tonen of te gebruiken.'
+          }
+        }
+
+        oc_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          oc_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        oc_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          oc_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Planningssysteem
+    // ─────────────────────────────────────────────────────────────────────
+    p = systeem 'Planningssysteem' {
+      description 'Maakt planbaar opleidingsaanbod van een gepubliceerde specificatie. Bezit het onderwijsaanbod.'
+      technology 'P'
+
+      kv_p = koppelvlak 'Koppelvlak planningssysteem' {
+
+        p_spec_afnemer = dienst 'onderwijsspecificatiestructuur-afnemer' {
+          description 'Neemt de meldingen over specificaties aan en haalt op wanneer het hem uitkomt.'
+
+          p_hook_beschikbaar = endpoint 'POST specificatie-beschikbaar' {
+            description 'specification-reference.json'
+          }
+          p_hook_gewijzigd = endpoint 'POST specificatie-gewijzigd' {
+            description 'specification-changed.json'
+          }
+          p_hook_status = endpoint 'POST specificatie-status-gewijzigd' {
+            description 'specification-status-changed.json'
+          }
+          p_spec_ophalen = gedrag 'Haalt de structuur of de delta op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        p_aanbod_aanbieder = dienst 'planbaar-onderwijsaanbod-aanbieder' {
+          description 'Stelt het opleidingsaanbod beschikbaar, op instantie en als lijst bij een specificatie.'
+
+          p_get_aanbod_id = endpoint 'GET /onderwijsaanbod/{id}' {
+            description 'education-offering.json'
+          }
+          p_get_aanbod = endpoint 'GET /onderwijsaanbod' {
+            description 'education-offering.json, als lijst'
+          }
+        }
+
+        p_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          p_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          p_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        p_opdracht_afnemer = dienst 'roosteropdracht-inname-afnemer' {
+          description 'Levert de roosteropdracht aan; heeft geen eigen endpoint.'
+
+          p_opdracht_aanleveren = gedrag 'Levert de roosteropdracht aan bij de aanbieder' {
+            description 'Vraagt de toestand op wanneer de uitkomst uitblijft.'
+          }
+        }
+
+        p_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van het roosteren aan.'
+
+          p_hook_verwerkingsuitkomst = endpoint 'POST roosteropdracht-verwerkt' {
+            description 'scheduling-result.json'
+          }
+        }
+
+        p_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          p_uitkomst_melden = gedrag 'Meldt de uitkomst van het planproces' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        p_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          p_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        p_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          p_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Studentinformatiesysteem
+    // ─────────────────────────────────────────────────────────────────────
+    sis = systeem 'Studentinformatiesysteem' {
+      description 'Kernregistratie en studievoortgang. Bezit de verbintenissen, de voortgang en de resultaten.'
+      technology 'SIS'
+
+      kv_sis = koppelvlak 'Koppelvlak studentinformatiesysteem' {
+        description 'Kernregistratie (KRS) en studievoortgang (SVS) maken er deel van uit.'
+
+        sis_spec_afnemer = dienst 'onderwijsspecificatiestructuur-afnemer' {
+          description 'Neemt de meldingen over specificaties aan en haalt op wanneer het hem uitkomt.'
+
+          sis_hook_beschikbaar = endpoint 'POST specificatie-beschikbaar' {
+            description 'specification-reference.json'
+          }
+          sis_hook_gewijzigd = endpoint 'POST specificatie-gewijzigd' {
+            description 'specification-changed.json'
+          }
+          sis_hook_status = endpoint 'POST specificatie-status-gewijzigd' {
+            description 'specification-status-changed.json'
+          }
+          sis_spec_ophalen = gedrag 'Haalt de structuur of de delta op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        sis_resultaat_afnemer = dienst 'resultaatstructuur-afnemer' {
+          description 'Neemt de resultaatstructuur aan en richt daarmee het nominale template in.'
+
+          sis_hook_resultaat = endpoint 'POST resultaatstructuur-beschikbaar' {
+            description 'payloadschema nog niet uitgewerkt'
+          }
+          sis_hook_examenplan = endpoint 'POST examenplanspecificatie-gewijzigd' {
+            description 'specification-changed.json, met wijzigingsklasse'
+          }
+          sis_resultaat_ophalen = gedrag 'Haalt de resultaatstructuur op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        sis_aanmeldbaar_afnemer = dienst 'aanmeldbaar-onderwijsaanbod-afnemer' {
+          description 'Neemt de melding aan dat aanbod aanmeldbaar is en haalt het op wanneer het hem uitkomt.'
+
+          sis_hook_aanmeldbaar = endpoint 'POST aanbod-aanmeldbaar' {
+            description 'offering-status-changed.json'
+          }
+          sis_aanmeldbaar_ophalen = gedrag 'Haalt het aanmeldbare aanbod op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        sis_aanmelding_aanbieder = dienst 'aanmelding-inname-aanbieder' {
+          description 'Neemt een elders gedane aanmelding aan en houdt haar toestand opvraagbaar.'
+
+          sis_post_aanmeldingen = endpoint 'POST /aanmeldingen' {
+            description 'application.json'
+          }
+
+          sis_get_aanmelding = endpoint 'GET /aanmeldingen/{id}' {
+            description 'application.json, met de toestand'
+          }
+        }
+
+        sis_verbintenis_aanbieder = dienst 'verbintenistoestand-aanbieder' {
+          description 'Ontsluit de bekostigde verbintenissen en meldt een toestandsovergang.'
+
+          sis_get_verbintenissen = endpoint 'GET /verbintenissen' {
+            description 'offering-association.json'
+          }
+
+          sis_verbintenis_melden = gedrag 'Meldt een toestandsovergang' {
+            description 'Verstuurt verbintenistoestand-gewijzigd naar het endpoint van de afnemer.'
+          }
+        }
+
+        sis_plaatsing_aanbieder = dienst 'plaatsingsgroep-aanbieder' {
+          description 'Ontsluit de plaatsingsgroepen met hun leden en meldt een wijziging in de plaatsing.'
+
+          sis_get_plaatsingsgroepen = endpoint 'GET /plaatsingsgroepen' {
+            description 'placement-group-collection.json'
+          }
+
+          sis_plaatsing_melden = gedrag 'Meldt een wijziging in de plaatsing' {
+            description 'Verstuurt plaatsingsgroep-gewijzigd naar het endpoint van de afnemer.'
+          }
+        }
+
+        sis_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          sis_uitkomst_melden = gedrag 'Meldt de uitkomst van de inrichting of de aanmelding' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        sis_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          sis_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        sis_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          sis_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Leermanagementsysteem
+    // ─────────────────────────────────────────────────────────────────────
+    lms = systeem 'Leermanagementsysteem' {
+      description 'De leeromgeving waarin de student het onderwijs volgt. Bezit de leermiddelkoppeling.'
+      technology 'LMS'
+
+      kv_lms = koppelvlak 'Koppelvlak leermanagementsysteem' {
+
+        lms_spec_afnemer = dienst 'onderwijsspecificatiestructuur-afnemer' {
+          description 'Neemt de meldingen over specificaties aan, inclusief de inhoudsvelden van de leeruitkomsten.'
+
+          lms_hook_beschikbaar = endpoint 'POST specificatie-beschikbaar' {
+            description 'specification-reference.json'
+          }
+          lms_hook_gewijzigd = endpoint 'POST specificatie-gewijzigd' {
+            description 'specification-changed.json'
+          }
+          lms_hook_status = endpoint 'POST specificatie-status-gewijzigd' {
+            description 'specification-status-changed.json'
+          }
+          lms_spec_ophalen = gedrag 'Haalt de structuur of de delta op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen een verwijzing.'
+          }
+        }
+
+        lms_leermiddel_aanbieder = dienst 'leermiddelkoppeling-aanbieder' {
+          description 'Stelt de gelegde koppeling naar leermiddelgroepen beschikbaar.'
+
+          lms_get_leermiddel = endpoint 'GET /leermiddelkoppelingen/{id}' {
+            description 'payloadschema nog niet uitgewerkt'
+          }
+        }
+
+        lms_verbintenis_afnemer = dienst 'verbintenistoestand-afnemer' {
+          description 'Neemt de melding van een toestandsovergang aan en haalt de verbintenissen op.'
+
+          lms_hook_verbintenis = endpoint 'POST verbintenistoestand-gewijzigd' {
+            description 'offering-association-changed.json'
+          }
+
+          lms_verbintenis_ophalen = gedrag 'Haalt de verbintenissen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        lms_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          lms_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          lms_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        lms_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          lms_uitkomst_melden = gedrag 'Meldt de uitkomst van de inrichting' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        lms_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          lms_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        lms_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          lms_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Curriculum-ontwerptool
+    // ─────────────────────────────────────────────────────────────────────
+    co = systeem 'Curriculum-ontwerptool' {
+      description 'Ontwerpt de onderwijsspecificatie die de catalogus vaststelt.'
+      technology 'CO'
+
+      kv_co = koppelvlak 'Koppelvlak curriculum-ontwerptool' {
+
+        co_inname_afnemer = dienst 'onderwijsspecificatie-inname-afnemer' {
+          description 'Levert de specificatiestructuur aan; heeft geen eigen endpoint.'
+
+          co_spec_aanleveren = gedrag 'Levert de specificatiestructuur aan bij de aanbieder' {
+            description 'Bewaart het leverings-id en haalt daarmee een gemiste uitkomst op.'
+          }
+        }
+
+        co_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van de inname aan.'
+
+          co_hook_verwerkingsuitkomst = endpoint 'POST verwerkingsuitkomst' {
+            description 'intake-outcome.json; van de catalogus'
+          }
+        }
+
+        co_spec_aanbieder = dienst 'onderwijsspecificatiestructuur-aanbieder' {
+          description 'Stelt het ontwerp beschikbaar, met de uitvoeringskenmerken, en maakt bekend dat het gereed is.'
+
+          co_get_spec = endpoint 'GET /onderwijsspecificaties/{id}' {
+            description 'education-specification.json met education-design.json'
+          }
+          co_get_delta = endpoint 'GET /onderwijsspecificaties/{id}/delta' {
+            description 'JSON Patch, RFC 6902'
+          }
+          co_get_speclijst = endpoint 'GET /onderwijsspecificaties' {
+            description 'specification-reference.json'
+          }
+          co_ontwerp_melden = gedrag 'Maakt bekend dat een ontwerp gereed is' {
+            description 'Verstuurt de melding naar het endpoint van de afnemer.'
+          }
+        }
+
+        co_resultaat_aanbieder = dienst 'resultaatstructuur-aanbieder' {
+          description 'De toetskant van het ontwerp.'
+
+          co_get_examenplan = endpoint 'GET /examenplanspecificaties/{id}' {
+            description 'result-structure.json met education-design.json'
+          }
+        }
+
+        co_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          co_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        co_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          co_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Roostersysteem
+    // ─────────────────────────────────────────────────────────────────────
+    rooster = systeem 'Roostersysteem' {
+      description 'Plaatst het geplande aanbod in tijd en ruimte.'
+      technology 'R'
+
+      kv_rooster = koppelvlak 'Koppelvlak roostersysteem' {
+        description 'De koppelvlakdiensten uit de keten student-instroom.'
+
+        rooster_aanbod_aanbieder = dienst 'geroosterd-onderwijsaanbod-aanbieder' {
+          description 'Ontsluit het vastgestelde rooster en meldt dat een periode vaststaat.'
+
+          rooster_get_aanbod = endpoint 'GET /geroosterd-aanbod' {
+            description 'timetable.json'
+          }
+
+          rooster_get_aanbod_id = endpoint 'GET /geroosterd-aanbod/{id}' {
+            description 'timetable.json'
+          }
+
+          rooster_aanbod_melden = gedrag 'Meldt dat het rooster vaststaat' {
+            description 'Verstuurt rooster-vastgesteld naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_verbintenis_aanbieder = dienst 'verbintenistoestand-aanbieder' {
+          description 'Ontsluit de verbintenissen op de geroosterde gelegenheden en meldt dat ze klaarstaan.'
+
+          rooster_get_verbintenissen = endpoint 'GET /verbintenissen' {
+            description 'scheduled-enrolment.json'
+          }
+
+          rooster_verbintenis_melden = gedrag 'Meldt dat de verbintenissen klaarstaan' {
+            description 'Verstuurt verbintenis-geroosterd naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_opdracht_aanbieder = dienst 'roosteropdracht-inname-aanbieder' {
+          description 'Neemt een roosteropdracht aan en houdt haar toestand opvraagbaar.'
+
+          rooster_post_opdrachten = endpoint 'POST /roosteropdrachten' {
+            description 'scheduling-request.json'
+          }
+
+          rooster_get_opdracht = endpoint 'GET /roosteropdrachten/{id}' {
+            description 'scheduling-result.json, zodra geroosterd'
+          }
+        }
+
+        rooster_uitkomst_aanbieder = dienst 'verwerkingsuitkomst-aanbieder' {
+          description 'Meldt de uitkomst; heeft geen eigen endpoint.'
+
+          rooster_uitkomst_melden = gedrag 'Meldt de uitkomst van het roosteren' {
+            description 'Verstuurt de uitkomst naar het endpoint van de afnemer.'
+          }
+        }
+
+        rooster_abonnement_aanbieder = dienst 'afleverabonnement-aanbieder' {
+          description 'Legt vast waar en waarvoor een partij meldingen wil ontvangen.'
+
+          rooster_post_abonnementen = endpoint 'POST /abonnementen' {
+            description 'subscription.json'
+          }
+        }
+
+        rooster_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          rooster_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────────────
+    // Studentkeuzesysteem. Alleen de koppelvlakdiensten uit de keten
+    // student-instroom staan hier; de andere staan op de componentpagina.
+    // ─────────────────────────────────────────────────────────────────────
+    sks = systeem 'Studentkeuzesysteem' {
+      description 'Ondersteunt de student bij het kiezen.'
+      technology 'SKS'
+
+      kv_sks = koppelvlak 'Koppelvlak studentkeuzesysteem' {
+        description 'De koppelvlakdiensten uit de keten student-instroom; de andere staan op de componentpagina.'
+
+        sks_verbintenis_afnemer = dienst 'verbintenistoestand-afnemer' {
+          description 'Neemt de meldingen over verbintenissen aan en haalt ze op.'
+
+          sks_hook_verbintenis = endpoint 'POST verbintenistoestand-gewijzigd' {
+            description 'offering-association-changed.json'
+          }
+
+          sks_hook_geroosterd = endpoint 'POST verbintenis-geroosterd' {
+            description 'schedule-notification.json'
+          }
+
+          sks_verbintenis_ophalen = gedrag 'Haalt de verbintenissen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_plaatsing_afnemer = dienst 'plaatsingsgroep-afnemer' {
+          description 'Neemt de melding van een gewijzigde plaatsing aan en haalt de groepen op.'
+
+          sks_hook_plaatsing = endpoint 'POST plaatsingsgroep-gewijzigd' {
+            description 'placement-group-changed.json'
+          }
+
+          sks_plaatsing_ophalen = gedrag 'Haalt de plaatsingsgroepen op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_rooster_afnemer = dienst 'geroosterd-onderwijsaanbod-afnemer' {
+          description 'Neemt de melding aan dat het rooster vaststaat en haalt het op.'
+
+          sks_hook_rooster = endpoint 'POST rooster-vastgesteld' {
+            description 'schedule-notification.json'
+          }
+
+          sks_rooster_ophalen = gedrag 'Haalt het rooster op bij de aanbieder' {
+            description 'Ophalen is vereist: een melding draagt alleen de aanleiding.'
+          }
+        }
+
+        sks_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          sks_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+    }
+  }
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Voorziening Centraal Aanmelden, buiten de instelling. Het systeem zelf
+  // staat in applicatiediensten.c4.
+  // ───────────────────────────────────────────────────────────────────────
+  extend extern.cambo {
+      kv_cambo = koppelvlak 'Koppelvlak Voorziening Centraal Aanmelden' {
+        description 'De koppelvlakdiensten uit de keten student-instroom.'
+
+        cambo_aanmelding_afnemer = dienst 'aanmelding-inname-afnemer' {
+          description 'Levert de aanmelding aan; heeft geen eigen endpoint.'
+
+          cambo_aanmelding_aanleveren = gedrag 'Levert de aanmelding aan bij de aanbieder' {
+            description 'Vraagt de toestand op wanneer de uitkomst uitblijft.'
+          }
+        }
+
+        cambo_uitkomst_afnemer = dienst 'verwerkingsuitkomst-afnemer' {
+          description 'Neemt de uitkomst van de aanmelding aan.'
+
+          cambo_hook_verwerkingsuitkomst = endpoint 'POST aanmelding-verwerkt' {
+            description 'de toestand van de aanmelding; schema nog niet vastgelegd'
+          }
+        }
+
+        cambo_abonnement_afnemer = dienst 'afleverabonnement-afnemer' {
+          description 'Registreert het afleveradres bij de aanbieder; heeft geen eigen endpoint.'
+
+          cambo_abonnement_registreren = gedrag 'Registreert het afleveradres bij de aanbieder' {
+            description 'De meldingen komen binnen op de endpoints van de afnemerdienst waarop het abonnement slaat.'
+          }
+        }
+      }
+  }
+
+  // ───────────────────────────────────────────────────────────────────────
+  // Wie roept wat aan. De bron is de dienst of het gedrag dat de aanroep doet,
+  // het doel is het endpoint dat hem aanneemt.
+  // ───────────────────────────────────────────────────────────────────────
+
+  oc_spec_melden -[melding]-> p_hook_beschikbaar 'meldt: specificatie beschikbaar'
+  oc_spec_melden -[melding]-> p_hook_gewijzigd 'meldt: specificatie gewijzigd'
+  oc_spec_melden -[melding]-> p_hook_status 'meldt: status gewijzigd'
+  p_spec_afnemer -[aanroep]-> oc_get_spec 'haalt structuur op'
+  p_spec_afnemer -[aanroep]-> oc_get_delta 'haalt delta op'
+  p_spec_afnemer -[aanroep]-> oc_get_speclijst 'reconciliatie na gemist event'
+  p_uitkomst_melden -[melding]-> oc_hook_verwerkingsuitkomst 'meldt: uitkomst planproces'
+  oc_aanbod_ophalen -[aanroep]-> p_get_aanbod_id 'haalt opleidingsaanbod op'
+  oc_aanbod_ophalen -[aanroep]-> p_get_aanbod 'reconciliatie na gemiste status'
+  p_abonnement_registreren -[aanroep]-> oc_post_abonnementen 'registreert afleveradres'
+  oc_abonnement_registreren -[aanroep]-> p_post_abonnementen 'registreert afleveradres'
+
+  oc_spec_melden -[melding]-> sis_hook_beschikbaar 'meldt: specificatie beschikbaar'
+  oc_spec_melden -[melding]-> sis_hook_examenplan 'meldt: examenplanspecificatie gewijzigd'
+  sis_spec_afnemer -[aanroep]-> oc_get_spec 'haalt structuur op'
+  sis_resultaat_afnemer -[aanroep]-> oc_get_examenplan 'haalt resultaatstructuur op'
+  sis_uitkomst_melden -[melding]-> oc_hook_verwerkingsuitkomst 'meldt: uitkomst inrichting'
+
+  oc_spec_melden -[melding]-> lms_hook_beschikbaar 'meldt: specificatie beschikbaar'
+  oc_spec_melden -[melding]-> lms_hook_gewijzigd 'meldt: specificatie gewijzigd'
+  lms_spec_afnemer -[aanroep]-> oc_get_spec 'haalt structuur op'
+  lms_spec_afnemer -[aanroep]-> oc_get_delta 'haalt delta op'
+  lms_uitkomst_melden -[melding]-> oc_hook_verwerkingsuitkomst 'meldt: uitkomst inrichting'
+  lms_leermiddel_aanbieder -[melding]-> oc_hook_leermiddel 'meldt: leermiddelkoppeling beschikbaar'
+  oc_leermiddel_afnemer -[aanroep]-> lms_get_leermiddel 'haalt leermiddelkoppeling op'
+
+  co_spec_aanleveren -[aanroep]-> oc_post_spec 'levert specificatiestructuur aan'
+  co_spec_aanleveren -[aanroep]-> oc_post_examenplan 'levert resultaatstructuur aan'
+  co_spec_aanleveren -[aanroep]-> oc_get_levering 'haalt gemiste uitkomst op'
+  oc_uitkomst_melden -[melding]-> co_hook_verwerkingsuitkomst 'meldt: uitkomst inname'
+  co_ontwerp_melden -[melding]-> oc_hook_ontwerp 'meldt: ontwerp gereed'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_spec 'haalt ontwerp op'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_delta 'haalt delta op'
+  oc_ontwerp_ophalen -[aanroep]-> co_get_examenplan 'haalt toetskant van het ontwerp op'
+  co_abonnement_registreren -[aanroep]-> oc_post_abonnementen 'registreert afleveradres'
+  oc_abonnement_registreren -[aanroep]-> co_post_abonnementen 'registreert afleveradres'
+
+  oc_aanmeldbaar_melden -[melding]-> sis_hook_aanmeldbaar 'meldt: aanbod aanmeldbaar'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar_id 'haalt aanmeldbaar aanbod op'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar_delta 'haalt delta op'
+  sis_aanmeldbaar_ophalen -[aanroep]-> oc_get_aanmeldbaar 'reconciliatie na gemiste melding'
+
+  extern.cambo.kv_cambo.cambo_aanmelding_afnemer.cambo_aanmelding_aanleveren -[aanroep]-> sis_post_aanmeldingen 'levert de aanmelding aan'
+  extern.cambo.kv_cambo.cambo_aanmelding_afnemer.cambo_aanmelding_aanleveren -[aanroep]-> sis_get_aanmelding 'haalt gemiste uitkomst op'
+  sis_uitkomst_melden -[melding]-> extern.cambo.kv_cambo.cambo_uitkomst_afnemer.cambo_hook_verwerkingsuitkomst 'meldt: uitkomst aanmelding'
+  extern.cambo.kv_cambo.cambo_abonnement_afnemer.cambo_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+
+  sis_verbintenis_melden -[melding]-> sks_hook_verbintenis 'meldt: verbintenistoestand gewijzigd'
+  sis_verbintenis_melden -[melding]-> lms_hook_verbintenis 'meldt: verbintenistoestand gewijzigd'
+  sks_verbintenis_ophalen -[aanroep]-> sis_get_verbintenissen 'haalt verbintenissen op'
+  lms_verbintenis_ophalen -[aanroep]-> sis_get_verbintenissen 'haalt verbintenissen op'
+  sis_plaatsing_melden -[melding]-> p_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  sis_plaatsing_melden -[melding]-> sks_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  sis_plaatsing_melden -[melding]-> lms_hook_plaatsing 'meldt: plaatsingsgroep gewijzigd'
+  p_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  sks_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  lms_plaatsing_ophalen -[aanroep]-> sis_get_plaatsingsgroepen 'haalt plaatsingsgroepen op'
+  sks_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+  lms_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+  p_abonnement_registreren -[aanroep]-> sis_post_abonnementen 'registreert afleveradres'
+
+  p_opdracht_aanleveren -[aanroep]-> rooster_post_opdrachten 'levert roosteropdracht aan'
+  p_opdracht_aanleveren -[aanroep]-> rooster_get_opdracht 'haalt gemiste uitkomst op'
+  rooster_uitkomst_melden -[melding]-> p_hook_verwerkingsuitkomst 'meldt: uitkomst roosteren'
+  p_abonnement_registreren -[aanroep]-> rooster_post_abonnementen 'registreert afleveradres'
+  rooster_aanbod_melden -[melding]-> sks_hook_rooster 'meldt: rooster vastgesteld'
+  sks_rooster_ophalen -[aanroep]-> rooster_get_aanbod 'haalt rooster op'
+  sks_rooster_ophalen -[aanroep]-> rooster_get_aanbod_id 'haalt leergelegenheid op'
+  rooster_verbintenis_melden -[melding]-> sks_hook_geroosterd 'meldt: verbintenis geroosterd'
+  sks_verbintenis_ophalen -[aanroep]-> rooster_get_verbintenissen 'haalt geroosterde verbintenissen op'
+  sks_abonnement_registreren -[aanroep]-> rooster_post_abonnementen 'registreert afleveradres'
+
+  // Samenvattende relaties op componentniveau, voor het ketenbeeld.
+  instelling.co -> instelling.oc 'levert de ontworpen onderwijsspecificatie, meldt dat een ontwerp gereed is'
+  instelling.oc -> instelling.co 'meldt de uitkomst van de inname, haalt het ontwerp op'
+  instelling.oc -> instelling.p 'meldt specificaties, haalt opleidingsaanbod op'
+  instelling.p -> instelling.oc 'haalt structuur op, meldt de uitkomst van het planproces'
+  instelling.oc -> instelling.sis 'meldt specificatie, resultaatstructuur en aanmeldbaar aanbod'
+  instelling.sis -> instelling.oc 'haalt structuur, resultaatstructuur en aanmeldbaar aanbod op, meldt de inrichting'
+  instelling.oc -> instelling.lms 'meldt specificaties, haalt de leermiddelkoppeling op'
+  instelling.lms -> instelling.oc 'haalt structuur op, meldt inrichting en leermiddelkoppeling'
+  instelling.p -> instelling.rooster 'levert de roosteropdracht aan'
+  instelling.rooster -> instelling.p 'meldt de uitkomst van het roosteren'
+  instelling.sis -> instelling.p 'meldt en ontsluit de plaatsingsgroepen'
+  instelling.p -> instelling.sis 'haalt de plaatsingsgroepen op'
+  instelling.sis -> instelling.sks 'meldt en ontsluit verbintenissen en plaatsingsgroepen'
+  instelling.sks -> instelling.sis 'haalt verbintenissen en plaatsingsgroepen op'
+  instelling.sis -> instelling.lms 'meldt en ontsluit verbintenissen en plaatsingsgroepen'
+  instelling.lms -> instelling.sis 'haalt verbintenissen en plaatsingsgroepen op'
+  instelling.rooster -> instelling.sks 'meldt en ontsluit rooster en geroosterde verbintenissen'
+  instelling.sks -> instelling.rooster 'haalt rooster en geroosterde verbintenissen op'
+  extern.cambo -> instelling.sis 'levert de aanmelding aan'
+  instelling.sis -> extern.cambo 'meldt de uitkomst van de aanmelding'
+  instelling.rooster -> instelling.oc 'meldt dat het rooster bekend is'
+}

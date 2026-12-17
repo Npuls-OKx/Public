@@ -1,28 +1,19 @@
 # Koppelvlakspecificaties
 
-Het releasepakket **koppelvlakspecificatie**. De inhoudelijke inleiding staat in [inleiding.md](inleiding.md); die gaat mee in het gebouwde document. Deze README beschrijft de map en gaat niet mee: een gereleased document kent de repostructuur niet.
+De koppelvlakspecificaties, met een eigen specificatie per interactieketen. Een interactieketen is de reeks stromen tussen systemen die samen één proces van een instelling dragen, zoals het ontwerpen en ontsluiten van onderwijsaanbod. Elke keten is een eigen releasepakket met een eigen versie. Deze README beschrijft de map en gaat niet mee in een release: een gereleased document kent de repostructuur niet.
 
-## Wat staat waar
+## De interactieketens
 
-| Waar | Wat erin staat |
-|---|---|
-| [koppelvlakspecificatie.md](koppelvlakspecificatie.md) | Het volledige releasedocument als markdown. **Gegenereerd**: bouw opnieuw in plaats van het met de hand te wijzigen |
-| [inleiding.md](inleiding.md) | De inleiding van het releasedocument: context, kernbegrippen, leeswijzer en afkortingen |
-| [`../Referentiemateriaal/requirementsboom/`](../Referentiemateriaal/requirementsboom/) | De requirementsboom: opdracht, epics, features en stories. Staat buiten deze map en gaat wel mee in het gebouwde document |
-| [`Applicatiecomponenten/`](Applicatiecomponenten/) | Per systeem het koppelvlak: de endpoints en events die het serveert, met parameters, payload en statuscodes |
-| [`Interactiepatronen/`](Interactiepatronen/) | Per koppeling de functionele eisen, het interactieoverzicht, het berichtgedrag en de sequentiediagrammen |
-| [`Datamodelschema's/`](Datamodelschema's/) | De informatiemodellen, de JSON Schema's, de regels die een schema niet kan uitdrukken, de gebruiksprofielen en de voorbeeldpayloads |
-| [auth-standaard.md](auth-standaard.md) | De authenticatie die voor elk endpoint geldt |
-| [uitgangspunten.md](uitgangspunten.md) | U1 tot en met U10, de aannames onder alles |
-| [mapping.md](mapping.md) | Veldnamen Engels naar Nederlands |
+| Keten | Wat zij beschrijft | Releasedocument |
+|---|---|---|
+| [Onderwijsaanbod](onderwijsaanbod/README.md) | Van het ontwerp van een opleiding tot aanbod waarop een student zich kan aanmelden | [koppelvlakspecificatie-onderwijsaanbod.md](onderwijsaanbod/koppelvlakspecificatie-onderwijsaanbod.md) |
+| [Student-instroom](student-instroom/README.md) | Van de aanmelding van een student tot de start van de opleiding | [koppelvlakspecificatie-student-instroom.md](student-instroom/koppelvlakspecificatie-student-instroom.md) |
+| [Bijsturen](bijsturen/README.md) | Planning, aanbod en rooster bijsturen tijdens het jaar | [koppelvlakspecificatie-bijsturen.md](bijsturen/koppelvlakspecificatie-bijsturen.md) |
 
-Wat er in welke volgorde in het releasedocument komt staat in [release.json](release.json).
+Elke ketenmap volgt dezelfde bouwblokken: de keten zelf in de README, de koppelingen en de koppelvlakdiensten met hun endpoints. Een bouwblok staat bij de keten die het als eerste gebruikt; een latere keten verwijst ernaar. Het releasedocument is **gegenereerd** uit de `release.json` in de ketenmap: bouw opnieuw in plaats van het met de hand te wijzigen.
 
-## Koppelvlak versus koppeling
+Koppelingen en diensten die nog bij geen uitgewerkte keten horen, staan in [nog-geen-keten/](nog-geen-keten/README.md). Ze gaan in geen release mee.
 
-![Koppelvlak versus koppeling](src/applicatie_component_koppelvlak_view.png)
+## Wat voor elke keten geldt
 
-Een **koppeling** is de gestandaardiseerde informatiestroom tussen twee applicatiecomponenten; een **koppelvlak** is de optelsom van alle koppelingen die één component raken ([ADR 0021](../Referentiemateriaal/adr/0021-koppeling-versus-koppelvlak-terminologie.md)). De mappen hierboven volgen die knip: de [interactiepatronen](Interactiepatronen/) beschrijven per koppeling de functionele eisen en het berichtgedrag, de [applicatiecomponenten](Applicatiecomponenten/) tonen per component het koppelvlak met de endpoints en events die het serveert.
-
-Elke interactie van een koppelvlak is te herleiden tot een informatiestroom op de [informatiestromen-hoofdplaat](src/informatiestromen_hoofdplaat_v1_7_2.png) (versie 1.7.2 is leidend; de legenda draagt nog "concept", dus richtinggevend). Die lijn loopt van scenario naar informatiestroom, naar koppeling, naar koppelvlak: een scenario maakt zichtbaar welke informatie moet bewegen, de hoofdplaat toont die beweging als stroom, de koppeling standaardiseert de stroom, en het koppelvlak bundelt wat één component daarvan serveert.
-
+Deze map bevat alleen de ketens. Wat voor elke keten geldt, staat in [Algemeen](../Algemeen/README.md): de inleiding van elk releasedocument, de uitgangspunten, de auth-standaard, de interactiepatronen, de applicatiecomponenten, de koppelingen en diensten die elke keten gebruikt, het releasebeheer en het LikeC4-model met de platen. Elke keten neemt daarvan in haar `release.json` op wat zij nodig heeft.

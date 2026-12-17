@@ -7,7 +7,9 @@ wanneer wat besloot. Daar volgen vijf controles uit.
 
 1. Geen issueverwijzingen. Een issuenummer zegt zo'n lezer niets en veroudert.
    Schrijf de aanleiding uit in de inleiding.
-2. Geen metadatakop. Auteur, datum en status komen uit de git-historie.
+2. Geen metadatakop. Auteur, datum en status komen uit de git-historie. Een ADR
+   is de uitzondering: het draagt een datum en een status (actief, of vervallen
+   met een reden). Die opbouw bewaakt scripts/check-adr.py.
 3. Geen datum- of versieprefix in bestandsnamen. Dat is een werkproces-conventie.
 4. Verwijzingen naar de meta-repository zijn gepind op een commit. Een link naar
    een branch beweegt mee met de bron; een gereleased document mag dat niet.
@@ -57,6 +59,12 @@ WERKPROCESKOP = re.compile(
 INLINE_CODE = re.compile(r"`[^`]*`")
 
 
+# Mappen die nooit worden doorzocht. `node_modules` draagt het gereedschap voor de
+# diagrammen en staat vol met markdown van derden; dat is niet onze inhoud en niet
+# onze conventie.
+OVERSLAAN = {".git", "node_modules", "dist", "__pycache__"}
+
+
 def zonder_inline_code(regel: str) -> str:
     """Wat tussen backticks staat is een letterlijke weergave, geen verwijzing.
 
@@ -98,7 +106,7 @@ def markdown_bestanden(paden: list[str], root: Path) -> list[Path]:
             elif p.suffix == ".md":
                 alles.append(p)
     # Symlinks overslaan: die leveren hetzelfde bestand nog een keer op.
-    return sorted({p for p in alles if ".git" not in p.parts and not p.is_symlink()})
+    return sorted({p for p in alles if not OVERSLAAN & set(p.parts) and not p.is_symlink()})
 
 
 def controleer(bestand: Path, root: Path) -> list[str]:
@@ -108,9 +116,8 @@ def controleer(bestand: Path, root: Path) -> list[str]:
     # inleiding van een template is een invulinstructie; die kan per definitie
     # geen uitgeschreven aanleiding, doel en scope dragen.
     is_template = "templates" in bestand.parts or "template" in bestand.stem.lower()
-    # Referentiemateriaal is overgenomen bronmateriaal. Een ADR hoort een status
-    # en een datum te dragen; dat is onderdeel van het ADR-format en niet het
-    # soort metadatakop dat we in het releasepakket willen vermijden.
+    # Referentiemateriaal is overgenomen bronmateriaal en behoudt de vorm van de
+    # bron. Een ADR draagt een datum en een status; check-adr.py bewaakt die.
     is_referentie = "Referentiemateriaal" in bestand.parts
     meldingen: list[str] = []
 

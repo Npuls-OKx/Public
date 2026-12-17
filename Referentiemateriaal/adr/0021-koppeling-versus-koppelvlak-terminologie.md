@@ -1,36 +1,28 @@
-## Koppeling versus koppelvlak: terminologie en documentindeling
-
-Status: Voorstel
+# Een koppeling is de informatiestroom tussen twee componenten; een koppelvlak is alles wat één component raakt
 
 Datum: 2026-07-23
 
-### Context
+Status: actief
 
-Bij het uitwerken van de eerste koppelingspecificatie (OC naar P) en de payload-specificaties bleek de term "koppelvlak" op twee manieren gebruikt te worden: voor de gestandaardiseerde informatiestroom tussen twee componenten, en voor de technische aansluiting van één component. De AMIGO-ladder (informatiestroom, koppeling, koppelvlak) in het agent-harnas maakte dit onderscheid al deels, maar de documenten en mapnamen niet.
+## Context
 
-### Beslissing
+Bij het uitwerken van de eerste koppelingspecificatie, van onderwijscatalogus naar planning, en van de payloadspecificaties bleek de term "koppelvlak" op twee manieren gebruikt te worden: voor de gestandaardiseerde informatiestroom tussen twee componenten, en voor de technische aansluiting van één component. De AMIGO-ladder (informatiestroom, koppeling, koppelvlak) in de [werkwijze van de meta-repository](https://github.com/Npuls-OKx/meta/blob/fe7db93f7f4efac0618f18c2c2425ca8aba4c7ab/.agents/skills/amigo-aanpak/SKILL.md) maakte dat onderscheid al deels, maar de documenten en mapnamen niet.
 
-1. **Koppeling**: de gestandaardiseerde informatiestroom tussen twee referentiecomponenten (bv. OC naar P&R, OC naar SIS, OC naar LMS). Een **koppelingspecificatie** beschrijft die koppeling: procesbeeld, interactiepatronen, conceptueel informatiemodel, sequentiediagrammen, payload-specificaties en endpoints.
-2. **Koppelvlak**: de verzameling van álle koppelingspecificaties, endpoints en operaties die één component raken. Het koppelvlak van de OC is dus de optelsom van de koppelingen onderwijscatalogus naar planning en roostering, onderwijscatalogus naar studentinformatiesysteem, onderwijscatalogus naar leermanagementsysteem, enzovoort.
-3. **Documentindeling**: koppelingspecificaties staan per koppeling in een eigen map (`koppelingspecificaties/<koppeling>/`). Gedeelde payload-specificaties (onderwijsspecificatie, lifecycle) staan **éénmaal centraal** in `koppelingspecificaties/gedeeld/`. Elke koppelingspecificatie definieert een **gebruiksprofiel**: welke objecten en velden van de centrale payload die koppeling gebruikt (bv. leeruitkomsten volledig bij onderwijscatalogus naar studentinformatiesysteem, alleen als opaque sleutels bij onderwijscatalogus naar planning en roostering, zie ADR 0023). Koppeling-specifieke payloads (onderwijsaanbod, resultaatstructuur, leermiddelkoppeling) blijven in de koppeling-map.
+## Overwogen opties
 
-### Alternatieven
+- **"Koppelvlak" blijven gebruiken voor beide betekenissen.** Afgewezen: het geeft spraakverwarring zodra een component meerdere koppelingen heeft.
+- **Twee termen, koppeling en koppelvlak (gekozen).**
 
-- Optie A: "koppelvlak" blijven gebruiken voor beide betekenissen. Afgewezen: veroorzaakt spraakverwarring zodra meerdere koppelingen per component bestaan.
-- Optie B: payload-specificaties per koppeling dupliceren. Aanvankelijk gekozen, teruggedraaid: de kopieën liepen direct uit elkaar (divergentie-drift) en de redundantie maakte reviewen zwaarder. Gebruiksprofielen op een centrale payload geven dezelfde afkadering zonder duplicatie.
+## Besluit
 
-### Consequenties
+Een **koppeling** is de gestandaardiseerde informatiestroom tussen twee referentiecomponenten, zoals onderwijscatalogus naar planning en roostering, onderwijscatalogus naar studentinformatiesysteem, of onderwijscatalogus naar leermanagementsysteem. Een **koppelingspecificatie** beschrijft die koppeling: procesbeeld, interactiepatronen, conceptueel informatiemodel, sequentiediagrammen, payloadspecificaties en endpoints.
 
-- Bestaande documenten hernoemen van "koppelvlakspecificatie" naar "koppelingspecificatie" waar ze één koppeling beschrijven.
-- Het AMIGO-harnas (`.cursor/skills/amigo-aanpak/SKILL.md`) hanteert dezelfde definities.
-- De interfacespecificatie (AMIGO-stap 6) per component aggregeert straks de koppelingspecificaties tot het koppelvlak van dat component.
+Een **koppelvlak** is de verzameling van alle koppelingspecificaties, endpoints en operaties die één component raken. Het koppelvlak van de onderwijscatalogus is dus de optelsom van de koppelingen naar planning en roostering, naar het studentinformatiesysteem, naar het leermanagementsysteem, enzovoort.
 
-### Relaties en links
+## Impact
 
-- Docs: `architecture/agent-artifacts/design-docs/koppelingspecificaties/`
-- Agent-harnas: `.cursor/skills/amigo-aanpak/SKILL.md` (ladder informatiestroom, koppeling, koppelvlak)
-- ArchiMate model: `architecture/model/model.archimate` (koppelvlak-views per component, bv. `Koppelvlak: Onderwijscatalogus (obv 1.7)`)
-
-### Vervangt (optioneel)
-
-- Geen; verfijnt de ladder uit de AMIGO-aanpak.
+- Documenten die één koppeling beschrijven, heten koppelingspecificatie, niet koppelvlakspecificatie. `scripts/check-adr.py` toetst dat voor de pagina's in `Koppelvlakspecificaties/<keten>/Koppelingen/`.
+- De AMIGO-werkwijze in de meta-repository hanteert dezelfde definities.
+- De interfacespecificatie per component (AMIGO-stap 6) voegt de koppelingspecificaties samen tot het koppelvlak van dat component.
+- Hoe de documenten over koppelingen in mappen zijn ingedeeld, stond in [ADR 0042](0042-documentindeling-per-koppeling.md); dat besluit is vervallen.
+- In het ArchiMate-model in de meta-repository zijn er koppelvlakviews per component, zoals `Koppelvlak: Onderwijscatalogus (obv 1.7)`.

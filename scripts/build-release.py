@@ -19,26 +19,50 @@ eigen H1 vervalt, want de sectiekop zegt hetzelfde al), en elk document eronder 
 een subhoofdstuk. In de losse documenten verandert een sectie niets: die blijven per
 bestand staan, met de mapstructuur eromheen.
 
-Een sectie kan in plaats van `documenten` ook `schemas` dragen: de naam van een map met
-JSON-schema's. Elk schema wordt dan een subhoofdstuk met zijn volledige inhoud, ingelezen
-bij het bouwen. De schema's blijven zo hun eigen bron; een bijlage die met de hand was
-overgeschreven zou bij de eerste schemawijziging uit de pas gaan lopen.
+Een sectie kan naast of in plaats van `documenten` ook `schemas` dragen: de naam van een
+map met JSON-schema's. Elk schema wordt dan een subhoofdstuk met zijn volledige inhoud,
+ingelezen bij het bouwen. De schema's blijven zo hun eigen bron; een bijlage die met de
+hand was overgeschreven zou bij de eerste schemawijziging uit de pas gaan lopen. Dragen
+ze allebei, dan komen de schema's eerst en staan de documenten er als toelichting achter.
+
+Naast `documenten` kan een manifest `afhankelijkheden` dragen: andere releasepakketten
+in dit repository waarop dit pakket bouwt, elk op een vastgelegde versie:
+
+    "afhankelijkheden": [{"pakket": "../Informatie-en-gegevensmodellen", "versie": "0.1.0"}]
+
+Twee pakketten hebben een eigen ritme, dus een verwijzing van het ene naar het andere
+hoort te wijzen naar de versie waartegen dit pakket geschreven is, niet naar wat er
+vandaag op de branch staat. Verwijzingen die in zo'n pakket landen krijgen daarom de tag
+van die versie. Staat het andere pakket inmiddels op een hogere versie, dan faalt de
+bouw: dan is er iets veranderd waarvan nog niet is vastgesteld of het hier doorwerkt.
+
+Een interactieketen is een eigen pakket, maar de documenten die elke keten deelt, zoals
+de pagina's van de applicatiecomponenten en de overzichten van koppelingen en diensten,
+noemen alle koppelingen over alle ketens heen. Met `"alleen_eigen_bouwblokken": true` in
+het manifest gaan daarvan alleen de koppelingen en diensten van deze release mee: een
+tabelrij of lijstitem dat uitsluitend verwijst naar een koppeling of koppelvlakdienst
+buiten de release, valt weg. Blijft er van een tabel geen rij over, dan staat er "Geen in
+deze specificatie." voor in de plaats. De bronnen zelf blijven volledig. Een koppeling
+zelf wordt niet gefilterd, want wat zij noemt is haar specificatie; wijst zij naar een
+bouwblok buiten de release, dan meldt de bouw dat. Een sectie met `"volledig": true` gaat
+ongefilterd mee; dat geldt voor de requirementsboom, die als geheel meegaat en waarin een
+weggelaten rij een dode verwijzing zou achterlaten.
 
 `{"inhoudsopgave": true}` bepaalt waar de inhoudsopgave staat. Zonder dat item komt zij
 direct achter de titelpagina; ervoor kan dan bijvoorbeeld eerst een inleiding staan.
 
 Wat dit script oplost dat pandoc alleen niet doet:
 
-- **Mermaid.** De specificaties dragen tientallen mermaid-diagrammen. Pandoc kent
+- **Mermaid.** Een deel van de documenten draagt mermaid-diagrammen. Pandoc kent
   mermaid niet en zou de codeblokken als letterlijke tekst afdrukken. Elk blok wordt
   daarom vooraf met mermaid-cli naar een PNG gerenderd en vervangen door een
   afbeeldingsverwijzing.
 - **Verwijzingen.** De documenten verwijzen naar elkaar met relatieve paden
-  (`../Koppelingspecificaties/...md#anchor`). In een docx bestaat dat pad niet. Voor
+  (`../Koppelingen/...md#anchor`). In een docx bestaat dat pad niet. Voor
   het gebundelde document worden die verwijzingen interne verwijzingen; voor de losse
   documenten en voor alles buiten het pakket (Referentiemateriaal) worden het
   GitHub-URL's, want die blijven altijd werken.
-- **Botsende anchors.** Meerdere documenten dragen een kop "3. Interactieoverzicht".
+- **Botsende anchors.** Elke koppeling draagt een kop "Stories".
   In een gebundeld document levert dat dubbele id's op en landt een verwijzing in het
   verkeerde hoofdstuk. Elke kop krijgt daarom een id met het document als voorvoegsel.
 
@@ -69,6 +93,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import zipfile
 
 MERMAID = re.compile(r"^([ \t]*)```mermaid[ \t]*\n(.*?)^[ \t]*```[ \t]*$", re.DOTALL | re.MULTILINE)
@@ -107,6 +132,20 @@ def slug(tekst: str) -> str:
     return tekst.replace(" ", "-")
 
 
+def repo_wortel(pakket: pathlib.Path) -> pathlib.Path:
+    """De map van het repository waarin het pakket staat.
+
+    Een pakket per interactieketen staat een map dieper dan de andere pakketten
+    (Koppelvlakspecificaties/<keten>/). De wortel is daarom de dichtstbijzijnde map
+    met een .git, en zonder die map de map boven het pakket.
+    """
+    pad = pakket.resolve()
+    for map_ in (pad, *pad.parents):
+        if (map_ / ".git").exists():
+            return map_
+    return pad.parent
+
+
 def doc_slug(relatief_pad: str) -> str:
     """Uniek voorvoegsel per document, afgeleid van het pad binnen het pakket."""
     return re.sub(r"[^\w]+", "-", relatief_pad[:-3] if relatief_pad.endswith(".md") else relatief_pad).strip("-").lower()
@@ -120,6 +159,28 @@ def uitvoerpad(doc: str) -> str:
     waarna het document onder zijn eigen mapnaam uit het repository staat.
     """
     return "/".join(deel for deel in doc.split("/") if deel != "..")
+
+
+def meelever_ingangen(pakket: pathlib.Path, manifest: dict, paden: list) -> list:
+    """Per bestand onder `meeleveren` het bronbestand en zijn naam in de zip.
+
+    Een pad in `meeleveren` mag, net als een manifestpad, buiten de pakketmap wijzen:
+    de pakketten per interactieketen delen het LikeC4-model in Algemeen/. De naam in
+    de zip volgt dan `uitvoerpad`, zonder de `../`.
+    """
+    ingangen = []
+    for extra in manifest.get("meeleveren", []):
+        bron = pakket / extra
+        if bron.is_dir():
+            for bestand in sorted(bron.rglob("*")):
+                relatief = os.path.relpath(bestand, pakket).replace(os.sep, "/")
+                # Een document uit het manifest zit al als docx in de zip; de
+                # markdown-bron er dan naast leggen levert twee versies op.
+                if bestand.is_file() and relatief not in paden:
+                    ingangen.append((bestand, uitvoerpad(relatief)))
+        elif bron.is_file():
+            ingangen.append((bron, uitvoerpad(extra)))
+    return ingangen
 
 
 def maskeer_codeblokken(inhoud: str):
@@ -169,8 +230,9 @@ def render_mermaid(inhoud: str, doc: str, beeldmap: pathlib.Path, teller: list,
         bron = beeldmap / f"{naam}.mmd"
         doel = beeldmap / f"{naam}.png"
         bron.write_text(diagram, encoding="utf-8")
+        # shutil.which vindt ook npx.cmd; zonder dat start de bouw op Windows niet.
         resultaat = subprocess.run(
-            ["npx", "--yes", "@mermaid-js/mermaid-cli",
+            [shutil.which("npx") or "npx", "--yes", "@mermaid-js/mermaid-cli",
              "-i", str(bron), "-o", str(doel),
              "-b", "white", "-s", "3", "-p", str(puppeteer)],
             capture_output=True, text=True,
@@ -214,6 +276,116 @@ def paden_van(documenten: list) -> list:
     return uit
 
 
+def volledige_paden(documenten: list) -> set:
+    """De documenten uit secties met `"volledig": true`: die gaan ongefilterd mee."""
+    uit = set()
+    for item in documenten:
+        if isinstance(item, dict) and item.get("volledig"):
+            if item.get("inleiding"):
+                uit.add(item["inleiding"])
+            uit.update(item.get("documenten") or [])
+    return uit
+
+
+BOUWBLOKMAPPEN = ("Koppelingen", "Koppelvlakdiensten")
+GEEN_IN_RELEASE = "*Geen in deze specificatie.*"
+LIJSTITEM = re.compile(r"^([ \t]*)(?:[-*+]|\d+\.)[ \t]")
+TABELSCHEIDING = re.compile(r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$")
+
+
+def sleutel_van(pad: str) -> str:
+    """Een absoluut pad in een vorm die op elk platform hetzelfde vergelijkt."""
+    return os.path.normcase(os.path.normpath(pad))
+
+
+def bouwblokken_in(regel: str, map_: str) -> list:
+    """De koppelingen en koppelvlakdiensten waarnaar een regel verwijst, als absoluut pad.
+
+    Een bouwblok is een document in een map Koppelingen of Koppelvlakdiensten; de README
+    van zo'n map is een overzicht en telt niet mee.
+    """
+    uit = []
+    for m in LINK.finditer(regel):
+        doel = m.group(3).strip("<>").split("#", 1)[0]
+        if not doel or re.match(r"^[a-z]+:", doel) or doel.startswith("/"):
+            continue
+        pad = os.path.normpath(os.path.join(map_, urllib.parse.unquote(doel)))
+        naam = os.path.basename(pad)
+        if (naam.endswith(".md") and naam != "README.md"
+                and os.path.basename(os.path.dirname(pad)) in BOUWBLOKMAPPEN):
+            uit.append(pad)
+    return uit
+
+
+def is_koppeling(doc: str) -> bool:
+    """Een koppeling zelf, geen overzicht: een document in een map Koppelingen."""
+    pad = pathlib.PurePosixPath(doc)
+    return pad.name != "README.md" and pad.parent.name == "Koppelingen"
+
+
+def bouwblokken_buiten_release(inhoud: str, doc: str, pakket: pathlib.Path,
+                               in_release: set) -> list:
+    """De bouwblokken buiten de release waarnaar een document verwijst, vanaf de pakketmap."""
+    gemaskeerd, _ = maskeer_codeblokken(inhoud)
+    wortel = str(pakket.resolve())
+    map_ = os.path.dirname(os.path.join(wortel, doc))
+    doelen = {d for d in bouwblokken_in(gemaskeerd, map_) if sleutel_van(d) not in in_release}
+    return sorted(os.path.relpath(d, wortel).replace(os.sep, "/") for d in doelen)
+
+
+def zonder_bouwblokken_buiten_release(inhoud: str, doc: str, pakket: pathlib.Path,
+                                      in_release: set) -> tuple:
+    """Laat tabelrijen en lijstitems weg die alleen naar bouwblokken buiten de release wijzen.
+
+    Geeft de inhoud terug, het aantal weggelaten rijen en items, en het aantal tabellen
+    dat in zijn geheel wegviel. Codeblokken blijven onaangeroerd. Een rij die ook naar
+    een bouwblok in de release wijst, blijft staan.
+    """
+    gemaskeerd, blokken = maskeer_codeblokken(inhoud)
+    regels = gemaskeerd.split("\n")
+    map_ = os.path.dirname(os.path.join(str(pakket.resolve()), doc))
+
+    def buiten(regel: str) -> bool:
+        doelen = bouwblokken_in(regel, map_)
+        return bool(doelen) and all(sleutel_van(d) not in in_release for d in doelen)
+
+    def inspringing(regel: str) -> int:
+        return len(regel) - len(regel.lstrip(" \t"))
+
+    uit, weggelaten, lege_tabellen = [], 0, 0
+    i = 0
+    while i < len(regels):
+        regel = regels[i]
+        if (regel.lstrip().startswith("|") and i + 1 < len(regels)
+                and TABELSCHEIDING.match(regels[i + 1])):
+            j = i + 2
+            while j < len(regels) and regels[j].lstrip().startswith("|"):
+                j += 1
+            rijen = regels[i + 2:j]
+            blijven = [r for r in rijen if not buiten(r)]
+            weggelaten += len(rijen) - len(blijven)
+            if rijen and not blijven:
+                # Een kop als "Toegepast in" zonder iets eronder leest als een fout.
+                lege_tabellen += 1
+                uit.append(GEEN_IN_RELEASE)
+            else:
+                uit.extend([regel, regels[i + 1], *blijven])
+            i = j
+            continue
+        m = LIJSTITEM.match(regel)
+        if m and buiten(regel):
+            weggelaten += 1
+            # Wat dieper inspringt hoort bij dit item en gaat mee weg.
+            diepte = len(m.group(1))
+            i += 1
+            while i < len(regels) and regels[i].strip() and inspringing(regels[i]) > diepte:
+                i += 1
+            continue
+        uit.append(regel)
+        i += 1
+    return herstel_codeblokken("\n".join(uit), blokken), weggelaten, lege_tabellen
+
+
 def schemabestanden(pakket: pathlib.Path, item: dict) -> list:
     return sorted((pakket / item["schemas"]).glob("*.json"))
 
@@ -226,6 +398,34 @@ def schema_bijlage(pakket: pathlib.Path, item: dict) -> str:
         delen.append(f"### {bestand.name} {{#schema--{slug(bestand.stem)}}}\n\n"
                      f"```json\n{inhoud}\n```")
     return "\n\n".join(delen)
+
+
+def gepinde_pakketten(pakket: pathlib.Path, manifest: dict, repo_url: str) -> list:
+    """Per afhankelijkheid de map en de tag van de versie waarop dit pakket bouwt.
+
+    De versie in het manifest wordt getoetst aan het manifest van het andere pakket. Zo
+    blijft een afhankelijkheid een uitspraak die iemand heeft gedaan: schuift het andere
+    pakket door, dan valt dat op bij de eerste bouw in plaats van bij de eerste afnemer
+    die een verwijzing volgt die iets anders bleek te zeggen.
+    """
+    uit = []
+    for afhankelijkheid in manifest.get("afhankelijkheden", []):
+        map_van_pakket = (pakket / afhankelijkheid["pakket"]).resolve()
+        ander_manifest = map_van_pakket / "release.json"
+        if not ander_manifest.exists():
+            raise SystemExit(
+                f"afhankelijkheid {afhankelijkheid['pakket']} is geen releasepakket: "
+                f"geen release.json in {map_van_pakket}")
+        ander = json.loads(ander_manifest.read_text(encoding="utf-8"))
+        if ander["versie"] != afhankelijkheid["versie"]:
+            raise SystemExit(
+                f"{manifest['naam']} bouwt op {ander['naam']} v{afhankelijkheid['versie']}, "
+                f"maar dat pakket staat op v{ander['versie']}. Stel vast of de wijziging "
+                f"hier doorwerkt en werk de versie in 'afhankelijkheden' bij.")
+        tag = f"{ander['bestandsnaam']}-v{ander['versie']}"
+        uit.append({"naam": ander["naam"], "versie": ander["versie"], "map": map_van_pakket,
+                    "tag": tag, "url": f"{repo_url}/tree/{tag}"})
+    return uit
 
 
 def bouw_anchorkaart(pakket: pathlib.Path, documenten: list) -> dict:
@@ -304,12 +504,12 @@ def bouw_inhoudsopgave(pakket: pathlib.Path, documenten: list, kaart: dict,
         regels.append(f"- [{label(item['sectie'], anchor)}](#{anchor})")
         if item.get("inleiding"):
             regels_voor(item["inleiding"], 0, sla_titel_over=True)
-        for doc in item.get("documenten") or []:
-            regels_voor(doc, 1)
         if item.get("schemas"):
             for bestand in schemabestanden(pakket, item):
                 anchor = f"schema--{slug(bestand.stem)}"
                 regels.append(f"  - [{label(bestand.name, anchor)}](#{anchor})")
+        for doc in item.get("documenten") or []:
+            regels_voor(doc, 1)
     return "\n".join(regels)
 
 
@@ -339,7 +539,7 @@ def verwijsbaar(bestand: pathlib.Path) -> str:
 
 def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: list,
                      kaart: dict, gebundeld: bool, repo_url: str, ref: str,
-                     beeldbasis: pathlib.Path = None) -> str:
+                     beeldbasis: pathlib.Path = None, gepind: list = ()) -> str:
     """Herschrijft relatieve verwijzingen zodat ze in een docx werken."""
     hier = (pakket / doc).parent
 
@@ -365,7 +565,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
             return f"![{tekst}]({verwijsbaar(bestand)})"
 
         # Verwijzing binnen hetzelfde document. Een anchor dat geen kop is reist als
-        # HTML mee (<a id="..."> in een tabelrij, zoals bij de functionele eisen) en
+        # HTML mee (<a id="..."> in een tabelrij, zoals in de requirementsboom) en
         # blijft dus staan zoals hij is.
         if not pad:
             if gebundeld:
@@ -374,6 +574,17 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
             return m.group(0)
 
         doelpad = (hier / pad).resolve()
+
+        # Een ander releasepakket waarop dit pakket bouwt. De verwijzing wijst naar de
+        # versie die het manifest noemt en niet naar de ref die nu gebouwd wordt: dat
+        # pakket loopt zijn eigen ritme, en een relatieve link zou stilzwijgend
+        # meebewegen met wat er later in landt.
+        pin = next((g for g in gepind
+                    if doelpad == g["map"] or g["map"] in doelpad.parents), None)
+        if pin is not None:
+            vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
+            url = f"{repo_url}/blob/{pin['tag']}/{vanaf_root}".replace(" ", "%20")
+            return f"[{tekst}]({url}#{anchor})" if anchor else f"[{tekst}]({url})"
 
         # Een document dat meegaat in het pakket wordt herkend aan zijn opgeloste pad,
         # niet aan de vraag of het binnen de pakketmap ligt: het manifest mag met ../
@@ -387,7 +598,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
             return f"[{tekst}](#{nieuw})"
 
         try:
-            doelpad.relative_to(pakket.resolve().parent)
+            doelpad.relative_to(repo_wortel(pakket))
         except ValueError:
             return m.group(0)
 
@@ -402,7 +613,7 @@ def herschrijf_links(inhoud: str, doc: str, pakket: pathlib.Path, documenten: li
 
         # Losse documenten: naar GitHub, want zo'n URL blijft werken waar een relatief
         # pad in een docx niets betekent.
-        vanaf_root = doelpad.relative_to(pakket.resolve().parent).as_posix()
+        vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
         url = f"{repo_url}/blob/{ref}/{vanaf_root}".replace(" ", "%20")
         return f"[{tekst}]({url}#{anchor})" if anchor else f"[{tekst}]({url})"
 
@@ -559,7 +770,7 @@ def naar_github_urls(bundel: str, pakket: pathlib.Path, repo_url: str, ref: str)
         pad, _, anchor = doel.partition("#")
         doelpad = (pakket / pad.strip("<>").replace("%20", " ")).resolve()
         try:
-            vanaf_root = doelpad.relative_to(pakket.resolve().parent).as_posix()
+            vanaf_root = doelpad.relative_to(repo_wortel(pakket)).as_posix()
         except ValueError:
             return m.group(0)
         url = f"{repo_url}/blob/{ref}/{vanaf_root}".replace(" ", "%20")
@@ -865,8 +1076,12 @@ def main(argv: list) -> int:
 
     manifest = json.loads(manifest_pad.read_text(encoding="utf-8"))
     versie = args.versie or manifest["versie"]
+    gepind = gepinde_pakketten(pakket, manifest, args.repo_url)
     documenten = manifest["documenten"]
     paden = paden_van(documenten)
+    filteren = manifest.get("alleen_eigen_bouwblokken", False)
+    volledig = volledige_paden(documenten)
+    in_release = {sleutel_van(os.path.join(str(pakket.resolve()), p)) for p in paden}
     basisnaam = f"{manifest['bestandsnaam']}-v{versie}"
 
     ontbreekt = [d for d in paden if not (pakket / d).exists()]
@@ -893,6 +1108,7 @@ def main(argv: list) -> int:
         beelden = werk / "diagrammen"
         kaart = bouw_anchorkaart(pakket, paden)
         teller, mislukt, diagramcache = [0], [], {}
+        weggelaten, lege_tabellen, buiten_release = [0], [], []
         referentie = referentiedocument(werk)
 
         print(f"{manifest['naam']} v{versie}: {len(paden)} documenten")
@@ -902,12 +1118,23 @@ def main(argv: list) -> int:
         def bouw_deel(doc: str, in_sectie: bool) -> str:
             """Zet één document klaar: los voor de zip, en als deel van de bundel."""
             ruw = (pakket / doc).read_text(encoding="utf-8")
+            if filteren and is_koppeling(doc):
+                # Een koppeling zelf wordt niet gefilterd: wat zij noemt is haar
+                # specificatie. Wijst zij naar een bouwblok buiten de release, dan mist
+                # de release iets wat zij nodig heeft.
+                for doel in bouwblokken_buiten_release(ruw, doc, pakket, in_release):
+                    buiten_release.append((doc, doel))
+            elif filteren and doc not in volledig:
+                ruw, n, leeg = zonder_bouwblokken_buiten_release(ruw, doc, pakket, in_release)
+                weggelaten[0] += n
+                if leeg:
+                    lege_tabellen.append((doc, leeg))
             met_beelden = render_mermaid(ruw, doc, beelden, teller, mislukt, args.streng,
                                          diagramcache)
 
             # Losse variant: verwijzingen naar GitHub, eigen anchors blijven.
             los = herschrijf_links(met_beelden, doc, pakket, paden, kaart,
-                                   False, args.repo_url, args.ref)
+                                   False, args.repo_url, args.ref, gepind=gepind)
             los_pad = werk / "los" / uitvoerpad(doc)
             los_pad.parent.mkdir(parents=True, exist_ok=True)
             los_pad.write_text(los, encoding="utf-8")
@@ -918,10 +1145,10 @@ def main(argv: list) -> int:
             # want dit deel belandt als markdown in het repository.
             deel = herschrijf_links_in_mermaid(ruw, doc, pakket, paden, kaart,
                                                True, args.repo_url, args.ref,
-                                               beeldbasis=pakket.resolve())
+                                               beeldbasis=pakket.resolve(), gepind=gepind)
             deel = herschrijf_links(deel, doc, pakket, paden, kaart,
                                     True, args.repo_url, args.ref,
-                                    beeldbasis=pakket.resolve())
+                                    beeldbasis=pakket.resolve(), gepind=gepind)
             deel = geef_koppen_ids(deel, doc, kaart)
             return verlaag_koppen(deel, 2 if in_sectie else 1)
 
@@ -943,19 +1170,21 @@ def main(argv: list) -> int:
             subdocumenten = item.get("documenten") or []
             if item.get("inleiding"):
                 kop += "\n\n" + zonder_titel(bouw_deel(item["inleiding"], False))
-            elif subdocumenten:
+            elif subdocumenten and not item.get("schemas"):
                 # Zonder inleiding is er niets om de kop gezelschap te houden en houdt
                 # hij een pagina voor zich alleen. Dan maar samen met het eerste document.
+                # Dragen de schema's de sectie, dan volgen die direct op de kop en is er
+                # niets op te lossen.
                 kop += "\n\n" + bouw_deel(subdocumenten[0], True)
                 subdocumenten = subdocumenten[1:]
             gebundelde_delen.append(kop)
+            if item.get("schemas"):
+                # Vóór de documenten van de sectie: de schema's zijn het onderwerp, wat
+                # eromheen staat licht ze toe. Als één deel, want elk schema een eigen
+                # pagina zou een bijlage van vijfentwintig halflege pagina's opleveren.
+                gebundelde_delen.append(schema_bijlage(pakket, item))
             for doc in subdocumenten:
                 gebundelde_delen.append(bouw_deel(doc, True))
-            if item.get("schemas"):
-                # Achter de documenten, want de inhoudsopgave zet ze daar ook. En als
-                # één deel: elk schema een eigen pagina zou een bijlage van
-                # vijfentwintig halflege pagina's opleveren.
-                gebundelde_delen.append(schema_bijlage(pakket, item))
 
         # Noemt het manifest geen plek, dan staat de inhoudsopgave achter de titelpagina.
         if inhoud_op is None:
@@ -965,6 +1194,13 @@ def main(argv: list) -> int:
         gebundelde_delen, nummers = nummer_delen(gebundelde_delen, {inhoud_op})
         gebundelde_delen[inhoud_op] = bouw_inhoudsopgave(pakket, documenten, kaart, nummers)
 
+        if filteren:
+            print(f"  {weggelaten[0]} rijen en lijstitems weggelaten die alleen naar "
+                  "koppelingen of diensten buiten deze release wijzen")
+            for doc, n in lege_tabellen:
+                print(f"    {n} tabel(len) zonder rij in deze release in {doc}")
+            for doc, doel in buiten_release:
+                print(f"    let op: koppeling {doc} gebruikt {doel}, dat niet in deze release zit")
         print(f"  {teller[0] - len(mislukt)} van {teller[0]} mermaid-diagrammen gerenderd")
         for doc, n, reden in mislukt:
             print(f"    blijft codeblok: {doc} (diagram {n}) - {reden}")
@@ -975,6 +1211,9 @@ def main(argv: list) -> int:
         # laten lopen met de documenten waaruit het is opgebouwd.
         titel = (f"# {manifest['naam']}\n\n{manifest.get('omschrijving', '')}\n\n"
                  f"Versie {versie}\n")
+        if gepind:
+            bouwt_op = "; ".join(f"[{g['naam']} v{g['versie']}]({g['url']})" for g in gepind)
+            titel += f"\nBouwt op {bouwt_op}\n"
         bundel = (GEGENEREERD + "\n\n" + titel
                   + PAGINA_EINDE_MARKERING + PAGINA_EINDE_MARKERING.join(gebundelde_delen))
         bundel = naar_github_anchors(bundel)
@@ -1032,17 +1271,8 @@ def main(argv: list) -> int:
                 ])
                 tabellen_laten_meebewegen(docx)
                 z.write(docx, uitvoerpad(doc)[:-3] + ".docx")
-            for extra in manifest.get("meeleveren", []):
-                bron = pakket / extra
-                if bron.is_dir():
-                    for bestand in sorted(bron.rglob("*")):
-                        naam = bestand.relative_to(pakket).as_posix()
-                        # Een document uit het manifest zit al als docx in de zip; de
-                        # markdown-bron er dan naast leggen levert twee versies op.
-                        if bestand.is_file() and naam not in paden:
-                            z.write(bestand, naam)
-                elif bron.is_file():
-                    z.write(bron, extra)
+            for bestand, naam in meelever_ingangen(pakket, manifest, paden):
+                z.write(bestand, naam)
         print(f"  {zip_pad.name}")
 
     if args.alleen_controle:

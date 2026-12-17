@@ -1,57 +1,33 @@
-## Prioriteitsketen curriculumontwerp–onderwijscatalogus en drieledig architectuurfundament
-
-Status: Voorstel
+# Eerst de keten curriculumontwerp naar onderwijscatalogus, op een fundament van drie architectuurproducten
 
 Datum: 2026-03-25
 
-### Context
+Status: vervallen — geen architectuurbesluit maar een prioritering van het project: welke keten OKx eerst uitwerkt en welke producten het daarvoor maakt. De prioriteit per informatiestroom staat in het [projectoverzicht in de meta-repository](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md).
 
-OKx moet **gestandaardiseerde koppelvlakken** concreet maken terwijl **sectorbrede streefarchitectuur** (o.a. Platform 3 / Mosa–Hosa, volledige MOKA-uitwerkingen per koppelvlak) **ontbreekt of achterloopt**. Tegelijkertijd is er geen zinvolle uitspraak te doen over **downstream**-koppelvlakken (planning, SVS, LMS, enz.) zonder zicht op **hoe** onderwijsaanbod tot stand komt en **wat** in de **onderwijscatalogus** als bron voor de keten landt.
+## Context
 
-In de SI-afstemming (maart 2024) is benadrukt dat de **eerste technische focus** ligt op de stroom **curriculumontwerp → onderwijscatalogus** (catalogus als **bronsysteem**), en dat OKx **drie architectuurproducten** uitwerkt: verdieping op het **MORA-procesbeeld**, **MOKA-koppelvlakspecificatie-views**, en het **MOKA-koppelvlak-informatiemodel** — als **werkbaar minimum** naast sectorale kaders.
+OKx moet gestandaardiseerde koppelvlakken concreet maken, terwijl een sectorbrede streefarchitectuur ontbreekt of achterloopt, zoals Platform 3 met MOSA en HOSA, en volledige MOKA-uitwerkingen per koppelvlak. Tegelijk valt er niets zinnigs te zeggen over koppelvlakken verderop in de keten, zoals planning, studentvolgsysteem en leermanagementsysteem, zonder zicht op hoe onderwijsaanbod tot stand komt en wat er in de onderwijscatalogus als bron voor de keten landt.
 
-**Samenhang:** [0001](0001-publieke-repo-en-samenwerkingsmodel.md) beschrijft **waar en hoe** dit wordt vastgelegd. [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) beschrijft **domeinprincipes** (student kiest, leeruitkomsten) die deze keten inrichten.
+In de [afstemming met het SI-team van 24 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260324_okx_si_team_afstemming_josvdarend/okx_si_team_afstemming_josvdarend_aanhaken_voortgang_okx_240326_summary.md) is benadrukt dat de eerste technische focus ligt op de stroom van curriculumontwerp naar onderwijscatalogus, met de catalogus als bronsysteem. OKx werkt daarvoor drie architectuurproducten uit: een verdieping op het MORA-procesbeeld, MOKA-koppelvlakspecificatieviews en het MOKA-koppelvlakinformatiemodel, als werkbaar minimum naast de sectorale kaders. Het [kernteamoverleg van 25 maart 2026](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/summary.md) bouwt daarop voort.
 
-### Beslissing (concept)
+[ADR 0001](0001-publieke-repo-en-samenwerkingsmodel.md) beschreef waar en hoe dit wordt vastgelegd, [ADR 0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) de domeinprincipes die deze keten inrichten. De drie kwamen voort uit één eerder gecombineerd voorstel.
 
-1. **Prioriteitsketen:** De **eerste diepgaande technische uitwerking** richt zich op het **formeel uitgewerkte aanbod tussen curriculumontwerp en onderwijscatalogus** — omdat zonder dit zicht geen **valide** koppelvlakken richting de rest van het landschap zijn te specificeren.
-2. **Drielagen-fundament** (minimaal pakket zolang sectorbrede streeflevering ontbreekt): parallel aan MORA/MOKA-kaders werkt OKx aan **(a)** verdieping op het **MORA-procesbeeld**, **(b)** **MOKA-koppelvlakspecificatie-views**, en **(c)** het **MOKA-koppelvlak-informatiemodel** — als **gedeeld referentiekader** voor technische werkgroep en leveranciers, **niet** als vervanging van de sectorarchitectuur.
-3. **Koppelvlakken** verderop in de keten (o.a. catalogus–planning, catalogus–SVS) worden **opgebouwd** in samenhang met dit fundament en **traceerbaar** gemaakt naar de MOKA-specificatielijn.
+## Overwogen opties
 
-### Alternatieven
+- **Wachten op de volledige streefarchitectuur van Platform 3 en de volledige MOKA-uitwerking van de sector.** Sterke normatieve dekking, maar het werk stagneert en eilandoplossingen blijven ontstaan.
+- **Een willekeurig koppelvlak eerst, bijvoorbeeld alleen planning naar studentvolgsysteem.** Snel een demonstratie, maar zonder fundering en met veel herstelwerk.
+- **Leveranciers laten specificeren zonder centraal procesbeeld.** Commercieel snel, maar met lokale optima en interfaces die niet samen te stellen zijn.
+- **De keten curriculumontwerp naar catalogus eerst, met drie architectuurproducten (gekozen).** Een bestuurbare scope en een gedeeld beeld, tegen capaciteitsdruk en afhankelijkheid van hoe MORA en MOKA in de sector evolueren.
 
-| Optie | Voordeel | Nadeel / risico |
-|-------|----------|------------------|
-| **A. Wachten** op volledige Mosa/Hosa-streefarchitectuur Platform 3 en volledige MOKA-sectoruitwerking | Sterke normatieve dekking | **Stagnatie**; **eilandoplossingen** blijven ontstaan |
-| **B. Willekeurige koppelvlak** eerst (bijv. alleen planning–SVS) | Snelle “demo” | **Fundering** ontbreekt; **hoge rework** |
-| **C. Alleen leveranciers laten specificeren** zonder centraal procesbeeld | Commerciële snelheid | **Lokale optima**, **niet-componerbare** interfaces |
-| **D. (Gekozen richting)** Keten curriculum–catalogus eerst + drie architectuurproducten | **Bestuurbare scope**, **gedeeld beeld** | **Capaciteitsdruk**; **afhankelijkheid** van MORA/MOKA-evolutie sector |
+## Besluit
 
-### Consequenties
+1. De eerste diepgaande technische uitwerking richt zich op het formeel uitgewerkte aanbod tussen curriculumontwerp en onderwijscatalogus. Zonder dat zicht zijn geen valide koppelvlakken naar de rest van het landschap te specificeren.
+2. Zolang een sectorbrede streefarchitectuur ontbreekt, werkt OKx naast de MORA- en MOKA-kaders aan drie producten: een verdieping op het MORA-procesbeeld, MOKA-koppelvlakspecificatieviews en het MOKA-koppelvlakinformatiemodel. Ze zijn een gedeeld referentiekader voor de technische werkgroep en leveranciers, geen vervanging van de sectorarchitectuur.
+3. Koppelvlakken verderop in de keten, zoals catalogus naar planning en catalogus naar studentvolgsysteem, worden in samenhang met dit fundament opgebouwd en herleidbaar gemaakt naar de MOKA-specificatielijn.
 
-- **Stakeholders:** Leveranciers krijgen **één** door de sector gedragen **richting** voor de eerste diepe uitwerking; instellingen kunnen **eisen** aan onderwijsaanbod en catalogus **koppelen** aan specificaties.
-- **Werk:** Substantiële **modelleer- en specificatie-inspanning**; **werkgroep Techniek** en leverancierssessies bouwen hier op voort (zoals in notulen genoemd).
-- **Risico’s:** **Afstemming** met MORA/MOKA-bezitters blijft nodig; **scope creep** als downstream te vroeg wordt opgepakt zonder stabiel fundament.
+## Impact
 
-### Impact op `architecture/model/model.archimate`
-
-- **Views:** Het model moet de **prioriteitsketen** (curriculumontwerp ↔ onderwijscatalogus) en de daaruit voortvloeiende **proces- en informatieobjecten** tonen in **dedicated views** (proces, applicatie, informatie), consistent met MOKA/MORA waar die bestaan.
-- **Koppelvlakken:** Uitwerkingen richting **planning**, **SVS**, **LMS** en vergelijkbare componenten moeten **traceerbaar** linken aan de **MOKA-koppelvlakspecificatie**-lijn en het **informatiemodel** — zodat discussies in issues/PR’s op het model terug te voeren zijn.
-- **Niet in dit ADR:** het **PR-proces** zelf — zie [0001](0001-publieke-repo-en-samenwerkingsmodel.md).
-
-### Relaties en links
-
-- **Gerelateerde ADR’s:** [0001](0001-publieke-repo-en-samenwerkingsmodel.md) (repo en workflow), [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) (domeinprincipes)
-- Issues: #(te koppelen)
-- PR: #(te vullen)
-- Meetings:
-  - `architecture/meetings/20260324_okx_si_team_afstemming_josvdarend/okx_si_team_afstemming_josvdarend_aanhaken_voortgang_okx_240326_summary.md`
-  - `architecture/meetings/20260324_okx_si_team_afstemming_josvdarend/okx_si_team_afstemming_josvdarend_aanhaken_voortgang_okx_240326_transcript.md`
-  - `architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/summary.md`
-  - `architecture/meetings/20260325_okx_kernteam_inhoud_uitwerken_studentkiest_flexibelonderwijs_overeenkomst/transcript.md`
-- ArchiMate: `architecture/model/model.archimate`
-- Docs: [`architecture/docs/principes.md`](../principes/principes.md), [`doc/OKx_Projectoverzicht.md`](https://github.com/Npuls-OKx/meta/blob/d47bb0c74ec899a4384d06331692f74b9bd1db58/doc/OKx_Projectoverzicht.md)
-
-### Vervangt (optioneel)
-
-- Vervangt het eerdere gecombineerde voorstel `0001-centrale-repo-keten-catalogus-en-drielagen-fundament.md` (opgesplitst in 0001–0003).
+- Leveranciers krijgen één door de sector gedragen richting voor de eerste diepe uitwerking; instellingen kunnen hun eisen aan onderwijsaanbod en catalogus koppelen aan specificaties.
+- Het vraagt een flinke modelleer- en specificatie-inspanning, waarop de werkgroep techniek en de leverancierssessies voortbouwen.
+- Afstemming met de eigenaren van MORA en MOKA blijft nodig. De scope dijt uit als de keten verderop te vroeg wordt opgepakt, zonder stabiel fundament.
+- Het ArchiMate-model in de meta-repository toont de prioriteitsketen en de proces- en informatieobjecten die eruit volgen in eigen views voor proces, applicatie en informatie, consistent met MOKA en MORA waar die bestaan. Uitwerkingen richting planning, studentvolgsysteem en leermanagementsysteem verwijzen herleidbaar naar de MOKA-koppelvlakspecificatie en het informatiemodel.

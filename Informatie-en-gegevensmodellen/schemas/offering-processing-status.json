@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/offering-processing-status/alfa",
+  "title": "Offering processing status",
+  "DutchName": "Verwerkingsstatus van aanbod",
+  "$comment": "Alfa en indicatief. De verwerkingsstatus met het aanbod als onderwerp. processing-status.json sleutelt op een specificatie en verplicht specificationReference; de statuswaarden blijven gelijk aan die van dat schema. arrangement-status.json meldt de inrichting en draagt daarom eigen waarden.",
+  "type": "object",
+  "required": ["status", "offeringReference"],
+  "properties": {
+    "status": {
+      "enum": ["ontvangen", "gestart", "afgekeurd", "gelukt", "nietGelukt"],
+      "DutchName": "status",
+      "$comment": "De vijf waarden van status in processing-status.json. Ontvangen en gestart melden de aanname, afgekeurd een validatiefout op het bericht, gelukt en nietGelukt de uitkomst van het publiceren."
+    },
+    "offeringReference": {
+      "$ref": "./offering-reference.json",
+      "DutchName": "aanbodVerwijzing",
+      "$comment": "het aanbod als onderwerp. processing-status.json draagt programmeOfferingId (opleidingsaanbodId) als losse sleutel naast specificationReference."
+    },
+    "publicationReference": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "publicatieVerwijzing",
+      "$comment": "de publicatie bij de voorziening voor centraal aanmelden, waarvoor het informatiemodel nog een objecttype krijgt. Hoort bij de waarde gelukt."
+    },
+    "reason": {
+      "type": "string",
+      "DutchName": "reden",
+      "$comment": "de reden achter afgekeurd en nietGelukt, in leesbare tekst voor de beheerder van de kernregistratie."
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "eventId",
+      "$comment": "het stabiele id waarop de ontvanger een herhaalde aflevering herkent, dat U5 vraagt."
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$comment": "Een uitkomst die afwijzing meldt, draagt de reden.",
+      "if": { "properties": { "status": { "enum": ["afgekeurd", "nietGelukt"] } }, "required": ["status"] },
+      "then": { "required": ["reason"] }
+    }
+  ]
+}

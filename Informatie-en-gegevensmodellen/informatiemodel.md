@@ -23,7 +23,7 @@ De scope volgt de beschouwingsniveaus van het [Metamodel Informatie Modellering 
 | Buiten scope | [3, logisch informatiemodel](https://docs.geostandaarden.nl/mim/mim/#beschouwingsniveau-3-logisch-informatie-of-gegevensmodel) | De entiteiten met hun velden en relaties per begrippenfamilie, in een eigen gegevensmodeldocument |
 | Buiten scope | [4, technisch datamodel](https://docs.geostandaarden.nl/mim/mim/#beschouwingsniveau-4-fysiek-of-technisch-gegevens-of-datamodel) | De JSON Schema's en de endpoints in de koppelvlakspecificatie, in een eigen gegevensmodeldocument |
 
-Verder buiten scope: applicatiecomponenten, techniekkeuzes en federatie tussen instellingen. Welke component welk objecttype bezit staat in [uitgangspunt U3](../Koppelvlakspecificaties/uitgangspunten.md#u3-resource-eigenaarschap) van de koppelvlakspecificatie. Een conceptueel informatiemodel is volgens MIM onafhankelijk van standaarden voor gegevensuitwisseling; de verhouding tot de Open Education API (OEAPI) staat daarom in een [apart document](informatiemodel-oeapi-mapping.md).
+Verder buiten scope: applicatiecomponenten, techniekkeuzes en federatie tussen instellingen. Welke component welk objecttype bezit staat in [uitgangspunt U3](../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) van de koppelvlakspecificatie. Een conceptueel informatiemodel is volgens MIM onafhankelijk van standaarden voor gegevensuitwisseling; de verhouding tot de Open Education API (OEAPI) staat daarom in een [apart document](informatiemodel-oeapi-mapping.md).
 
 ![Informatiemodel OKx, versie 0.3.0 van 17 november 2026](img/informatiemodel.jpg)
 
@@ -98,5 +98,5 @@ Elke keuze noemt zijn bron; staat er *voorstel*, dan is de keuze in dit model ge
 | [Begrippenlijst OKx](begrippen.md) | Geeft per begrip de definitie, de bron en de mapping naar MORA en het Kernmodel Onderwijsinformatie |
 | [Begrippenkader](../Referentiemateriaal/kaderscenario's/leerroute-1-regulier.md#betrokken-informatie-bij-proces) | Werkt de begrippen, hun subtypen en de normatieve cardinaliteiten verder uit |
 | Logisch gegevensmodel | Werkt deze objecttypen uit tot entiteiten met velden, op MIM-niveau 3; in uitwerking |
-| [Koppelvlakspecificaties](../Koppelvlakspecificaties/README.md) | Welke applicatiedienst welk objecttype over welk endpoint uitwisselt |
+| [Koppelvlakspecificaties](../Koppelvlakspecificaties/README.md) | Welke koppelvlakdienst welk objecttype over welk endpoint uitwisselt |
 | [`informatiemodel.json`](informatiemodel.json) | Dit model machineleesbaar, gegenereerd uit het ArchiMate-model in de meta-repository |

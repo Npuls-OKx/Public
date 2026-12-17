@@ -13,10 +13,10 @@
 ## Type wijziging
 
 - [ ] **Patch** — correctie zonder semantische wijziging (typefix, verduidelijking, gerepareerde link of voorbeeld)
-- [ ] **Minor** — nieuwe, niet-breaking mogelijkheid (nieuw optioneel veld, nieuw scenario, nieuwe koppeling)
+- [ ] **Minor** — nieuwe, niet-breaking mogelijkheid (nieuw optioneel veld, nieuw scenario, nieuwe koppeling of nieuwe major van een koppeling naast de vorige)
 - [ ] **Major** — breaking: bestaande implementaties of interpretaties worden ongeldig
 
-Bij twijfel tussen minor en major is het major. De zwaarste wijziging bepaalt de bump.
+Bij twijfel tussen minor en major is het major. De zwaarste wijziging bepaalt de bump. In de koppelvlakspecificatie krijgt elke gewijzigde koppeling daarnaast haar eigen versie, en is een major van het pakket er alleen bij de uitzonderingen uit release management §4.4.
 
 ## Controles
 
@@ -24,6 +24,7 @@ Gedraaid vanuit de repo-root:
 
 - [ ] `python3 scripts/check-links.py` — schoon
 - [ ] `python3 scripts/check-conventies.py` — schoon
+- [ ] `python3 scripts/check-adr.py` — schoon; een nieuw of gewijzigd actief besluit heeft zijn regels, of de reden waarom het niet toetsbaar is, in het register; een vervallen besluit draagt de reden in zijn status
 - [ ] `python3 scripts/json-tree.py --check <document>.md` — schoon, voor elk gewijzigd payload-document
 
 ## Conventies

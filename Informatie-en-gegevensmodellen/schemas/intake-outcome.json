@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/intake-outcome/alfa",
+  "title": "Intake outcome",
+  "DutchName": "Innameuitkomst",
+  "$comment": "Alfa en indicatief. De toestand van een levering: als antwoord op de aanlevering (HTTP 202), als uitkomstmelding op verwerkingsuitkomst en als opvraag op /leveringen/{leveringId}. Dit is processing-status.json met twee sleutels erbij: een leveringsid voor de correlatie en de bevindingen als grond bij een afkeuring. Elk document dat tegen dit schema valideert en een specificatieverwijzing draagt, valideert ook tegen processing-status.json. Waar andere uitkomstmeldingen hun reden als leesbare tekst dragen, draagt de inname haar grond als bevinding met een code.",
+  "type": "object",
+  "required": ["deliveryId", "status"],
+  "properties": {
+    "deliveryId": {
+      "type": "string",
+      "format": "uuid",
+      "$comment": "de onderwijscatalogus kent dit id toe bij aanname en houdt het stabiel over elke uitkomst van dezelfde levering",
+      "DutchName": "leveringId"
+    },
+    "status": {
+      "enum": ["ontvangen", "gestart", "afgekeurd", "gelukt", "nietGelukt"],
+      "DutchName": "status"
+    },
+    "specificationReference": {
+      "$ref": "./specification-reference.json",
+      "$comment": "de identiteit en de versie die de onderwijscatalogus aan de opgenomen wortel toekent",
+      "DutchName": "specificatieVerwijzing"
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "./intake-finding.json" },
+      "$comment": "gevuld bij afgekeurd en bij nietGelukt",
+      "DutchName": "bevindingen"
+    },
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "$comment": "stabiel per melding, waarop de ontvanger een herhaald bericht herkent",
+      "DutchName": "eventId"
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "op gelukt staat de toegekende identiteit en versie in de uitkomst",
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": { "status": { "const": "gelukt" } }
+      },
+      "then": { "required": ["specificationReference"] }
+    },
+    {
+      "$comment": "een afkeuring draagt haar grond",
+      "if": {
+        "type": "object",
+        "required": ["status"],
+        "properties": { "status": { "enum": ["afgekeurd", "nietGelukt"] } }
+      },
+      "then": {
+        "required": ["findings"],
+        "properties": { "findings": { "minItems": 1 } }
+      }
+    }
+  ]
+}

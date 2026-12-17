@@ -1,0 +1,90 @@
+{
+  "$comment": "Manifest van de koppelvlakspecificatie van één interactieketen. Elke keten is een eigen releasepakket met een eigen versie. Documenten van deze keten staan in deze map; wat de keten uit een andere keten gebruikt, staat er met ../ bij, en wat voor elke keten geldt met ../../Algemeen/. Zie scripts/README.md voor wat een manifest kan en Algemeen/release-management/Release-management-algemeen.md voor het releaseproces.",
+  "naam": "Koppelvlakspecificatie bijsturen",
+  "bestandsnaam": "koppelvlakspecificatie-bijsturen",
+  "versie": "0.0.1",
+  "alleen_eigen_bouwblokken": true,
+  "omschrijving": "Wat er tussen systemen gebeurt als een instelling tijdens het jaar haar planning, aanbod en rooster bijstuurt.",
+  "afhankelijkheden": [
+    {
+      "pakket": "../../Informatie-en-gegevensmodellen",
+      "versie": "0.1.0"
+    }
+  ],
+  "meeleveren": [
+    "../../Algemeen/src/likec4-model"
+  ],
+  "documenten": [
+    "../../Algemeen/inleiding.md",
+    {
+      "inhoudsopgave": true
+    },
+    "README.md",
+    {
+      "sectie": "Requirementsboom",
+      "volledig": true,
+      "inleiding": "../../Referentiemateriaal/requirementsboom/README.md",
+      "documenten": [
+        "../../Referentiemateriaal/requirementsboom/opdracht.md",
+        "../../Referentiemateriaal/requirementsboom/epics.md",
+        "../../Referentiemateriaal/requirementsboom/features.md",
+        "../../Referentiemateriaal/requirementsboom/stories.md"
+      ]
+    },
+    {
+      "sectie": "Applicatiecomponenten",
+      "inleiding": "../../Algemeen/Applicatiecomponenten/README.md",
+      "documenten": [
+        "../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md",
+        "../../Algemeen/Applicatiecomponenten/studentkeuzesysteem.md",
+        "../../Algemeen/Applicatiecomponenten/leermanagementsysteem.md",
+        "../../Algemeen/Applicatiecomponenten/planningssysteem.md",
+        "../../Algemeen/Applicatiecomponenten/onderwijscatalogus.md",
+        "../../Algemeen/Applicatiecomponenten/roostersysteem.md"
+      ]
+    },
+    {
+      "sectie": "Koppelingen",
+      "inleiding": "../../Algemeen/Koppelingen/README.md",
+      "documenten": [
+        "Koppelingen/specificatie-aanpassen-op-verzoek.md",
+        "Koppelingen/opleidingsaanbod-herplannen.md",
+        "Koppelingen/late-wijziging-toetsen.md",
+        "../student-instroom/Koppelingen/opleidingsprogrammaverbintenis-ontsluiten.md",
+        "../student-instroom/Koppelingen/plaatsingsgroepen-ontsluiten.md",
+        "../student-instroom/Koppelingen/leergelegenheden-roosteren.md",
+        "../../Algemeen/Koppelingen/afleverabonnement-registreren.md",
+        "../../Algemeen/Koppelingen/reconciliatie.md"
+      ]
+    },
+    {
+      "sectie": "Koppelvlakdiensten",
+      "inleiding": "../../Algemeen/Koppelvlakdiensten/README.md",
+      "documenten": [
+        "../student-instroom/Koppelvlakdiensten/verbintenistoestand-aanbieder.md",
+        "../student-instroom/Koppelvlakdiensten/verbintenistoestand-afnemer.md",
+        "../student-instroom/Koppelvlakdiensten/plaatsingsgroep-aanbieder.md",
+        "../student-instroom/Koppelvlakdiensten/plaatsingsgroep-afnemer.md",
+        "../student-instroom/Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md",
+        "../student-instroom/Koppelvlakdiensten/roosteropdracht-inname-afnemer.md",
+        "../../Algemeen/Koppelvlakdiensten/afleverabonnement-aanbieder.md",
+        "../../Algemeen/Koppelvlakdiensten/afleverabonnement-afnemer.md",
+        "../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md",
+        "../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md"
+      ]
+    },
+    {
+      "sectie": "Interactiepatronen",
+      "inleiding": "../../Algemeen/Interactiepatronen/README.md",
+      "documenten": [
+        "../../Algemeen/Interactiepatronen/event-notification.md",
+        "../../Algemeen/Interactiepatronen/event-carried-state-transfer.md",
+        "../../Algemeen/Interactiepatronen/asynchronous-request-reply.md",
+        "../../Algemeen/Interactiepatronen/request-reply.md",
+        "../../Algemeen/Interactiepatronen/subscription-registration.md"
+      ]
+    },
+    "../../Algemeen/auth-standaard.md",
+    "../../Algemeen/uitgangspunten.md"
+  ]
+}

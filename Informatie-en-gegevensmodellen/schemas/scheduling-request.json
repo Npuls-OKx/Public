@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://okx.npuls.nl/schema/scheduling-request/alfa",
+  "title": "Scheduling request",
+  "DutchName": "Roosteropdracht",
+  "$comment": "Alfa en indicatief. Het planningssysteem levert dit bericht aan bij het roostersysteem: de leergelegenheden van een periode met de kenmerken die roosteren nodig heeft, en de plaatsingsgroepen waaraan zij hangen. Het objecttype is Verzoek tot Aanbod / Intekening op specificatie, op zijn been Leidt tot Lesgelegenheid; of het verzoek tot aanbod in offering-request.json en deze roosteropdracht hetzelfde objecttype dragen, staat open.",
+  "type": "object",
+  "required": ["requestId", "requestedAt", "period", "learningOpportunities", "groups"],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid",
+      "DutchName": "verzoekId",
+      "$comment": "het planningssysteem kent dit id toe en houdt het stabiel, zodat het geroosterde aanbod en de toestandsopvraag naar dezelfde opdracht terugwijzen; dezelfde sleutel draagt het verzoek in offering-request.json"
+    },
+    "requestedAt": {
+      "type": "string",
+      "format": "date-time",
+      "DutchName": "aanvraagmoment"
+    },
+    "period": {
+      "$ref": "./period.json",
+      "DutchName": "periode",
+      "$comment": "de periode waarvoor het roostersysteem roostert, bijvoorbeeld alleen periode 1 terwijl de latere perioden planbaar blijven"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["aangenomen", "inBehandeling", "geroosterd", "nietRealiseerbaar"],
+      "DutchName": "toestand",
+      "$comment": "toegekend door het roostersysteem, aangenomen bij aanname. De reeks staat naast status van education-offering.json, die geroosterd nog niet kent"
+    },
+    "learningOpportunities": {
+      "type": "array",
+      "minItems": 1,
+      "DutchName": "leergelegenheden",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "unitOfferingId", "roomType", "sessionCount", "sessionDuration", "groupIds", "groupType"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "leergelegenheidId"
+          },
+          "name": {
+            "type": "string",
+            "DutchName": "naam"
+          },
+          "unitOfferingId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "onderwijseenheidAanbodId",
+            "$comment": "informatiemodel: Onderwijseenheid aanbod aggregeert Leergelegenheid"
+          },
+          "roomType": {
+            "type": "string",
+            "DutchName": "onderwijslocatieTypeCode",
+            "$comment": "de code uit room-type.json, bijvoorbeeld skillslab; het concrete lokaal volgt in scheduled-offering.json"
+          },
+          "expertiseProfileId": {
+            "type": "string",
+            "format": "uuid",
+            "DutchName": "expertiseOfFunctieprofielId",
+            "$comment": "het profiel uit expertise-profile.json; het informatiemodel legt geen lijn van Leergelegenheid naar Expertise of functieprofiel, en dat staat open"
+          },
+          "sessionCount": {
+            "type": "integer",
+            "minimum": 1,
+            "DutchName": "aantalLesgelegenheden"
+          },
+          "sessionDuration": {
+            "type": "integer",
+            "minimum": 1,
+            "DutchName": "lesduur",
+            "$comment": "in minuten; zonder het aantal en de duur kan het roostersysteem geen lesgelegenheid plaatsen"
+          },
+          "groupIds": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "DutchName": "groepIds",
+            "$comment": "de groepen die deze leergelegenheid afnemen, alle van de soort in groupType"
+          },
+          "groupType": {
+            "enum": ["plaatsingsgroep", "planningsgroep", "lesgroep"],
+            "DutchName": "groepssoort",
+            "$comment": "de soort zegt welke groep het veld ernaast draagt, en daarmee het objecttype: Plaatsingsgroep, Planningsgroep of Lesgroep. Zo draagt hetzelfde contract de plaatsingsgroep uit de kernregistratie, de planningsgroep van een keuzedeel en de lesgroep die de planner vormt."
+          }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "./group.json"
+      },
+      "DutchName": "plaatsingsgroepen",
+      "$comment": "de groepen staan naast de leergelegenheden en niet erin genest, omdat dezelfde groep meer dan een leergelegenheid afneemt; group.json draagt de capaciteit, en de groep mag bij de opdracht nog leeg zijn"
+    }
+  }
+}

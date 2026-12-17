@@ -1,0 +1,219 @@
+// De views: per component met een koppelvlak een eigen plaat.
+//
+// De koppelvlakplaten dragen geen relaties: ze tonen wat een component aanbiedt,
+// niet wie het aanroept. Dat betekent dat graphviz er geen bruikbare plaatsing
+// voor oplevert; scripts/likec4-layout.py rekent die daarom zelf uit.
+
+views {
+
+  view koppelvlak_co {
+    title 'Referentie / Koppelvlak van de curriculum-ontwerptool'
+    description '
+      De curriculum-ontwerptool levert de specificatie aan de catalogus en stelt het
+      ontwerp met zijn uitvoeringskenmerken beschikbaar.
+    '
+    order 1
+
+    autoLayout TopBottom 40 40
+
+    include instelling.co, instelling.co.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
+  view koppelvlak_oc {
+    title 'Referentie / Koppelvlak van de onderwijscatalogus'
+    description '
+      De koppelvlakdiensten die de catalogus implementeert, met onder elke dienst de
+      endpoints waarmee zij die levert.
+    '
+    order 2
+
+    autoLayout TopBottom 40 40
+
+    include instelling.oc, instelling.oc.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
+  view koppelvlak_p {
+    title 'Referentie / Koppelvlak van het planningssysteem'
+    description '
+      Gedeeld met het roostersysteem; het rooster zelf blijft daar. Het
+      planningssysteem biedt zijn opleidingsaanbod aan en neemt de meldingen over
+      specificaties aan.
+    '
+    order 3
+
+    autoLayout TopBottom 40 40
+
+    include instelling.p, instelling.p.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
+  view koppelvlak_sis {
+    title 'Referentie / Koppelvlak van het studentinformatiesysteem'
+    description '
+      Het studentinformatiesysteem neemt drie dingen aan uit de catalogus: de
+      onderwijsspecificatiestructuur, de resultaatstructuur en het aanmeldbare
+      aanbod.
+    '
+    order 4
+
+    autoLayout TopBottom 40 40
+
+    include instelling.sis, instelling.sis.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
+  view koppelvlak_lms {
+    title 'Referentie / Koppelvlak van het leermanagementsysteem'
+    description '
+      De lichtste van de vijf: de leeromgeving neemt de structuur aan en biedt de
+      leermiddelkoppeling aan.
+    '
+    order 5
+
+    autoLayout TopBottom 40 40
+
+    include instelling.lms, instelling.lms.**
+    exclude * -> *
+    exclude element.tag = #v1
+    exclude element.kind = applicatiedienst
+  }
+
+  // Een koppeling ligt tussen één aanbieder en zijn afnemers; het koppelvlak van een
+  // component is de optelsom van de koppelingen die het raken (U2). Hier voor het
+  // leermanagementsysteem: drie koppelingen als aanbieder, vier als afnemer. Met
+  // de tag #hoofdplaat legt scripts/likec4-hoofdplaat.py de plaat neer, zoals bij
+  // de hoofdplaatviews: het component onderaan, de koppelingen op een rij erboven.
+  view stromen_onderwijsaanbod {
+    title 'Referentie / Stromen in de keten onderwijsaanbod'
+    description '
+      Welke informatie in de keten onderwijsaanbod van welk systeem naar welk ander
+      gaat, met het nummer en de naam uit de tabel Stromen.
+    '
+    order 6
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include extern.cambo, instelling.co, instelling.oc, instelling.p, instelling.sis, instelling.lms
+    exclude extern
+    exclude * -> *
+    include * -> * where tag is #onderwijsaanbod
+    include instelling.co -> instelling.oc where tag is #onderwijsaanbod with {
+      title 'IS-OA-01 Ontwerp naar de catalogus en IS-OA-02 Onderwijsontwerp naar de catalogus'
+    }
+  }
+
+  view stromen_student_instroom {
+    title 'Referentie / Stromen in de keten student-instroom'
+    description '
+      Welke informatie in de keten student-instroom van welk systeem naar welk ander
+      gaat, met het nummer en de naam uit de tabel Stromen.
+    '
+    order 7
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include extern.cambo, instelling.sis, instelling.sks, instelling.p, instelling.rooster, instelling.lms, instelling.oc
+    exclude extern
+    exclude * -> *
+    include * -> * where tag is #student_instroom
+  }
+
+  view stromen_bijsturen {
+    title 'Referentie / Stromen in de keten bijsturen'
+    description '
+      Welke informatie in de keten bijsturen van welk systeem naar welk ander gaat,
+      met het nummer en de naam uit de tabel Stromen.
+    '
+    order 8
+
+    autoLayout TopBottom 40 40
+
+    include instelling
+    include instelling.sis, instelling.sks, instelling.lms, instelling.p, instelling.oc, instelling.rooster
+    exclude * -> *
+    include * -> * where tag is #bijsturen
+    include instelling.p -> instelling.oc where tag is #bijsturen with {
+      title 'IS-BS-03 Het verzoek tot bijwerken van de specificatie en IS-BS-04 Het bijgestuurde aanbod naar de catalogus'
+    }
+  }
+
+  view koppelvlak_versus_koppeling {
+    #hoofdplaat
+    title 'Uitgangspunten / Koppelvlak versus koppeling'
+    description '
+      Het koppelvlak van het leermanagementsysteem is de optelsom van de zeven
+      koppelingen die het raken; elke koppeling noemt de rol die het daarin heeft.
+    '
+
+    autoLayout TopBottom 60 40
+
+    include instelling.lms with {
+      description ''
+      color markering
+      size xl
+    }
+    include spec.koppelingen.k_onderwijsspecificatie_ophalen with {
+      description 'Rol: afnemer'
+      color markering
+    }
+    include spec.koppelingen.k_specificatiestatus_volgen with {
+      description 'Rol: afnemer'
+      color markering
+    }
+    include spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten with {
+      description 'Rol: afnemer'
+      color markering
+    }
+    include spec.koppelingen.k_verbintenis_en_planninggroep_doorgeven with {
+      description 'Rol: afnemer'
+      color markering
+    }
+    include spec.koppelingen.k_leeromgeving_inrichten with {
+      description 'Rol: aanbieder'
+      color markering
+    }
+    include spec.koppelingen.k_leeromgeving_bijwerken with {
+      description 'Rol: aanbieder'
+      color markering
+    }
+    include spec.koppelingen.k_toetsresultaat_doorgeven with {
+      description 'Rol: aanbieder'
+      color markering
+    }
+    exclude spec, spec.koppelingen, instelling
+    exclude * -> *
+    include spec.koppelingen.k_onderwijsspecificatie_ophalen -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_specificatiestatus_volgen -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_opleidingsprogrammaverbintenis_ontsluiten -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_verbintenis_en_planninggroep_doorgeven -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_leeromgeving_inrichten -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_leeromgeving_bijwerken -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+    include spec.koppelingen.k_toetsresultaat_doorgeven -> instelling.lms where tag is #hoofdplaat with {
+      title ''
+    }
+  }
+}
