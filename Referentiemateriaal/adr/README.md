@@ -54,15 +54,15 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md) | 2026-12-17 | De curriculum-ontwerptool maakt en beheert de onderwijsspecificaties tot en met het leeronderdeel |
 | [0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md) | 2026-12-17 | De curriculum-ontwerptool maakt en beheert de summatieve resultaatstructuur |
 | [0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md) | 2026-12-17 | Het leermanagementsysteem maakt en beheert de lesspecificatie |
-| [0052](0052-leermanagementsysteem-maakt-de-formatieve-resultaatstructuur.md) | 2026-12-17 | Het leermanagementsysteem maakt de formatieve resultaatstructuur, afgeleid van de summatieve |
+| [0052](0052-leermanagementsysteem-maakt-de-formatieve-resultaatstructuur.md) | 2026-12-17 | Het leermanagementsysteem maakt en beheert de formatieve resultaatstructuur, afgeleid van de summatieve |
 | [0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md) | 2026-12-17 | Het studentvolgsysteem beheert de resultaten en volgt de structuren |
-| [0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van catalogus via planning naar rooster, met een maker per stap |
+| [0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van catalogus via planningssysteem naar roostersysteem, met een maker per stap |
 | [0055](0055-verbintenis-kent-fasen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een onderwijsverbintenis kent drie fasen: intekening, aanmelding en inschrijving |
-| [0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie beheert inschrijvingen tot en met het niveau van onderwijseenheid en examen |
-| [0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md) | 2026-12-17 | Planning en rooster beheren de verbintenissen onder de onderwijseenheid |
+| [0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie beheert de verbintenissen tot en met onderwijseenheid en examen |
+| [0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md) | 2026-12-17 | Het planningssysteem en het roostersysteem beheren de verbintenissen onder de onderwijseenheid |
 | [0058](0058-studentvolgsysteem-meldt-de-afronding-aan-de-krs.md) | 2026-12-17 | Het studentvolgsysteem meldt de afronding van opleiding en onderwijseenheid aan de kernregistratie |
 | [0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) | 2026-12-17 | De catalogus vraagt een wijziging in het ontwerp aan bij de curriculum-ontwerptool |
-| [0060](0060-intekening-hangt-aan-aanbod-verzoek-tot-aanbod-is-vraaggestuurd.md) | 2026-12-17 | Een intekening hangt aan grofmazig aanbod; het verzoek tot aanbod is het mechanisme voor vraaggestuurd werken |
+| [0060](0060-intekening-hangt-aan-aanbod-verzoek-tot-aanbod-is-vraaggestuurd.md) | 2026-12-17 | Een intekening hangt aan grofmazig aanbod |
 | [0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) | 2026-12-17 | Een resultaat rijpt van beoordeling naar vastgesteld resultaat, vastgesteld in het studentvolgsysteem |
 
 ## Vervallen besluiten

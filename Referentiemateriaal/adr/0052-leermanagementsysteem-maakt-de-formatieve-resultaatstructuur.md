@@ -1,4 +1,4 @@
-# Het leermanagementsysteem maakt de formatieve resultaatstructuur, afgeleid van de summatieve
+# Het leermanagementsysteem maakt en beheert de formatieve resultaatstructuur, afgeleid van de summatieve
 
 Datum: 2026-12-17
 
@@ -6,7 +6,7 @@ Status: actief
 
 ## Context
 
-Naast de summatieve resultaatstructuur ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)) kent het informatiemodel een formatieve resultaatstructuur: de oefen- en tussenmomenten waarmee een student naar de summatieve toetsing toewerkt. Formatief toetsen volgt het beleid van de instelling en wordt uitgewerkt waar de les ontstaat ([ADR 0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md)). De vraag komt uit afstemming met leveranciers, die hier anoniem blijft.
+Naast de summatieve resultaatstructuur ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)) kent het informatiemodel een formatieve resultaatstructuur: de oefen- en tussenmomenten waarmee een student naar de summatieve toetsing toewerkt. Formatief toetsen volgt het beleid van de instelling en wordt uitgewerkt waar de les ontstaat, in het leermanagementsysteem (LMS) ([ADR 0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md)). Bron: anonieme afstemming met leveranciers.
 
 ## Overwogen opties
 
@@ -15,7 +15,7 @@ Naast de summatieve resultaatstructuur ([ADR 0050](0050-curriculum-ontwerptool-m
 
 ## Besluit
 
-Het leermanagementsysteem maakt en beheert de `Formatieve resultaat structuur`. Het LMS stelt haar op op basis van de summatieve resultaatstructuur van de curriculum-ontwerptool.
+Het LMS maakt en beheert de `Formatieve resultaat structuur`. Het LMS stelt haar op op basis van de summatieve resultaatstructuur van de curriculum-ontwerptool.
 
 ## Impact
 

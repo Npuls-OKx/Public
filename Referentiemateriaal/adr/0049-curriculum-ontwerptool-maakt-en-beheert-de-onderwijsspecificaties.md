@@ -6,24 +6,25 @@ Status: actief
 
 ## Context
 
-U3 noemt de onderwijscatalogus als bron van de onderwijsspecificaties; de catalogus neemt ze aan van de curriculum-ontwerptool ([ADR 0020](0020-happy-flow-curriculumontwerp-onderwijscatalogus.md)). De vraag komt uit afstemming met leveranciers, die hier anoniem blijft. De specificatie ontstaat in het curriculumontwerp, en de vraag is waar zij daarna wordt bijgehouden.
+[U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) noemt de onderwijscatalogus (OC) als bron van de onderwijsspecificaties. [ADR 0020](0020-happy-flow-curriculumontwerp-onderwijscatalogus.md) maakt de OC eigenaar van uitwerking en publicatie: de curriculum-ontwerptool (CO) dient een verzoek in bij de OC, en de OC werkt de specificatie uit. [ADR 0040](0040-wijzigingen-specificaties-via-publish-subscribe.md) laat de OC wijzigingen in specificaties publiceren, met de CO als abonnee. De specificatie ontstaat in het curriculumontwerp, en de vraag is waar zij daarna wordt bijgehouden. Bron: anonieme afstemming met leveranciers.
 
 ## Overwogen opties
 
-- **De catalogus beheert de specificaties.** De stand in U3. Tegen: een wijziging in het ontwerp moet eerst de catalogus over, en de catalogus houdt iets bij wat zij niet maakt.
-- **De curriculum-ontwerptool maakt en beheert de specificaties.** Voor: maker en beheerder vallen samen, en de lijn van ontwerp naar uitvoering begint bij de maker. Tegen: U3, de componentbeschrijvingen en de koppelvlakspecificaties moeten mee.
+- **De OC beheert de specificaties.** De stand in U3 en ADR 0020. Tegen: een wijziging in het ontwerp moet eerst de OC over, en de OC houdt bij wat in het curriculumontwerp ontstaat.
+- **De CO maakt en beheert de specificaties.** Voor: maker en beheerder vallen samen, en de lijn van ontwerp naar uitvoering begint bij de maker. Tegen: U3, ADR 0020, ADR 0040, de componentbeschrijvingen en de koppelvlakspecificaties moeten mee.
 
 ## Besluit
 
-De curriculum-ontwerptool (CO) maakt en beheert de onderwijsspecificaties van opleiding tot en met leeronderdeel, met de specificaties van toets- en examenonderdelen: `Opleiding specificatie`, `Opleidingsprogramma specificatie`, `Onderwijseenheid specificatie`, `Keuzedeel specificatie`, `Minor specificatie`, `Leeronderdeel specificatie`, `Toetsonderdeel specificatie` en `Examenonderdeelspecificatie`. De lesspecificatie maakt en beheert het leermanagementsysteem ([ADR 0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md)).
+De CO maakt en beheert de onderwijsspecificaties van opleiding tot en met leeronderdeel, met de specificaties van toets- en examenonderdelen: `Opleiding specificatie`, `Opleidingsprogramma specificatie`, `Onderwijseenheid specificatie`, `Keuzedeel specificatie`, `Minor specificatie`, `Leeronderdeel specificatie`, `Toetsonderdeel specificatie` en `Examenonderdeelspecificatie`. De lesspecificatie maakt en beheert het leermanagementsysteem ([ADR 0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md)).
 
 ## Impact
 
-- U3, de beschrijving van de onderwijscatalogus en de koppelvlakspecificatie bijsturen noemen de catalogus als bron. Tot die tekst meegaat, spreken zij dit besluit tegen.
-- De catalogus publiceert en verspreidt het ontwerp; een wijziging vraagt zij aan bij de CO ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
-- Open: de maker en beheerder van `Keuzedeelruimte`, `Minor ruimte`, `Nominale Leerroute` en `Student keuze regelset`.
+- ADR 0020 en ADR 0040 leggen de uitwerking en de wijziging van specificaties bij de OC. Dit besluit en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) keren dat om. Beide besluiten blijven actief tot de opdrachtgever kiest of dit besluit ze vervangt; tot dan spreken zij elkaar tegen.
+- U3, de beschrijving van de onderwijscatalogus en de koppelvlakspecificatie bijsturen noemen de OC als bron. Tot die tekst meegaat, spreken zij dit besluit tegen.
+- De OC verspreidt het ontwerp; een wijziging vraagt zij aan bij de CO ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
+- Open: de maker en beheerder van `Keuzedeelruimte`, `Minor ruimte`, `Nominale Leerroute`, `Student keuze regelset`, `Onderwijsvorm` en `Onderwijslocatie type`.
 - ArchiMate-model in de meta-repository: geen wijziging; het model legt geen maker of beheerder per objecttype vast.
 
 ### Toetsing
 
-`scripts/check-adr.py` faalt wanneer een van de acht objecttypen in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere maker of beheerder heeft dan CO, of niet in het informatiemodel staat.
+`scripts/check-adr.py` faalt wanneer een objecttype uit het besluit in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere maker of beheerder heeft dan CO, of niet in het informatiemodel staat.

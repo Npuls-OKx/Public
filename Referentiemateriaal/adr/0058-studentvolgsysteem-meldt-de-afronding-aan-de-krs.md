@@ -6,20 +6,20 @@ Status: actief
 
 ## Context
 
-Het studentvolgsysteem (SVS) beheert de resultaten ([ADR 0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md)); die ontstaan op verbintenissen, binnen de resultaatstructuur van de curriculum-ontwerptool ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)). Voor diplomering en certificering moet de kernregistratie (KRS) weten of een opleiding of onderwijseenheid is behaald. De bekostiging rust op de inschrijving ([ADR 0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md)). De vraag komt uit afstemming met leveranciers, die hier anoniem blijft.
+Het studentvolgsysteem (SVS) beheert de vastgestelde resultaten ([ADR 0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md)); die ontstaan op verbintenissen, binnen de resultaatstructuur van de curriculum-ontwerptool ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)). Voor diplomering en certificering moet de kernregistratie (KRS) weten of een opleiding of onderwijseenheid is behaald. De bekostiging rust op de inschrijving ([ADR 0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md)). Bron: anonieme afstemming met leveranciers.
 
 ## Overwogen opties
 
-- **De KRS ontvangt de afzonderlijke resultaten en bepaalt zelf de afronding.** Tegen: de KRS rekent dan met een structuur die zij niet beheert.
-- **Het SVS meldt de afronding.** Voor: het SVS bepaalt de afronding uit resultaten die het zelf beheert, en de KRS ontvangt alleen de uitkomst.
+- **De KRS ontvangt de afzonderlijke resultaten en bepaalt zelf de afronding.** Tegen: de KRS rekent dan met een structuur die de curriculum-ontwerptool beheert.
+- **Het SVS meldt de afronding.** Voor: het SVS bepaalt de afronding uit resultaten die het zelf beheert, en de KRS ontvangt de uitkomst.
 
 ## Besluit
 
-Het SVS meldt de KRS dat een opleiding of onderwijseenheid is afgerond, behaald of niet behaald, op basis van de resultaten in het SVS. De KRS legt die uitkomst vast voor diplomering en certificering. De resultaten zelf blijven in het SVS, als bewijs.
+Het SVS meldt de KRS dat een opleiding of onderwijseenheid is afgerond, behaald of niet behaald, op basis van de resultaten in het SVS. De KRS legt die uitkomst vast voor diplomering en certificering. De resultaten zelf blijven als bewijs in het SVS.
 
 ## Impact
 
-- U3 laat referenties over de lijn gaan en geen kopie. De KRS legt de uitkomst zelf vast; die uitzondering hoort in U3 te staan.
+- Volgens [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) gaan tussen componenten referenties en geen kopieën. De KRS legt de uitkomst zelf vast; die uitzondering hoort in U3 te staan.
 - ArchiMate-model in de meta-repository: de stroom van het SVS naar de KRS is een voorstel voor de hoofdplaat.
 - Open: of keuzedeel en minor dezelfde route volgen.
 

@@ -203,16 +203,19 @@
     {
       "stap": "grofmazig",
       "maker": "OC",
+      "beheerder": "OC",
       "besluit": "0054"
     },
     {
       "stap": "gepland",
       "maker": "PLAN",
+      "beheerder": "PLAN",
       "besluit": "0054"
     },
     {
       "stap": "geroosterd",
       "maker": "ROOSTER",
+      "beheerder": "ROOSTER",
       "besluit": "0054"
     }
   ],

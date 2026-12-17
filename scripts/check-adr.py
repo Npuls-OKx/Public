@@ -346,7 +346,7 @@ def navigatiecontrole_in_ci(root: Path) -> list[str]:
 # toetsbaar (met de reden) of open (met wat er nog te kiezen is). Wie een besluit
 # laat vervallen, haalt het hier weg; een vervallen besluit wordt niet getoetst.
 
-# --- maker en beheerder (0048 tot en met 0059) ---------------------------------
+# --- maker en beheerder (0048 tot en met 0061) ---------------------------------
 
 EIGENAARSCHAP = "Informatie-en-gegevensmodellen/eigenaarschap.json"
 INFORMATIEMODEL = "Informatie-en-gegevensmodellen/informatiemodel.json"
@@ -392,15 +392,16 @@ def rol_is(namen: tuple[str, ...], maker: str | None = None, beheerder: str | No
     return regel
 
 
-def niet_in_familie(component: str, families: set[str], besluit: str) -> Regel:
-    """Een component is maker noch beheerder van een objecttype uit deze families."""
+def niet_in_familie(component: str, families: set[str], besluit: str, besluiten: frozenset[str] = frozenset()) -> Regel:
+    """Een component is maker noch beheerder van een objecttype uit deze families of uit deze besluiten."""
 
     def regel(root: Path) -> list[str]:
         familie = objecttypen_per_familie(root)
         tabel = lees_json(root, EIGENAARSCHAP)["objecttypen"]
         return [
             f"eigenaarschap.json  {component} is {rol} van '{naam}' ({besluit})"
-            for naam, r in sorted(tabel.items()) if familie.get(naam) in families
+            for naam, r in sorted(tabel.items())
+            if familie.get(naam) in families or r.get("besluit") in besluiten
             for rol in ("maker", "beheerder") if r.get(rol) == component
         ]
 
@@ -565,7 +566,7 @@ REGISTER: dict[str, Registratie] = {
         "stories zonder koppeling bijstellen, dan als regel"
     )),
     "0047": Registratie(niet_toetsbaar="fasering van identificatienummers en uitvoerbare scenario's; de proef is nog niet gestart"),
-    "0048": Registratie(regels=[("elk objecttype heeft een maker en een beheerder uit de lijst componenten", rollen_geldig)]),
+    "0048": Registratie(regels=[("elk objecttype heeft een beheerder en, waar besloten, een maker uit de lijst componenten", rollen_geldig)]),
     "0049": Registratie(regels=[("de CO maakt en beheert de specificaties tot en met het leeronderdeel", rol_is((
         "Opleiding specificatie", "Opleidingsprogramma specificatie", "Onderwijseenheid specificatie",
         "Keuzedeel specificatie", "Minor specificatie", "Leeronderdeel specificatie",
@@ -584,7 +585,8 @@ REGISTER: dict[str, Registratie] = {
         ("het SVS maakt en beheert geen resultaatstructuur", niet_in_familie("SVS", {"Resultaatstructuur"}, "0053")),
     ]),
     "0054": Registratie(regels=[("aanbod rijpt van OC via planning naar rooster", volgorde_is(
-        "onderwijsaanbod", ("stap", "maker"), [("grofmazig", "OC"), ("gepland", "PLAN"), ("geroosterd", "ROOSTER")]))]),
+        "onderwijsaanbod", ("stap", "maker", "beheerder"),
+        [("grofmazig", "OC", "OC"), ("gepland", "PLAN", "PLAN"), ("geroosterd", "ROOSTER", "ROOSTER")]))]),
     "0055": Registratie(regels=[("intekening, aanmelding en inschrijving zijn fasen van de verbintenis", volgorde_is(
         "onderwijsverbintenis", ("fase", "maker", "beheerder"),
         [("intekening", "SKS", "SKS"), ("aanmelding", "AANMELD", "AANMELD"), ("inschrijving", "KRS", "KRS")]))]),
@@ -606,7 +608,7 @@ REGISTER: dict[str, Registratie] = {
         ("het SVS meldt de afronding aan de KRS", afronding_naar_krs),
     ]),
     "0059": Registratie(regels=[("de catalogus maakt en beheert geen ontwerp", niet_in_familie(
-        "OC", {"Onderwijsspecificatie", "Resultaatstructuur"}, "0059"))]),
+        "OC", {"Onderwijsspecificatie", "Resultaatstructuur"}, "0059", frozenset({"0049", "0050"})))]),
     "0060": Registratie(open=(
         "vraagt dat de intekening aan grofmazig aanbod hangt en het verzoek tot aanbod een eigen begrip is; "
         "het informatiemodel voegt beide samen in 'Verzoek tot Aanbod / Intekening op specificatie'. "
@@ -616,13 +618,15 @@ REGISTER: dict[str, Registratie] = {
         ("formatief: beoordeling in het LMS, vastgesteld in het SVS", volgorde_is(
             "formatief_resultaat", ("stap", "maker", "beheerder"),
             [("beoordeling", "LMS", "LMS"), ("vastgesteld", "SVS", "SVS")])),
-        ("summatief: beoordeling in de examineringsketen, vastgesteld in het SVS", volgorde_is(
+        ("summatief: beoordeling in de keten examinering, vastgesteld in het SVS", volgorde_is(
             "summatief_resultaat", ("stap", "maker", "beheerder"),
             [("beoordeling", "OKE", "OKE"), ("vastgesteld", "SVS", "SVS")])),
         ("het LMS maakt en beheert de formatieve beoordeling", rol_is(
             ("Formatieve beoordeling",), maker="LMS", beheerder="LMS")),
-        ("de examineringsketen maakt en beheert de summatieve beoordeling", rol_is(
+        ("de keten examinering maakt en beheert de summatieve beoordeling", rol_is(
             ("Summatieve beoordeling",), maker="OKE", beheerder="OKE")),
+        ("het SVS maakt en beheert het vastgestelde resultaat", rol_is(
+            ("Formatief resultaat", "Summatief resultaat"), maker="SVS", beheerder="SVS")),
     ]),
 }
 
