@@ -508,6 +508,29 @@ class GegevenHetEigenaarschap(unittest.TestCase):
         regel = check_adr.volgorde_is("onderwijsverbintenis", ("fase", "maker", "beheerder"), [("aanmelding", "AANMELD", "KRS")])
         self.assertEqual(1, len(regel(self.repo.wortel)))
 
+    def test_given_svs_manages_an_assessment_when_checked_then_it_is_not_required(self):
+        # Given: een beoordeling bij het LMS en een vastgesteld resultaat bij het SVS
+        model = json.loads((self.repo.wortel / "Informatie-en-gegevensmodellen/informatiemodel.json").read_text())
+        model["objecttypen"].append({"naam": "Formatieve beoordeling", "kolom": "Onderwijsresultaat"})
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", model)
+        self.eigenaarschap({
+            "Opleiding resultaat": {"maker": None, "beheerder": "SVS"},
+            "Onderwijseenheid resultaat": {"maker": None, "beheerder": "SVS"},
+            "Formatieve beoordeling": {"maker": "LMS", "beheerder": "LMS"},
+        })
+        # When
+        meldingen = check_adr.svs_beheert_resultaten(self.repo.wortel)
+        # Then
+        self.assertEqual([], meldingen)
+
+    def test_given_an_assessment_fixed_in_the_lms_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, formatief_resultaat=[
+            {"stap": "beoordeling", "maker": "LMS", "beheerder": "LMS"},
+            {"stap": "vastgesteld", "maker": "LMS", "beheerder": "LMS"}])
+        regel = check_adr.volgorde_is("formatief_resultaat", ("stap", "maker", "beheerder"),
+                                      [("beoordeling", "LMS", "LMS"), ("vastgesteld", "SVS", "SVS")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
     def test_given_both_completion_flows_when_checked_then_no_finding(self):
         stroom = {"van": "SVS", "naar": "KRS", "doel": "diplomering en certificering"}
         self.eigenaarschap({}, stromen=[{**stroom, "objecttype": n} for n in check_adr.AFRONDING])

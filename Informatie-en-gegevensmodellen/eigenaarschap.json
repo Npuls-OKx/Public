@@ -9,7 +9,8 @@
     "SKS": "studentkeuzesysteem",
     "AANMELD": "voorziening voor centraal aanmelden, of het aanmeldsysteem van de instelling",
     "KRS": "studentinformatiesysteem, rol kernregistratie",
-    "SVS": "studentinformatiesysteem, rol studentvolgsysteem"
+    "SVS": "studentinformatiesysteem, rol studentvolgsysteem",
+    "OKE": "systeem in de examineringsketen (OKE)"
   },
   "objecttypen": {
     "Examengelegenheid resultaat": {
@@ -38,14 +39,14 @@
       "besluit": "0050"
     },
     "Formatief resultaat": {
-      "maker": null,
+      "maker": "SVS",
       "beheerder": "SVS",
-      "besluit": "0053"
+      "besluit": "0061"
     },
     "Formatieve beoordeling": {
-      "maker": null,
-      "beheerder": "SVS",
-      "besluit": "0053"
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0061"
     },
     "Formatieve resultaat structuur": {
       "maker": "LMS",
@@ -163,14 +164,14 @@
       "besluit": "0050"
     },
     "Summatief resultaat": {
-      "maker": null,
+      "maker": "SVS",
       "beheerder": "SVS",
-      "besluit": "0053"
+      "besluit": "0061"
     },
     "Summatieve beoordeling": {
-      "maker": null,
-      "beheerder": "SVS",
-      "besluit": "0053"
+      "maker": "OKE",
+      "beheerder": "OKE",
+      "besluit": "0061"
     },
     "Summatieve resultaat structuur": {
       "maker": "CO",
@@ -236,6 +237,34 @@
       "maker": "KRS",
       "beheerder": "KRS",
       "besluit": "0055"
+    }
+  ],
+  "formatief_resultaat": [
+    {
+      "stap": "beoordeling",
+      "maker": "LMS",
+      "beheerder": "LMS",
+      "besluit": "0061"
+    },
+    {
+      "stap": "vastgesteld",
+      "maker": "SVS",
+      "beheerder": "SVS",
+      "besluit": "0061"
+    }
+  ],
+  "summatief_resultaat": [
+    {
+      "stap": "beoordeling",
+      "maker": "OKE",
+      "beheerder": "OKE",
+      "besluit": "0061"
+    },
+    {
+      "stap": "vastgesteld",
+      "maker": "SVS",
+      "beheerder": "SVS",
+      "besluit": "0061"
     }
   ],
   "stromen": [

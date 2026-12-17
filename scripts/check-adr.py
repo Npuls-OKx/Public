@@ -407,11 +407,15 @@ def niet_in_familie(component: str, families: set[str], besluit: str) -> Regel:
     return regel
 
 
+# Aanwezigheid valt buiten scope; een beoordeling beheert de component die beoordeelt (0061).
+BUITEN_SVS = {"Aanwezigheid", "Formatieve beoordeling", "Summatieve beoordeling"}
+
+
 def svs_beheert_resultaten(root: Path) -> list[str]:
-    """0053: het SVS beheert elk onderwijsresultaat behalve Aanwezigheid."""
+    """0053: het SVS beheert elk vastgesteld onderwijsresultaat."""
     namen = tuple(sorted(
         naam for naam, familie in objecttypen_per_familie(root).items()
-        if familie == "Onderwijsresultaat" and naam != "Aanwezigheid"
+        if familie == "Onderwijsresultaat" and naam not in BUITEN_SVS
     ))
     return rol_is(namen, beheerder="SVS")(root)
 
@@ -603,6 +607,23 @@ REGISTER: dict[str, Registratie] = {
     ]),
     "0059": Registratie(regels=[("de catalogus maakt en beheert geen ontwerp", niet_in_familie(
         "OC", {"Onderwijsspecificatie", "Resultaatstructuur"}, "0059"))]),
+    "0060": Registratie(open=(
+        "vraagt dat de intekening aan grofmazig aanbod hangt en het verzoek tot aanbod een eigen begrip is; "
+        "het informatiemodel voegt beide samen in 'Verzoek tot Aanbod / Intekening op specificatie'. "
+        "Te kiezen: de splitsing in het model, dan als regel"
+    )),
+    "0061": Registratie(regels=[
+        ("formatief: beoordeling in het LMS, vastgesteld in het SVS", volgorde_is(
+            "formatief_resultaat", ("stap", "maker", "beheerder"),
+            [("beoordeling", "LMS", "LMS"), ("vastgesteld", "SVS", "SVS")])),
+        ("summatief: beoordeling in de examineringsketen, vastgesteld in het SVS", volgorde_is(
+            "summatief_resultaat", ("stap", "maker", "beheerder"),
+            [("beoordeling", "OKE", "OKE"), ("vastgesteld", "SVS", "SVS")])),
+        ("het LMS maakt en beheert de formatieve beoordeling", rol_is(
+            ("Formatieve beoordeling",), maker="LMS", beheerder="LMS")),
+        ("de examineringsketen maakt en beheert de summatieve beoordeling", rol_is(
+            ("Summatieve beoordeling",), maker="OKE", beheerder="OKE")),
+    ]),
 }
 
 

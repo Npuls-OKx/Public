@@ -62,6 +62,8 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md) | 2026-12-17 | Planning en rooster beheren de verbintenissen onder de onderwijseenheid |
 | [0058](0058-studentvolgsysteem-meldt-de-afronding-aan-de-krs.md) | 2026-12-17 | Het studentvolgsysteem meldt de afronding van opleiding en onderwijseenheid aan de kernregistratie |
 | [0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) | 2026-12-17 | De catalogus vraagt een wijziging in het ontwerp aan bij de curriculum-ontwerptool |
+| [0060](0060-intekening-hangt-aan-aanbod-verzoek-tot-aanbod-is-vraaggestuurd.md) | 2026-12-17 | Een intekening hangt aan grofmazig aanbod; het verzoek tot aanbod is het mechanisme voor vraaggestuurd werken |
+| [0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) | 2026-12-17 | Een resultaat rijpt van beoordeling naar vastgesteld resultaat, vastgesteld in het studentvolgsysteem |
 
 ## Vervallen besluiten
 

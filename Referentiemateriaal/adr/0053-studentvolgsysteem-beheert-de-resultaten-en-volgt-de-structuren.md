@@ -15,15 +15,14 @@ Status: actief
 
 ## Besluit
 
-Het studentvolgsysteem beheert alle onderwijsresultaten die in de summatieve en de formatieve resultaatstructuur thuishoren. Het volgt die structuren en maakt er geen.
+Het studentvolgsysteem beheert alle vastgestelde onderwijsresultaten die in de summatieve en de formatieve resultaatstructuur thuishoren. De beoordeling ervoor valt onder [ADR 0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md). Het volgt die structuren en maakt er geen.
 
 ## Impact
 
 - ADR 0009 blijft gelden voor de rolverdeling tussen SKS en SVS; dit besluit verfijnt wat "resultaatstructuren" daar betekent.
-- Open: de maker van een resultaat. Een toetsresultaat ontstaat vaak in het LMS of een toetsapplicatie.
 - `Aanwezigheid` valt buiten de scope van dit besluit.
 - ArchiMate-model in de meta-repository: geen wijziging.
 
 ### Toetsing
 
-`scripts/check-adr.py` faalt wanneer een objecttype uit de familie onderwijsresultaat, behalve `Aanwezigheid`, in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere beheerder heeft dan SVS, of wanneer het SVS maker of beheerder is van een objecttype uit de familie resultaatstructuur.
+`scripts/check-adr.py` faalt wanneer een objecttype uit de familie onderwijsresultaat, behalve `Aanwezigheid` en de twee beoordelingen, in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere beheerder heeft dan SVS, of wanneer het SVS maker of beheerder is van een objecttype uit de familie resultaatstructuur.
