@@ -1,4 +1,4 @@
-# Een onderwijsverbintenis ontstaat in drie stappen: intekening, aanmelding en inschrijving
+# Een verbintenis op opleiding tot en met onderwijseenheid en examen ontstaat in drie stappen: intekening, aanmelding en inschrijving
 
 Datum: 2026-12-17
 
@@ -15,7 +15,7 @@ Een student verbindt zich op meer momenten aan onderwijs: met een intekening, me
 
 ## Besluit
 
-Een onderwijsverbintenis ontstaat in drie stappen die elkaar opvolgen: intekening, aanmelding en inschrijving. Per stap:
+Een verbintenis op opleiding tot en met onderwijseenheid en examen ontstaat in drie stappen die elkaar opvolgen: intekening, aanmelding en inschrijving. Per stap:
 
 | Stap | Maker | Beheerder |
 |---|---|---|
@@ -23,14 +23,16 @@ Een onderwijsverbintenis ontstaat in drie stappen die elkaar opvolgen: intekenin
 | aanmelding | Voorziening Centraal Aanmelden (CAMBO), of het aanmeldsysteem van de instelling | dezelfde als de maker |
 | inschrijving | kernregistratie (KRS) | KRS |
 
-Welk systeem de aanmelding maakt, hangt af van hoe de instelling is aangesloten. De KRS maakt uit de aanmelding een inschrijving op opleiding tot en met onderwijseenheid en examen ([ADR 0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md)). Verbintenissen daaronder maken het planningssysteem en het roostersysteem ([ADR 0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md)).
+Welk systeem de aanmelding maakt, hangt af van hoe de instelling is aangesloten. De KRS maakt uit de aanmelding een inschrijving, en de verbintenissen op opleiding tot en met onderwijseenheid en examen ([ADR 0056](0056-krs-beheert-verbintenissen-tot-en-met-onderwijseenheid-en-examen.md)). Verbintenissen daaronder maken het planningssysteem en het roostersysteem ([ADR 0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md)).
 
 ## Impact
 
-- [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) legt alle verbintenissen bij het studentinformatiesysteem. De intekening bij het SKS en de aanmelding bij het aanmeldsysteem spreken dat tegen tot U3 meegaat.
+- [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) en de beschrijving van het [studentinformatiesysteem](../../Algemeen/Applicatiecomponenten/studentinformatiesysteem.md) leggen alle verbintenissen bij dat systeem. De intekening bij het SKS en de aanmelding bij het aanmeldsysteem spreken dat tegen tot U3 meegaat.
 - De intekening is het verzoek tot aanbod ([ADR 0060](0060-intekening-is-verzoek-tot-aanbod-op-grofmazig-aanbod.md)).
-- Open: hoe de stappen in het logisch en het technisch gegevensmodel (MIM 3 en 4) vorm krijgen: als verbintenissen met een status, of als eigen objecten die naar elkaar verwijzen.
-- ArchiMate-model in de meta-repository: geen wijziging; de volgorde van de stappen volgt de relaties `Aanmelding` `wordt` `Inschrijving` die er al staan.
+- Open: hoe de stappen in het logisch en het technisch gegevensmodel (niveau 3 en 4 van het Metamodel voor Informatiemodellering, MIM) vorm krijgen: als verbintenissen met een status, of als eigen objecten die naar elkaar verwijzen.
+- Ontwerpkeuze 13 noemt inschrijven de verbintenis, en het model zet intekening en aanmelding buiten de families. Die tekst en die indeling gaan mee; de vorm volgt met MIM 3 en 4.
+- Open: de maker van een aanmelding onder het opleidingsniveau, zoals op een keuzedeel of een examengelegenheid.
+- ArchiMate-model in de meta-repository: geen wijziging; de volgorde volgt de relatie "Wordt na formalisatie" van `Aanmelding` naar `Inschrijving`, die er al staat.
 
 ### Toetsing
 

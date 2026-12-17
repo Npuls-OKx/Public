@@ -20,10 +20,10 @@ De CO maakt en beheert de onderwijsspecificaties van opleiding tot en met leeron
 ## Impact
 
 - Dit besluit en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) vervangen ADR 0020; dat besluit is vervallen. ADR 0040 blijft gelden met de CO als publicerende partij en de OC als abonnee die het ontwerp verspreidt.
-- U3, de beschrijving van de onderwijscatalogus en de koppelvlakspecificatie bijsturen noemen de OC als bron. Tot die tekst meegaat, spreken zij dit besluit tegen.
+- U3, de beschrijving van de onderwijscatalogus en de koppelvlakspecificatie voor bijsturen noemen de OC als bron. De beschrijving van de curriculum-ontwerptool en de koppelvlakspecificatie onderwijsaanbod noemen het vervallen ADR 0020 als grond. Tot die teksten meegaan, spreken zij dit besluit tegen.
 - De OC verspreidt het ontwerp; een wijziging vraagt zij aan bij de CO ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
 - Open: de maker en beheerder van `Keuzedeelruimte`, `Minor ruimte`, `Nominale Leerroute`, `Student keuze regelset`, `Onderwijsvorm` en `Onderwijslocatie type`.
-- ArchiMate-model in de meta-repository: geen wijziging; het model legt geen maker of beheerder per objecttype vast.
+- ArchiMate-model in de meta-repository: geen wijziging; maker en beheerder staan in `Informatie-en-gegevensmodellen/eigenaarschap.json`.
 
 ### Toetsing
 

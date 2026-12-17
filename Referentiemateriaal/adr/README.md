@@ -55,12 +55,12 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0051](0051-leermanagementsysteem-maakt-en-beheert-de-lesspecificatie.md) | 2026-12-17 | Het leermanagementsysteem maakt en beheert de lesspecificatie |
 | [0052](0052-leermanagementsysteem-maakt-de-formatieve-resultaatstructuur.md) | 2026-12-17 | Het leermanagementsysteem maakt en beheert de formatieve resultaatstructuur, afgeleid van de summatieve |
 | [0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md) | 2026-12-17 | Het studentvolgsysteem beheert de resultaten en volgt de structuren |
-| [0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van catalogus via planningssysteem naar roostersysteem, met een maker per stap |
-| [0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een onderwijsverbintenis ontstaat in drie stappen: intekening, aanmelding en inschrijving |
-| [0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie beheert de verbintenissen tot en met onderwijseenheid en examen |
+| [0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van onderwijscatalogus via planningssysteem naar roostersysteem, met een maker per stap |
+| [0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een verbintenis op opleiding tot en met onderwijseenheid en examen ontstaat in drie stappen: intekening, aanmelding en inschrijving |
+| [0056](0056-krs-beheert-verbintenissen-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie beheert de verbintenissen tot en met onderwijseenheid en examen |
 | [0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md) | 2026-12-17 | Het planningssysteem en het roostersysteem beheren de verbintenissen onder de onderwijseenheid |
 | [0058](0058-studentvolgsysteem-meldt-de-afronding-aan-de-krs.md) | 2026-12-17 | Het studentvolgsysteem meldt de afronding van opleiding en onderwijseenheid aan de kernregistratie |
-| [0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) | 2026-12-17 | De catalogus vraagt een wijziging in het ontwerp aan bij de curriculum-ontwerptool |
+| [0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) | 2026-12-17 | De onderwijscatalogus vraagt een wijziging in het ontwerp aan bij de curriculum-ontwerptool |
 | [0060](0060-intekening-is-verzoek-tot-aanbod-op-grofmazig-aanbod.md) | 2026-12-17 | Een intekening is een verzoek tot aanbod en hangt aan grofmazig aanbod |
 | [0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) | 2026-12-17 | Een resultaat rijpt van beoordeling naar vastgesteld resultaat, bijgehouden in het studentvolgsysteem |
 

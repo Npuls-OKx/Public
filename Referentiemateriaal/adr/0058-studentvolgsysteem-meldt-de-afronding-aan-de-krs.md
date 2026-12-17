@@ -6,7 +6,7 @@ Status: actief
 
 ## Context
 
-Het studentvolgsysteem (SVS) beheert de vastgestelde resultaten ([ADR 0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md)); die ontstaan op verbintenissen, binnen de resultaatstructuur van de curriculum-ontwerptool ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)). Voor diplomering en certificering moet de kernregistratie (KRS) weten of een opleiding of onderwijseenheid is behaald. De bekostiging rust op de inschrijving ([ADR 0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md)). Bron: anonieme afstemming met leveranciers.
+Het studentvolgsysteem (SVS) beheert de vastgestelde resultaten ([ADR 0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md)); die ontstaan op verbintenissen, binnen de resultaatstructuur van de curriculum-ontwerptool ([ADR 0050](0050-curriculum-ontwerptool-maakt-en-beheert-de-summatieve-resultaatstructuur.md)). Voor diplomering en certificering moet de kernregistratie (KRS) weten of een opleiding of onderwijseenheid is behaald. De bekostiging rust op de inschrijving ([ADR 0056](0056-krs-beheert-verbintenissen-tot-en-met-onderwijseenheid-en-examen.md)). Bron: anonieme afstemming met leveranciers.
 
 ## Overwogen opties
 
@@ -19,7 +19,8 @@ Het SVS meldt de KRS dat een opleiding of onderwijseenheid is afgerond, behaald 
 
 ## Impact
 
-- Volgens [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) gaan tussen componenten referenties en geen kopieën. De KRS legt de uitkomst zelf vast; die uitzondering hoort in U3 te staan.
+- Volgens [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) gaan tussen componenten referenties. Dat de KRS de uitkomst zelf vastlegt, is een uitzondering die in U3 hoort te staan.
+- Open: welk objecttype de uitkomst in de KRS draagt.
 - ArchiMate-model in de meta-repository: de stroom van het SVS naar de KRS is een voorstel voor de hoofdplaat.
 - Open: of keuzedeel en minor dezelfde route volgen.
 

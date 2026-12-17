@@ -15,9 +15,9 @@ In het [overleg over informatiestromen en de hoofdplaat van 1 mei 2026](https://
 
 ## Besluit
 
-Voor wijzigingen in onderwijsspecificaties, en vergelijkbare kernobjecten van de OC, is het doelpatroon gebeurtenisgedreven synchronisatie via publish-subscribe op een bus, niet uitsluitend ophalen. Het patroon sluit aan op de messagingeisen voor de hele keten in ADR 0018.
+Voor wijzigingen in onderwijsspecificaties en vergelijkbare objecten uit het ontwerp is het doelpatroon gebeurtenisgedreven synchronisatie via publish-subscribe op een bus, niet uitsluitend ophalen. Het patroon sluit aan op de messagingeisen voor de hele keten in ADR 0018.
 
-De curriculum-ontwerptool (CO) publiceert de wijzigingen in het ontwerp, en de OC is abonnee die het ontwerp verder verspreidt ([ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md)). Wijzigingen in wat de OC zelf beheert, zoals de publicatiestatus, publiceert de OC.
+De CO publiceert de wijzigingen in het ontwerp, en de OC is abonnee die het ontwerp verder verspreidt ([ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md)). Wijzigingen in wat de OC zelf beheert, zoals de publicatiestatus, publiceert de OC.
 
 ## Impact
 

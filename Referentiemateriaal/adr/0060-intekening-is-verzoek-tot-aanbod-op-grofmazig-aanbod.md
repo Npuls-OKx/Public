@@ -6,7 +6,7 @@ Status: actief
 
 ## Context
 
-Het informatiemodel kent een objecttype `Verzoek tot Aanbod / Intekening op specificatie`. Het is "Input voor" vanuit de specificaties en "Leidt tot" het aanbod. [ADR 0015](0015-request-for-offering-haalbaarheidstoets-tussen-sks-en-planning.md) gebruikt het verzoek tot aanbod om een vraag van de student te toetsen bij de planning. Een verbintenis hoort bij het aanbod ([ADR 0043](0043-verbintenis-hoort-bij-het-aanbod.md)), en de intekening is de eerste stap van de verbintenis ([ADR 0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md)). Bron: anonieme afstemming met leveranciers.
+Het informatiemodel kent een objecttype `Verzoek tot Aanbod / Intekening op specificatie`. Het is "Input voor" vanuit de specificaties en "Leidt tot" het aanbod. [ADR 0015](0015-request-for-offering-haalbaarheidstoets-tussen-sks-en-planning.md) gebruikt het verzoek tot aanbod om een vraag van de student te toetsen bij het planningssysteem. Een verbintenis hoort bij het aanbod ([ADR 0043](0043-verbintenis-hoort-bij-het-aanbod.md)), en de intekening is de eerste stap van de verbintenis ([ADR 0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md)). Bron: anonieme afstemming met leveranciers.
 
 ## Overwogen opties
 
@@ -20,10 +20,10 @@ Een intekening is een verzoek tot aanbod. De student tekent in op grofmazig aanb
 
 ## Impact
 
-- ADR 0015 blijft gelden: de planning toetst het verzoek op haalbaarheid.
+- ADR 0015 blijft gelden: het planningssysteem toetst het verzoek op haalbaarheid.
 - Ontwerpkeuze 13 en de begrippenlijst laten intekenen ook op de specificatie toe. Tot die tekst meegaat, spreken zij dit besluit tegen.
-- ArchiMate-model in de meta-repository: het objecttype blijft een geheel. De relatie "Input voor" vanuit de specificaties wordt een relatie vanuit het grofmazig aanbod; dat is een voorstel voor de modelleur.
+- ArchiMate-model in de meta-repository: het objecttype blijft een geheel. De relatie "Input voor" vanuit de specificaties wordt een relatie vanuit het grofmazig aanbod, en de naam van het objecttype gaat mee. Dat is een voorstel voor de modelleur.
 
 ### Toetsing
 
-Open: `scripts/check-adr.py` meldt dit besluit tot het informatiemodel de intekening aan aanbod verbindt. Dan wordt het een regel: de intekening heeft een relatie met aanbod en geen relatie met een specificatie.
+Open: `scripts/check-adr.py` meldt dit besluit tot het informatiemodel de intekening aan aanbod verbindt. Dan wordt het een regel: de intekening heeft alleen relaties met aanbod.

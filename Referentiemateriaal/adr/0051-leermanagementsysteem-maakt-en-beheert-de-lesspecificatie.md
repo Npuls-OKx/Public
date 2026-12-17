@@ -20,7 +20,7 @@ Het LMS maakt en beheert de `Les specificatie`. Zij hangt aan een `Leeronderdeel
 ## Impact
 
 - [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) noemt de onderwijscatalogus als bron van alle onderwijsspecificaties. Tot U3 meegaat, spreekt het dit besluit tegen.
-- `Les specificatie` staat in het model buiten de scope van de uitwisseling. Het LMS meldt aan de keten waar de uitwerking staat; wat het meldt, volgt in de koppeling tussen catalogus en LMS.
+- `Les specificatie` valt in het model buiten de uitwisseling. Het LMS meldt aan de keten waar de uitwerking staat; wat het meldt, volgt in de koppeling tussen de onderwijscatalogus en het LMS.
 - ArchiMate-model in de meta-repository: geen wijziging; de relatie van leeronderdeel naar les staat er al.
 
 ### Toetsing

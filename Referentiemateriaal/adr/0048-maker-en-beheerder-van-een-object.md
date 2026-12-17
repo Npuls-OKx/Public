@@ -24,13 +24,14 @@ Elk object heeft een maker en een beheerder.
 
 Maakt een component uit een object een nieuw object, dan is zij maker van het nieuwe object; het eerste blijft bij zijn beheerder. De kernregistratie (KRS) maakt uit een aanmelding een inschrijving; de aanmelding blijft bij het systeem dat haar maakte.
 
-Maker en beheerder zijn vaak dezelfde component. Wie een object wil laten wijzigen, vraagt dat aan bij de beheerder. Aanbieder en afnemer blijven de rollen per koppelvlakdienst: de beheerder biedt zijn objecten aan, zelf of via een component die ze verspreidt, zoals de onderwijscatalogus ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
+Bij een specialisatie bepaalt het meest specifieke objecttype de maker en de beheerder. Maker en beheerder zijn vaak dezelfde component. Wie een object wil laten wijzigen, vraagt dat aan bij de beheerder. Aanbieder en afnemer blijven de rollen per koppelvlakdienst: de beheerder biedt zijn objecten aan, zelf of via een component die ze verspreidt, zoals de onderwijscatalogus ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
 
 ## Impact
 
 - U3 noemt een bezitter. Tot U3 meegaat, spreekt het dit besluit tegen.
 - [ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md) tot en met [ADR 0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) gebruiken deze rollen.
-- Open: de maker van een deel van de objecttypen. In `Informatie-en-gegevensmodellen/eigenaarschap.json` staat die maker leeg. Na de leerroute-uitwerking v0.1.0 wordt hij herleid uit de regeltabel van die uitwerking.
+- Open: de maker van een deel van de objecttypen. In `Informatie-en-gegevensmodellen/eigenaarschap.json` staat die maker leeg. De maker volgt later uit de regeltabel van de leerroute-uitwerking.
+- Open: worden stappen in het logisch of technisch gegevensmodel toestanden van een object ([ADR 0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md), [ADR 0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md)), dan beheert elke component de gegevens die haar stap toevoegt, en wordt de betekenis van beheerder aangescherpt.
 - Open: deze rollen naast de termen in ROSA en MORA leggen, en ze opnemen in de begrippenlijst.
 - ArchiMate-model in de meta-repository: geen wijziging.
 

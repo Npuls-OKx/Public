@@ -21,9 +21,9 @@ Het SVS beheert alle vastgestelde onderwijsresultaten die in de summatieve en de
 
 - ADR 0009 blijft gelden voor de rolverdeling tussen het studentkeuzesysteem (SKS) en het SVS; dit besluit verfijnt wat "resultaatstructuren" daar betekent.
 - [U3](../../Algemeen/uitgangspunten.md#u3-resource-eigenaarschap) en de beschrijving van het studentinformatiesysteem noemen dat systeem bezitter van de resultaten en de individuele structuren. De individuele structuur van een student is het nominale template plus de gekozen keuzedelen ([ADR 0044](0044-nominaal-template-en-individuele-structuur.md)); zij blijft bij het SVS. U3 gaat mee in een volgende wijziging.
-- `Aanwezigheid` valt buiten de scope van dit besluit.
+- `Aanwezigheid` valt buiten dit besluit.
 - ArchiMate-model in de meta-repository: geen wijziging.
 
 ### Toetsing
 
-`scripts/check-adr.py` faalt wanneer een objecttype uit de familie onderwijsresultaat, behalve `Aanwezigheid` en de twee beoordelingen, in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere beheerder heeft dan SVS, of wanneer het SVS maker of beheerder is van een objecttype uit de familie resultaatstructuur.
+`scripts/check-adr.py` faalt wanneer een objecttype uit de familie onderwijsresultaat, behalve `Aanwezigheid`, `Formatieve beoordeling` en `Summatieve beoordeling`, in `Informatie-en-gegevensmodellen/eigenaarschap.json` een andere beheerder heeft dan SVS, of wanneer het SVS maker of beheerder is van een objecttype uit de familie resultaatstructuur.

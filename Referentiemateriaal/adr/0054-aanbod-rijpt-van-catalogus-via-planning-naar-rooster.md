@@ -1,4 +1,4 @@
-# Onderwijsaanbod rijpt van catalogus via planningssysteem naar roostersysteem, met een maker per stap
+# Onderwijsaanbod rijpt van onderwijscatalogus via planningssysteem naar roostersysteem, met een maker per stap
 
 Datum: 2026-12-17
 
@@ -19,9 +19,10 @@ Onderwijsaanbod ontstaat grofmazig in de OC, wordt gepland in het planningssyste
 
 ## Impact
 
-- U3, de koppelvlakspecificatie bijsturen en de beschrijvingen van het planningssysteem en het roostersysteem leggen het aanbod bij het planningssysteem. Tot die teksten meegaan, spreken zij dit besluit tegen.
-- Ontwerpkeuze 13 van het [informatiemodel](https://github.com/Npuls-OKx/meta/blob/fe7db93f7f4efac0618f18c2c2425ca8aba4c7ab/architecture/model/informatiemodel/informatiemodel.md) en de leerroute-uitwerking laten de planner het aanbod maken, met de stappen intentie, grofmazig gepland en geroosterd. Dit besluit legt de eerste stap bij de OC; ontwerpkeuze 13 gaat mee.
+- U3, de koppelvlakspecificatie voor bijsturen en de beschrijvingen van het planningssysteem en het roostersysteem leggen het aanbod bij het planningssysteem. Tot die teksten meegaan, spreken zij dit besluit tegen.
+- Ontwerpkeuze 13 van het [informatiemodel](https://github.com/Npuls-OKx/meta/blob/fe7db93f7f4efac0618f18c2c2425ca8aba4c7ab/architecture/model/informatiemodel/informatiemodel.md) en de leerroute-uitwerking laten de planner het aanbod maken, met de stappen intentie, grofmazig gepland en geroosterd. De stappen liggen zo op elkaar: grofmazig hier is intentie daar, gepland is grofmazig gepland, en geroosterd is geroosterd. Dit besluit legt de eerste stap bij de OC; ontwerpkeuze 13 gaat mee.
 - Open: of de stappen toestanden van een object zijn of eigen objecttypen; ontwerpkeuze 13 laat dat ook open. Daarnaast welke gegevens elke stap toevoegt, zodra het informatiemodel attribuutsoorten kent.
+- Open: de maker en beheerder per objecttype van de familie onderwijsaanbod: `Opleiding aanbod`, `Opleidingsprogramma aanbod`, `Onderwijseenheid aanbod`, `Keuzedeel aanbod`, `Minor aanbod`, `Leergelegenheid`, `Lesgelegenheid`, `Toetsgelegenheid`, `Examengelegenheid`, `Onderwijslocatie` en `Opleidingsaanbod van Instelling`. Dat volgt zodra vaststaat of de stappen toestanden of objecttypen zijn.
 - ArchiMate-model in de meta-repository: geen wijziging.
 
 ### Toetsing

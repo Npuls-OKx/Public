@@ -19,7 +19,7 @@ Het LMS maakt en beheert de `Formatieve resultaat structuur`. Het LMS stelt haar
 
 ## Impact
 
-- ArchiMate-model in de meta-repository: het model kent geen relatie van de formatieve naar de summatieve structuur. Die relatie is een voorstel voor de modelleur.
+- ArchiMate-model in de meta-repository: een relatie van de formatieve naar de summatieve structuur is een voorstel voor de modelleur.
 - Open: hoe de afleiding in een koppeling zichtbaar wordt, bijvoorbeeld een verwijzing van de formatieve naar de summatieve structuur.
 
 ### Toetsing
