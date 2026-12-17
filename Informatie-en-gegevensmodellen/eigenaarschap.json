@@ -7,10 +7,10 @@
     "ROOSTER": "roostersysteem",
     "LMS": "leermanagementsysteem",
     "SKS": "studentkeuzesysteem",
-    "AANMELD": "voorziening voor centraal aanmelden, of het aanmeldsysteem van de instelling",
+    "AANMELD": "Voorziening Centraal Aanmelden (CAMBO), of het aanmeldsysteem van de instelling",
     "KRS": "studentinformatiesysteem, rol kernregistratie",
     "SVS": "studentinformatiesysteem, rol studentvolgsysteem",
-    "OKE": "systeem in de examineringsketen (OKE)"
+    "OKE": "de keten examinering (OKE), zoals op de hoofdplaat"
   },
   "objecttypen": {
     "Examengelegenheid resultaat": {
@@ -39,7 +39,7 @@
       "besluit": "0050"
     },
     "Formatief resultaat": {
-      "maker": "SVS",
+      "maker": "LMS",
       "beheerder": "SVS",
       "besluit": "0061"
     },
@@ -221,21 +221,21 @@
   ],
   "onderwijsverbintenis": [
     {
-      "fase": "intekening",
+      "stap": "intekening",
       "objecttype": "Verzoek tot Aanbod / Intekening op specificatie",
       "maker": "SKS",
       "beheerder": "SKS",
       "besluit": "0055"
     },
     {
-      "fase": "aanmelding",
+      "stap": "aanmelding",
       "objecttype": "Aanmelding",
       "maker": "AANMELD",
       "beheerder": "AANMELD",
       "besluit": "0055"
     },
     {
-      "fase": "inschrijving",
+      "stap": "inschrijving",
       "objecttype": "Inschrijving",
       "maker": "KRS",
       "beheerder": "KRS",
@@ -251,7 +251,7 @@
     },
     {
       "stap": "vastgesteld",
-      "maker": "SVS",
+      "maker": "LMS",
       "beheerder": "SVS",
       "besluit": "0061"
     }

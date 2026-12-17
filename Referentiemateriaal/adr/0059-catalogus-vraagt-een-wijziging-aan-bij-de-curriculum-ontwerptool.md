@@ -19,7 +19,7 @@ Objecten uit het ontwerp maakt en wijzigt alleen de CO. Een gewenste wijziging s
 
 ## Impact
 
-- ADR 0020 laat de CO een verzoek indienen bij de OC, en de OC uitwerken en publiceren. Dit besluit keert die richting om. ADR 0020 blijft actief tot de opdrachtgever kiest of dit besluit het vervangt.
+- ADR 0020 liet de CO een verzoek indienen bij de OC, en de OC uitwerken en publiceren. Dit besluit en [ADR 0049](0049-curriculum-ontwerptool-maakt-en-beheert-de-onderwijsspecificaties.md) vervangen ADR 0020; dat besluit is vervallen.
 - Het verzoek tot wijziging is een nieuwe interactie van de OC naar de CO.
 - Open: welke gegevens de OC zelf beheert, zoals de publicatiestatus en de zichtbaarheid voor de student.
 - ArchiMate-model in de meta-repository: de stroom van de OC naar de CO is een voorstel voor de hoofdplaat.

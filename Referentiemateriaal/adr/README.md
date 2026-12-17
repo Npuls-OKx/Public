@@ -25,7 +25,6 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0017](0017-hierarchisch-datamodel-onderwijsaanbod.md) | 2026-04-20 | Onderwijsaanbod is een hiërarchie, met leeruitkomsten en studielast per niveau |
 | [0018](0018-enterprise-messaging-patronen-voor-betrouwbare-koppelvlakken.md) | 2026-04-20 | Een minimumset messagingpatronen: aflevering, idempotentie, dead letter, volgorde |
 | [0019](0019-gelaagdheid-kwalificatie-specificatie-aanbod.md) | 2026-05-01 | Drie lagen: kwalificatiekader, onderwijsspecificatie en onderwijsaanbod |
-| [0020](0020-happy-flow-curriculumontwerp-onderwijscatalogus.md) | 2026-05-01 | Curriculumontwerp en catalogus: hergebruik op leeruitkomsten, publicatie door de catalogus |
 | [0021](0021-koppeling-versus-koppelvlak-terminologie.md) | 2026-07-23 | Koppeling tegenover koppelvlak |
 | [0022](0022-resultaatbegrippen-conform-rosa-koi.md) | 2026-07-23 | Een onderwijsresultaat wordt behaald op leeruitkomsten, conform ROSA KOI |
 | [0025](0025-requirementsboom-als-koppeling-business-techniek.md) | 2026-08-06 | De requirementsboom is de koppeling tussen business en techniek |
@@ -57,13 +56,13 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0052](0052-leermanagementsysteem-maakt-de-formatieve-resultaatstructuur.md) | 2026-12-17 | Het leermanagementsysteem maakt en beheert de formatieve resultaatstructuur, afgeleid van de summatieve |
 | [0053](0053-studentvolgsysteem-beheert-de-resultaten-en-volgt-de-structuren.md) | 2026-12-17 | Het studentvolgsysteem beheert de resultaten en volgt de structuren |
 | [0054](0054-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van catalogus via planningssysteem naar roostersysteem, met een maker per stap |
-| [0055](0055-verbintenis-kent-fasen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een onderwijsverbintenis kent drie fasen: intekening, aanmelding en inschrijving |
+| [0055](0055-verbintenis-ontstaat-in-drie-stappen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een onderwijsverbintenis ontstaat in drie stappen: intekening, aanmelding en inschrijving |
 | [0056](0056-krs-beheert-inschrijvingen-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie beheert de verbintenissen tot en met onderwijseenheid en examen |
 | [0057](0057-planning-en-rooster-beheren-de-verbintenissen-onder-de-onderwijseenheid.md) | 2026-12-17 | Het planningssysteem en het roostersysteem beheren de verbintenissen onder de onderwijseenheid |
 | [0058](0058-studentvolgsysteem-meldt-de-afronding-aan-de-krs.md) | 2026-12-17 | Het studentvolgsysteem meldt de afronding van opleiding en onderwijseenheid aan de kernregistratie |
 | [0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) | 2026-12-17 | De catalogus vraagt een wijziging in het ontwerp aan bij de curriculum-ontwerptool |
-| [0060](0060-intekening-hangt-aan-aanbod-verzoek-tot-aanbod-is-vraaggestuurd.md) | 2026-12-17 | Een intekening hangt aan grofmazig aanbod |
-| [0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) | 2026-12-17 | Een resultaat rijpt van beoordeling naar vastgesteld resultaat, vastgesteld in het studentvolgsysteem |
+| [0060](0060-intekening-is-verzoek-tot-aanbod-op-grofmazig-aanbod.md) | 2026-12-17 | Een intekening is een verzoek tot aanbod en hangt aan grofmazig aanbod |
+| [0061](0061-resultaat-rijpt-van-beoordeling-naar-vastgesteld-resultaat.md) | 2026-12-17 | Een resultaat rijpt van beoordeling naar vastgesteld resultaat, bijgehouden in het studentvolgsysteem |
 
 ## Vervallen besluiten
 
@@ -73,6 +72,7 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0002](0002-prioriteitsketen-catalogus-drielagen-fundament.md) | 2026-03-25 | Eerst de keten curriculumontwerp naar catalogus | Een projectprioritering |
 | [0003](0003-student-kiest-leeruitkomsten-domeinprincipes.md) | 2026-03-25 | Domeinprincipes: student kiest, leeruitkomsten | Domeinprincipes en werkwijze; de gevolgen staan in eigen besluiten |
 | [0010](0010-archimatemodel-werkafspraken.md) | 2026-03-31 | Werkafspraken rond het ArchiMate-model | Een werkafspraak voor de meta-repository |
+| [0020](0020-happy-flow-curriculumontwerp-onderwijscatalogus.md) | 2026-05-01 | Curriculumontwerp en catalogus: hergebruik op leeruitkomsten, publicatie door de catalogus | Vervangen door ADR 0049 en 0059: de curriculum-ontwerptool beheert het ontwerp |
 | [0023](0023-leeruitkomsten-als-opaque-sleutels-in-koppeling-oc-p-en-r.md) | 2026-07-23 | Leeruitkomsten als opaque sleutels | Vervangen door 0026 |
 | [0024](0024-consolidatie-architectuurprincipes.md) | 2026-04-09 | Consolidatie van de architectuurprincipes | Het verslag van een herziening; de uitkomst staat in de principes |
 | [0042](0042-documentindeling-per-koppeling.md) | 2026-07-23 | Koppelingspecificaties per koppeling in een eigen map | De repository deelt in per interactieketen |

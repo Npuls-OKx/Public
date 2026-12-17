@@ -504,8 +504,8 @@ class GegevenHetEigenaarschap(unittest.TestCase):
 
     def test_be2_given_a_phase_on_an_unknown_objecttype_when_checked_then_one_finding(self):
         self.eigenaarschap({}, onderwijsverbintenis=[
-            {"fase": "aanmelding", "objecttype": "Aanmeldingen", "maker": "AANMELD", "beheerder": "KRS"}])
-        regel = check_adr.volgorde_is("onderwijsverbintenis", ("fase", "maker", "beheerder"), [("aanmelding", "AANMELD", "KRS")])
+            {"stap": "aanmelding", "objecttype": "Aanmeldingen", "maker": "AANMELD", "beheerder": "KRS"}])
+        regel = check_adr.volgorde_is("onderwijsverbintenis", ("stap", "maker", "beheerder"), [("aanmelding", "AANMELD", "KRS")])
         self.assertEqual(1, len(regel(self.repo.wortel)))
 
     def test_be1_given_svs_manages_an_assessment_when_checked_then_it_is_not_required(self):

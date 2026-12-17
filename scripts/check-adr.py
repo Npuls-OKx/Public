@@ -503,7 +503,6 @@ REGISTER: dict[str, Registratie] = {
         "idempotentie. Te kiezen: waar dat wordt vastgelegd (per koppeling of per patroon), dan als regel"
     )),
     "0019": Registratie(niet_toetsbaar="conceptuele gelaagdheid; de toetsbare gevolgen landen in 0037 en 0043"),
-    "0020": Registratie(niet_toetsbaar="happy flow tussen curriculumontwerp en catalogus; een procesafspraak zonder vaste vorm in schema's of model"),
     "0021": Registratie(regels=[("een pagina over één koppeling heet geen koppelvlak", koppelingpagina_heet_geen_koppelvlak)]),
     "0022": Registratie(regels=[
         ("de term resultaatregistratie vervalt", term_ontbreekt(
@@ -587,8 +586,8 @@ REGISTER: dict[str, Registratie] = {
     "0054": Registratie(regels=[("aanbod rijpt van OC via planning naar rooster", volgorde_is(
         "onderwijsaanbod", ("stap", "maker", "beheerder"),
         [("grofmazig", "OC", "OC"), ("gepland", "PLAN", "PLAN"), ("geroosterd", "ROOSTER", "ROOSTER")]))]),
-    "0055": Registratie(regels=[("intekening, aanmelding en inschrijving zijn fasen van de verbintenis", volgorde_is(
-        "onderwijsverbintenis", ("fase", "maker", "beheerder"),
+    "0055": Registratie(regels=[("intekening, aanmelding en inschrijving volgen elkaar op", volgorde_is(
+        "onderwijsverbintenis", ("stap", "maker", "beheerder"),
         [("intekening", "SKS", "SKS"), ("aanmelding", "AANMELD", "AANMELD"), ("inschrijving", "KRS", "KRS")]))]),
     "0056": Registratie(regels=[
         ("de KRS beheert inschrijvingen tot en met onderwijseenheid en examen", rol_is((
@@ -610,14 +609,14 @@ REGISTER: dict[str, Registratie] = {
     "0059": Registratie(regels=[("de catalogus maakt en beheert geen ontwerp", niet_in_familie(
         "OC", {"Onderwijsspecificatie", "Resultaatstructuur"}, "0059", frozenset({"0049", "0050"})))]),
     "0060": Registratie(open=(
-        "vraagt dat de intekening aan grofmazig aanbod hangt en het verzoek tot aanbod een eigen begrip is; "
-        "het informatiemodel voegt beide samen in 'Verzoek tot Aanbod / Intekening op specificatie'. "
-        "Te kiezen: de splitsing in het model, dan als regel"
+        "vraagt dat de intekening, die het verzoek tot aanbod is, aan grofmazig aanbod hangt; "
+        "het informatiemodel verbindt 'Verzoek tot Aanbod / Intekening op specificatie' met de specificaties. "
+        "Te kiezen: de relatie met aanbod in het model, dan als regel"
     )),
     "0061": Registratie(regels=[
-        ("formatief: beoordeling in het LMS, vastgesteld in het SVS", volgorde_is(
+        ("formatief: beoordeling en vaststelling in het LMS, bijgehouden in het SVS", volgorde_is(
             "formatief_resultaat", ("stap", "maker", "beheerder"),
-            [("beoordeling", "LMS", "LMS"), ("vastgesteld", "SVS", "SVS")])),
+            [("beoordeling", "LMS", "LMS"), ("vastgesteld", "LMS", "SVS")])),
         ("summatief: beoordeling in de keten examinering, vastgesteld in het SVS", volgorde_is(
             "summatief_resultaat", ("stap", "maker", "beheerder"),
             [("beoordeling", "OKE", "OKE"), ("vastgesteld", "SVS", "SVS")])),
@@ -625,8 +624,10 @@ REGISTER: dict[str, Registratie] = {
             ("Formatieve beoordeling",), maker="LMS", beheerder="LMS")),
         ("de keten examinering maakt en beheert de summatieve beoordeling", rol_is(
             ("Summatieve beoordeling",), maker="OKE", beheerder="OKE")),
-        ("het SVS maakt en beheert het vastgestelde resultaat", rol_is(
-            ("Formatief resultaat", "Summatief resultaat"), maker="SVS", beheerder="SVS")),
+        ("het LMS maakt het formatieve resultaat, het SVS beheert het", rol_is(
+            ("Formatief resultaat",), maker="LMS", beheerder="SVS")),
+        ("het SVS maakt en beheert het summatieve resultaat", rol_is(
+            ("Summatief resultaat",), maker="SVS", beheerder="SVS")),
     ]),
 }
 

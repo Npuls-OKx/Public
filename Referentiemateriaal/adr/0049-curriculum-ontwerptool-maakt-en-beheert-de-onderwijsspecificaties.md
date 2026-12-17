@@ -19,7 +19,7 @@ De CO maakt en beheert de onderwijsspecificaties van opleiding tot en met leeron
 
 ## Impact
 
-- ADR 0020 en ADR 0040 leggen de uitwerking en de wijziging van specificaties bij de OC. Dit besluit en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) keren dat om. Beide besluiten blijven actief tot de opdrachtgever kiest of dit besluit ze vervangt; tot dan spreken zij elkaar tegen.
+- Dit besluit en [ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md) vervangen ADR 0020; dat besluit is vervallen. ADR 0040 blijft gelden met de CO als publicerende partij en de OC als abonnee die het ontwerp verspreidt.
 - U3, de beschrijving van de onderwijscatalogus en de koppelvlakspecificatie bijsturen noemen de OC als bron. Tot die tekst meegaat, spreken zij dit besluit tegen.
 - De OC verspreidt het ontwerp; een wijziging vraagt zij aan bij de CO ([ADR 0059](0059-catalogus-vraagt-een-wijziging-aan-bij-de-curriculum-ontwerptool.md)).
 - Open: de maker en beheerder van `Keuzedeelruimte`, `Minor ruimte`, `Nominale Leerroute`, `Student keuze regelset`, `Onderwijsvorm` en `Onderwijslocatie type`.
