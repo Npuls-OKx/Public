@@ -346,6 +346,101 @@ def navigatiecontrole_in_ci(root: Path) -> list[str]:
 # toetsbaar (met de reden) of open (met wat er nog te kiezen is). Wie een besluit
 # laat vervallen, haalt het hier weg; een vervallen besluit wordt niet getoetst.
 
+# --- eigenaarschap (0048 tot en met 0056) -------------------------------------
+
+EIGENAARSCHAP = "Informatie-en-gegevensmodellen/eigenaarschap.json"
+INFORMATIEMODEL = "Informatie-en-gegevensmodellen/informatiemodel.json"
+
+
+def objecttypen_per_familie(root: Path) -> dict[str, str | None]:
+    return {o["naam"]: o.get("kolom") for o in lees_json(root, INFORMATIEMODEL)["objecttypen"]}
+
+
+def bezitter_is(namen: tuple[str, ...], bezitter: str) -> Regel:
+    """Elk genoemd objecttype bestaat in het informatiemodel en heeft deze bezitter."""
+
+    def regel(root: Path) -> list[str]:
+        bekend = objecttypen_per_familie(root)
+        eigen = lees_json(root, EIGENAARSCHAP)["objecttypen"]
+        meldingen = []
+        for naam in namen:
+            if naam not in bekend:
+                meldingen.append(f"informatiemodel.json  '{naam}' bestaat niet")
+            feitelijk = eigen.get(naam, {}).get("bezitter")
+            if feitelijk != bezitter:
+                meldingen.append(f"eigenaarschap.json  '{naam}' heeft bezitter {feitelijk}, verwacht {bezitter}")
+        return meldingen
+
+    return regel
+
+
+def svs_bezit_resultaten(root: Path) -> list[str]:
+    """0052: het SVS bezit elk onderwijsresultaat behalve Aanwezigheid."""
+    namen = tuple(sorted(
+        naam for naam, familie in objecttypen_per_familie(root).items()
+        if familie == "Onderwijsresultaat" and naam != "Aanwezigheid"
+    ))
+    return bezitter_is(namen, "SVS")(root)
+
+
+def svs_bezit_geen_structuur(root: Path) -> list[str]:
+    """0052: het SVS volgt de resultaatstructuren en bezit er geen."""
+    familie = objecttypen_per_familie(root)
+    eigen = lees_json(root, EIGENAARSCHAP)["objecttypen"]
+    return [
+        f"eigenaarschap.json  het SVS bezit de resultaatstructuur '{naam}'"
+        for naam, regel in sorted(eigen.items())
+        if regel.get("bezitter") == "SVS" and familie.get(naam) == "Resultaatstructuur"
+    ]
+
+
+def les_aan_leeronderdeel(root: Path) -> list[str]:
+    """0050: de lesspecificatie hangt aan een leeronderdeelspecificatie."""
+    paar = {"Leeronderdeel specificatie", "Les specificatie"}
+    for r in lees_json(root, INFORMATIEMODEL)["relaties"]:
+        if {r["van"], r["naar"]} == paar:
+            return []
+    return ["informatiemodel.json  geen relatie tussen 'Leeronderdeel specificatie' en 'Les specificatie'"]
+
+
+KRS_NIET = ("Leergelegenheid verbintenis", "Lesgelegenheid verbintenis", "Toetsgelegenheid verbintenis")
+
+
+def krs_niet_onder_onderwijseenheid(root: Path) -> list[str]:
+    """0055: de KRS legt geen verbintenis op een leer-, les- of toetsgelegenheid vast."""
+    eigen = lees_json(root, EIGENAARSCHAP)["objecttypen"]
+    return [
+        f"eigenaarschap.json  de KRS bezit '{naam}'"
+        for naam in KRS_NIET if eigen.get(naam, {}).get("bezitter") == "KRS"
+    ]
+
+
+def volgorde_is(sleutel: str, veld: str, verwacht: list[tuple[str, str]]) -> Regel:
+    """De stappen of fasen staan in deze volgorde, met deze bronnen."""
+
+    def regel(root: Path) -> list[str]:
+        rijen = lees_json(root, EIGENAARSCHAP).get(sleutel, [])
+        feitelijk = [(r.get(veld), r.get("bron")) for r in rijen]
+        if feitelijk != verwacht:
+            return [f"eigenaarschap.json  {sleutel}: {feitelijk}, verwacht {verwacht}"]
+        bekend = objecttypen_per_familie(root)
+        return [
+            f"eigenaarschap.json  {sleutel}: objecttype '{r['objecttype']}' bestaat niet"
+            for r in rijen if "objecttype" in r and r["objecttype"] not in bekend
+        ]
+
+    return regel
+
+
+def examenresultaat_naar_krs(root: Path) -> list[str]:
+    """0056: het SVS levert het examenresultaat aan de KRS voor de bekostiging."""
+    stroom = {"van": "SVS", "naar": "KRS", "objecttype": "Examengelegenheid resultaat", "doel": "bekostiging"}
+    for s in lees_json(root, EIGENAARSCHAP).get("stromen", []):
+        if all(s.get(k) == v for k, v in stroom.items()):
+            return []
+    return ["eigenaarschap.json  geen stroom van SVS naar KRS voor 'Examengelegenheid resultaat' met doel bekostiging"]
+
+
 REGISTER: dict[str, Registratie] = {
     "0004": Registratie(regels=[("studielast in SBU of EC, verplicht op de specificatie", studielast_in_sbu_of_ec)]),
     "0005": Registratie(regels=[("SKS als eigen referentiecomponent naast het SIS", sks_en_sis_gescheiden)]),
@@ -436,6 +531,35 @@ REGISTER: dict[str, Registratie] = {
         "stories zonder koppeling bijstellen, dan als regel"
     )),
     "0047": Registratie(niet_toetsbaar="fasering van identificatienummers en uitvoerbare scenario's; de proef is nog niet gestart"),
+    "0048": Registratie(regels=[("de CO bezit de specificaties tot en met het leeronderdeel", bezitter_is((
+        "Opleiding specificatie", "Opleidingsprogramma specificatie", "Onderwijseenheid specificatie",
+        "Keuzedeel specificatie", "Minor specificatie", "Leeronderdeel specificatie"), "CO"))]),
+    "0049": Registratie(regels=[("de CO bezit de summatieve resultaatstructuur", bezitter_is((
+        "Summatieve resultaat structuur", "Examenonderdeel weging", "Summatief Afrondingscriterium"), "CO"))]),
+    "0050": Registratie(regels=[
+        ("het LMS bezit de lesspecificatie", bezitter_is(("Les specificatie",), "LMS")),
+        ("de lesspecificatie hangt aan het leeronderdeel", les_aan_leeronderdeel),
+    ]),
+    "0051": Registratie(regels=[("het LMS bezit de formatieve resultaatstructuur", bezitter_is(("Formatieve resultaat structuur",), "LMS"))]),
+    "0052": Registratie(regels=[
+        ("het SVS bezit de onderwijsresultaten", svs_bezit_resultaten),
+        ("het SVS bezit geen resultaatstructuur", svs_bezit_geen_structuur),
+    ]),
+    "0053": Registratie(regels=[("aanbod rijpt van OC via planning naar rooster", volgorde_is(
+        "onderwijsaanbod", "stap", [("grofmazig", "OC"), ("gepland", "PLAN"), ("geroosterd", "ROOSTER")]))]),
+    "0054": Registratie(regels=[("intekening, aanmelding en inschrijving zijn fasen van de verbintenis", volgorde_is(
+        "onderwijsverbintenis", "fase", [("intekening", "SKS"), ("aanmelding", "KRS"), ("inschrijving", "KRS")]))]),
+    "0055": Registratie(regels=[
+        ("de KRS legt inschrijvingen vast tot en met onderwijseenheid en examen", bezitter_is((
+            "Opleiding aanbod verbintenis", "Opleidingsprogramma aanbod verbintenis",
+            "Onderwijseenheid aanbod verbintenis", "Keuzedeel aanbod verbintenis",
+            "Minor aanbod verbintenis", "Examengelegenheid verbintenis"), "KRS")),
+        ("de KRS legt geen verbintenis onder de onderwijseenheid vast", krs_niet_onder_onderwijseenheid),
+    ]),
+    "0056": Registratie(regels=[
+        ("het SVS bezit het examenresultaat", bezitter_is(("Examengelegenheid resultaat",), "SVS")),
+        ("het SVS levert het examenresultaat aan de KRS voor de bekostiging", examenresultaat_naar_krs),
+    ]),
 }
 
 

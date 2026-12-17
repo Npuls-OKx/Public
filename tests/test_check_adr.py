@@ -416,6 +416,80 @@ class GegevenHetInformatiemodel(unittest.TestCase):
         self.assertEqual(1, len(check_adr.verbintenis_bij_aanbod(self.repo.wortel)))
 
 
+class GegevenHetEigenaarschap(unittest.TestCase):
+    """ADR 0048 tot en met 0056."""
+
+    def setUp(self):
+        self.repo = Repo()
+        self.addCleanup(self.repo.opruimen)
+        # Given: een informatiemodel met een specificatie, een resultaat en een resultaatstructuur
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", {
+            "objecttypen": [
+                {"naam": "Leeronderdeel specificatie", "kolom": "Onderwijsspecificatie"},
+                {"naam": "Les specificatie", "kolom": "Onderwijsspecificatie"},
+                {"naam": "Summatief resultaat", "kolom": "Onderwijsresultaat"},
+                {"naam": "Aanwezigheid", "kolom": "Onderwijsresultaat"},
+                {"naam": "Summatieve resultaat structuur", "kolom": "Resultaatstructuur"},
+                {"naam": "Aanmelding", "kolom": None},
+            ],
+            "relaties": [{"soort": "Aggregation", "van": "Leeronderdeel specificatie", "naar": "Les specificatie", "label": None}],
+        })
+
+    def eigenaarschap(self, objecttypen, **rest):
+        self.repo.json("Informatie-en-gegevensmodellen/eigenaarschap.json", {"objecttypen": objecttypen, **rest})
+
+    def test_given_the_right_owner_when_checked_then_no_finding(self):
+        self.eigenaarschap({"Leeronderdeel specificatie": {"bezitter": "CO"}})
+        self.assertEqual([], check_adr.bezitter_is(("Leeronderdeel specificatie",), "CO")(self.repo.wortel))
+
+    def test_given_another_owner_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Leeronderdeel specificatie": {"bezitter": "OC"}})
+        meldingen = check_adr.bezitter_is(("Leeronderdeel specificatie",), "CO")(self.repo.wortel)
+        self.assertEqual(1, len(meldingen))
+        self.assertIn("OC", meldingen[0])
+
+    def test_given_an_unknown_objecttype_when_checked_then_a_finding_names_it(self):
+        self.eigenaarschap({"Onbekend": {"bezitter": "CO"}})
+        meldingen = check_adr.bezitter_is(("Onbekend",), "CO")(self.repo.wortel)
+        self.assertTrue(any("bestaat niet" in m for m in meldingen))
+
+    def test_given_svs_owns_results_except_attendance_when_checked_then_no_finding(self):
+        self.eigenaarschap({"Summatief resultaat": {"bezitter": "SVS"}})
+        self.assertEqual([], check_adr.svs_bezit_resultaten(self.repo.wortel))
+
+    def test_given_svs_owns_a_result_structure_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Summatieve resultaat structuur": {"bezitter": "SVS"}})
+        self.assertEqual(1, len(check_adr.svs_bezit_geen_structuur(self.repo.wortel)))
+
+    def test_given_no_relation_from_learning_component_to_lesson_when_checked_then_one_finding(self):
+        model = json.loads((self.repo.wortel / "Informatie-en-gegevensmodellen/informatiemodel.json").read_text())
+        model["relaties"] = []
+        self.repo.json("Informatie-en-gegevensmodellen/informatiemodel.json", model)
+        self.assertEqual(1, len(check_adr.les_aan_leeronderdeel(self.repo.wortel)))
+
+    def test_given_krs_owns_a_lesson_enrolment_when_checked_then_one_finding(self):
+        self.eigenaarschap({"Lesgelegenheid verbintenis": {"bezitter": "KRS"}})
+        self.assertEqual(1, len(check_adr.krs_niet_onder_onderwijseenheid(self.repo.wortel)))
+
+    def test_given_the_steps_out_of_order_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, onderwijsaanbod=[{"stap": "gepland", "bron": "PLAN"}, {"stap": "grofmazig", "bron": "OC"}])
+        regel = check_adr.volgorde_is("onderwijsaanbod", "stap", [("grofmazig", "OC"), ("gepland", "PLAN")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_given_a_phase_on_an_unknown_objecttype_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, onderwijsverbintenis=[{"fase": "aanmelding", "objecttype": "Aanmeldingen", "bron": "KRS"}])
+        regel = check_adr.volgorde_is("onderwijsverbintenis", "fase", [("aanmelding", "KRS")])
+        self.assertEqual(1, len(regel(self.repo.wortel)))
+
+    def test_given_the_funding_flow_when_checked_then_no_finding(self):
+        self.eigenaarschap({}, stromen=[{"van": "SVS", "naar": "KRS", "objecttype": "Examengelegenheid resultaat", "doel": "bekostiging"}])
+        self.assertEqual([], check_adr.examenresultaat_naar_krs(self.repo.wortel))
+
+    def test_given_no_funding_flow_when_checked_then_one_finding(self):
+        self.eigenaarschap({}, stromen=[])
+        self.assertEqual(1, len(check_adr.examenresultaat_naar_krs(self.repo.wortel)))
+
+
 class GegevenDePrincipes(unittest.TestCase):
     """ADR 0027."""
 

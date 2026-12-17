@@ -50,6 +50,15 @@ Elk besluit draagt een datum en een status. **Actief** betekent dat het besluit 
 | [0045](0045-korrelgrootte-van-leeruitkomsten.md) | 2026-07-23 | Leeruitkomsten zijn voor nu de eenheden uit het SBB-kwalificatiekader |
 | [0046](0046-stories-eindigen-bij-de-techniek.md) | 2026-08-06 | Een story eindigt bij de techniek |
 | [0047](0047-eis-ids-en-scenarios-gefaseerd.md) | 2026-08-06 | Identificatienummers en uitvoerbare scenario's komen gefaseerd |
+| [0048](0048-curriculum-ontwerptool-bezit-de-onderwijsspecificaties.md) | 2026-12-17 | De curriculum-ontwerptool bezit de onderwijsspecificaties tot en met het leeronderdeel |
+| [0049](0049-curriculum-ontwerptool-bezit-de-summatieve-resultaatstructuur.md) | 2026-12-17 | De curriculum-ontwerptool bezit de summatieve resultaatstructuur |
+| [0050](0050-leermanagementsysteem-bezit-de-lesspecificatie.md) | 2026-12-17 | Het leermanagementsysteem bezit de lesspecificatie |
+| [0051](0051-leermanagementsysteem-bezit-de-formatieve-resultaatstructuur.md) | 2026-12-17 | Het leermanagementsysteem bezit de formatieve resultaatstructuur, afgeleid van de summatieve |
+| [0052](0052-studentvolgsysteem-bezit-de-resultaten-en-volgt-de-structuren.md) | 2026-12-17 | Het studentvolgsysteem bezit de resultaten en volgt de structuren |
+| [0053](0053-aanbod-rijpt-van-catalogus-via-planning-naar-rooster.md) | 2026-12-17 | Onderwijsaanbod rijpt van catalogus via planning naar rooster, met een bron per stap |
+| [0054](0054-verbintenis-kent-fasen-intekening-aanmelding-inschrijving.md) | 2026-12-17 | Een onderwijsverbintenis kent drie fasen: intekening, aanmelding en inschrijving |
+| [0055](0055-krs-legt-inschrijvingen-vast-tot-en-met-onderwijseenheid-en-examen.md) | 2026-12-17 | De kernregistratie legt inschrijvingen vast tot en met het niveau van onderwijseenheid en examen |
+| [0056](0056-afsluitend-examenresultaat-van-svs-naar-krs-voor-bekostiging.md) | 2026-12-17 | Het studentvolgsysteem levert het afsluitend examenresultaat aan de kernregistratie voor de bekostiging |
 
 ## Vervallen besluiten
 

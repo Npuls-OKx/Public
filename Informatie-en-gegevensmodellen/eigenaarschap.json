@@ -1,0 +1,181 @@
+{
+  "toelichting": "Bezitter per objecttype, per stap van het onderwijsaanbod en per fase van de onderwijsverbintenis, volgens de besluiten in Referentiemateriaal/adr. Een bezitter is de enige bron van een resource (U3). scripts/check-adr.py toetst de besluiten aan dit bestand.",
+  "componenten": {
+    "CO": "curriculum-ontwerptool",
+    "OC": "onderwijscatalogus",
+    "PLAN": "planningssysteem",
+    "ROOSTER": "roostersysteem",
+    "LMS": "leermanagementsysteem",
+    "SKS": "studentkeuzesysteem",
+    "KRS": "studentinformatiesysteem, rol kernregistratie",
+    "SVS": "studentinformatiesysteem, rol studentvolgsysteem"
+  },
+  "objecttypen": {
+    "Examengelegenheid resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Examengelegenheid verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Examenonderdeel weging": {
+      "bezitter": "CO",
+      "besluit": "0049"
+    },
+    "Formatief resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Formatieve beoordeling": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Formatieve resultaat structuur": {
+      "bezitter": "LMS",
+      "besluit": "0051"
+    },
+    "Keuzedeel aanbod verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Keuzedeel resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Keuzedeel specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Leergelegenheid resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Leeronderdeel specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Les specificatie": {
+      "bezitter": "LMS",
+      "besluit": "0050"
+    },
+    "Lesgelegenheid resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Minor aanbod verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Minor resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Minor specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Onderwijseenheid aanbod verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Onderwijseenheid resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Onderwijseenheid specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Opleiding aanbod verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Opleiding resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Opleiding specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Opleidingsprogramma aanbod verbintenis": {
+      "bezitter": "KRS",
+      "besluit": "0055"
+    },
+    "Opleidingsprogramma resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Opleidingsprogramma specificatie": {
+      "bezitter": "CO",
+      "besluit": "0048"
+    },
+    "Summatief Afrondingscriterium": {
+      "bezitter": "CO",
+      "besluit": "0049"
+    },
+    "Summatief resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Summatieve beoordeling": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    },
+    "Summatieve resultaat structuur": {
+      "bezitter": "CO",
+      "besluit": "0049"
+    },
+    "Toetsgelegenheid resultaat": {
+      "bezitter": "SVS",
+      "besluit": "0052"
+    }
+  },
+  "onderwijsaanbod": [
+    {
+      "stap": "grofmazig",
+      "bron": "OC",
+      "besluit": "0053"
+    },
+    {
+      "stap": "gepland",
+      "bron": "PLAN",
+      "besluit": "0053"
+    },
+    {
+      "stap": "geroosterd",
+      "bron": "ROOSTER",
+      "besluit": "0053"
+    }
+  ],
+  "onderwijsverbintenis": [
+    {
+      "fase": "intekening",
+      "objecttype": "Verzoek tot Aanbod / Intekening op specificatie",
+      "bron": "SKS",
+      "besluit": "0054"
+    },
+    {
+      "fase": "aanmelding",
+      "objecttype": "Aanmelding",
+      "bron": "KRS",
+      "besluit": "0054"
+    },
+    {
+      "fase": "inschrijving",
+      "objecttype": "Inschrijving",
+      "bron": "KRS",
+      "besluit": "0054"
+    }
+  ],
+  "stromen": [
+    {
+      "van": "SVS",
+      "naar": "KRS",
+      "objecttype": "Examengelegenheid resultaat",
+      "doel": "bekostiging",
+      "besluit": "0056"
+    }
+  ]
+}
