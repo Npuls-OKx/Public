@@ -755,7 +755,7 @@ Dit component implementeert de volgende [koppelvlakdiensten](#6-koppelvlakdienst
 
 Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](../../Algemeen/src/informatiestromen_hoofdplaat_v1_7_2.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](#92-u2-koppeling-versus-koppelvlak), [release management §4.2](../../Algemeen/release-management/release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
 
-Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](#7-interactiepatronen) en de [koppelvlakdiensten](#6-koppelvlakdiensten) die hij inzet, en een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
+Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](#7-interactiepatronen) en de [koppelvlakdiensten](#6-koppelvlakdiensten) die hij inzet, per kant: welke diensten de aanbieder implementeert en welke de afnemer. Een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
 
 ### 5.1 Ontwerpregels
 
@@ -807,9 +807,9 @@ Het planningssysteem vraagt een aanpassing aan van een specificatie die niet pla
 
 Doel: een specificatie die niet planbaar blijkt, laten aanpassen in plaats van de planning te forceren. Trigger: het planningssysteem kan een specificatie niet plannen zoals zij is gespecificeerd. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.
 
@@ -836,9 +836,9 @@ Het planningssysteem laat lopend opleidingsaanbod volgen op een nieuwe specifica
 
 Doel: een lopende planning laten volgen op een nieuwe specificatieversie, met delta of volledige structuur als keuze voor het planningssysteem. Trigger: de melding [Specificatiewijziging](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md#specificatiewijziging-melden) voor een specificatie die al in een manifest is vastgelegd. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
@@ -875,9 +875,9 @@ Een specificatiewijziging na een afgeronde planning komt alleen in de planning t
 
 Doel: een afgeronde planning beschermen tegen een wijziging die er ongecontroleerd doorheen breekt. Trigger: de melding [Specificatiewijziging](../onderwijsaanbod/Koppelingen/onderwijsspecificatie-ophalen.md#specificatiewijziging-melden) terwijl de planning al is afgerond. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder) | [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
@@ -910,9 +910,9 @@ Het kernregistratiesysteem levert alleen de bekostigde verbintenissen: op de opl
 
 Doel: de afnemers kennen de verbintenissen per aanbod en werken hun beeld bij wanneer een toestand wijzigt. Trigger: een bekostigde verbintenis ontstaat of wisselt van toestand. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](#71-event-notification) | [verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder), [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](#71-event-notification) | [verbintenistoestand-aanbieder](#63-verbintenistoestand-aanbieder) | [verbintenistoestand-afnemer](#64-verbintenistoestand-afnemer) |
 
 Endpoints:
 
@@ -927,9 +927,9 @@ De afnemer haalt de verbintenissen eerst op, zodat hij een beeld heeft voordat e
 
 Doel: de afnemers kennen de plaatsingsgroep van de student, en zien een verschuiving in de indeling. Trigger: de indeling in een plaatsingsgroep wijzigt. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](#71-event-notification) | [plaatsingsgroep-aanbieder](#65-plaatsingsgroep-aanbieder), [plaatsingsgroep-afnemer](#66-plaatsingsgroep-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](#71-event-notification) | [plaatsingsgroep-aanbieder](#65-plaatsingsgroep-aanbieder) | [plaatsingsgroep-afnemer](#66-plaatsingsgroep-afnemer) |
 
 Endpoints:
 
@@ -965,9 +965,9 @@ Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plan
 
 Doel: het planningssysteem kent de aantallen voordat het leergelegenheden belegt, en ziet een verschuiving op tijd zonder te blijven opvragen. Trigger: inschrijvingen leiden tot een nieuwe of gewijzigde plaatsingsgroep. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](#71-event-notification) | [plaatsingsgroep-aanbieder](#65-plaatsingsgroep-aanbieder), [plaatsingsgroep-afnemer](#66-plaatsingsgroep-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](#71-event-notification) | [plaatsingsgroep-aanbieder](#65-plaatsingsgroep-aanbieder) | [plaatsingsgroep-afnemer](#66-plaatsingsgroep-afnemer) |
 
 Endpoints:
 
@@ -1003,9 +1003,9 @@ Het roostersysteem plaatst de geplande leergelegenheden in tijd en ruimte en mel
 
 Doel: geplande leergelegenheden een plek in tijd en ruimte geven, met lesgelegenheid, lokaal en docent als uitkomst. Trigger: het planningssysteem stelt de leergelegenheden voor een periode vast. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [roosteropdracht-inname-aanbieder](#67-roosteropdracht-inname-aanbieder), [roosteropdracht-inname-afnemer](#68-roosteropdracht-inname-afnemer), [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder), [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](#73-asynchronous-request-reply) | [roosteropdracht-inname-aanbieder](#67-roosteropdracht-inname-aanbieder), [verwerkingsuitkomst-aanbieder](#611-verwerkingsuitkomst-aanbieder) | [roosteropdracht-inname-afnemer](#68-roosteropdracht-inname-afnemer), [verwerkingsuitkomst-afnemer](#612-verwerkingsuitkomst-afnemer) |
 
 Endpoints:
 
@@ -1046,9 +1046,9 @@ Een afnemer legt bij de aanbieder van een koppeling vast op welk adres hij welke
 
 Doel: een afnemer een callback-URL laten vastleggen voor de meldingen die hij van de aanbieder ontvangt, als voorwaarde voor de event-gedreven stromen. Trigger: inrichting van een koppeling, of wijziging van de callback-URL. Initiator: de afnemer.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#69-afleverabonnement-aanbieder), [afleverabonnement-afnemer](#610-afleverabonnement-afnemer) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Subscription registration](#75-subscription-registration) | [afleverabonnement-aanbieder](#69-afleverabonnement-aanbieder) | [afleverabonnement-afnemer](#610-afleverabonnement-afnemer) |
 
 Endpoints:
 
@@ -1083,9 +1083,9 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 
 Doel: de gemiste informatie via een gewone opvraag herstellen na een event dat in de Dead Letter Channel is beland, zonder op een herhaalde aflevering te wachten. Trigger: een event is niet aangekomen. Initiator: de afnemer.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Request-Reply](#74-request-reply) | [onderwijsspecificatiestructuur-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [planbaar-onderwijsaanbod-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Request-Reply](#74-request-reply) | [onderwijsspecificatiestructuur-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [planbaar-onderwijsaanbod-aanbieder](../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | — |
 
 Endpoints:
 

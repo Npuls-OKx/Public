@@ -18,9 +18,9 @@ Het roostersysteem plaatst de geplande leergelegenheden in tijd en ruimte en mel
 
 Doel: geplande leergelegenheden een plek in tijd en ruimte geven, met lesgelegenheid, lokaal en docent als uitkomst. Trigger: het planningssysteem stelt de leergelegenheden voor een periode vast. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [roosteropdracht-inname-aanbieder](../Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md), [roosteropdracht-inname-afnemer](../Koppelvlakdiensten/roosteropdracht-inname-afnemer.md), [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [roosteropdracht-inname-aanbieder](../Koppelvlakdiensten/roosteropdracht-inname-aanbieder.md), [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md) | [roosteropdracht-inname-afnemer](../Koppelvlakdiensten/roosteropdracht-inname-afnemer.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 

@@ -25,9 +25,9 @@ Het leermanagementsysteem richt de leeromgeving in op een gepubliceerde specific
 
 Doel: een gepubliceerde specificatie omzetten in een ingerichte leeromgeving, met een leermiddelkoppeling terug naar de onderwijscatalogus. Trigger: de melding [Specificatie beschikbaar](onderwijsspecificatie-ophalen.md#specificatie-beschikbaar-melden) en het ophalen van de structuur. Initiator: Leermanagementsysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md), [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [leermiddelkoppeling-aanbieder](../Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md), [leermiddelkoppeling-afnemer](../Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md), [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [leermiddelkoppeling-aanbieder](../Koppelvlakdiensten/leermiddelkoppeling-aanbieder.md) | [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md), [leermiddelkoppeling-afnemer](../Koppelvlakdiensten/leermiddelkoppeling-afnemer.md) |
 
 Endpoints:
 

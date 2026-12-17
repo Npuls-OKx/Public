@@ -18,9 +18,9 @@ Het studentinformatiesysteem haalt de resultaatstructuur van een gepubliceerde e
 
 Doel: het studentinformatiesysteem haalt de resultaatstructuur op zodra de examenplanspecificatie is gepubliceerd. Trigger: examenplanspecificatie krijgt status `gepubliceerd`. Initiator: Onderwijscatalogus.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [resultaatstructuur-aanbieder](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md), [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [resultaatstructuur-aanbieder](../Koppelvlakdiensten/resultaatstructuur-aanbieder.md) | [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
 
 Endpoints:
 
@@ -33,9 +33,9 @@ Endpoints:
 
 Doel: het studentinformatiesysteem hoort van een wijziging in een examenplanspecificatie waarop het al heeft ingericht. Trigger: examenplanspecificatie wijzigt. Initiator: Onderwijscatalogus.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | — | [resultaatstructuur-afnemer](../Koppelvlakdiensten/resultaatstructuur-afnemer.md) |
 
 Endpoints:
 

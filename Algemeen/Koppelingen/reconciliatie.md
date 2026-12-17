@@ -22,9 +22,9 @@ Een afnemer herstelt informatie die hem door een gemiste of onverwerkbare meldin
 
 Doel: de gemiste informatie via een gewone opvraag herstellen na een event dat in de Dead Letter Channel is beland, zonder op een herhaalde aflevering te wachten. Trigger: een event is niet aangekomen. Initiator: de afnemer.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Request-Reply](../Interactiepatronen/request-reply.md) | [onderwijsspecificatiestructuur-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Request-Reply](../Interactiepatronen/request-reply.md) | [onderwijsspecificatiestructuur-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [planbaar-onderwijsaanbod-aanbieder](../../Koppelvlakspecificaties/onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | — |
 
 Endpoints:
 

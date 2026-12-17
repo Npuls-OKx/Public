@@ -20,9 +20,9 @@ Het kernregistratiesysteem levert alleen de bekostigde verbintenissen: op de opl
 
 Doel: de afnemers kennen de verbintenissen per aanbod en werken hun beeld bij wanneer een toestand wijzigt. Trigger: een bekostigde verbintenis ontstaat of wisselt van toestand. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [verbintenistoestand-aanbieder](../Koppelvlakdiensten/verbintenistoestand-aanbieder.md), [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [verbintenistoestand-aanbieder](../Koppelvlakdiensten/verbintenistoestand-aanbieder.md) | [verbintenistoestand-afnemer](../Koppelvlakdiensten/verbintenistoestand-afnemer.md) |
 
 Endpoints:
 
@@ -37,9 +37,9 @@ De afnemer haalt de verbintenissen eerst op, zodat hij een beeld heeft voordat e
 
 Doel: de afnemers kennen de plaatsingsgroep van de student, en zien een verschuiving in de indeling. Trigger: de indeling in een plaatsingsgroep wijzigt. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [plaatsingsgroep-aanbieder](../Koppelvlakdiensten/plaatsingsgroep-aanbieder.md), [plaatsingsgroep-afnemer](../Koppelvlakdiensten/plaatsingsgroep-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [plaatsingsgroep-aanbieder](../Koppelvlakdiensten/plaatsingsgroep-aanbieder.md) | [plaatsingsgroep-afnemer](../Koppelvlakdiensten/plaatsingsgroep-afnemer.md) |
 
 Endpoints:
 

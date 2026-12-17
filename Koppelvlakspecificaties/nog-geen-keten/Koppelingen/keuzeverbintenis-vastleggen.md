@@ -18,8 +18,8 @@ Het kernregistratiesysteem legt de opleidingsprogrammaverbintenis vast die uit e
 
 Doel: het kernregistratiesysteem haalt een definitieve keuze op en legt de verbintenis vast. Trigger: een keuze wordt definitief. Initiator: Studentkeuzesysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

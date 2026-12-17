@@ -18,8 +18,8 @@ Het leermanagementsysteem geeft een student toegang tot de gekozen opleidingseen
 
 Doel: het leermanagementsysteem haalt een definitieve keuze op met de verbintenis en de planninggroep. Trigger: een keuze wordt definitief. Initiator: Studentkeuzesysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

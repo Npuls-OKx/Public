@@ -18,8 +18,8 @@ Het planningssysteem kent de belangstelling van studenten voor opleidingsprogram
 
 Doel: het planningssysteem haalt de intekeningen op nog niet gepland aanbod op, als invoer voor haalbaar aanbod. Trigger: studenten tekenen in op aanbod dat nog niet gepland is. Initiator: Studentkeuzesysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

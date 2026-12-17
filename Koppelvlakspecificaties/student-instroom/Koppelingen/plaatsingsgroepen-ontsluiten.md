@@ -18,9 +18,9 @@ Het planningssysteem kent de plaatsingsgroepen met hun studenten, zodat het plan
 
 Doel: het planningssysteem kent de aantallen voordat het leergelegenheden belegt, en ziet een verschuiving op tijd zonder te blijven opvragen. Trigger: inschrijvingen leiden tot een nieuwe of gewijzigde plaatsingsgroep. Initiator: Studentinformatiesysteem (KRS).
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [plaatsingsgroep-aanbieder](../Koppelvlakdiensten/plaatsingsgroep-aanbieder.md), [plaatsingsgroep-afnemer](../Koppelvlakdiensten/plaatsingsgroep-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [plaatsingsgroep-aanbieder](../Koppelvlakdiensten/plaatsingsgroep-aanbieder.md) | [plaatsingsgroep-afnemer](../Koppelvlakdiensten/plaatsingsgroep-afnemer.md) |
 
 Endpoints:
 

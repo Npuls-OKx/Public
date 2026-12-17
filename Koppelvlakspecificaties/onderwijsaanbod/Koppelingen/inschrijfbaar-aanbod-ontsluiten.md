@@ -18,9 +18,9 @@ Het kernregistratiesysteem en de externe aanmeldkanalen kennen het opleidingspro
 
 Doel: afnemers horen dat er opleidingsprogramma-aanbod is waarvoor aanmelding openstaat, en halen het op. Trigger: opleidingsprogramma-aanbod wordt voor aanmelding opengesteld. Initiator: Onderwijscatalogus.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [aanmeldbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-aanbieder.md), [aanmeldbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [aanmeldbaar-onderwijsaanbod-aanbieder](../Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-aanbieder.md) | [aanmeldbaar-onderwijsaanbod-afnemer](../Koppelvlakdiensten/aanmeldbaar-onderwijsaanbod-afnemer.md) |
 
 Endpoints:
 

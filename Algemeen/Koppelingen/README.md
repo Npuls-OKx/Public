@@ -2,7 +2,7 @@
 
 Een koppeling is één of meer endpoint-interacties met één doel, tussen een aanbieder en een afnemer. Zij is afgeleid van een applicatiedienst uit de domeinarchitectuur: het gedrag dat de [informatiestromen-hoofdplaat](../src/informatiestromen_hoofdplaat_v1_7_2.png) in een component tekent, zoals *Periode planning* in het planningssysteem. Elke koppeling komt één op één overeen met een OEAPI-profiel, met dezelfde naam en dezelfde versie ([U2](../uitgangspunten.md#u2-koppeling-versus-koppelvlak), [release management §4.2](../release-management/release-management.md#42-een-koppeling-draagt-haar-eigen-versie)).
 
-Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](../Interactiepatronen/README.md) en de [koppelvlakdiensten](../Koppelvlakdiensten/README.md) die hij inzet, en een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
+Een koppeling legt berichtstromen vast. Elke berichtstroom noemt het [interactiepatroon](../Interactiepatronen/README.md) en de [koppelvlakdiensten](../Koppelvlakdiensten/README.md) die hij inzet, per kant: welke diensten de aanbieder implementeert en welke de afnemer. Een koppelvlakdienst levert via endpoints. Een applicatiedienst en een koppelvlakdienst zijn daarmee verschillende dingen: de eerste is gedrag van een component zoals de domeinarchitectuur het benoemt, de tweede het contract waarmee een component een deel van dat gedrag over een koppeling aanbiedt of afneemt.
 
 ## Ontwerpregels
 

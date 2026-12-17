@@ -18,8 +18,8 @@ Het kernregistratiesysteem kent de planninggroepen met de studenten die erin zij
 
 Doel: het kernregistratiesysteem haalt een planninggroep op wanneer de plaatsing van studenten erin wijzigt. Trigger: de plaatsing van studenten in een planninggroep wijzigt. Initiator: Roostersysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

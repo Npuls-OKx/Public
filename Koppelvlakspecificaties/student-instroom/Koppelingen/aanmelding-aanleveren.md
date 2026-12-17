@@ -18,9 +18,9 @@ Een aanmelding die bij de Voorziening Centraal Aanmelden is gedaan, komt de inst
 
 Doel: een aanmelding vastleggen bij de instelling, met een eigen identiteit, en de voorziening laten weten wat ermee gebeurde. Trigger: een aspirant-student meldt zich bij de voorziening aan op een opleidingsprogramma-aanbod. Initiator: Voorziening Centraal Aanmelden.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [aanmelding-inname-aanbieder](../Koppelvlakdiensten/aanmelding-inname-aanbieder.md), [aanmelding-inname-afnemer](../Koppelvlakdiensten/aanmelding-inname-afnemer.md), [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | [aanmelding-inname-aanbieder](../Koppelvlakdiensten/aanmelding-inname-aanbieder.md), [verwerkingsuitkomst-aanbieder](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-aanbieder.md) | [aanmelding-inname-afnemer](../Koppelvlakdiensten/aanmelding-inname-afnemer.md), [verwerkingsuitkomst-afnemer](../../../Algemeen/Koppelvlakdiensten/verwerkingsuitkomst-afnemer.md) |
 
 Endpoints:
 

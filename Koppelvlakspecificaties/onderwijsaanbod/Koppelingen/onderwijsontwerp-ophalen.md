@@ -18,9 +18,9 @@ De onderwijscatalogus neemt de uitvoeringskenmerken van een ontwerp over uit de 
 
 Doel: de onderwijscatalogus haalt de uitvoeringskenmerken op die bij een specificatie horen, zodra het ontwerp daarvan gereed is. Trigger: het ontwerp van een specificatie is gereed in de curriculum-ontwerptool. Initiator: Curriculum-ontwerptool.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md), [resultaatstructuur-aanbieder](../../student-instroom/Koppelvlakdiensten/resultaatstructuur-aanbieder.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [onderwijsspecificatiestructuur-aanbieder](../Koppelvlakdiensten/onderwijsspecificatiestructuur-aanbieder.md), [resultaatstructuur-aanbieder](../../student-instroom/Koppelvlakdiensten/resultaatstructuur-aanbieder.md) | [onderwijsspecificatiestructuur-afnemer](../Koppelvlakdiensten/onderwijsspecificatiestructuur-afnemer.md) |
 
 Endpoints:
 

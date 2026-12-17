@@ -18,8 +18,8 @@ Het studentkeuzesysteem kent de geplande leergelegenheden met hun capaciteit, zo
 
 Doel: het studentkeuzesysteem haalt de leergelegenheden van een periode op zodra die gepland zijn. Trigger: het planningssysteem stelt de leergelegenheden voor een periode vast. Initiator: Planningssysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [planbaar-onderwijsaanbod-aanbieder](../../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md), [planbaar-onderwijsaanbod-afnemer](../../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [planbaar-onderwijsaanbod-aanbieder](../../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-aanbieder.md) | [planbaar-onderwijsaanbod-afnemer](../../onderwijsaanbod/Koppelvlakdiensten/planbaar-onderwijsaanbod-afnemer.md) |
 
 Endpoints: nog niet vastgelegd.

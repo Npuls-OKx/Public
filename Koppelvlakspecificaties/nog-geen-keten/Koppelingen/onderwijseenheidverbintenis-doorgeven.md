@@ -18,8 +18,8 @@ Het studentvolgsysteem kent de opleidingsprogramma- en onderwijseenheidverbinten
 
 Doel: het studentvolgsysteem haalt een definitieve keuze op en neemt de verbintenissen op in de individuele structuur. Trigger: een keuze wordt definitief. Initiator: Studentkeuzesysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.

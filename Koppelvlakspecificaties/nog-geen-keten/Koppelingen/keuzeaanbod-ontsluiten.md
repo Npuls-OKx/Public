@@ -18,8 +18,8 @@ Het studentkeuzesysteem kent het onderwijsprogramma-aanbod waaruit een student k
 
 Doel: het studentkeuzesysteem haalt de regelset op die de keuzeruimte binnen een specificatie begrenst. Trigger: een regelset wordt vastgesteld of gewijzigd. Initiator: Onderwijscatalogus.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [keuzeregelset-aanbieder](../Koppelvlakdiensten/keuzeregelset-aanbieder.md), [keuzeregelset-afnemer](../Koppelvlakdiensten/keuzeregelset-afnemer.md) |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Event Notification](../../../Algemeen/Interactiepatronen/event-notification.md) | [keuzeregelset-aanbieder](../Koppelvlakdiensten/keuzeregelset-aanbieder.md) | [keuzeregelset-afnemer](../Koppelvlakdiensten/keuzeregelset-afnemer.md) |
 
 Endpoints: nog niet vastgelegd.

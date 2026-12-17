@@ -18,8 +18,8 @@ Een student wordt op een geroosterde lesgelegenheid geplaatst; het studentkeuzes
 
 Doel: de keuze van een student voor een lesgelegenheid omzetten in een plaatsing in een planninggroep. Trigger: een student kiest definitief een lesgelegenheid. Initiator: Studentkeuzesysteem.
 
-| Interactiepatronen | Koppelvlakdiensten |
-|---|---|
-| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | Nog niet belegd |
+| Interactiepatronen | Aanbieder implementeert | Afnemer implementeert |
+|---|---|---|
+| [Asynchronous Request-Reply](../../../Algemeen/Interactiepatronen/asynchronous-request-reply.md) | Nog niet belegd | Nog niet belegd |
 
 Endpoints: nog niet vastgelegd.
